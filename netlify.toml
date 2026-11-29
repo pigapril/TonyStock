@@ -2,27 +2,21 @@
   command = "npm run test:ci && CI=false npm run build"
   publish = "build"
 
-# Production 環境設定
+# Production context：只有 staging Netlify site 的主網址需要 noindex。
+# SITE_ID 是 Netlify 提供的唯讀 build metadata；正式 site 不會命中此條件。
 [context.production]
-  command = "npm run test:ci && CI=false npm run build"
+  command = "npm run test:ci && CI=false npm run build && if [ \"${SITE_ID:-}\" = \"0bbf7bdd-64d9-4e53-92be-beb3363dac99\" ]; then node scripts/append-netlify-headers.js netlify/headers/staging-production && cp netlify/robots-staging.txt build/robots.txt; fi"
 
-# Deploy Preview 由 Netlify 自動加上 X-Robots-Tag: noindex。
+# Deploy Preview 由 Netlify 自動加上 X-Robots-Tag: noindex；預覽 robots.txt
+# 使用不含 Sitemap、且允許爬取以便讀取 noindex 的 Staging 版本。
 [context.deploy-preview]
-  command = "npm run test:ci && CI=false npm run build"
+  command = "npm run test:ci && CI=false npm run build && cp netlify/robots-staging.txt build/robots.txt"
 
 # Netlify 不會替每個 branch 的最新 Branch Deploy 自動加上 noindex。
 # [[headers]] / [[context.*.headers]] 無法限定 deploy context；因此只在
-# Branch Deploy 的 build command 將專用 _headers 檔複製到 publish directory。
+# Branch Deploy 的 build command 將專用 _headers 規則追加到 publish directory。
 [context.branch-deploy]
-  command = "npm run test:ci && CI=false npm run build && cp netlify/headers/branch-deploy build/_headers"
-
-# 針對 staging 域名的 robots.txt 重定向（簡化版）
-[[redirects]]
-  from = "/robots.txt"
-  to = "/robots-staging.txt"
-  status = 200
-  conditions = {Domain = ["sentimentinsideout-staging.netlify.app"]}
-  force = true
+  command = "npm run test:ci && CI=false npm run build && node scripts/append-netlify-headers.js netlify/headers/branch-deploy && cp netlify/robots-staging.txt build/robots.txt"
 
 [[redirects]]
   from = "/*"
