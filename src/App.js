@@ -55,6 +55,8 @@ import BrandLogo from './components/Common/BrandLogo/BrandLogo';
 import DeferredTagManager from './components/Common/DeferredTagManager/DeferredTagManager';
 import RouteLocaleGate from './components/Common/RouteLocaleGate/RouteLocaleGate';
 import MarketPulse from './components/MarketPulse/MarketPulse';
+import { ErrorBoundary } from './components/Common/ErrorBoundary/ErrorBoundary';
+import { SentimentIndicatorPage } from './components/SentimentBoard/loadSentimentIndicatorPage';
 const Home = lazy(() => import('./components/Home/Home').then(module => ({ default: module.Home })));
 
 const AuthDialog = lazy(() => import('./components/Auth/AuthDialog').then(module => ({ default: module.AuthDialog })));
@@ -64,7 +66,6 @@ const MarketSentimentIndex = lazy(() => import('./components/MarketSentimentInde
 const MomentumDashboardPage = lazy(() => import('./components/MomentumDashboard/MomentumDashboardPage'));
 const TwMarketSentimentIndex = lazy(() => import('./components/MarketSentimentIndex/TwMarketSentimentIndex'));
 const SentimentBoard = lazy(() => import('./components/SentimentBoard/SentimentBoard'));
-const SentimentIndicatorPage = lazy(() => import('./components/SentimentBoard/SentimentIndicatorPage'));
 const About = lazy(() => import('./components/About/About').then((module) => ({ default: module.About })));
 const Legal = lazy(() => import('./components/Legal/Legal').then((module) => ({ default: module.Legal })));
 const WatchlistContainer = lazy(() => import('./components/Watchlist/WatchlistContainer').then((module) => ({ default: module.WatchlistContainer })));
@@ -602,7 +603,23 @@ function AppContent() {
                 />
                 <Route
                   path="sentiment-indicators/:slug"
-                  element={<SentimentIndicatorPage />}
+                  element={(
+                    <ErrorBoundary
+                      key={location.pathname}
+                      onError={() => SentimentIndicatorPage.retry()}
+                      onRetry={() => SentimentIndicatorPage.retry()}
+                      fallback={(_, retry) => (
+                        <div className="loading-container" role="alert">
+                          <p>{t('common.errorLoading')}</p>
+                          <button className="ui-button ui-button--secondary" onClick={retry}>
+                            {t('common.retry')}
+                          </button>
+                        </div>
+                      )}
+                    >
+                      <SentimentIndicatorPage />
+                    </ErrorBoundary>
+                  )}
                 />
                 <Route
                   path="market-sentiment"

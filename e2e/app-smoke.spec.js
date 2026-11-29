@@ -92,6 +92,8 @@ async function installIsolatedApiMocks(page) {
           sentiment: { key: 'sentiment.neutral', value: 'Neutral' }
         }
       };
+    } else if (apiPath === '/sentiment-board') {
+      body = { success: true, data: { groups: [{ items: [] }] } };
     } else if (apiPath === '/market-sentiment-free') {
       body = {
         totalScore: 52,
@@ -173,6 +175,25 @@ test.describe('Frontend browser smoke tests', () => {
     await expect(page.getByRole('tab').nth(0)).toBeVisible();
     await expect(page.getByRole('tab').nth(1)).toBeVisible();
     expect(network.requests.some((request) => request.includes('/api/tw-market-sentiment-free'))).toBe(true);
+    expectNetworkIsolation(network);
+  });
+
+  test('BofA explainer direct link loads its route copy and BofA-only locale resource', async ({ page }) => {
+    const network = await installIsolatedApiMocks(page);
+    const sentimentBoardResponse = page.waitForResponse((response) => (
+      response.url().includes('/api/sentiment-board') && response.status() === 200
+    ));
+
+    await page.goto('/en/sentiment-indicators/bofa-bull-bear/');
+
+    const lede = page.locator('.indicator-page__lede');
+    await expect(lede).toBeVisible();
+    await expect(lede).toContainText('BofA Bull & Bear Indicator');
+    await expect(page.locator('.indicator-page__example-shortcut'))
+      .toContainText('See SIO’s historical fear cases');
+    await sentimentBoardResponse;
+    await expect.poll(() => network.requests.some((request) => request.includes('/api/sentiment-board')))
+      .toBe(true);
     expectNetworkIsolation(network);
   });
 

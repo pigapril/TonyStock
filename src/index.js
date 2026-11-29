@@ -7,6 +7,7 @@ import reportWebVitals from './reportWebVitals';
 import { HelmetProvider } from 'react-helmet-async';
 import i18n, { i18nReady, loadLocaleCommonResources } from './i18n';
 import StartupLoader from './components/Common/StartupLoader/StartupLoader';
+import { preloadInitialRouteResources } from './locales/preloadInitialRouteResources';
 
 // 設定 console 日誌級別
 import './utils/consoleConfig';
@@ -23,6 +24,11 @@ const root = ReactDOM.createRoot(document.getElementById('root'));
 // Keep the initial document responsive while the selected common locale
 // chunk is loading; the application shell mounts as soon as i18n is ready.
 root.render(<StartupLoader />);
+
+// Warm the initial route's locale and page modules while i18next initializes.
+// This only downloads modules; the normal i18n/route loaders still register
+// resources after i18next is ready and retain their existing retry behavior.
+void preloadInitialRouteResources();
 
 const renderApp = () => root.render(
   <React.StrictMode>
