@@ -6,22 +6,15 @@
 [context.production]
   command = "npm run test:ci && CI=false npm run build"
 
-# Staging/Deploy Preview 環境設定
+# Deploy Preview 由 Netlify 自動加上 X-Robots-Tag: noindex。
 [context.deploy-preview]
   command = "npm run test:ci && CI=false npm run build"
 
-[[context.deploy-preview.headers]]
-  for = "/*"
-  [context.deploy-preview.headers.values]
-    X-Robots-Tag = "noindex"
-
+# Netlify 不會替每個 branch 的最新 Branch Deploy 自動加上 noindex。
+# [[headers]] / [[context.*.headers]] 無法限定 deploy context；因此只在
+# Branch Deploy 的 build command 將專用 _headers 檔複製到 publish directory。
 [context.branch-deploy]
-  command = "npm run test:ci && CI=false npm run build"
-
-[[context.branch-deploy.headers]]
-  for = "/*"
-  [context.branch-deploy.headers.values]
-    X-Robots-Tag = "noindex"
+  command = "npm run test:ci && CI=false npm run build && cp netlify/headers/branch-deploy build/_headers"
 
 # 針對 staging 域名的 robots.txt 重定向（簡化版）
 [[redirects]]
