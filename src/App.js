@@ -57,7 +57,7 @@ import RouteLocaleGate from './components/Common/RouteLocaleGate/RouteLocaleGate
 import MarketPulse from './components/MarketPulse/MarketPulse';
 import { ErrorBoundary } from './components/Common/ErrorBoundary/ErrorBoundary';
 import { SentimentIndicatorPage } from './components/SentimentBoard/loadSentimentIndicatorPage';
-const Home = lazy(() => import('./components/Home/Home').then(module => ({ default: module.Home })));
+import { HomePage as Home } from './components/Home/loadHomePage';
 
 const AuthDialog = lazy(() => import('./components/Auth/AuthDialog').then(module => ({ default: module.AuthDialog })));
 const GlobalFeatureUpgradeDialog = lazy(() => import('./components/Common/Dialog/GlobalFeatureUpgradeDialog').then(module => ({ default: module.GlobalFeatureUpgradeDialog })));
@@ -589,7 +589,26 @@ function AppContent() {
             <Suspense fallback={<RouteFallback />}>
               <RouteLocaleGate lang={lang} pathname={location.pathname} fallback={<RouteFallback />}>
               <Routes>
-                <Route path="/" element={<Home />} />
+                <Route
+                  path="/"
+                  element={(
+                    <ErrorBoundary
+                      key={location.pathname}
+                      onError={() => Home.retry()}
+                      onRetry={() => Home.retry()}
+                      fallback={(_, retry) => (
+                        <div className="loading-container" role="alert">
+                          <p>{t('common.errorLoading')}</p>
+                          <button className="ui-button ui-button--secondary" onClick={retry}>
+                            {t('common.retry')}
+                          </button>
+                        </div>
+                      )}
+                    >
+                      <Home />
+                    </ErrorBoundary>
+                  )}
+                />
 
                 {/* 拆分後: PriceAnalysisPage 擔任標準差分析頁面 */}
                 <Route

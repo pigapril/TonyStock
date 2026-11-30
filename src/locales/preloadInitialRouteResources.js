@@ -8,6 +8,7 @@ import {
 import { getRouteLocaleGroups } from './resourceGroups';
 import { findIndicatorPage } from '../components/SentimentBoard/indicatorPages';
 import { SentimentIndicatorPage } from '../components/SentimentBoard/loadSentimentIndicatorPage';
+import { HomePage } from '../components/Home/loadHomePage';
 
 const getBrowserLanguage = () => (
   typeof navigator === 'undefined' ? '' : navigator.language || navigator.userLanguage || ''
@@ -42,6 +43,9 @@ export function preloadInitialRouteResources({
   const firstSegment = String(pathname || '').split('/').filter(Boolean)[0] || '';
   const hasLocalePrefix = Boolean(getLocaleConfig(firstSegment));
   const pathWithoutLocale = hasLocalePrefix ? stripLocalePrefix(pathname) : '';
+  // `/` is the one unprefixed route that is known to redirect directly to the
+  // localized homepage. Other unprefixed paths must not trigger feature preloads.
+  const isHomeRoute = pathname === '/' || (hasLocalePrefix && pathWithoutLocale === '/');
   const indicatorMatch = pathWithoutLocale.match(/^\/sentiment-indicators\/([^/]+)\/?$/);
   const indicatorPage = indicatorMatch ? findIndicatorPage(indicatorMatch[1]) : null;
 
@@ -69,6 +73,10 @@ export function preloadInitialRouteResources({
 
   if (indicatorPage && hasLocalePrefix) {
     tasks.push(startPreload(() => SentimentIndicatorPage.preload()));
+  }
+
+  if (isHomeRoute) {
+    tasks.push(startPreload(() => HomePage.preload()));
   }
 
   return Promise.all(tasks);

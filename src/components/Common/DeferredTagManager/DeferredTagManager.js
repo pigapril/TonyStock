@@ -3,16 +3,23 @@ import { useLocation } from 'react-router-dom';
 
 import { useDeferredFeature } from '../../../hooks/useDeferredFeature';
 import { ensureGoogleTagManager } from '../../../utils/deferredScripts';
+import { getLocaleConfig } from '../../../locales/localeConfig';
 
 const DEFAULT_INTERACTION_EVENTS = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
 const ANALYSIS_INTERACTION_EVENTS = ['pointerdown', 'keydown', 'touchstart'];
 
 export function getTagManagerDeferConfig(pathname = '') {
   const normalizedPath = pathname.toLowerCase();
-  const isAnalysisRoute = normalizedPath.includes('/priceanalysis')
-    || normalizedPath.includes('/market-sentiment')
-    || normalizedPath.includes('/sentiment-indicators');
-  const isLocalizedRoot = /^\/[^/]+\/?$/.test(pathname);
+  const pathSegments = normalizedPath.split('/').filter(Boolean);
+  const hasLocalePrefix = pathSegments.length > 0 && Boolean(getLocaleConfig(pathSegments[0]));
+  const routeSegments = hasLocalePrefix ? pathSegments.slice(1) : pathSegments;
+  const normalizedRoute = `/${routeSegments.join('/')}`;
+  // Only these already interaction-first routes use the 45-second strategy.
+  // TW sentiment and Momentum retain the shorter automatic fallback so short,
+  // scroll-only desktop visits are still included in analytics.
+  const isAnalysisRoute = hasLocalePrefix
+    && /^\/(?:priceanalysis|market-sentiment|sentiment-indicators)(?:\/|$)/.test(normalizedRoute);
+  const isLocalizedRoot = hasLocalePrefix && routeSegments.length === 0;
 
   if (isLocalizedRoot) {
     return {
@@ -34,7 +41,8 @@ export function getTagManagerDeferConfig(pathname = '') {
   }
 
   return {
-    timeoutMs: 2500,
+    timeoutMs: 1000,
+    minDelayMs: 2500,
     useIdleCallback: true,
     triggerOnInteraction: true,
     interactionEvents: DEFAULT_INTERACTION_EVENTS

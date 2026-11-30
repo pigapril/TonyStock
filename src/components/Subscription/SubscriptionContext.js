@@ -2,7 +2,6 @@ import React, { createContext, useContext, useState, useEffect, useCallback } fr
 import { useAuth } from '../Auth/useAuth';
 import { subscriptionService } from '../../api/subscriptionService';
 import { Analytics } from '../../utils/analytics';
-import { useRedemption } from '../Redemption/RedemptionContext';
 
 const SubscriptionContext = createContext({
   userPlan: null,

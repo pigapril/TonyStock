@@ -61,10 +61,6 @@ const webpack = override(
     };
 
     if (env === 'production') {
-      // 移除 CSS 最小化器以避免斜線問題
-      config.optimization.minimizer = config.optimization.minimizer.filter(
-        (plugin) => plugin.constructor.name !== 'CssMinimizerPlugin'
-      );
       config.plugins.push(new AsyncCssHtmlPlugin());
     }
     return config;

@@ -34,13 +34,6 @@ jest.mock('../../../utils/analytics', () => ({
     }
 }));
 
-jest.mock('../../Redemption/RedemptionContext', () => ({
-    useRedemption: () => ({
-        activePromotions: [],
-        redemptionHistory: { items: [] }
-    })
-}));
-
 import { SubscriptionProvider, useSubscription } from '../SubscriptionContext';
 
 const wrapper = ({ children }) => (
