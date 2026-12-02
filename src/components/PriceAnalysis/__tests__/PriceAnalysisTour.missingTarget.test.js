@@ -84,4 +84,27 @@ describe('PriceAnalysisTour：量不到目標時仍要留出口', () => {
     }
   });
 
+  it('大型目標對齊導覽列下方而非置中，避免上方涵蓋過高', () => {
+    const originalScrollTo = window.scrollTo;
+    const scrollToMock = jest.fn();
+    window.scrollTo = scrollToMock;
+
+    const target = document.createElement('div');
+    target.className = 'pa-searchbar';
+    target.getBoundingClientRect = () => ({ top: 400, left: 16, width: 340, height: 700 });
+    document.body.appendChild(target);
+
+    try {
+      render(<PriceAnalysisTour t={t} onFinish={jest.fn()} />);
+      expect(scrollToMock).toHaveBeenCalledWith(expect.objectContaining({
+        top: expect.any(Number),
+        behavior: 'auto'
+      }));
+      expect(Element.prototype.scrollIntoView).not.toHaveBeenCalled();
+    } finally {
+      window.scrollTo = originalScrollTo;
+      target.remove();
+    }
+  });
+
 });

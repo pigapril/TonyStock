@@ -52,7 +52,27 @@ function PriceAnalysisTour({ t, onFinish }) {
   // 聚光框會停在錯的位置（實測會差一整列）。
   useEffect(() => {
     const el = document.querySelector(STEPS[index].selector);
-    el?.scrollIntoView({ block: 'center', behavior: 'auto' });
+    if (el) {
+      const elRect = el.getBoundingClientRect();
+      const vh = window.innerHeight || 0;
+      // 目標很高（如整張分析結果卡）時若置中，頂端會被推到螢幕上方或壓進導覽列；
+      // 改為對齊導覽列下方，確保上方摘要完整露出且聚光框不會涵蓋過高。
+      if (vh > 0 && elRect.height > vh * 0.65) {
+        const topOffset = window.innerWidth <= 768 ? 72 : 84;
+        const targetTop = Math.max(0, window.scrollY + elRect.top - topOffset);
+        if (typeof window.scrollTo === 'function') {
+          try {
+            window.scrollTo({ top: targetTop, behavior: 'auto' });
+          } catch (error) {
+            el.scrollIntoView?.({ block: 'start', behavior: 'auto' });
+          }
+        } else {
+          el.scrollIntoView?.({ block: 'start', behavior: 'auto' });
+        }
+      } else {
+        el.scrollIntoView?.({ block: 'center', behavior: 'auto' });
+      }
+    }
     measure();
 
     // 捲動位置與版面可能還會微調（圖表重繪、字體載入），短時間內多量幾次保險
