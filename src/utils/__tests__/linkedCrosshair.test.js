@@ -144,6 +144,9 @@ describe('createLinkedChartsScheduler', () => {
     expect(main.listeners.mousemove).toHaveLength(1);
     expect(band.listeners.mousemove).toHaveLength(1);
     expect(indicator.listeners.mousemove).toHaveLength(1);
+    // Rebinding without an active crosshair must not clear initial tooltips.
+    expect(main.setActiveElements).not.toHaveBeenCalled();
+    expect(main.tooltip.setActiveElements).not.toHaveBeenCalled();
 
     fire(indicator, 'mousemove', 65);
     expect(main.$crosshairX).toBe(65);

@@ -217,6 +217,10 @@ export function PriceAnalysis() {
   const [showTour, setShowTour] = useState(false);
   const [shouldLoadBacktestDatePicker, setShouldLoadBacktestDatePicker] = useState(false);
   const [bandXRange, setBandXRange] = useState(null);
+  const [mainChartReadyTick, setMainChartReadyTick] = useState(0);
+  const handleMainChartReady = useCallback(() => {
+    setMainChartReadyTick((tick) => tick + 1);
+  }, []);
 
   // 主圖縮放/平移完成後，把它「實際的」軸範圍抄給通道圖。
   const syncBandRange = useCallback(() => {
@@ -384,8 +388,8 @@ export function PriceAnalysis() {
           x: 'end',
           y: 'center'
         },
-        // 五條彩色線留在繪圖區內；黑色價格與相近的「貪婪」數值錯開，避免互相遮蓋。
-        xAdjust: index === 0 ? (isMobile ? -48 : -76) : -26,
+        // 五條彩色線留在繪圖區內；桌機版黑色價格與相近的「貪婪」數值錯開，手機版僅保留價格標籤故靠右對齊。
+        xAdjust: index === 0 ? (isMobile ? -6 : -76) : -26,
         yAdjust: 0
       };
     });
@@ -597,7 +601,7 @@ export function PriceAnalysis() {
     }
 
     return clearPostAnalysisTimers;
-  }, [chartData, clearPostAnalysisTimers, isMobile, loading, ulbandData]);
+  }, [chartData, clearPostAnalysisTimers, isMobile, loading, mainChartReadyTick, ulbandData]);
 
   useEffect(() => clearPostAnalysisTimers, [clearPostAnalysisTimers]);
 
@@ -2106,6 +2110,7 @@ export function PriceAnalysis() {
                     ulbandData={ulbandData}
                     bandXRange={bandXRange}
                     onAfterZoom={syncBandRange}
+                    onMainChartReady={handleMainChartReady}
                     displayedStockCode={displayedStockCode}
                     analysisResult={analysisResult}
                     displayedHorizonKey={isAdvancedQuery ? null : analysisPeriod}

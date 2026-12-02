@@ -175,7 +175,12 @@ export function linkCharts(getCharts) {
 
   return () => {
     handlers.forEach((off) => off());
-    getCharts().forEach(clearChart);
+    getCharts().forEach((chart) => {
+      // 僅在真的有同步標線時才清除，避免延遲圖表掛載重新綁定時洗掉初始價格 tooltip。
+      if (chart?.$crosshairX != null) {
+        clearChart(chart);
+      }
+    });
   };
 }
 

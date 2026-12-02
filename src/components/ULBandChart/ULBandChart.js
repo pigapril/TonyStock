@@ -269,8 +269,8 @@ const ULBandChart = ({ data, onChartReady, follower = false, hideXAxisLabels = f
                                         x: 'end',
                                         y: 'center'
                                     },
-                                    // 跟隨主圖時把價格標籤留在繪圖區內，避免蓋住恢復顯示的 Y 軸刻度。
-                                    xAdjust: follower ? (isMobile ? -48 : -76) : (index === 2 ? 2 : 35),
+                                    // 跟隨主圖時把價格標籤留在繪圖區內，避免蓋住恢復顯示的 Y 軸刻度；手機版僅保留價格標籤故靠右對齊。
+                                    xAdjust: follower ? (isMobile ? -6 : -76) : (index === 2 ? 2 : 35),
                                     yAdjust: 0
                                 };
                             }

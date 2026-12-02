@@ -51,6 +51,7 @@ function PriceAnalysisChartWorkspace({
   ulbandData,
   bandXRange,
   onAfterZoom,
+  onMainChartReady,
   displayedStockCode,
   analysisResult,
   displayedHorizonKey,
@@ -111,7 +112,10 @@ function PriceAnalysisChartWorkspace({
   const handleMainChartReady = useCallback((chart) => {
     chartRef.current = chart;
     chartLinkSchedulerRef.current?.schedule();
-  }, [chartRef]);
+    if (chart) {
+      onMainChartReady?.(chart);
+    }
+  }, [chartRef, onMainChartReady]);
 
   const handleBandChartReady = useCallback((chart) => {
     ulbandChartRef.current = chart;
