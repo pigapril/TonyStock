@@ -3,6 +3,7 @@ import { Line } from 'react-chartjs-2';
 import { Tooltip } from 'chart.js';
 import ULBandChart from '../ULBandChart/ULBandChart';
 import { ensureChartZoomRegistered } from '../../utils/chartZoomRegistry';
+import { ensureChartAnnotationRegistered } from '../../utils/chartAnnotationRegistry';
 import { useDeferredFeature } from '../../hooks/useDeferredFeature';
 import { createLinkedChartsScheduler, ensureCrosshairRegistered } from '../../utils/linkedCrosshair';
 import PriceAnalysisSummary from './PriceAnalysisSummary';
@@ -11,6 +12,7 @@ import { useDialog } from '../Common/Dialog/useDialog';
 import { useTranslation } from 'react-i18next';
 
 ensureChartZoomRegistered();
+ensureChartAnnotationRegistered();
 ensureCrosshairRegistered();
 
 // 手機提示以價格線定位，並往較空的一側移動；上下位置仍由 tooltipYAlign 決定。

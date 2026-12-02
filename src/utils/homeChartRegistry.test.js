@@ -1,4 +1,5 @@
 const mockRegister = jest.fn();
+const mockDateOverride = jest.fn();
 
 jest.mock('chart.js', () => ({
   Chart: {
@@ -6,7 +7,7 @@ jest.mock('chart.js', () => ({
   },
   _adapters: {
     _date: {
-      override: jest.fn()
+      override: mockDateOverride
     }
   },
   Filler: { id: 'Filler' },
@@ -16,16 +17,14 @@ jest.mock('chart.js', () => ({
   LinearScale: { id: 'LinearScale' },
   PointElement: { id: 'PointElement' },
   TimeScale: { id: 'TimeScale' },
-  Title: { id: 'Title' },
   Tooltip: { id: 'Tooltip' }
 }));
-
-jest.mock('chartjs-plugin-annotation', () => ({ id: 'annotationPlugin' }));
 
 describe('homeChartRegistry', () => {
   beforeEach(() => {
     jest.resetModules();
     mockRegister.mockClear();
+    mockDateOverride.mockClear();
   });
 
   it('registers only the explicitly required chart modules', () => {
@@ -40,9 +39,7 @@ describe('homeChartRegistry', () => {
         'TimeScale',
         'Tooltip',
         'Legend',
-        'Title',
-        'Filler',
-        'annotationPlugin'
+        'Filler'
       ]);
 
       ensureHomeChartsRegistered();
@@ -50,6 +47,8 @@ describe('homeChartRegistry', () => {
     });
 
     expect(mockRegister).toHaveBeenCalledTimes(1);
-    expect(mockRegister.mock.calls[0]).toHaveLength(10);
+    expect(mockRegister.mock.calls[0]).toHaveLength(8);
+    expect(mockDateOverride).toHaveBeenCalledTimes(1);
+    expect(mockDateOverride.mock.calls[0][0]._id).toBe('date-fns');
   });
 });

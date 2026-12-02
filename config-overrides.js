@@ -51,15 +51,6 @@ class AsyncCssHtmlPlugin {
 
 const webpack = override(
   (config, env) => {
-    config.resolve = config.resolve || {};
-    config.resolve.alias = {
-      ...(config.resolve.alias || {}),
-      'chartjs-adapter-date-fns': path.resolve(
-        __dirname,
-        'src/utils/chartjsDateAdapterShim.js'
-      )
-    };
-
     if (env === 'production') {
       config.plugins.push(new AsyncCssHtmlPlugin());
     }

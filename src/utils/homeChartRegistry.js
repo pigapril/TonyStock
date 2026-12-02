@@ -8,10 +8,8 @@ import {
   LinearScale,
   PointElement,
   TimeScale,
-  Title,
   Tooltip
 } from 'chart.js';
-import annotationPlugin from 'chartjs-plugin-annotation';
 import {
   addDays,
   addHours,
@@ -64,9 +62,7 @@ export const HOME_CHART_MODULES = [
   TimeScale,
   Tooltip,
   Legend,
-  Title,
-  Filler,
-  annotationPlugin
+  Filler
 ];
 
 const FORMATS = {

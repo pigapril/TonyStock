@@ -1670,6 +1670,7 @@ export function PriceAnalysis() {
     const options = {
       responsive: true,
       maintainAspectRatio: false,
+      animation: false,
       scales: {
         x: {
           type: 'time',

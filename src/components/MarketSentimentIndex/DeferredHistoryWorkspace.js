@@ -4,11 +4,9 @@ import Slider from 'rc-slider';
 import 'rc-slider/assets/index.css';
 import { useTranslation } from 'react-i18next';
 import TimeRangeSelector from '../Common/TimeRangeSelector/TimeRangeSelector';
-import { ensureHomeChartsRegistered } from '../../utils/homeChartRegistry';
 import { ensureChartZoomRegistered } from '../../utils/chartZoomRegistry';
 import { extremeFearPulsePlugin, restrictedWindowMaskPlugin } from './historyChartPlugins';
 
-ensureHomeChartsRegistered();
 ensureChartZoomRegistered();
 
 function DeferredHistoryWorkspace({

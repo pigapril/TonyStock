@@ -66,6 +66,8 @@ export function HomePricePreviewChart({ series, className = '' }) {
     responsive: true,
     maintainAspectRatio: false,
     plugins: {
+      zoom: false,
+      annotation: false,
       legend: {
         display: false
       },

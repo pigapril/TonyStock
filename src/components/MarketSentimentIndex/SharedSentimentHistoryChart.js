@@ -95,6 +95,8 @@ export function SharedSentimentHistoryChart({
       intersect: false
     },
     plugins: {
+      zoom: false,
+      annotation: false,
       legend: {
         display: showLegend,
         labels: {

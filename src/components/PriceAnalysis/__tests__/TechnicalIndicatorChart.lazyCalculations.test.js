@@ -16,6 +16,9 @@ jest.mock('chart.js', () => ({
   BarElement: {},
   Chart: { register: jest.fn() }
 }));
+jest.mock('../../../utils/chartAnnotationRegistry', () => ({
+  ensureChartAnnotationRegistered: jest.fn()
+}));
 jest.mock('react-icons/fa', () => ({ FaLock: () => null }));
 jest.mock('react-i18next', () => ({
   useTranslation: () => ({ i18n: { language: 'zh-TW' } })

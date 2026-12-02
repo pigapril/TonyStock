@@ -858,20 +858,8 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
           y: item.spyClose
         })),
         borderColor: 'rgb(66, 66, 66)',
-        backgroundColor: (context) => {
-          const chart = context.chart;
-          const { ctx, chartArea } = chart;
-          if (!chartArea) return null;
-
-          // 創建垂直漸層
-          const gradient = ctx.createLinearGradient(0, chartArea.bottom, 0, chartArea.top);
-          gradient.addColorStop(0, 'rgba(54, 162, 235, 0)');     // 完全透明
-          gradient.addColorStop(0.5, 'rgba(42, 42, 42, 0)'); // 半透明
-          gradient.addColorStop(1, 'rgba(128, 128, 129, 0)');   // 較不透明
-
-          return gradient;
-        },
-        fill: true,
+        backgroundColor: 'rgba(0, 0, 0, 0)',
+        fill: false,
         tension: 0.4, // 增加曲線的平滑度
         pointRadius: 0,
       }] : []),
@@ -1073,6 +1061,7 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
       },
     },
     plugins: {
+      annotation: false,
       restrictedWindowMask: {
         enabled: Boolean(isRestrictedPreview && restrictionCutoffDate),
         cutoffDate: restrictionCutoffDate,
@@ -1110,7 +1099,6 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
         pan: {
           enabled: true,
           mode: 'x',
-          overScaleMode: 'x',
         },
         zoom: {
           wheel: {

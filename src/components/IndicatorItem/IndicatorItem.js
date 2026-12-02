@@ -13,90 +13,11 @@ import { formatPrice } from '../../utils/priceUtils';
 import enhancedApiClient from '../../utils/enhancedApiClient';
 import { ensureHomeChartsRegistered } from '../../utils/homeChartRegistry';
 import { buildIndicatorTimeline, dateKey, indicatorTooltipPosition } from './indicatorTimeline';
+import { restrictedWindowMaskPlugin } from '../../utils/restrictedWindowMaskPlugin';
 
 const EARLIEST_HISTORY_DATE = new Date('2010-01-01');
 ensureHomeChartsRegistered();
 Tooltip.positioners.indicatorDate = indicatorTooltipPosition;
-
-const restrictedWindowMaskPlugin = {
-  id: 'restrictedWindowMask',
-  beforeEvent(chart, args) {
-    const options = chart?.options?.plugins?.restrictedWindowMask;
-    const event = args?.event;
-
-    if (!options?.enabled || !options.cutoffDate || !event) {
-      return undefined;
-    }
-
-    const xScale = chart.scales?.x;
-    const chartArea = chart.chartArea;
-
-    if (!xScale || !chartArea) {
-      return undefined;
-    }
-
-    const cutoffValue = options.cutoffDate instanceof Date
-      ? options.cutoffDate
-      : new Date(options.cutoffDate);
-    const cutoffPixel = xScale.getPixelForValue(cutoffValue);
-    const maskStart = Math.max(chartArea.left, Math.min(cutoffPixel, chartArea.right));
-    const isInsideMaskedArea = event.x >= maskStart && event.x <= chartArea.right
-      && event.y >= chartArea.top && event.y <= chartArea.bottom;
-
-    if (!isInsideMaskedArea) {
-      return undefined;
-    }
-
-    if (typeof chart.setActiveElements === 'function') {
-      chart.setActiveElements([]);
-    }
-
-    if (chart.tooltip && typeof chart.tooltip.setActiveElements === 'function') {
-      chart.tooltip.setActiveElements([], { x: event.x, y: event.y });
-    }
-
-    chart.draw();
-    return false;
-  },
-  afterDatasetsDraw(chart) {
-    const options = chart?.options?.plugins?.restrictedWindowMask;
-
-    if (!options?.enabled || !options.cutoffDate) {
-      return;
-    }
-
-    const xScale = chart.scales?.x;
-    const chartArea = chart.chartArea;
-
-    if (!xScale || !chartArea) {
-      return;
-    }
-
-    const cutoffValue = options.cutoffDate instanceof Date
-      ? options.cutoffDate
-      : new Date(options.cutoffDate);
-    const cutoffPixel = xScale.getPixelForValue(cutoffValue);
-    const maskStart = Math.max(chartArea.left, Math.min(cutoffPixel, chartArea.right));
-
-    if (maskStart >= chartArea.right) {
-      return;
-    }
-
-    const ctx = chart.ctx;
-
-    ctx.save();
-    ctx.fillStyle = options.fillColor || '#f8fafc';
-    ctx.fillRect(maskStart, chartArea.top, chartArea.right - maskStart, chartArea.bottom - chartArea.top);
-
-    ctx.beginPath();
-    ctx.moveTo(maskStart, chartArea.top);
-    ctx.lineTo(maskStart, chartArea.bottom);
-    ctx.strokeStyle = options.lineColor || 'rgba(37, 99, 235, 0.88)';
-    ctx.lineWidth = options.lineWidth || 1.5;
-    ctx.stroke();
-    ctx.restore();
-  }
-};
 
 // 新增：獲取時間單位的函數
 function getTimeUnit(dates) {
@@ -411,7 +332,7 @@ function IndicatorItem({
         })),
         borderColor: 'rgb(66, 66, 66)',
         backgroundColor: 'rgba(255, 255, 255, 0)',
-        fill: true,
+        fill: false,
         tension: 0.4,
         pointRadius: 0,
         spanGaps: true,
@@ -489,6 +410,8 @@ function IndicatorItem({
       },
     },
     plugins: {
+      zoom: false,
+      annotation: false,
       restrictedWindowMask: {
         enabled: Boolean(isRestrictedPreview && cutoffDateObject),
         cutoffDate: cutoffDateObject,

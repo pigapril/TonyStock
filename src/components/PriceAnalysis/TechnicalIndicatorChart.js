@@ -3,8 +3,10 @@ import { Chart } from 'react-chartjs-2';
 import { BarController, BarElement, Chart as ChartJS } from 'chart.js';
 import { FaLock } from 'react-icons/fa';
 import { calculateKd, calculateMacd, calculateRsi, calculateSma } from './technicalIndicators';
+import { ensureChartAnnotationRegistered } from '../../utils/chartAnnotationRegistry';
 
 ChartJS.register(BarController, BarElement);
+ensureChartAnnotationRegistered();
 
 const INDICATORS = [
   { key: 'rsi', label: 'RSI' },
@@ -176,6 +178,7 @@ function TechnicalIndicatorChart({
       plugins: {
         legend: { display: false },
         annotation: { annotations },
+        zoom: false,
         tooltip: {
           mode: 'index',
           intersect: false,

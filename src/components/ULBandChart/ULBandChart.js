@@ -4,9 +4,11 @@ import { formatPrice } from '../../utils/priceUtils';
 import { useTranslation } from 'react-i18next';
 import { useMediaQuery } from 'react-responsive';
 import { useMobileTouchHandler } from './useMobileTouchHandler';
-import { ensureHomeChartsRegistered } from '../../utils/homeChartRegistry';
+import { ensureChartZoomRegistered } from '../../utils/chartZoomRegistry';
+import { ensureChartAnnotationRegistered } from '../../utils/chartAnnotationRegistry';
 
-ensureHomeChartsRegistered();
+ensureChartZoomRegistered();
+ensureChartAnnotationRegistered();
 
 // follower：與五線譜上下並排時，通道圖只跟隨主圖的 x 範圍，自身不接受縮放/平移，
 // 這樣兩張圖的時間軸不會各走各的。單獨使用時（沒傳 follower）行為與原本相同。
@@ -148,6 +150,7 @@ const ULBandChart = ({ data, onChartReady, follower = false, hideXAxisLabels = f
     const options = {
         responsive: true,
         maintainAspectRatio: false,
+        animation: false,
         plugins: {
             legend: { display: false },
             tooltip: {
@@ -337,11 +340,7 @@ const ULBandChart = ({ data, onChartReady, follower = false, hideXAxisLabels = f
     };
 
     // 在 options 定義完成後，添加 zoom 插件配置到 plugins
-    options.plugins.zoom = follower ? {
-        // follower 模式：完全交由主圖控制，避免兩張圖各自縮放後時間軸對不上
-        pan: { enabled: false },
-        zoom: { wheel: { enabled: false }, pinch: { enabled: false } }
-    } : {
+    options.plugins.zoom = follower ? false : {
         pan: {
             enabled: !isMobile, // 手機版禁用 pan（由透明層處理）
             mode: 'x',

@@ -55,12 +55,6 @@ function PriceAnalysisChartEnhancements({
     };
   }, [chartCardRef, chartData, isMobile]);
 
-  useEffect(() => {
-    if (isChartAttached(chartRef.current)) {
-      chartRef.current.update?.('none');
-    }
-  }, [chartRef]);
-
   const zoomActions = useMemo(() => ({
     zoomIn(chart, labels) {
       if (!isChartAttached(chart)) {
