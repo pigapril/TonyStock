@@ -4,4 +4,5 @@
 //
 // 版本尾碼是給既有使用者再看一次用的：導覽的步驟或說法改了就升一版。
 // v4：其他指標新增獨立步驟，並說明 MA 與進階指標的使用權限。
-export const TOUR_STORAGE_KEY = 'sio.priceAnalysis.tourSeen.v4';
+// v5：新增首次造訪自動開啟導覽，並調整大型結果區塊對齊，讓新舊用戶皆看到一次新版導覽。
+export const TOUR_STORAGE_KEY = 'sio.priceAnalysis.tourSeen.v5';

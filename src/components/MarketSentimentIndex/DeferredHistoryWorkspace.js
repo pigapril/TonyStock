@@ -5,7 +5,11 @@ import 'rc-slider/assets/index.css';
 import { useTranslation } from 'react-i18next';
 import TimeRangeSelector from '../Common/TimeRangeSelector/TimeRangeSelector';
 import { ensureChartZoomRegistered } from '../../utils/chartZoomRegistry';
-import { extremeFearPulsePlugin, restrictedWindowMaskPlugin } from './historyChartPlugins';
+import {
+  extremeFearPulsePlugin,
+  restrictedWindowMaskPlugin,
+  selectedSnapshotDatePlugin
+} from './historyChartPlugins';
 
 ensureChartZoomRegistered();
 
@@ -14,6 +18,7 @@ function DeferredHistoryWorkspace({
   handleTimeRangeChange,
   isRestrictedPreview,
   formattedRestrictionCutoffDate,
+  snapshotHintText,
   historyChartContainerRef,
   historyChartRef,
   chartData,
@@ -47,13 +52,16 @@ function DeferredHistoryWorkspace({
           </p>
         )}
       </div>
+      {snapshotHintText && (
+        <p className="history-workspace__snapshot-hint">{snapshotHintText}</p>
+      )}
 
       <div ref={historyChartContainerRef} className="indicator-chart hero-history-workspace__chart">
         <Line
           ref={historyChartRef}
           data={chartData}
           options={chartOptions}
-          plugins={[restrictedWindowMaskPlugin, extremeFearPulsePlugin]}
+          plugins={[restrictedWindowMaskPlugin, extremeFearPulsePlugin, selectedSnapshotDatePlugin]}
         />
         {historyRestrictionWindow && historyOverlayMode !== 'hidden' && (
           <div

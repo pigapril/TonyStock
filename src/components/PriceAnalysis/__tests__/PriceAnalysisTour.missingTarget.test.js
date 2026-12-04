@@ -107,4 +107,8 @@ describe('PriceAnalysisTour：量不到目標時仍要留出口', () => {
     }
   });
 
+  it('uses bumped v5 storage key so existing v4 users also see the updated tour once', () => {
+    expect(TOUR_STORAGE_KEY).toBe('sio.priceAnalysis.tourSeen.v5');
+  });
+
 });

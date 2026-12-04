@@ -137,3 +137,69 @@ export function generateHistoryLegendLabels(chart) {
     };
   });
 }
+
+export const selectedSnapshotDatePlugin = {
+  id: 'selectedSnapshotDate',
+  afterDatasetsDraw(chart) {
+    const pluginOptions = chart?.options?.plugins?.selectedSnapshotDate;
+    if (!pluginOptions?.enabled || !pluginOptions?.selectedDate) {
+      return;
+    }
+
+    const xScale = chart.scales?.x;
+    const area = chart.chartArea;
+    if (!xScale || !area) {
+      return;
+    }
+
+    const targetTime = new Date(pluginOptions.selectedDate).getTime();
+    if (!Number.isFinite(targetTime)) {
+      return;
+    }
+
+    const px = xScale.getPixelForValue(targetTime);
+    if (!Number.isFinite(px) || px < area.left || px > area.right) {
+      return;
+    }
+
+    const { ctx } = chart;
+    ctx.save();
+    ctx.beginPath();
+    ctx.setLineDash([4, 4]);
+    ctx.lineWidth = 1.5;
+    ctx.strokeStyle = '#7c3aed';
+    ctx.moveTo(px, area.top);
+    ctx.lineTo(px, area.bottom);
+    ctx.stroke();
+
+    const compositePoints = chart.data?.datasets?.[0]?.data;
+    const compositeMeta = chart.getDatasetMeta(0)?.data;
+    if (Array.isArray(compositePoints) && Array.isArray(compositeMeta) && compositePoints.length > 0) {
+      let bestIndex = -1;
+      let bestDiff = Infinity;
+      for (let i = 0; i < compositePoints.length; i += 1) {
+        const ptTime = new Date(compositePoints[i]?.x).getTime();
+        if (!Number.isFinite(ptTime)) continue;
+        const diff = Math.abs(ptTime - targetTime);
+        if (diff < bestDiff) {
+          bestDiff = diff;
+          bestIndex = i;
+        }
+      }
+
+      const targetElement = bestIndex >= 0 ? compositeMeta[bestIndex] : null;
+      if (targetElement && Number.isFinite(targetElement.y)) {
+        ctx.setLineDash([]);
+        ctx.beginPath();
+        ctx.arc(targetElement.x, targetElement.y, 5.5, 0, Math.PI * 2);
+        ctx.fillStyle = '#7c3aed';
+        ctx.fill();
+        ctx.lineWidth = 2;
+        ctx.strokeStyle = '#ffffff';
+        ctx.stroke();
+      }
+    }
+
+    ctx.restore();
+  }
+};

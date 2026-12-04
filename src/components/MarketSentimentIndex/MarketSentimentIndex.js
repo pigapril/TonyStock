@@ -21,16 +21,23 @@ import { formatPrice } from '../../utils/priceUtils';
 import enhancedApiClient from '../../utils/enhancedApiClient';
 import { getCompositeComparisonSnapshots } from './comparisonSnapshots';
 import { useDeferredFeature } from '../../hooks/useDeferredFeature';
-import { generateHistoryLegendLabels } from './historyChartPlugins';
+import {
+  extremeFearPulsePlugin,
+  generateHistoryLegendLabels,
+  restrictedWindowMaskPlugin,
+  selectedSnapshotDatePlugin
+} from './historyChartPlugins';
 import { US_MARKET_SENTIMENT_CONFIG } from './marketConfigs';
 import { adaptDetailPayload, adaptHistoryPayload, adaptSummaryPayload } from './sentimentAdapters';
 import { selectHistoricalLowPoints } from './historicalLowPointUtils';
 import { getIntlLocale } from '../../locales/localeConfig';
 import { getMarketSentimentUiCopy, resolveMarketLocaleText } from './marketLocaleCopy';
+import { MARKET_SENTIMENT_TOUR_STORAGE_KEY } from './tourStorageKey';
 
 const MarketSentimentDescriptionSection = lazy(() => import('./MarketSentimentDescriptionSection'));
 const DeferredHistoryWorkspace = lazy(() => import('./DeferredHistoryWorkspace'));
 const IndicatorItem = lazy(() => import('../IndicatorItem/IndicatorItem'));
+const MarketSentimentTour = lazy(() => import('./MarketSentimentTour'));
 
 const HeroReferenceStrip = React.memo(function HeroReferenceStrip({
   comparisonSnapshots,
@@ -167,6 +174,25 @@ const HeroExplainerCard = React.memo(function HeroExplainerCard({
     </div>
   );
 });
+
+function hasSeenMarketSentimentTour() {
+  try {
+    return window.localStorage.getItem(MARKET_SENTIMENT_TOUR_STORAGE_KEY) === '1';
+  } catch (error) {
+    return true;
+  }
+}
+
+function formatChartDateISO(value) {
+  if (!value) {
+    return null;
+  }
+  if (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}/.test(value)) {
+    return value.slice(0, 10);
+  }
+  const parsed = value instanceof Date ? value : new Date(value);
+  return Number.isNaN(parsed.getTime()) ? null : parsed.toISOString().slice(0, 10);
+}
 
 // 新增：獲取時間單位的函數
 function getTimeUnit(dates) {
@@ -359,6 +385,14 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
     typeof window !== 'undefined' ? window.innerWidth <= 768 : false
   ));
   const [isMobileSummaryExpanded, setIsMobileSummaryExpanded] = useState(false);
+  const [showTour, setShowTour] = useState(false);
+  const autoTourTriggeredRef = useRef(false);
+  const [selectedSnapshotDate, setSelectedSnapshotDate] = useState(null);
+  const [historicalSnapshot, setHistoricalSnapshot] = useState(null);
+  const [isLoadingSnapshot, setIsLoadingSnapshot] = useState(false);
+  const [snapshotError, setSnapshotError] = useState(null);
+  const snapshotCacheRef = useRef(new Map());
+  const snapshotAbortRef = useRef(null);
   const shouldLoadHistoricalData = heroView === 'history' || isIndicatorWorkspaceActivated || isMobileIndicatorSheetOpen;
   const shouldLoadIndicatorTrend = isIndicatorWorkspaceActivated || isMobileIndicatorSheetOpen;
   const shouldLoadDescriptionSection = useDeferredFeature({
@@ -527,6 +561,27 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
       isMounted = false;
     };
   }, [authLoading, checkAuthStatus, isProUser, isTemporaryFreeMode, marketConfig, showToast, t]);
+
+  useEffect(() => {
+    if (
+      loading
+      || !sentimentData
+      || upgradeDialog.isOpen
+      || dialog?.isOpen
+      || showTour
+      || autoTourTriggeredRef.current
+      || hasSeenMarketSentimentTour()
+    ) {
+      return undefined;
+    }
+
+    const timer = window.setTimeout(() => {
+      autoTourTriggeredRef.current = true;
+      setShowTour(true);
+    }, 600);
+
+    return () => window.clearTimeout(timer);
+  }, [dialog?.isOpen, loading, sentimentData, showTour, upgradeDialog.isOpen]);
 
   useEffect(() => {
     if (!shouldLoadHistoricalData || historicalFetchStartedRef.current) {
@@ -1008,8 +1063,165 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
     navigateToSubscriptionPlans(upgradeDialog.context.feature || 'currentData', upgradeDialog.context.source || 'marketSentimentUpgradeDialog');
   }, [handleUpgradeDialogClose, navigateToSubscriptionPlans, upgradeDialog.context]);
 
+  const restrictionCutoffDateStr = useMemo(() => {
+    if (sentimentData?.restrictionCutoffDate) {
+      return formatChartDateISO(sentimentData.restrictionCutoffDate);
+    }
+    return restrictionCutoffDate ? formatChartDateISO(restrictionCutoffDate) : null;
+  }, [restrictionCutoffDate, sentimentData?.restrictionCutoffDate]);
+
+  const handleClearHistoricalSnapshot = useCallback(() => {
+    if (snapshotAbortRef.current) {
+      snapshotAbortRef.current.abort();
+      snapshotAbortRef.current = null;
+    }
+    setSelectedSnapshotDate(null);
+    setHistoricalSnapshot(null);
+    setSnapshotError(null);
+    setIsLoadingSnapshot(false);
+  }, []);
+
+  useEffect(() => () => {
+    if (snapshotAbortRef.current) {
+      snapshotAbortRef.current.abort();
+      snapshotAbortRef.current = null;
+    }
+  }, []);
+
+  useEffect(() => {
+    snapshotCacheRef.current.clear();
+    handleClearHistoricalSnapshot();
+  }, [effectiveUserPlan, handleClearHistoricalSnapshot, marketConfig.marketKey]);
+
+  const handleSelectHistoricalDate = useCallback(async (rawDateStr) => {
+    const dateStr = formatChartDateISO(rawDateStr);
+    if (!dateStr || !marketConfig.snapshotEndpoint) {
+      return;
+    }
+
+    if (isRestrictedPreview && restrictionCutoffDateStr && dateStr > restrictionCutoffDateStr) {
+      handleRestrictedFeatureClick('currentData', 'marketSentimentHistorySnapshotClick');
+      return;
+    }
+
+    if (selectedSnapshotDate === dateStr && historicalSnapshot && !snapshotError) {
+      return;
+    }
+
+    const cacheKey = `${marketConfig.marketKey}:${effectiveUserPlan}:${dateStr}`;
+    const cachedSnapshot = snapshotCacheRef.current.get(cacheKey);
+
+    setSelectedSnapshotDate(dateStr);
+    setSnapshotError(null);
+
+    if (cachedSnapshot) {
+      if (snapshotAbortRef.current) {
+        snapshotAbortRef.current.abort();
+        snapshotAbortRef.current = null;
+      }
+      setIsLoadingSnapshot(false);
+      setHistoricalSnapshot(cachedSnapshot);
+      return;
+    }
+
+    if (snapshotAbortRef.current) {
+      snapshotAbortRef.current.abort();
+    }
+
+    const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    snapshotAbortRef.current = controller;
+    setIsLoadingSnapshot(true);
+
+    try {
+      const response = await enhancedApiClient.get(marketConfig.snapshotEndpoint, {
+        params: { date: dateStr },
+        ...(controller ? { signal: controller.signal } : {}),
+        skipAuthHandling: true,
+        maxRetries: 0
+      });
+
+      if (snapshotAbortRef.current !== controller) {
+        return;
+      }
+
+      const adapted = adaptSummaryPayload(response.data, marketConfig);
+      snapshotCacheRef.current.set(cacheKey, adapted);
+      setHistoricalSnapshot(adapted);
+      setSnapshotError(null);
+    } catch (error) {
+      const isCanceled = error?.code === 'ERR_CANCELED'
+        || error?.name === 'CanceledError'
+        || error?.name === 'AbortError'
+        || controller?.signal?.aborted;
+      if (isCanceled || snapshotAbortRef.current !== controller) {
+        return;
+      }
+
+      if (error?.response?.status === 403) {
+        handleClearHistoricalSnapshot();
+        handleRestrictedFeatureClick('currentData', 'marketSentimentHistorySnapshotClick');
+        return;
+      }
+
+      setSnapshotError(getMarketSentimentUiCopy('snapshotLoadError', currentLang));
+    } finally {
+      if (snapshotAbortRef.current === controller) {
+        snapshotAbortRef.current = null;
+        setIsLoadingSnapshot(false);
+      }
+    }
+  }, [
+    currentLang,
+    effectiveUserPlan,
+    handleClearHistoricalSnapshot,
+    handleRestrictedFeatureClick,
+    historicalSnapshot,
+    isRestrictedPreview,
+    marketConfig,
+    restrictionCutoffDateStr,
+    selectedSnapshotDate,
+    snapshotError
+  ]);
+
   // 修改圖表選項
   const chartOptions = useMemo(() => ({
+    onHover: (event, elements, chart) => {
+      const target = event?.native?.target;
+      if (!target) return;
+      const area = chart?.chartArea;
+      const x = event?.x;
+      const y = event?.y;
+      const insidePlot = Boolean(area && x >= area.left && x <= area.right && y >= area.top && y <= area.bottom);
+      target.style.cursor = insidePlot ? 'pointer' : 'default';
+    },
+    onClick: (event, elements, chart) => {
+      if (!chart || typeof chart.getElementsAtEventForMode !== 'function') {
+        return;
+      }
+
+      const matched = chart.getElementsAtEventForMode(event, 'index', { intersect: false }, false);
+      const preferred = matched.find((item) => item.datasetIndex === 0) || matched[0];
+      const rawPoint = preferred
+        ? chart.data?.datasets?.[preferred.datasetIndex]?.data?.[preferred.index]
+        : null;
+      const clickedDateStr = formatChartDateISO(rawPoint?.x);
+
+      if (clickedDateStr) {
+        handleSelectHistoricalDate(clickedDateStr);
+        return;
+      }
+
+      // 若免費用戶點在右側被鎖定遮罩區間（沒有資料點），透過 X 軸座標判斷是否超過截斷日並導向升級
+      if (isRestrictedPreview && restrictionCutoffDate && event?.x != null) {
+        const area = chart.chartArea;
+        if (area && event.x >= area.left && event.x <= area.right) {
+          const xValue = chart.scales?.x?.getValueForPixel?.(event.x);
+          if (Number.isFinite(xValue) && xValue > restrictionCutoffDate.getTime()) {
+            handleRestrictedFeatureClick('currentData', 'marketSentimentHistorySnapshotClick');
+          }
+        }
+      }
+    },
     scales: {
       x: {
         type: 'time',
@@ -1062,6 +1274,10 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
     },
     plugins: {
       annotation: false,
+      selectedSnapshotDate: {
+        enabled: Boolean(selectedSnapshotDate),
+        selectedDate: selectedSnapshotDate
+      },
       restrictedWindowMask: {
         enabled: Boolean(isRestrictedPreview && restrictionCutoffDate),
         cutoffDate: restrictionCutoffDate,
@@ -1113,7 +1329,7 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
     },
     responsive: true,
     maintainAspectRatio: false,
-  }), [benchmarkSeriesLabel, currentLang, currentSliderRange, filteredData, isRestrictedPreview, restrictionCutoffDate, timeUnit, t]);
+  }), [benchmarkSeriesLabel, currentLang, currentSliderRange, filteredData, handleRestrictedFeatureClick, handleSelectHistoricalDate, isRestrictedPreview, restrictionCutoffDate, selectedSnapshotDate, timeUnit, t]);
 
   // 定義用於結構化數據的 JSON-LD
   const marketSentimentJsonLd = useMemo(() => {
@@ -1279,13 +1495,53 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
     setIsMobileSummaryExpanded((prev) => !prev);
   }, []);
 
+  const handleEnsureHeroView = useCallback((nextView) => {
+    if (nextView) {
+      setHeroView(nextView);
+    }
+  }, []);
+
+  const isHistoricalSnapshotActive = Boolean(selectedSnapshotDate && historicalSnapshot);
+  const displayedIndicatorsData = useMemo(
+    () => (isHistoricalSnapshotActive ? (historicalSnapshot.indicators || {}) : indicatorsData),
+    [historicalSnapshot, indicatorsData, isHistoricalSnapshotActive]
+  );
+
+  const formattedSelectedSnapshotDate = useMemo(() => {
+    const raw = historicalSnapshot?.resolvedDate || selectedSnapshotDate;
+    if (!raw) return '';
+    const parsed = new Date(raw);
+    if (Number.isNaN(parsed.getTime())) return raw;
+    return parsed.toLocaleDateString(getIntlLocale(currentLang), {
+      year: 'numeric',
+      month: 'short',
+      day: 'numeric'
+    });
+  }, [currentLang, historicalSnapshot?.resolvedDate, selectedSnapshotDate]);
+
+  const snapshotComparisonMeta = useMemo(() => {
+    if (!isHistoricalSnapshotActive) {
+      return null;
+    }
+    const snapshotScore = historicalSnapshot?.totalScore != null
+      ? Math.round(Number(historicalSnapshot.totalScore))
+      : null;
+    const sentimentKey = getSentiment(snapshotScore);
+    return {
+      score: snapshotScore,
+      sentimentKey,
+      sentimentLabel: t(sentimentKey),
+      tone: sentimentKey.split('.').pop()
+    };
+  }, [historicalSnapshot, isHistoricalSnapshotActive, t]);
+
   const indicatorEntries = useMemo(() => {
-    return Object.entries(indicatorsData).filter(
+    return Object.entries(displayedIndicatorsData).filter(
       ([key, indicator]) => key !== 'Investment Grade Bond Yield'
         && key !== 'Junk Bond Yield'
         && isVisibleIndicator(indicator)
     );
-  }, [indicatorsData, isVisibleIndicator]);
+  }, [displayedIndicatorsData, isVisibleIndicator]);
 
   const sortedIndicatorEntries = useMemo(() => {
     return [...indicatorEntries].sort(([, a], [, b]) => {
@@ -1313,12 +1569,12 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
   }, [isMobileViewport]);
 
   const getIndicatorLabel = useCallback((key) => {
-    return indicatorsData[key]?.label || t(INDICATOR_TRANSLATION_KEY_MAP[key] || key);
-  }, [currentLang, indicatorsData, t]);
+    return displayedIndicatorsData[key]?.label || indicatorsData[key]?.label || t(INDICATOR_TRANSLATION_KEY_MAP[key] || key);
+  }, [displayedIndicatorsData, indicatorsData, t]);
 
   const getIndicatorDetailSummary = useCallback((key) => {
-    if (indicatorsData[key]?.detailSummary) {
-      return indicatorsData[key].detailSummary;
+    if (displayedIndicatorsData[key]?.detailSummary || indicatorsData[key]?.detailSummary) {
+      return displayedIndicatorsData[key]?.detailSummary || indicatorsData[key]?.detailSummary;
     }
     const translationKey = INDICATOR_TRANSLATION_KEY_MAP[key];
     if (!translationKey) {
@@ -1326,7 +1582,7 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
     }
     const descriptionKey = translationKey.replace(/^indicators\./, '');
     return t(`marketSentiment.descriptions.${descriptionKey}.detailDescription`);
-  }, [currentLang, indicatorsData, t]);
+  }, [currentLang, displayedIndicatorsData, indicatorsData, t]);
 
   const indicatorTrendSummaries = useMemo(() => {
     const trendEndDate = isRestrictedPreview && restrictionCutoffDate
@@ -1620,6 +1876,13 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
                   </span>
                 </h1>
                 <p className="panel-description">{seoSubtitle}</p>
+                <button
+                  type="button"
+                  className="ms-tour-launch"
+                  onClick={() => setShowTour(true)}
+                >
+                  {getMarketSentimentUiCopy('tourStart', currentLang)}
+                </button>
               </div>
 
               <div
@@ -1630,7 +1893,10 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
               >
                 <button
                   className={`hero-workspace__tab ${heroView === 'current' ? 'active' : ''}`}
-                  onClick={() => setHeroView('current')}
+                  onClick={() => {
+                    setHeroView('current');
+                    handleClearHistoricalSnapshot();
+                  }}
                   role="tab"
                   aria-selected={heroView === 'current'}
                 >
@@ -1702,6 +1968,7 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
                       handleTimeRangeChange={handleTimeRangeChange}
                       isRestrictedPreview={isRestrictedPreview}
                       formattedRestrictionCutoffDate={formattedRestrictionCutoffDate}
+                      snapshotHintText={getMarketSentimentUiCopy('clickChartHint', currentLang)}
                       historyChartContainerRef={historyChartContainerRef}
                       historyChartRef={historyChartRef}
                       chartData={chartData}
@@ -1728,21 +1995,58 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
             <div className="market-workspace__header">
               <div className="market-workspace__intro">
                 <h2 className="market-workspace__title">
-                  {isRestrictedPreview
+                  {(isHistoricalSnapshotActive || isRestrictedPreview)
                     ? t('marketSentiment.indicators.snapshotTitle')
                     : t('marketSentiment.indicators.currentTitle')}
                 </h2>
                 <p className="market-workspace__description">
-                  {isRestrictedPreview
-                    ? t('marketSentiment.indicators.snapshotDescription', { date: formattedRestrictionCutoffDate })
-                    : t('marketSentiment.indicators.currentDescription')}
+                  {isHistoricalSnapshotActive
+                    ? t('marketSentiment.indicators.snapshotDescription', { date: formattedSelectedSnapshotDate })
+                    : (isRestrictedPreview
+                      ? t('marketSentiment.indicators.snapshotDescription', { date: formattedRestrictionCutoffDate })
+                      : t('marketSentiment.indicators.currentDescription'))}
                 </p>
               </div>
             </div>
 
+            {selectedSnapshotDate && (
+              <div className="market-snapshot-banner" role="status" aria-live="polite">
+                <div className="market-snapshot-banner__info">
+                  <span className="market-snapshot-banner__badge">
+                    {getMarketSentimentUiCopy('viewingHistoricalSnapshot', currentLang)}
+                  </span>
+                  <strong className="market-snapshot-banner__date">
+                    {formattedSelectedSnapshotDate}
+                  </strong>
+                  {isLoadingSnapshot && (
+                    <span className="market-snapshot-banner__status">
+                      {getMarketSentimentUiCopy('loadingSnapshot', currentLang)}
+                    </span>
+                  )}
+                  {!isLoadingSnapshot && snapshotError && (
+                    <span className="market-snapshot-banner__error">{snapshotError}</span>
+                  )}
+                  {!isLoadingSnapshot && !snapshotError && snapshotComparisonMeta && (
+                    <span className="market-snapshot-banner__summary">
+                      <span className={`market-snapshot-banner__score sentiment-${snapshotComparisonMeta.tone}`}>
+                        {`${t('marketSentiment.composite.scoreLabel')} ${snapshotComparisonMeta.score ?? '-'} (${snapshotComparisonMeta.sentimentLabel})`}
+                      </span>
+                    </span>
+                  )}
+                </div>
+                <button
+                  type="button"
+                  className="market-snapshot-banner__reset"
+                  onClick={handleClearHistoricalSnapshot}
+                >
+                  {getMarketSentimentUiCopy('backToToday', currentLang)}
+                </button>
+              </div>
+            )}
+
               <div className="market-workspace__body">
                 <div className="indicators-workspace">
-                  {isRestrictedPreview && (
+                  {isRestrictedPreview && !isHistoricalSnapshotActive && (
                     <div className="market-workspace__restriction">
                       <div className="market-workspace__restrictionCopy">
                         <span className="market-workspace__restrictionEyebrow">
@@ -1755,13 +2059,20 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
                     </div>
                   )}
 
-                    <div className="indicators-workspace__list">
+                    <div className={`indicators-workspace__list ${isLoadingSnapshot ? 'is-loading-snapshot' : ''}`}>
                       <div ref={indicatorCardListRef} className="indicator-card-list">
                         {sortedIndicatorEntries.map(([key, ind]) => {
-                          const sentimentKey = getSentiment(ind?.percentileRank ? Math.round(ind.percentileRank) : null);
-                          const tone = sentimentKey.split('.').pop();
                           const percentile = ind?.percentileRank != null ? Math.round(ind.percentileRank) : null;
+                          const sentimentKey = getSentiment(percentile);
+                          const tone = sentimentKey.split('.').pop();
                           const isSelected = selectedIndicatorEntry?.[0] === key;
+                          const baselinePercentile = indicatorsData[key]?.percentileRank != null
+                            ? Math.round(indicatorsData[key].percentileRank)
+                            : null;
+                          const percentileDelta = (isHistoricalSnapshotActive && !isRestrictedPreview && percentile != null && baselinePercentile != null)
+                            ? percentile - baselinePercentile
+                            : null;
+                          const todayLabel = getMarketSentimentUiCopy('compareTodayLabel', currentLang);
 
                           return (
                             <button
@@ -1790,12 +2101,20 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
                                 <span className={`indicator-summary-card__sentiment sentiment-${tone}`}>
                                   {t(sentimentKey)}
                                 </span>
-                                <span className={`indicator-summary-card__trend trend-${indicatorTrendSummaries[key]?.direction || 'flat'}`}>
-                                  <span className="indicator-summary-card__trendIcon" aria-hidden="true">
-                                    {indicatorTrendSummaries[key]?.icon || '→'}
+                                {isHistoricalSnapshotActive ? (
+                                  !isRestrictedPreview && baselinePercentile != null ? (
+                                    <span className={`indicator-summary-card__comparison ${percentileDelta > 0 ? 'is-up' : percentileDelta < 0 ? 'is-down' : 'is-flat'}`}>
+                                      {`${todayLabel} ${baselinePercentile}%${percentileDelta != null ? ` (${percentileDelta > 0 ? `+${percentileDelta}` : percentileDelta}%)` : ''}`}
+                                    </span>
+                                  ) : null
+                                ) : (
+                                  <span className={`indicator-summary-card__trend trend-${indicatorTrendSummaries[key]?.direction || 'flat'}`}>
+                                    <span className="indicator-summary-card__trendIcon" aria-hidden="true">
+                                      {indicatorTrendSummaries[key]?.icon || '→'}
+                                    </span>
+                                    <span>{indicatorTrendSummaries[key]?.label || t('marketSentiment.indicators.trend.flat')}</span>
                                   </span>
-                                  <span>{indicatorTrendSummaries[key]?.label || t('marketSentiment.indicators.trend.flat')}</span>
-                                </span>
+                                )}
                               </div>
                             </button>
                           );
@@ -1803,13 +2122,13 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
                       </div>
                       <div className="indicator-distribution-card">
                         <span className="indicator-distribution-card__eyebrow">
-                          {t(`marketSentiment.indicators.summary.${isRestrictedPreview ? 'snapshotEyebrow' : 'currentEyebrow'}`, {
-                            date: formattedRestrictionCutoffDate
+                          {t(`marketSentiment.indicators.summary.${(isHistoricalSnapshotActive || isRestrictedPreview) ? 'snapshotEyebrow' : 'currentEyebrow'}`, {
+                            date: isHistoricalSnapshotActive ? formattedSelectedSnapshotDate : formattedRestrictionCutoffDate
                           })}
                         </span>
                         <p className="indicator-distribution-card__text">
-                          {t(`marketSentiment.indicators.summary.${isRestrictedPreview ? 'snapshotLine' : 'currentLine'}`, {
-                            date: formattedRestrictionCutoffDate,
+                          {t(`marketSentiment.indicators.summary.${(isHistoricalSnapshotActive || isRestrictedPreview) ? 'snapshotLine' : 'currentLine'}`, {
+                            date: isHistoricalSnapshotActive ? formattedSelectedSnapshotDate : formattedRestrictionCutoffDate,
                             total: indicatorSentimentDistribution.total,
                             extremeFear: indicatorSentimentDistribution.counts.extremeFear,
                             fear: indicatorSentimentDistribution.counts.fear,
@@ -1819,8 +2138,8 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
                           })}
                         </p>
                         <p className="indicator-distribution-card__insight">
-                          {t(`marketSentiment.indicators.summary.${isRestrictedPreview ? 'snapshotInsight' : 'currentInsight'}.${indicatorSentimentDistribution.insightKey}`, {
-                            date: formattedRestrictionCutoffDate
+                          {t(`marketSentiment.indicators.summary.${(isHistoricalSnapshotActive || isRestrictedPreview) ? 'snapshotInsight' : 'currentInsight'}.${indicatorSentimentDistribution.insightKey}`, {
+                            date: isHistoricalSnapshotActive ? formattedSelectedSnapshotDate : formattedRestrictionCutoffDate
                           })}
                         </p>
                       </div>
@@ -1962,6 +2281,16 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
           type={toast.type}
           onClose={hideToast}
         />
+      )}
+
+      {showTour && (
+        <Suspense fallback={null}>
+          <MarketSentimentTour
+            currentLang={currentLang}
+            onEnsureHeroView={handleEnsureHeroView}
+            onFinish={() => setShowTour(false)}
+          />
+        </Suspense>
       )}
     </PageContainer>
   );

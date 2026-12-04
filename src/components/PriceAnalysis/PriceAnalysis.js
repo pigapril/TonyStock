@@ -27,6 +27,7 @@ import FreeStockList from './FreeStockList'; // 新增：引入免費股票清�
 import { normalizeHotSearches, readHotSearchesCache, saveHotSearchesCache } from './hotSearchCache';
 import watchlistService from '../Watchlist/services/watchlistService'; // 新增：引入 watchlist service
 import AddToWatchlistDialog from './AddToWatchlistDialog';
+import { TOUR_STORAGE_KEY } from './tourStorageKey';
 
 const DeferredBacktestDatePicker = lazy(() => import('./DeferredBacktestDatePicker'));
 const PriceAnalysisChartWorkspace = lazy(() => import('./PriceAnalysisChartWorkspace'));
@@ -178,6 +179,15 @@ const renderDescriptionFallback = () => (
   </div>
 );
 
+function hasSeenPriceAnalysisTour() {
+  try {
+    return window.localStorage.getItem(TOUR_STORAGE_KEY) === '1';
+  } catch (error) {
+    // 讀不到或無痕封鎖儲存時視為已看過，避免每次進站都卡住使用者
+    return true;
+  }
+}
+
 function isChartAttached(chart) {
   const canvas = chart?.canvas;
   const ownerDocument = canvas?.ownerDocument;
@@ -199,7 +209,7 @@ export function PriceAnalysis() {
   const { showToast, toast, hideToast } = useToastManager();
   const { requestAdDisplay, requestTrialPromotion } = useAdContext(); // 從 Context 獲取函數
   const { isAuthenticated, user, checkAuthStatus } = useAuth(); // 新增：獲取認證狀態和用戶資訊
-  const { openDialog } = useDialog(); // 新增：獲取對話框功能
+  const { dialog, openDialog } = useDialog(); // 新增：獲取對話框功能
   const navigate = useNavigate();
 
   // 從 URL 參數或預設值初始化狀態
@@ -215,6 +225,7 @@ export function PriceAnalysis() {
   // 通道圖要跟隨的 x 範圍。一律「讀主圖當下的 scale」再存起來，
   // 不自己另外算，這樣兩張圖不會各自漂移。
   const [showTour, setShowTour] = useState(false);
+  const autoTourTriggeredRef = useRef(false);
   const [shouldLoadBacktestDatePicker, setShouldLoadBacktestDatePicker] = useState(false);
   const [bandXRange, setBandXRange] = useState(null);
   const [mainChartReadyTick, setMainChartReadyTick] = useState(0);
@@ -602,6 +613,27 @@ export function PriceAnalysis() {
 
     return clearPostAnalysisTimers;
   }, [chartData, clearPostAnalysisTimers, isMobile, loading, mainChartReadyTick, ulbandData]);
+
+  useEffect(() => {
+    if (
+      loading
+      || !(chartData || ulbandData)
+      || addToWatchlistOpen
+      || dialog?.isOpen
+      || showTour
+      || autoTourTriggeredRef.current
+      || hasSeenPriceAnalysisTour()
+    ) {
+      return undefined;
+    }
+
+    const timer = window.setTimeout(() => {
+      autoTourTriggeredRef.current = true;
+      setShowTour(true);
+    }, 600);
+
+    return () => window.clearTimeout(timer);
+  }, [addToWatchlistOpen, chartData, dialog?.isOpen, loading, showTour, ulbandData]);
 
   useEffect(() => clearPostAnalysisTimers, [clearPostAnalysisTimers]);
 
