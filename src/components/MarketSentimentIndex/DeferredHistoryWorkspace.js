@@ -7,6 +7,7 @@ import TimeRangeSelector from '../Common/TimeRangeSelector/TimeRangeSelector';
 import { ensureChartZoomRegistered } from '../../utils/chartZoomRegistry';
 import {
   extremeFearPulsePlugin,
+  historyCrosshairPlugin,
   restrictedWindowMaskPlugin,
   selectedSnapshotDatePlugin
 } from './historyChartPlugins';
@@ -32,12 +33,7 @@ function DeferredHistoryWorkspace({
   historicalData,
   sliderMinMax,
   currentSliderRange,
-  handleSliderChange,
-  selectedSnapshotDate = null,
-  formattedSelectedSnapshotDate = '',
-  isLoadingSnapshot = false,
-  onJumpToIndicators = null,
-  jumpToIndicatorsLabel = ''
+  handleSliderChange
 }) {
   const { t, i18n } = useTranslation();
   const currentLang = i18n.language;
@@ -66,7 +62,7 @@ function DeferredHistoryWorkspace({
           ref={historyChartRef}
           data={chartData}
           options={chartOptions}
-          plugins={[restrictedWindowMaskPlugin, extremeFearPulsePlugin, selectedSnapshotDatePlugin]}
+          plugins={[restrictedWindowMaskPlugin, extremeFearPulsePlugin, selectedSnapshotDatePlugin, historyCrosshairPlugin]}
         />
         {historyRestrictionWindow && historyOverlayMode !== 'hidden' && (
           <div
@@ -113,24 +109,6 @@ function DeferredHistoryWorkspace({
           </div>
         )}
       </div>
-
-      {selectedSnapshotDate && (
-        <div className="hero-history-workspace__snapshot-bar">
-          <span className="hero-history-workspace__snapshot-date">
-            {formattedSelectedSnapshotDate || selectedSnapshotDate}
-            {isLoadingSnapshot ? ` · ${t('common.loading', 'Loading...')}` : ''}
-          </span>
-          {typeof onJumpToIndicators === 'function' && !isLoadingSnapshot && (
-            <button
-              type="button"
-              className="hero-history-workspace__jumpBtn"
-              onClick={onJumpToIndicators}
-            >
-              {jumpToIndicatorsLabel}
-            </button>
-          )}
-        </div>
-      )}
 
       {historicalData.length > 0 && sliderMinMax[1] > sliderMinMax[0] && (
         <div className="slider-container hero-history-workspace__slider">

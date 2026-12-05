@@ -221,9 +221,9 @@ describe('MarketSentimentIndex historical single-day snapshot', () => {
     expect(bannerScores.some((text) => text.includes('68'))).toBe(true);
     expect(container.querySelector('.market-snapshot-banner__delta')).not.toBeInTheDocument();
 
-    // 圖表下方顯示日期與「查看下方指標」跳轉按鈕
-    expect(container.querySelector('.hero-history-workspace__snapshot-bar')).toBeInTheDocument();
-    expect(container.querySelector('.hero-history-workspace__jumpBtn')).toBeInTheDocument();
+    // 不應再於圖表正下方顯示跳轉列或跳轉按鈕
+    expect(container.querySelector('.hero-history-workspace__snapshot-bar')).not.toBeInTheDocument();
+    expect(container.querySelector('.hero-history-workspace__jumpBtn')).not.toBeInTheDocument();
 
     // 卡片數值切換成 2025-12-26 快照，顯示今日基線刻度並比較當時 vs 今日
     expect(container.querySelector('.indicator-summary-card__score')).toHaveTextContent('15%');
@@ -235,10 +235,9 @@ describe('MarketSentimentIndex historical single-day snapshot', () => {
     expect(comparisons.some((text) => text.includes('15%') && text.includes('70%') && text.includes('-55%'))).toBe(true);
     expect(comparisons.some((text) => text.includes('60%') && text.includes('-40%'))).toBe(true);
 
-    // 點「回到今日」恢復今日數值且隱藏快照列與跳轉列
+    // 點「回到今日」恢復今日數值且隱藏快照列
     fireEvent.click(container.querySelector('.market-snapshot-banner__reset'));
     expect(container.querySelector('.market-snapshot-banner')).not.toBeInTheDocument();
-    expect(container.querySelector('.hero-history-workspace__snapshot-bar')).not.toBeInTheDocument();
     expect(container.querySelector('.indicator-summary-card__score')).toHaveTextContent('70%');
 
     // 再點一次同一天應命中前端快取，不重發 API
@@ -406,7 +405,7 @@ describe('MarketSentimentIndex historical single-day snapshot', () => {
     }
   });
 
-  it('auto-scrolls smoothly when the indicator workspace is below the viewport and supports the jump button', async () => {
+  it('auto-scrolls smoothly to the indicator workspace whenever clicking a valid chart date', async () => {
     const originalScrollTo = window.scrollTo;
     const mockScrollTo = jest.fn();
     window.scrollTo = mockScrollTo;
@@ -442,7 +441,7 @@ describe('MarketSentimentIndex historical single-day snapshot', () => {
 
       await waitFor(() => expect(screen.getByTestId('market-sentiment-gauge')).toBeInTheDocument());
       const workspace = container.querySelector('.market-workspace');
-      workspace.getBoundingClientRect = () => ({ top: window.innerHeight + 240, bottom: window.innerHeight + 800, left: 0, right: 1000 });
+      workspace.getBoundingClientRect = () => ({ top: 420, bottom: 980, left: 0, right: 1000 });
 
       fireEvent.click(screen.getByRole('tab', { name: /history|歷史趨勢/i }));
       await waitFor(() => expect(capturedLineProps?.data?.datasets?.[0]?.data?.length).toBeGreaterThan(0));
@@ -454,14 +453,84 @@ describe('MarketSentimentIndex historical single-day snapshot', () => {
 
       await waitFor(() => {
         expect(container.querySelector('.market-snapshot-banner')).toBeInTheDocument();
-        expect(mockScrollTo).toHaveBeenCalled();
+        expect(mockScrollTo).toHaveBeenCalledWith({ top: 340, behavior: 'smooth' });
       });
+      expect(container.querySelector('.hero-history-workspace__snapshot-bar')).not.toBeInTheDocument();
 
       mockScrollTo.mockClear();
-      fireEvent.click(container.querySelector('.hero-history-workspace__jumpBtn'));
-      expect(mockScrollTo).toHaveBeenCalledWith(expect.objectContaining({ behavior: 'smooth' }));
+      await act(async () => {
+        capturedLineProps.options.onClick({ index: 0 }, [], mockChart);
+      });
+      expect(mockScrollTo).toHaveBeenCalledWith({ top: 340, behavior: 'smooth' });
     } finally {
       window.scrollTo = originalScrollTo;
     }
+  });
+
+  it('draws a dashed crosshair on the history chart on mousemove and hides it inside locked mask or mouseout', async () => {
+    mockAuthState.user = null;
+    mockEnhancedApiClient.get.mockImplementation((url) => {
+      if (url === '/api/market-sentiment-free') {
+        return Promise.resolve({ data: freeSummaryPayload });
+      }
+      if (url === '/api/composite-historical-data') {
+        return Promise.resolve({ data: historyListPayload });
+      }
+      return Promise.resolve({ data: [] });
+    });
+
+    render(
+      <TestWrapper>
+        <MarketSentimentIndex />
+      </TestWrapper>
+    );
+
+    await waitFor(() => expect(screen.getByTestId('market-sentiment-gauge')).toBeInTheDocument());
+    fireEvent.click(screen.getByRole('tab', { name: /history|歷史趨勢/i }));
+    await waitFor(() => expect(capturedLineProps?.plugins?.length).toBeGreaterThan(0));
+
+    const crosshairPlugin = capturedLineProps.plugins.find((plugin) => plugin.id === 'historyCrosshair');
+    expect(crosshairPlugin).toBeDefined();
+
+    const ctx = {
+      save: jest.fn(),
+      restore: jest.fn(),
+      beginPath: jest.fn(),
+      moveTo: jest.fn(),
+      lineTo: jest.fn(),
+      stroke: jest.fn(),
+      setLineDash: jest.fn()
+    };
+
+    const chart = {
+      options: capturedLineProps.options,
+      chartArea: { left: 20, right: 220, top: 10, bottom: 110 },
+      scales: { x: { getPixelForValue: () => 150 } },
+      ctx
+    };
+
+    // 游標位於解鎖區內應記錄並繪製十字線
+    const moveInside = { event: { type: 'mousemove', x: 100, y: 60 }, changed: false };
+    crosshairPlugin.afterEvent(chart, moveInside);
+    expect(moveInside.changed).toBe(true);
+    expect(chart.$historyCrosshair).toEqual({ x: 100, y: 60 });
+
+    crosshairPlugin.afterDatasetsDraw(chart);
+    expect(ctx.moveTo).toHaveBeenCalledWith(100, 10);
+    expect(ctx.lineTo).toHaveBeenCalledWith(100, 110);
+    expect(ctx.moveTo).toHaveBeenCalledWith(20, 60);
+    expect(ctx.lineTo).toHaveBeenCalledWith(220, 60);
+
+    // 游標移入限制遮罩區（x >= 150）或離開圖表應清除十字線
+    const moveMasked = { event: { type: 'mousemove', x: 170, y: 60 }, changed: false };
+    crosshairPlugin.afterEvent(chart, moveMasked);
+    expect(moveMasked.changed).toBe(true);
+    expect(chart.$historyCrosshair).toBeNull();
+
+    chart.$historyCrosshair = { x: 90, y: 50 };
+    const mouseOut = { event: { type: 'mouseout' }, changed: false };
+    crosshairPlugin.afterEvent(chart, mouseOut);
+    expect(mouseOut.changed).toBe(true);
+    expect(chart.$historyCrosshair).toBeNull();
   });
 });

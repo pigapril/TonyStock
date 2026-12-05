@@ -1094,7 +1094,7 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
     handleClearHistoricalSnapshot();
   }, [effectiveUserPlan, handleClearHistoricalSnapshot, marketConfig.marketKey]);
 
-  const scrollToIndicatorsWorkspace = useCallback(({ onlyIfBelowViewport = false } = {}) => {
+  const scrollToIndicatorsWorkspace = useCallback(() => {
     if (typeof window === 'undefined') {
       return;
     }
@@ -1103,15 +1103,12 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
       return;
     }
     const rect = workspaceNode.getBoundingClientRect();
-    if (onlyIfBelowViewport && rect.top <= window.innerHeight * 0.85) {
-      return;
-    }
     const targetTop = Math.max(0, (window.scrollY || 0) + rect.top - 80);
     if (typeof window.scrollTo === 'function') {
       try {
         window.scrollTo({ top: targetTop, behavior: 'smooth' });
       } catch (_err) {
-        window.scrollTo(0, targetTop);
+        // Ignore unimplemented/unsupported scrollTo in non-browser environments
       }
     }
   }, []);
@@ -1128,6 +1125,7 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
     }
 
     if (selectedSnapshotDate === dateStr && historicalSnapshot && !snapshotError) {
+      scrollToIndicatorsWorkspace();
       return;
     }
 
@@ -1144,7 +1142,7 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
       }
       setIsLoadingSnapshot(false);
       setHistoricalSnapshot(cachedSnapshot);
-      scrollToIndicatorsWorkspace({ onlyIfBelowViewport: true });
+      scrollToIndicatorsWorkspace();
       return;
     }
 
@@ -1172,7 +1170,7 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
       snapshotCacheRef.current.set(cacheKey, adapted);
       setHistoricalSnapshot(adapted);
       setSnapshotError(null);
-      scrollToIndicatorsWorkspace({ onlyIfBelowViewport: true });
+      scrollToIndicatorsWorkspace();
     } catch (error) {
       const isCanceled = error?.code === 'ERR_CANCELED'
         || error?.name === 'CanceledError'
@@ -2021,11 +2019,6 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
                       sliderMinMax={sliderMinMax}
                       currentSliderRange={currentSliderRange}
                       handleSliderChange={handleSliderChange}
-                      selectedSnapshotDate={selectedSnapshotDate}
-                      formattedSelectedSnapshotDate={formattedSelectedSnapshotDate}
-                      isLoadingSnapshot={isLoadingSnapshot}
-                      onJumpToIndicators={() => scrollToIndicatorsWorkspace()}
-                      jumpToIndicatorsLabel={getMarketSentimentUiCopy('jumpToIndicators', currentLang)}
                     />
                   </Suspense>
                 )}

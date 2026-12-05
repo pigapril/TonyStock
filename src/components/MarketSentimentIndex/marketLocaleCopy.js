@@ -258,14 +258,6 @@ const MARKET_SENTIMENT_UI_COPY = {
     'ja-JP': '{{date}} の履歴記録を表示中 — 当時のセンチメント指数：{{result}}（本日：{{todayResult}}）',
     'ko-KR': '{{date}} 기준 과거 기록 표시 중 — 당시 심리 지수: {{result}} (오늘: {{todayResult}})'
   },
-  jumpToIndicators: {
-    en: 'View indicators below ↓',
-    'zh-TW': '查看下方指標 ↓',
-    'zh-HK': '查看下方指標 ↓',
-    'zh-CN': '查看下方指标 ↓',
-    'ja-JP': '下の指標を見る ↓',
-    'ko-KR': '아래 지표 보기 ↓'
-  },
   thenLabel: {
     en: 'Then',
     'zh-TW': '當時',

@@ -203,3 +203,93 @@ export const selectedSnapshotDatePlugin = {
     ctx.restore();
   }
 };
+
+export const historyCrosshairPlugin = {
+  id: 'historyCrosshair',
+  afterEvent(chart, args) {
+    const event = args?.event;
+    if (!event) {
+      return;
+    }
+
+    if (event.type === 'mouseout') {
+      if (chart.$historyCrosshair) {
+        chart.$historyCrosshair = null;
+        args.changed = true;
+      }
+      return;
+    }
+
+    if (event.type === 'mousemove') {
+      const area = chart.chartArea;
+      let inValidArea = Boolean(
+        area
+        && event.x >= area.left
+        && event.x <= area.right
+        && event.y >= area.top
+        && event.y <= area.bottom
+      );
+
+      if (inValidArea) {
+        const maskOpts = chart?.options?.plugins?.restrictedWindowMask;
+        const xScale = chart.scales?.x;
+        if (maskOpts?.enabled && maskOpts.cutoffDate && xScale) {
+          const cutoffValue = maskOpts.cutoffDate instanceof Date
+            ? maskOpts.cutoffDate
+            : new Date(maskOpts.cutoffDate);
+          const cutoffPixel = xScale.getPixelForValue(cutoffValue);
+          const maskStart = Math.max(area.left, Math.min(cutoffPixel, area.right));
+          if (event.x >= maskStart) {
+            inValidArea = false;
+          }
+        }
+      }
+
+      if (!inValidArea) {
+        if (chart.$historyCrosshair) {
+          chart.$historyCrosshair = null;
+          args.changed = true;
+        }
+        return;
+      }
+
+      const prev = chart.$historyCrosshair;
+      if (!prev || prev.x !== event.x || prev.y !== event.y) {
+        chart.$historyCrosshair = { x: event.x, y: event.y };
+        args.changed = true;
+      }
+    }
+  },
+  afterDatasetsDraw(chart) {
+    const crosshair = chart?.$historyCrosshair;
+    const area = chart?.chartArea;
+    if (!crosshair || !area) {
+      return;
+    }
+
+    const { left, right, top, bottom } = area;
+    if (
+      right <= left
+      || bottom <= top
+      || crosshair.x < left
+      || crosshair.x > right
+      || crosshair.y < top
+      || crosshair.y > bottom
+    ) {
+      return;
+    }
+
+    const { ctx } = chart;
+    ctx.save();
+    ctx.beginPath();
+    ctx.strokeStyle = 'rgba(100, 116, 139, 0.55)';
+    ctx.lineWidth = 1;
+    ctx.setLineDash([3, 3]);
+    ctx.moveTo(crosshair.x, top);
+    ctx.lineTo(crosshair.x, bottom);
+    ctx.moveTo(left, crosshair.y);
+    ctx.lineTo(right, crosshair.y);
+    ctx.stroke();
+    ctx.restore();
+  }
+};
