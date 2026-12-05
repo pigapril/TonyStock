@@ -134,6 +134,7 @@ function createMockChart(points) {
 
 describe('MarketSentimentIndex historical single-day snapshot', () => {
   const originalIntersectionObserver = global.IntersectionObserver;
+  let originalScrollTo;
 
   beforeAll(() => {
     global.IntersectionObserver = class {
@@ -153,9 +154,12 @@ describe('MarketSentimentIndex historical single-day snapshot', () => {
     mockAuthState.user = { id: 'u-pro', plan: 'pro', email: 'pro@example.com' };
     mockAuthState.loading = false;
     window.localStorage.setItem(MARKET_SENTIMENT_TOUR_STORAGE_KEY, '1');
+    originalScrollTo = window.scrollTo;
+    window.scrollTo = jest.fn();
   });
 
   afterEach(() => {
+    window.scrollTo = originalScrollTo;
     window.localStorage.removeItem(MARKET_SENTIMENT_TOUR_STORAGE_KEY);
   });
 
@@ -406,10 +410,6 @@ describe('MarketSentimentIndex historical single-day snapshot', () => {
   });
 
   it('auto-scrolls smoothly to the indicator workspace whenever clicking a valid chart date', async () => {
-    const originalScrollTo = window.scrollTo;
-    const mockScrollTo = jest.fn();
-    window.scrollTo = mockScrollTo;
-
     mockEnhancedApiClient.get.mockImplementation((url) => {
       if (url === '/api/market-sentiment') {
         return Promise.resolve({ data: proSummaryPayload });
@@ -432,39 +432,35 @@ describe('MarketSentimentIndex historical single-day snapshot', () => {
       return Promise.resolve({ data: [] });
     });
 
-    try {
-      const { container } = render(
-        <TestWrapper>
-          <MarketSentimentIndex />
-        </TestWrapper>
-      );
+    const { container } = render(
+      <TestWrapper>
+        <MarketSentimentIndex />
+      </TestWrapper>
+    );
 
-      await waitFor(() => expect(screen.getByTestId('market-sentiment-gauge')).toBeInTheDocument());
-      const workspace = container.querySelector('.market-workspace');
-      workspace.getBoundingClientRect = () => ({ top: 420, bottom: 980, left: 0, right: 1000 });
+    await waitFor(() => expect(screen.getByTestId('market-sentiment-gauge')).toBeInTheDocument());
+    const workspace = container.querySelector('.market-workspace');
+    workspace.getBoundingClientRect = () => ({ top: 420, bottom: 980, left: 0, right: 1000 });
 
-      fireEvent.click(screen.getByRole('tab', { name: /history|歷史趨勢/i }));
-      await waitFor(() => expect(capturedLineProps?.data?.datasets?.[0]?.data?.length).toBeGreaterThan(0));
+    fireEvent.click(screen.getByRole('tab', { name: /history|歷史趨勢/i }));
+    await waitFor(() => expect(capturedLineProps?.data?.datasets?.[0]?.data?.length).toBeGreaterThan(0));
 
-      const mockChart = createMockChart(historyListPayload);
-      await act(async () => {
-        capturedLineProps.options.onClick({ index: 0 }, [], mockChart);
-      });
+    const mockChart = createMockChart(historyListPayload);
+    await act(async () => {
+      capturedLineProps.options.onClick({ index: 0 }, [], mockChart);
+    });
 
-      await waitFor(() => {
-        expect(container.querySelector('.market-snapshot-banner')).toBeInTheDocument();
-        expect(mockScrollTo).toHaveBeenCalledWith({ top: 340, behavior: 'smooth' });
-      });
-      expect(container.querySelector('.hero-history-workspace__snapshot-bar')).not.toBeInTheDocument();
+    await waitFor(() => {
+      expect(container.querySelector('.market-snapshot-banner')).toBeInTheDocument();
+      expect(window.scrollTo).toHaveBeenCalledWith({ top: 340, behavior: 'smooth' });
+    });
+    expect(container.querySelector('.hero-history-workspace__snapshot-bar')).not.toBeInTheDocument();
 
-      mockScrollTo.mockClear();
-      await act(async () => {
-        capturedLineProps.options.onClick({ index: 0 }, [], mockChart);
-      });
-      expect(mockScrollTo).toHaveBeenCalledWith({ top: 340, behavior: 'smooth' });
-    } finally {
-      window.scrollTo = originalScrollTo;
-    }
+    window.scrollTo.mockClear();
+    await act(async () => {
+      capturedLineProps.options.onClick({ index: 0 }, [], mockChart);
+    });
+    expect(window.scrollTo).toHaveBeenCalledWith({ top: 340, behavior: 'smooth' });
   });
 
   it('draws a dashed crosshair on the history chart on mousemove and hides it inside locked mask or mouseout', async () => {

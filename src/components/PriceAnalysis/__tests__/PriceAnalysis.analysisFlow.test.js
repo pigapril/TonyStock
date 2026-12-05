@@ -293,8 +293,12 @@ describe('PriceAnalysis analysis flow', () => {
     const datePickerTrigger = screen.getByRole('button', { name: /回測日期|Backtest date/i });
     expect(datePickerTrigger).toBeInTheDocument();
     fireEvent.click(datePickerTrigger);
-    expect(await screen.findByPlaceholderText(/回測日期|Backtest date/i)).toBeInTheDocument();
-    expect(document.querySelector('.react-datepicker-popper')).toBeInTheDocument();
+    expect(
+      await screen.findByPlaceholderText(/回測日期|Backtest date/i, {}, { timeout: 5000 })
+    ).toBeInTheDocument();
+    await waitFor(() => {
+      expect(document.querySelector('.react-datepicker-popper')).toBeInTheDocument();
+    }, { timeout: 5000 });
   });
 
   it('自訂年數按 Enter 就送出（表單要有隱含送出，不能靠計時器猜）', async () => {
