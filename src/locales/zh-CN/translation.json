@@ -949,7 +949,7 @@
           }
         },
         "snapshot": {
-          "title": "如何解读这次市场快照？",
+          "title": "如何解读这份历史记录？",
           "subtitle": "截至 {{date}}，SIO 为 {{score}} 分，市场情绪偏向“{{sentiment}}”。",
           "section1": {
             "title": "1. 先看整体情绪",
@@ -975,11 +975,11 @@
     },
     "indicators": {
       "currentTitle": "哪些指标在推动情绪",
-      "snapshotTitle": "哪些指标正在塑造这次市场快照",
+      "snapshotTitle": "哪些指标正在塑造这份历史记录",
       "currentDescription": "SIO 恐惧贪婪指标由多个情绪子指标组成。这里显示目前是哪些指标正在推动市场情绪，以及它们各自偏向哪一侧。",
       "snapshotDescription": "比较各项情绪信号，了解综合分数的组成。",
       "mobileEyebrowCurrent": "指标详情",
-      "mobileEyebrowSnapshot": "截至 {{date}} 的市场快照",
+      "mobileEyebrowSnapshot": "截至 {{date}} 的历史记录",
       "trend": {
         "up": "近一个月上升",
         "flat": "近一个月持平",
@@ -997,10 +997,10 @@
           "mixed": "目前指标分布仍分散，市场尚未形成非常一致的情绪方向。"
         },
         "snapshotInsight": {
-          "fearDominant": "这份快照中，偏向恐惧的指标明显较多，显示当时市场风险偏好较保守。",
-          "greedDominant": "这份快照中，偏向贪婪的指标明显较多，显示当时市场风险偏好较积极。",
-          "balanced": "这份快照中，中性指标占比较高，显示当时市场情绪仍偏拉锯。",
-          "mixed": "这份快照中，指标分布仍分散，显示当时市场没有非常一致的情绪方向。"
+          "fearDominant": "这份历史记录中，偏向恐惧的指标明显较多，显示当时市场风险偏好较保守。",
+          "greedDominant": "这份历史记录中，偏向贪婪的指标明显较多，显示当时市场风险偏好较积极。",
+          "balanced": "这份历史记录中，中性指标占比较高，显示当时市场情绪仍偏拉锯。",
+          "mixed": "这份历史记录中，指标分布仍分散，显示当时市场没有非常一致的情绪方向。"
         }
       }
     },
@@ -1035,7 +1035,7 @@
       "overlayTitle": "升级查看最新走势",
       "overlayCompactTitle": "升级查看最新走势",
       "overlayBody": "免费版数据目前停在 {{date}}。升级后可看到现在的情绪位置与最新变化。",
-      "compositionEyebrow": "快照说明",
+      "compositionEyebrow": "历史记录说明",
       "compositionBody": "逐项比较情绪分数，找出影响综合读数的信号。"
     },
     "descriptions": {

@@ -18,6 +18,9 @@ describe('market copy locale resolution', () => {
     expect(getMarketSentimentUiCopy('sentimentViewsAria', 'ko-KR')).toBe('종합 시장 심리 보기 전환');
     expect(getMarketSentimentUiCopy('latestMarketSentiment', 'ko-KR')).toBe('최신 시장 심리');
     expect(getMarketSentimentUiCopy('closeIndicatorDetail', 'ko-KR')).toBe('지표 상세 닫기');
+    expect(getMarketSentimentUiCopy('viewingHistoricalSnapshot', 'ja-JP')).toBe('過去の記録');
+    expect(getMarketSentimentUiCopy('viewingHistoricalSnapshot', 'zh-HK')).toBe('歷史紀錄');
+    expect(getMarketSentimentUiCopy('historicalRecordBanner', 'zh-TW')).toContain('目前顯示 {{date}} 的歷史紀錄，當時的情緒指數為：{{result}}');
   });
 
   it('resolves Korean copy and keeps English fallback for unsupported locales', () => {

@@ -949,7 +949,7 @@
           }
         },
         "snapshot": {
-          "title": "如何解讀這次市場快照？",
+          "title": "如何解讀這份歷史紀錄？",
           "subtitle": "截至 {{date}}，SIO 為 {{score}} 分，市場情緒偏向「{{sentiment}}」。",
           "section1": {
             "title": "1. 先看整體情緒",
@@ -975,11 +975,11 @@
     },
     "indicators": {
       "currentTitle": "哪些指標在推動情緒",
-      "snapshotTitle": "哪些指標正在塑造這次市場快照",
+      "snapshotTitle": "哪些指標正在塑造這份歷史紀錄",
       "currentDescription": "SIO 恐懼貪婪指標由多個情緒子指標組成。這裡顯示目前是哪些指標正在推動市場情緒，以及它們各自偏向哪一側。",
       "snapshotDescription": "比較各項情緒訊號，了解綜合分數的組成。",
       "mobileEyebrowCurrent": "指標詳情",
-      "mobileEyebrowSnapshot": "截至 {{date}} 的市場快照",
+      "mobileEyebrowSnapshot": "截至 {{date}} 的歷史紀錄",
       "trend": {
         "up": "近一個月上升",
         "flat": "近一個月持平",
@@ -997,10 +997,10 @@
           "mixed": "目前指標分布仍分散，市場尚未形成非常一致的情緒方向。"
         },
         "snapshotInsight": {
-          "fearDominant": "這份快照中，偏向恐懼的指標明顯較多，顯示當時市場風險偏好較保守。",
-          "greedDominant": "這份快照中，偏向貪婪的指標明顯較多，顯示當時市場風險偏好較積極。",
-          "balanced": "這份快照中，中性指標占比較高，顯示當時市場情緒仍偏拉鋸。",
-          "mixed": "這份快照中，指標分布仍分散，顯示當時市場沒有非常一致的情緒方向。"
+          "fearDominant": "這份歷史紀錄中，偏向恐懼的指標明顯較多，顯示當時市場風險偏好較保守。",
+          "greedDominant": "這份歷史紀錄中，偏向貪婪的指標明顯較多，顯示當時市場風險偏好較積極。",
+          "balanced": "這份歷史紀錄中，中性指標占比較高，顯示當時市場情緒仍偏拉鋸。",
+          "mixed": "這份歷史紀錄中，指標分布仍分散，顯示當時市場沒有非常一致的情緒方向。"
         }
       }
     },
@@ -1035,7 +1035,7 @@
       "overlayTitle": "升級查看最新走勢",
       "overlayCompactTitle": "升級查看最新走勢",
       "overlayBody": "免費版資料目前停在 {{date}}。升級後可看到現在的情緒位置與最新變化。",
-      "compositionEyebrow": "快照說明",
+      "compositionEyebrow": "歷史紀錄說明",
       "compositionBody": "逐項比較情緒分數，找出影響綜合讀數的訊號。"
     },
     "descriptions": {

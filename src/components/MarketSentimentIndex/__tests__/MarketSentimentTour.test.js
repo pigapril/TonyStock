@@ -54,11 +54,11 @@ describe('MarketSentimentTour', () => {
       expect(screen.getByText('切換歷史趨勢')).toBeInTheDocument();
       expect(container.querySelector('.ms-tour__demo')).not.toBeInTheDocument();
 
-      // Step 3: 點擊日期回看全景快照（含動態點擊示意圖）
+      // Step 3: 點擊日期回看歷史紀錄（含動態點擊示意圖）
       fireEvent.click(screen.getByText('下一步'));
       expect(onEnsureHeroView).toHaveBeenLastCalledWith('history');
       expect(screen.getByText('3 / 4')).toBeInTheDocument();
-      expect(screen.getByText('點擊圖表日期回看全景快照')).toBeInTheDocument();
+      expect(screen.getByText('點擊圖表日期回看歷史紀錄')).toBeInTheDocument();
       expect(container.querySelector('.ms-tour__demo')).toBeInTheDocument();
 
       // 支援上一步
@@ -177,7 +177,7 @@ describe('MarketSentimentTour', () => {
 
       fireEvent.click(screen.getByText('下一步'));
       fireEvent.click(screen.getByText('下一步'));
-      expect(screen.getByText('點擊圖表日期回看全景快照')).toBeInTheDocument();
+      expect(screen.getByText('點擊圖表日期回看歷史紀錄')).toBeInTheDocument();
 
       const card = container.querySelector('.ms-tour__card');
       // 目標中心 x = 50 + 1100/2 = 600，卡片寬 300 → 置中 left 為 450px，不會貼齊右側 (886px)

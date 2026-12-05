@@ -213,20 +213,32 @@ describe('MarketSentimentIndex historical single-day snapshot', () => {
       expect(container.querySelector('.market-snapshot-banner')).toBeInTheDocument();
     });
 
-    // 狀態列清楚標示分數標籤與情緒（不出現誤導的 vs 基準）
-    expect(container.querySelector('.market-snapshot-banner__score')).toHaveTextContent(/22/);
+    // 狀態列顯示完整歷史紀錄句型（包含日期、當時情緒指數與今日對照）
+    expect(container.querySelector('.market-snapshot-banner__sentence')).toBeInTheDocument();
+    const bannerScores = Array.from(container.querySelectorAll('.market-snapshot-banner__score'))
+      .map((node) => node.textContent);
+    expect(bannerScores.some((text) => text.includes('22'))).toBe(true);
+    expect(bannerScores.some((text) => text.includes('68'))).toBe(true);
     expect(container.querySelector('.market-snapshot-banner__delta')).not.toBeInTheDocument();
 
-    // 卡片數值切換成 2025-12-26 快照，並顯示與今日的差值 (-55% / -40%)
+    // 圖表下方顯示日期與「查看下方指標」跳轉按鈕
+    expect(container.querySelector('.hero-history-workspace__snapshot-bar')).toBeInTheDocument();
+    expect(container.querySelector('.hero-history-workspace__jumpBtn')).toBeInTheDocument();
+
+    // 卡片數值切換成 2025-12-26 快照，顯示今日基線刻度並比較當時 vs 今日
     expect(container.querySelector('.indicator-summary-card__score')).toHaveTextContent('15%');
+    const baselineMarkers = container.querySelectorAll('.indicator-summary-card__baselineMarker');
+    expect(baselineMarkers.length).toBeGreaterThanOrEqual(2);
+    expect(baselineMarkers[0].style.left).toBe('70%');
     const comparisons = Array.from(container.querySelectorAll('.indicator-summary-card__comparison'))
       .map((node) => node.textContent);
-    expect(comparisons.some((text) => text.includes('70%') && text.includes('-55%'))).toBe(true);
+    expect(comparisons.some((text) => text.includes('15%') && text.includes('70%') && text.includes('-55%'))).toBe(true);
     expect(comparisons.some((text) => text.includes('60%') && text.includes('-40%'))).toBe(true);
 
-    // 點「回到今日」恢復今日數值且隱藏快照列
+    // 點「回到今日」恢復今日數值且隱藏快照列與跳轉列
     fireEvent.click(container.querySelector('.market-snapshot-banner__reset'));
     expect(container.querySelector('.market-snapshot-banner')).not.toBeInTheDocument();
+    expect(container.querySelector('.hero-history-workspace__snapshot-bar')).not.toBeInTheDocument();
     expect(container.querySelector('.indicator-summary-card__score')).toHaveTextContent('70%');
 
     // 再點一次同一天應命中前端快取，不重發 API
@@ -391,6 +403,65 @@ describe('MarketSentimentIndex historical single-day snapshot', () => {
       }, { timeout: 2000 });
     } finally {
       target.remove();
+    }
+  });
+
+  it('auto-scrolls smoothly when the indicator workspace is below the viewport and supports the jump button', async () => {
+    const originalScrollTo = window.scrollTo;
+    const mockScrollTo = jest.fn();
+    window.scrollTo = mockScrollTo;
+
+    mockEnhancedApiClient.get.mockImplementation((url) => {
+      if (url === '/api/market-sentiment') {
+        return Promise.resolve({ data: proSummaryPayload });
+      }
+      if (url === '/api/composite-historical-data') {
+        return Promise.resolve({ data: historyListPayload });
+      }
+      if (url === '/api/market-sentiment-snapshot') {
+        return Promise.resolve({
+          data: {
+            requestedDate: '2025-12-26',
+            resolvedDate: '2025-12-26',
+            totalScore: 22,
+            indicators: {
+              'VIX MA50': { percentileRank: 15, value: 25.1, weight: 2 }
+            }
+          }
+        });
+      }
+      return Promise.resolve({ data: [] });
+    });
+
+    try {
+      const { container } = render(
+        <TestWrapper>
+          <MarketSentimentIndex />
+        </TestWrapper>
+      );
+
+      await waitFor(() => expect(screen.getByTestId('market-sentiment-gauge')).toBeInTheDocument());
+      const workspace = container.querySelector('.market-workspace');
+      workspace.getBoundingClientRect = () => ({ top: window.innerHeight + 240, bottom: window.innerHeight + 800, left: 0, right: 1000 });
+
+      fireEvent.click(screen.getByRole('tab', { name: /history|歷史趨勢/i }));
+      await waitFor(() => expect(capturedLineProps?.data?.datasets?.[0]?.data?.length).toBeGreaterThan(0));
+
+      const mockChart = createMockChart(historyListPayload);
+      await act(async () => {
+        capturedLineProps.options.onClick({ index: 0 }, [], mockChart);
+      });
+
+      await waitFor(() => {
+        expect(container.querySelector('.market-snapshot-banner')).toBeInTheDocument();
+        expect(mockScrollTo).toHaveBeenCalled();
+      });
+
+      mockScrollTo.mockClear();
+      fireEvent.click(container.querySelector('.hero-history-workspace__jumpBtn'));
+      expect(mockScrollTo).toHaveBeenCalledWith(expect.objectContaining({ behavior: 'smooth' }));
+    } finally {
+      window.scrollTo = originalScrollTo;
     }
   });
 });

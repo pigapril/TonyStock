@@ -32,7 +32,12 @@ function DeferredHistoryWorkspace({
   historicalData,
   sliderMinMax,
   currentSliderRange,
-  handleSliderChange
+  handleSliderChange,
+  selectedSnapshotDate = null,
+  formattedSelectedSnapshotDate = '',
+  isLoadingSnapshot = false,
+  onJumpToIndicators = null,
+  jumpToIndicatorsLabel = ''
 }) {
   const { t, i18n } = useTranslation();
   const currentLang = i18n.language;
@@ -108,6 +113,24 @@ function DeferredHistoryWorkspace({
           </div>
         )}
       </div>
+
+      {selectedSnapshotDate && (
+        <div className="hero-history-workspace__snapshot-bar">
+          <span className="hero-history-workspace__snapshot-date">
+            {formattedSelectedSnapshotDate || selectedSnapshotDate}
+            {isLoadingSnapshot ? ` · ${t('common.loading', 'Loading...')}` : ''}
+          </span>
+          {typeof onJumpToIndicators === 'function' && !isLoadingSnapshot && (
+            <button
+              type="button"
+              className="hero-history-workspace__jumpBtn"
+              onClick={onJumpToIndicators}
+            >
+              {jumpToIndicatorsLabel}
+            </button>
+          )}
+        </div>
+      )}
 
       {historicalData.length > 0 && sliderMinMax[1] > sliderMinMax[0] && (
         <div className="slider-container hero-history-workspace__slider">

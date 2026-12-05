@@ -83,3 +83,64 @@ it('blocks tooltip interactions inside the restricted period', async () => {
   expect(mockChartProps.plugins[0].beforeEvent(chart, { event: { x: 150, y: 50 } })).toBe(false);
   expect(chart.tooltip.setActiveElements).toHaveBeenCalledWith([], { x: 150, y: 50 });
 });
+
+it('configures horizontal reference line and draws mousemove crosshair via indicatorCrosshairPlugin', async () => {
+  renderIndicator({ selectedSnapshotDate: '2026-09-23' });
+  await screen.findByTestId('chart');
+
+  const crosshairOpts = mockChartProps.options.plugins.indicatorCrosshair;
+  expect(crosshairOpts.enabled).toBe(true);
+  expect(crosshairOpts.reference).toEqual(expect.objectContaining({
+    isHistorical: true,
+    date: '2026-09-22',
+    value: 40,
+    percentileRank: 30
+  }));
+
+  const crosshairPlugin = mockChartProps.plugins.find((plugin) => plugin.id === 'indicatorCrosshair');
+  expect(crosshairPlugin).toBeDefined();
+
+  const ctx = {
+    save: jest.fn(),
+    restore: jest.fn(),
+    beginPath: jest.fn(),
+    rect: jest.fn(),
+    clip: jest.fn(),
+    moveTo: jest.fn(),
+    lineTo: jest.fn(),
+    stroke: jest.fn(),
+    arc: jest.fn(),
+    fill: jest.fn(),
+    setLineDash: jest.fn()
+  };
+
+  const chart = {
+    options: mockChartProps.options,
+    chartArea: { left: 10, right: 210, top: 10, bottom: 110 },
+    scales: {
+      x: { getPixelForValue: () => 80 },
+      'left-axis': { getPixelForValue: () => 55 },
+      'right-axis': { getPixelForValue: () => 70 }
+    },
+    isDatasetVisible: () => true,
+    ctx
+  };
+
+  const moveArgs = { event: { type: 'mousemove', x: 95, y: 45 }, changed: false };
+  crosshairPlugin.afterEvent(chart, moveArgs);
+  expect(moveArgs.changed).toBe(true);
+  expect(chart.$indicatorCrosshair).toEqual({ x: 95, y: 45 });
+
+  crosshairPlugin.afterDatasetsDraw(chart, {}, crosshairOpts);
+  expect(ctx.moveTo).toHaveBeenCalledWith(10, 55);
+  expect(ctx.lineTo).toHaveBeenCalledWith(210, 55);
+  expect(ctx.moveTo).toHaveBeenCalledWith(80, 10);
+  expect(ctx.lineTo).toHaveBeenCalledWith(80, 110);
+  expect(ctx.moveTo).toHaveBeenCalledWith(95, 10);
+  expect(ctx.lineTo).toHaveBeenCalledWith(95, 110);
+
+  const outArgs = { event: { type: 'mouseout' }, changed: false };
+  crosshairPlugin.afterEvent(chart, outArgs);
+  expect(outArgs.changed).toBe(true);
+  expect(chart.$indicatorCrosshair).toBeNull();
+});

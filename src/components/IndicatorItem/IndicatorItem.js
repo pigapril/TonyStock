@@ -19,6 +19,151 @@ const EARLIEST_HISTORY_DATE = new Date('2010-01-01');
 ensureHomeChartsRegistered();
 Tooltip.positioners.indicatorDate = indicatorTooltipPosition;
 
+export const indicatorCrosshairPlugin = {
+  id: 'indicatorCrosshair',
+  afterEvent(chart, args) {
+    const pluginOpts = chart?.options?.plugins?.indicatorCrosshair;
+    if (!pluginOpts?.enabled) {
+      if (chart.$indicatorCrosshair) {
+        chart.$indicatorCrosshair = null;
+        args.changed = true;
+      }
+      return;
+    }
+
+    const event = args?.event;
+    if (!event) {
+      return;
+    }
+
+    if (event.type === 'mouseout') {
+      if (chart.$indicatorCrosshair) {
+        chart.$indicatorCrosshair = null;
+        args.changed = true;
+      }
+      return;
+    }
+
+    if (event.type === 'mousemove') {
+      const area = chart.chartArea;
+      const inArea = Boolean(
+        area
+        && event.x >= area.left
+        && event.x <= area.right
+        && event.y >= area.top
+        && event.y <= area.bottom
+      );
+      if (!inArea) {
+        if (chart.$indicatorCrosshair) {
+          chart.$indicatorCrosshair = null;
+          args.changed = true;
+        }
+        return;
+      }
+
+      const prev = chart.$indicatorCrosshair;
+      if (!prev || prev.x !== event.x || prev.y !== event.y) {
+        chart.$indicatorCrosshair = { x: event.x, y: event.y };
+        args.changed = true;
+      }
+    }
+  },
+  afterDatasetsDraw(chart, _args, pluginOptions) {
+    if (!pluginOptions?.enabled || !chart?.chartArea) {
+      return;
+    }
+
+    const { ctx, chartArea, scales } = chart;
+    const { left, right, top, bottom } = chartArea;
+    if (right <= left || bottom <= top) {
+      return;
+    }
+
+    const xScale = scales?.x;
+    const leftScale = scales?.['left-axis'];
+    const rightScale = scales?.['right-axis'];
+
+    const ref = pluginOptions.reference;
+    if (ref) {
+      const isLeftVisible = typeof chart.isDatasetVisible === 'function' ? chart.isDatasetVisible(0) : true;
+      const isRightVisible = typeof chart.isDatasetVisible === 'function' ? chart.isDatasetVisible(1) : true;
+
+      let yPixel = null;
+      if (isLeftVisible && Number.isFinite(ref.value) && leftScale) {
+        yPixel = leftScale.getPixelForValue(ref.value);
+      } else if (isRightVisible && Number.isFinite(ref.percentileRank) && rightScale) {
+        yPixel = rightScale.getPixelForValue(ref.percentileRank);
+      }
+
+      let xPixel = null;
+      if (ref.isHistorical && ref.date && xScale) {
+        const ts = Date.parse(ref.date);
+        if (Number.isFinite(ts)) {
+          const candidateX = xScale.getPixelForValue(ts);
+          if (Number.isFinite(candidateX) && candidateX >= left && candidateX <= right) {
+            xPixel = candidateX;
+          }
+        }
+      }
+
+      const refColor = ref.isHistorical ? 'rgba(124, 58, 237, 0.72)' : 'rgba(13, 148, 136, 0.52)';
+
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(left, top, right - left, bottom - top);
+      ctx.clip();
+
+      if (Number.isFinite(yPixel) && yPixel >= top && yPixel <= bottom) {
+        ctx.beginPath();
+        ctx.strokeStyle = refColor;
+        ctx.lineWidth = ref.isHistorical ? 1.5 : 1.25;
+        ctx.setLineDash([5, 4]);
+        ctx.moveTo(left, yPixel);
+        ctx.lineTo(right, yPixel);
+        ctx.stroke();
+      }
+
+      if (Number.isFinite(xPixel)) {
+        ctx.beginPath();
+        ctx.strokeStyle = 'rgba(124, 58, 237, 0.72)';
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([4, 4]);
+        ctx.moveTo(xPixel, top);
+        ctx.lineTo(xPixel, bottom);
+        ctx.stroke();
+
+        if (Number.isFinite(yPixel) && yPixel >= top && yPixel <= bottom) {
+          ctx.setLineDash([]);
+          ctx.beginPath();
+          ctx.fillStyle = '#7c3aed';
+          ctx.strokeStyle = '#ffffff';
+          ctx.lineWidth = 2;
+          ctx.arc(xPixel, yPixel, 4.5, 0, Math.PI * 2);
+          ctx.fill();
+          ctx.stroke();
+        }
+      }
+
+      ctx.restore();
+    }
+
+    const crosshair = chart.$indicatorCrosshair;
+    if (crosshair && crosshair.x >= left && crosshair.x <= right && crosshair.y >= top && crosshair.y <= bottom) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.strokeStyle = 'rgba(100, 116, 139, 0.55)';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([3, 3]);
+      ctx.moveTo(crosshair.x, top);
+      ctx.lineTo(crosshair.x, bottom);
+      ctx.moveTo(left, crosshair.y);
+      ctx.lineTo(right, crosshair.y);
+      ctx.stroke();
+      ctx.restore();
+    }
+  }
+};
+
 // 新增：獲取時間單位的函數
 function getTimeUnit(dates) {
   if (!dates || dates.length < 2) {
@@ -97,7 +242,8 @@ function IndicatorItem({
   benchmarkAxisLabel = null,
   isInsideModal,
   isRestrictedPreview = false,
-  restrictionCutoffDate = null
+  restrictionCutoffDate = null,
+  selectedSnapshotDate = null
 }) {
   const { t } = useTranslation();
   const { showToast, toast, hideToast } = useToastManager();
@@ -295,6 +441,42 @@ function IndicatorItem({
 
   const timeUnit = getTimeUnit(filteredData.map(item => item.date));
 
+  const referenceLineConfig = useMemo(() => {
+    const validTimeline = timeline.filter((item) => item && (item.value != null || item.percentileRank != null));
+    if (selectedSnapshotDate) {
+      const normalizedTarget = dateKey(selectedSnapshotDate);
+      const exactOrPrior = [...validTimeline]
+        .reverse()
+        .find((item) => dateKey(item.date) <= normalizedTarget);
+      const matched = exactOrPrior || validTimeline[0] || null;
+      const numericVal = matched?.value != null ? Number(matched.value)
+        : (indicator?.value != null ? Number(indicator.value) : null);
+      const numericPct = matched?.percentileRank != null ? Number(matched.percentileRank)
+        : (indicator?.percentileRank != null ? Number(indicator.percentileRank) : null);
+      return {
+        isHistorical: true,
+        date: matched?.date || normalizedTarget,
+        value: Number.isFinite(numericVal) ? numericVal : null,
+        percentileRank: Number.isFinite(numericPct) ? numericPct : null
+      };
+    }
+
+    const latestRow = validTimeline[validTimeline.length - 1] || null;
+    const latestVal = latestRow?.value != null ? Number(latestRow.value)
+      : (indicator?.value != null ? Number(indicator.value) : null);
+    const latestPct = latestRow?.percentileRank != null ? Number(latestRow.percentileRank)
+      : (indicator?.percentileRank != null ? Number(indicator.percentileRank) : null);
+    if (!Number.isFinite(latestVal) && !Number.isFinite(latestPct)) {
+      return null;
+    }
+    return {
+      isHistorical: false,
+      date: latestRow?.date || null,
+      value: Number.isFinite(latestVal) ? latestVal : null,
+      percentileRank: Number.isFinite(latestPct) ? latestPct : null
+    };
+  }, [indicator?.percentileRank, indicator?.value, selectedSnapshotDate, timeline]);
+
   const chartData = useMemo(() => ({
     datasets: [
       {
@@ -419,6 +601,10 @@ function IndicatorItem({
         lineColor: 'rgba(37, 99, 235, 0.88)',
         lineWidth: 1.5
       },
+      indicatorCrosshair: {
+        enabled: true,
+        reference: referenceLineConfig
+      },
       tooltip: {
         mode: 'index',
         axis: 'x',
@@ -456,7 +642,7 @@ function IndicatorItem({
     },
     responsive: true,
     maintainAspectRatio: false,
-  }), [benchmarkAxisLabel, benchmarkSeriesLabel, cutoffDateObject, hasBenchmarkSeries, indicatorName, isInsideModal, isRestrictedPreview, t, timeline, timeUnit, visibleRange.max, visibleRange.min]);
+  }), [benchmarkAxisLabel, benchmarkSeriesLabel, cutoffDateObject, hasBenchmarkSeries, indicatorName, isInsideModal, isRestrictedPreview, referenceLineConfig, t, timeline, timeUnit, visibleRange.max, visibleRange.min]);
 
   useEffect(() => {
     if (!chartRestrictionOverlay) {
@@ -564,7 +750,7 @@ function IndicatorItem({
           <div ref={chartContainerRef} className="indicator-chart">
             {filteredData.length > 0 ? (
               <>
-                <Line ref={chartRef} data={chartData} options={chartOptions} plugins={[restrictedWindowMaskPlugin]} />
+                <Line ref={chartRef} data={chartData} options={chartOptions} plugins={[restrictedWindowMaskPlugin, indicatorCrosshairPlugin]} />
                 {chartRestrictionOverlay && (
                   <div
                     className={`indicator-chart__restriction${chartRestrictionOverlay.compact ? ' is-compact' : ''}`}
