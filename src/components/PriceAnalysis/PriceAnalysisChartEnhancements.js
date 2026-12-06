@@ -16,13 +16,19 @@ function PriceAnalysisChartEnhancements({
   ulbandChartRef,
   chartData,
   ulbandData,
-  onAfterZoom
+  onAfterZoom,
+  onClearLinkedCharts,
+  onSyncLinkedCharts
 }) {
   const { t } = useTranslation();
   const zoomButtonsRef = useRef(null);
 
   // 兩張圖並排後，互動一律由主圖（五線譜）負責，通道圖只跟隨。
-  useMobileTouchHandler(chartRef, isMobile, true);
+  useMobileTouchHandler(chartRef, isMobile, true, {
+    onPanComplete: onAfterZoom,
+    onClearLinkedCharts,
+    onSyncLinkedCharts
+  });
 
   useEffect(() => {
     const buttons = zoomButtonsRef.current;

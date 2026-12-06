@@ -8,8 +8,12 @@ import { useEffect, useRef } from 'react';
  * @param {Object} chartRef - Chart.js 圖表的 ref
  * @param {boolean} isMobile - 是否為手機版
  * @param {boolean} enabled - 是否啟用此功能
+ * @param {Object} [options] - 選填回呼設定
+ * @param {Function} [options.onPanComplete] - 單指平移結束時觸發
+ * @param {Function} [options.onClearLinkedCharts] - 需清除整組聯動圖表標線／tooltip 時觸發
+ * @param {Function} [options.onSyncLinkedCharts] - 長壓定位時同步整組聯動圖表標線／tooltip
  */
-export const useMobileTouchHandler = (chartRef, isMobile, enabled = true) => {
+export const useMobileTouchHandler = (chartRef, isMobile, enabled = true, options = {}) => {
   const touchStateRef = useRef({
     longPressTimer: null,
     touchStartPos: null,
@@ -19,11 +23,20 @@ export const useMobileTouchHandler = (chartRef, isMobile, enabled = true) => {
     fingerCount: 0
   });
   
-  // 追蹤當前綁定的 Canvas 實例
+  // 追蹤當前綁定的 Canvas 實例與其清理函式
   const currentCanvasRef = useRef(null);
+  const cleanupCanvasRef = useRef(null);
   
   // 追蹤長壓指示器元素
   const indicatorRef = useRef(null);
+
+  // 保存外部回呼，避免參考變動造成重綁事件
+  const onPanCompleteRef = useRef(options?.onPanComplete);
+  const onClearLinkedChartsRef = useRef(options?.onClearLinkedCharts);
+  const onSyncLinkedChartsRef = useRef(options?.onSyncLinkedCharts);
+  onPanCompleteRef.current = options?.onPanComplete;
+  onClearLinkedChartsRef.current = options?.onClearLinkedCharts;
+  onSyncLinkedChartsRef.current = options?.onSyncLinkedCharts;
 
   useEffect(() => {
     // 如果不啟用或不是手機版，直接返回
@@ -35,15 +48,16 @@ export const useMobileTouchHandler = (chartRef, isMobile, enabled = true) => {
     // 使用重試機制，最多嘗試 3 次
     let retryCount = 0;
     const maxRetries = 3;
+    let retryTimerId = null;
     
     const tryInitialize = () => {
       if (!chartRef.current) {
         retryCount++;
         if (retryCount < maxRetries) {
           // 重試，每次延遲增加
-          return setTimeout(tryInitialize, 300 * retryCount);
+          retryTimerId = setTimeout(tryInitialize, 300 * retryCount);
         }
-        return null;
+        return;
       }
 
       const chart = chartRef.current;
@@ -51,19 +65,19 @@ export const useMobileTouchHandler = (chartRef, isMobile, enabled = true) => {
       
       if (!canvas) {
         console.error('Mobile touch handler: Canvas not found');
-        return null;
+        return;
       }
       
       // 檢查是否是同一個 Canvas 實例
       if (currentCanvasRef.current === canvas) {
         // 已經綁定過了，不需要重複綁定
-        return null;
+        return;
       }
       
-      // 如果之前綁定過其他 Canvas，先清理
-      if (currentCanvasRef.current) {
-        console.log('Canvas changed, cleaning up old listeners');
-        // 清理邏輯會在 useEffect 的 cleanup 中處理
+      // 如果之前綁定過其他 Canvas，先用原監聽器參考完整清理
+      if (cleanupCanvasRef.current) {
+        cleanupCanvasRef.current();
+        cleanupCanvasRef.current = null;
       }
       
       // 記錄當前 Canvas
@@ -231,20 +245,36 @@ export const useMobileTouchHandler = (chartRef, isMobile, enabled = true) => {
 
       // 輔助函數：隱藏 tooltip
       const hideTooltip = (chart) => {
+        chart.$preserveTooltipOnTouchEnd = false;
         chart.setActiveElements([]);
-        chart.tooltip.setActiveElements([]);
+        chart.tooltip?.setActiveElements([]);
         chart.update('none');
+      };
+
+      // 輔助函數：清除單圖或整組聯動圖表的標線與 tooltip
+      const clearInteraction = () => {
+        chart.$preserveTooltipOnTouchEnd = false;
+        if (onClearLinkedChartsRef.current) {
+          onClearLinkedChartsRef.current();
+        } else {
+          hideTooltip(chart);
+        }
       };
 
       // 輔助函數：手動執行平移
       const panChart = (deltaX) => {
         try {
           if (chart.pan) {
-            chart.pan({ x: deltaX, y: 0 }, undefined, 'default');
+            chart.pan({ x: deltaX, y: 0 }, undefined, 'none');
           }
         } catch (error) {
           console.warn('Failed to pan chart:', error);
         }
+      };
+
+      // 輔助函數：僅在圖表 canvas 上阻止原生選取、拖曳與長壓選單
+      const preventNativeSurfaceBehavior = (e) => {
+        e.preventDefault();
       };
 
       // 處理 touchstart 事件
@@ -256,6 +286,7 @@ export const useMobileTouchHandler = (chartRef, isMobile, enabled = true) => {
           // 單指觸控 - 攔截事件，不讓 Hammer 處理
           e.preventDefault();
           e.stopPropagation();
+          chart.$preserveTooltipOnTouchEnd = false;
           
           touchState.touchStartPos = {
             x: touches[0].clientX,
@@ -287,6 +318,7 @@ export const useMobileTouchHandler = (chartRef, isMobile, enabled = true) => {
               activateIndicator();
               
               showTooltipAtIndex(chart, dataIndex);
+              onSyncLinkedChartsRef.current?.(chart, touches[0].clientX);
 
               if (navigator.vibrate) {
                 navigator.vibrate(50);
@@ -307,14 +339,16 @@ export const useMobileTouchHandler = (chartRef, isMobile, enabled = true) => {
           // 隱藏指示器
           hideIndicator();
 
-          // 隱藏 tooltip
-          if (touchState.isLongPress) {
-            hideTooltip(chart);
-            touchState.isLongPress = false;
-          }
+          // 雙指縮放開始時清除既有的聯動標線／tooltip（包含前一次長壓保留的狀態），
+          // 並清空單指起點，避免雙指放開一指後殘留手指誤觸發平移。
+          clearInteraction();
+          touchState.touchStartPos = null;
+          touchState.lastTouchPos = null;
+          touchState.isLongPress = false;
+          touchState.isPanning = false;
           
           // 禁用 Chart.js 的 tooltip（縮放時不顯示）
-          if (chart.options.plugins.tooltip) {
+          if (chart.options?.plugins?.tooltip) {
             chart.options.plugins.tooltip.enabled = false;
           }
         }
@@ -324,52 +358,55 @@ export const useMobileTouchHandler = (chartRef, isMobile, enabled = true) => {
       const handleTouchMove = (e) => {
         const touches = e.touches;
 
-        if (touches.length === 1 && touchState.fingerCount === 1) {
-          // 只有在一直是單指的情況下才處理
+        if (touches.length === 1 && touchState.fingerCount === 1 && touchState.touchStartPos) {
+          // 只有在一直是單指且有有效起點的情況下才處理
           e.preventDefault();
           e.stopPropagation();
           
-          if (touchState.touchStartPos) {
-            const moveDistance = Math.sqrt(
-              Math.pow(touches[0].clientX - touchState.touchStartPos.x, 2) +
-              Math.pow(touches[0].clientY - touchState.touchStartPos.y, 2)
-            );
+          const moveDistance = Math.sqrt(
+            Math.pow(touches[0].clientX - touchState.touchStartPos.x, 2) +
+            Math.pow(touches[0].clientY - touchState.touchStartPos.y, 2)
+          );
 
-            if (moveDistance > 10) {
-              if (touchState.longPressTimer) {
-                clearTimeout(touchState.longPressTimer);
-                touchState.longPressTimer = null;
+          if (moveDistance > 10) {
+            if (touchState.longPressTimer) {
+              clearTimeout(touchState.longPressTimer);
+              touchState.longPressTimer = null;
+            }
+
+            if (!touchState.isLongPress) {
+              // 開始平移 - 隱藏指示器，並只在開始當下清一次整組聯動標線／tooltip
+              hideIndicator();
+
+              if (!touchState.isPanning) {
+                touchState.isPanning = true;
+                clearInteraction();
               }
 
-              if (!touchState.isLongPress) {
-                // 開始平移 - 隱藏指示器
-                hideIndicator();
-                
-                if (!touchState.isPanning) {
-                  touchState.isPanning = true;
-                }
-                
-                const deltaX = touches[0].clientX - touchState.lastTouchPos.x;
-                panChart(deltaX);
-                
-                touchState.lastTouchPos = {
-                  x: touches[0].clientX,
-                  y: touches[0].clientY
-                };
-              } else {
-                // 長壓狀態下移動 - 更新指示器位置
-                updateIndicatorPosition(touches[0].clientX, touches[0].clientY);
-                
-                const rect = canvas.getBoundingClientRect();
-                const point = {
-                  x: touches[0].clientX - rect.left,
-                  y: touches[0].clientY - rect.top
-                };
+              // 阻止同 canvas 的 linkedCrosshair touchmove 在平移途中重畫標線與附圖 tooltip
+              e.stopImmediatePropagation();
 
-                const dataIndex = findNearestDataIndex(chart, point);
-                if (dataIndex !== -1) {
-                  showTooltipAtIndex(chart, dataIndex);
-                }
+              const deltaX = touches[0].clientX - touchState.lastTouchPos.x;
+              panChart(deltaX);
+
+              touchState.lastTouchPos = {
+                x: touches[0].clientX,
+                y: touches[0].clientY
+              };
+            } else {
+              // 長壓狀態下移動 - 更新指示器位置
+              updateIndicatorPosition(touches[0].clientX, touches[0].clientY);
+
+              const rect = canvas.getBoundingClientRect();
+              const point = {
+                x: touches[0].clientX - rect.left,
+                y: touches[0].clientY - rect.top
+              };
+
+              const dataIndex = findNearestDataIndex(chart, point);
+              if (dataIndex !== -1) {
+                showTooltipAtIndex(chart, dataIndex);
+                onSyncLinkedChartsRef.current?.(chart, touches[0].clientX);
               }
             }
           }
@@ -390,18 +427,23 @@ export const useMobileTouchHandler = (chartRef, isMobile, enabled = true) => {
 
         if (e.touches.length === 0) {
           // 所有手指都離開
+          const wasLongPress = touchState.isLongPress;
+          const wasPanning = touchState.isPanning;
           
           // 隱藏指示器
           hideIndicator();
           
-          // 注意：如果是長壓狀態，不隱藏 tooltip，讓它持續顯示
-          // 只有在平移狀態下才不需要保留 tooltip
-          // if (touchState.isLongPress) {
-          //   hideTooltip(chart);  // 移除這行，讓 tooltip 持續顯示
-          // }
+          // 長壓結束時保留主圖與聯動圖表的同日期 tooltip／標線，阻止 touchend 觸發 linkedCrosshair 清除
+          if (wasLongPress) {
+            chart.$preserveTooltipOnTouchEnd = true;
+            e.preventDefault();
+            e.stopImmediatePropagation();
+          } else {
+            chart.$preserveTooltipOnTouchEnd = false;
+          }
           
           // 重新啟用 tooltip
-          if (chart.options.plugins.tooltip && chart.options.plugins.tooltip.enabled === false) {
+          if (chart.options?.plugins?.tooltip && chart.options.plugins.tooltip.enabled === false) {
             chart.options.plugins.tooltip.enabled = true;
           }
 
@@ -410,11 +452,18 @@ export const useMobileTouchHandler = (chartRef, isMobile, enabled = true) => {
           touchState.lastTouchPos = null;
           touchState.isLongPress = false;
           touchState.isPanning = false;
+
+          // 程式化 chart.pan() 不會觸發 plugin-zoom 的 onPanComplete，在此主動通知同步
+          if (wasPanning) {
+            onPanCompleteRef.current?.(chart);
+          }
         }
       };
 
       // 處理 touchcancel 事件
       const handleTouchCancel = () => {
+        const wasPanning = touchState.isPanning;
+
         if (touchState.longPressTimer) {
           clearTimeout(touchState.longPressTimer);
           touchState.longPressTimer = null;
@@ -423,12 +472,11 @@ export const useMobileTouchHandler = (chartRef, isMobile, enabled = true) => {
         // 隱藏指示器
         hideIndicator();
 
-        if (touchState.isLongPress) {
-          hideTooltip(chart);
-        }
+        // 取消觸控時一併清除聯動圖表的標線與 tooltip
+        clearInteraction();
         
         // 重新啟用 tooltip
-        if (chart.options.plugins.tooltip && chart.options.plugins.tooltip.enabled === false) {
+        if (chart.options?.plugins?.tooltip && chart.options.plugins.tooltip.enabled === false) {
           chart.options.plugins.tooltip.enabled = true;
         }
 
@@ -437,6 +485,10 @@ export const useMobileTouchHandler = (chartRef, isMobile, enabled = true) => {
         touchState.isLongPress = false;
         touchState.isPanning = false;
         touchState.fingerCount = 0;
+
+        if (wasPanning) {
+          onPanCompleteRef.current?.(chart);
+        }
       };
 
       // 直接在 Canvas 上添加事件監聽器
@@ -445,17 +497,24 @@ export const useMobileTouchHandler = (chartRef, isMobile, enabled = true) => {
       canvas.addEventListener('touchmove', handleTouchMove, { passive: false, capture: true });
       canvas.addEventListener('touchend', handleTouchEnd, { passive: false, capture: true });
       canvas.addEventListener('touchcancel', handleTouchCancel, { passive: false, capture: true });
+      canvas.addEventListener('contextmenu', preventNativeSurfaceBehavior);
+      canvas.addEventListener('selectstart', preventNativeSurfaceBehavior);
+      canvas.addEventListener('dragstart', preventNativeSurfaceBehavior);
 
-      // 清理函數
-      return () => {
+      // 儲存清理函數（保留原始監聽器參考）
+      cleanupCanvasRef.current = () => {
         if (touchState.longPressTimer) {
           clearTimeout(touchState.longPressTimer);
+          touchState.longPressTimer = null;
         }
 
         canvas.removeEventListener('touchstart', handleTouchStart, { capture: true });
         canvas.removeEventListener('touchmove', handleTouchMove, { capture: true });
         canvas.removeEventListener('touchend', handleTouchEnd, { capture: true });
         canvas.removeEventListener('touchcancel', handleTouchCancel, { capture: true });
+        canvas.removeEventListener('contextmenu', preventNativeSurfaceBehavior);
+        canvas.removeEventListener('selectstart', preventNativeSurfaceBehavior);
+        canvas.removeEventListener('dragstart', preventNativeSurfaceBehavior);
         
         // 移除指示器元素
         if (indicatorRef.current && indicatorRef.current.parentElement) {
@@ -464,20 +523,21 @@ export const useMobileTouchHandler = (chartRef, isMobile, enabled = true) => {
         }
         
         // 清除 Canvas 引用
-        currentCanvasRef.current = null;
+        if (currentCanvasRef.current === canvas) {
+          currentCanvasRef.current = null;
+        }
       };
     };
     
     // 開始初始化（可能會重試）
-    const timerId = tryInitialize();
+    tryInitialize();
     
     // 定期檢查 Canvas 是否變化（每 500ms 檢查一次）
     const checkInterval = setInterval(() => {
       if (chartRef.current && chartRef.current.canvas) {
         const newCanvas = chartRef.current.canvas;
         if (currentCanvasRef.current !== newCanvas) {
-          console.log('Canvas instance changed, re-initializing touch handler');
-          // Canvas 變化了，重新初始化
+          // Canvas 變化了，重新初始化（會先清理舊監聽器）
           tryInitialize();
         }
       }
@@ -485,29 +545,19 @@ export const useMobileTouchHandler = (chartRef, isMobile, enabled = true) => {
 
     // 清理函數
     return () => {
-      if (timerId) {
-        clearTimeout(timerId);
+      if (retryTimerId) {
+        clearTimeout(retryTimerId);
+        retryTimerId = null;
       }
       
       clearInterval(checkInterval);
       
-      // 清理事件監聽器
-      if (currentCanvasRef.current) {
-        const canvas = currentCanvasRef.current;
-        canvas.removeEventListener('touchstart', () => {}, { capture: true });
-        canvas.removeEventListener('touchmove', () => {}, { capture: true });
-        canvas.removeEventListener('touchend', () => {}, { capture: true });
-        canvas.removeEventListener('touchcancel', () => {}, { capture: true });
-        currentCanvasRef.current = null;
-      }
-      
-      // 清理指示器元素
-      if (indicatorRef.current && indicatorRef.current.parentElement) {
-        indicatorRef.current.parentElement.removeChild(indicatorRef.current);
-        indicatorRef.current = null;
+      if (cleanupCanvasRef.current) {
+        cleanupCanvasRef.current();
+        cleanupCanvasRef.current = null;
       }
     };
-  }, [isMobile, enabled]);
+  }, [chartRef, isMobile, enabled]);
 
   return null; // 不再需要返回 touchLayerRef
 };

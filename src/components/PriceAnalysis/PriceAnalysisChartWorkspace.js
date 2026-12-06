@@ -127,6 +127,14 @@ function PriceAnalysisChartWorkspace({
     chartLinkSchedulerRef.current?.schedule();
   }, []);
 
+  const handleClearLinkedCharts = useCallback(() => {
+    chartLinkSchedulerRef.current?.clear();
+  }, []);
+
+  const handleSyncLinkedCharts = useCallback((sourceChart, clientX) => {
+    chartLinkSchedulerRef.current?.syncAtClientX(sourceChart, clientX);
+  }, []);
+
   useEffect(() => () => {
     chartLinkSchedulerRef.current?.destroy();
   }, []);
@@ -222,6 +230,8 @@ function PriceAnalysisChartWorkspace({
                     chartData={chartData}
                     ulbandData={ulbandData}
                     onAfterZoom={onAfterZoom}
+                    onClearLinkedCharts={handleClearLinkedCharts}
+                    onSyncLinkedCharts={handleSyncLinkedCharts}
                   />
                 </Suspense>
               ) : null}

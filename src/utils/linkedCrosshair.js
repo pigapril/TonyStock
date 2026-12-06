@@ -71,9 +71,41 @@ function clearChart(chart) {
     return;
   }
   chart.$crosshairX = null;
+  chart.$preserveTooltipOnTouchEnd = false;
   chart.setActiveElements([]);
   chart.tooltip?.setActiveElements([], { x: 0, y: 0 });
   chart.render();
+}
+
+export function clearLinkedCharts(charts) {
+  charts.forEach(clearChart);
+}
+
+/** 依來源圖表的 clientX 同步整組聯動圖表的垂直標線與附圖 tooltip。 */
+export function syncLinkedChartsAtClientX(charts, source, clientX) {
+  if (!isAttached(source) || !source.chartArea || clientX == null) {
+    return;
+  }
+
+  const rect = source.canvas.getBoundingClientRect();
+  const px = clientX - rect.left;
+  if (px < source.chartArea.left || px > source.chartArea.right) {
+    clearLinkedCharts(charts);
+    return;
+  }
+
+  const time = source.scales?.x?.getValueForPixel(px);
+  if (!Number.isFinite(time)) {
+    return;
+  }
+
+  source.$crosshairX = px;
+  source.render();
+  charts.forEach((target) => {
+    if (target !== source) {
+      applyToTarget(target, time);
+    }
+  });
 }
 
 /** 把 time 對應到 target 上：畫標線並打開 tooltip。 */
@@ -118,39 +150,31 @@ export function linkCharts(getCharts) {
 
     const onMove = (event) => {
       const all = getCharts();
-      const source = all[selfIndex];
-      const others = all.filter((chart, index) => index !== selfIndex);
-      if (!isAttached(source) || !source.chartArea) {
+      if (event.touches && event.touches.length > 1) {
+        if (all.some((chart) => chart?.$crosshairX != null || chart?.$preserveTooltipOnTouchEnd)) {
+          clearLinkedCharts(all);
+        }
         return;
       }
+
+      const source = all[selfIndex];
 
       // 手機沒有 mousemove。通道帶在 follower 模式關掉了浮動 tooltip，
       // 若不接 touchmove，手機使用者就完全看不到通道的數值。
       const point = event.touches?.[0] || event;
-      if (point.clientX == null) {
-        return;
-      }
-
-      const rect = source.canvas.getBoundingClientRect();
-      const px = point.clientX - rect.left;
-      if (px < source.chartArea.left || px > source.chartArea.right) {
-        clearChart(source);
-        others.forEach(clearChart);
-        return;
-      }
-
-      const time = source.scales?.x?.getValueForPixel(px);
-      if (!Number.isFinite(time)) {
-        return;
-      }
-
-      source.$crosshairX = px;
-      source.render();
-      others.forEach((target) => applyToTarget(target, time));
+      syncLinkedChartsAtClientX(all, source, point.clientX);
     };
 
     const onLeave = () => {
-      getCharts().forEach(clearChart);
+      clearLinkedCharts(getCharts());
+    };
+
+    const onTouchEnd = (event) => {
+      const source = getCharts()[selfIndex];
+      if (event?.defaultPrevented || source?.$preserveTooltipOnTouchEnd) {
+        return;
+      }
+      onLeave();
     };
 
     // 先把 canvas 抓在區域變數裡：解除監聽時圖表可能已經被銷毀，
@@ -161,13 +185,15 @@ export function linkCharts(getCharts) {
     // passive：只讀座標、不阻止捲動
     canvas.addEventListener('touchstart', onMove, { passive: true });
     canvas.addEventListener('touchmove', onMove, { passive: true });
-    canvas.addEventListener('touchend', onLeave, { passive: true });
+    canvas.addEventListener('touchend', onTouchEnd, { passive: true });
+    canvas.addEventListener('touchcancel', onLeave, { passive: true });
     handlers.push(() => {
       canvas.removeEventListener('mousemove', onMove);
       canvas.removeEventListener('mouseleave', onLeave);
       canvas.removeEventListener('touchstart', onMove);
       canvas.removeEventListener('touchmove', onMove);
-      canvas.removeEventListener('touchend', onLeave);
+      canvas.removeEventListener('touchend', onTouchEnd);
+      canvas.removeEventListener('touchcancel', onLeave);
     });
   };
 
@@ -210,6 +236,14 @@ export function createLinkedChartsScheduler(
     });
   };
 
+  const clear = () => {
+    clearLinkedCharts(getCharts());
+  };
+
+  const syncAtClientX = (source, clientX) => {
+    syncLinkedChartsAtClientX(getCharts(), source, clientX);
+  };
+
   const destroy = () => {
     if (frameId !== null) {
       cancelFrame(frameId);
@@ -219,5 +253,5 @@ export function createLinkedChartsScheduler(
     unlink = null;
   };
 
-  return { schedule, destroy };
+  return { schedule, clear, syncAtClientX, destroy };
 }

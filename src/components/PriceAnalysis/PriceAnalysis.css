@@ -845,6 +845,17 @@
   width: 100%;
 }
 
+/* 僅在圖表繪圖表面防止長壓選字、拖曳與 iOS callout，保留摘要與說明文字可選取 */
+.price-analysis-view .chart-stack__plot,
+.price-analysis-view .chart-stack__plot canvas,
+.price-analysis-view .pa-indicator__plot,
+.price-analysis-view .pa-indicator__plot canvas {
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+  -webkit-user-drag: none;
+}
+
 /* 通道帶的 tooltip：留在圖內，位置由 JS 決定（擺在標線旁、離當下的點較遠的那一半） */
 .price-analysis-view .ulband-external-tooltip {
   position: absolute;
