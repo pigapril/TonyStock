@@ -125,13 +125,81 @@ describe('PriceAnalysis 手機版圖表同步與右緣價格標籤回歸', () =>
     );
     expect(mainCall[3]).toEqual(
       expect.objectContaining({
-        onPanComplete: onAfterZoom,
+        getPanTarget: expect.any(Function),
+        onAfterPanFrame: expect.any(Function),
+        onPanComplete: expect.any(Function),
         onClearLinkedCharts: expect.any(Function),
-        onSyncLinkedCharts: expect.any(Function)
+        onSyncLinkedCharts: expect.any(Function),
+        allowPinch: true
       })
     );
-    mainCall[3].onPanComplete();
-    expect(onAfterZoom).toHaveBeenCalledTimes(1);
+    expect(mainCall[3].getPanTarget()).toBe(chartRef.current);
+
+    const bandCall = capturedTouchHandlerCalls.find(
+      ([refArg, isMobileArg, enabledArg]) => refArg === ulbandChartRef && isMobileArg === true && enabledArg === true
+    );
+    expect(bandCall).toBeDefined();
+    expect(bandCall[3]).toEqual(
+      expect.objectContaining({
+        getPanTarget: expect.any(Function),
+        onAfterPanFrame: expect.any(Function),
+        onPanComplete: expect.any(Function),
+        allowPinch: false
+      })
+    );
+    expect(bandCall[3].getPanTarget()).toBe(chartRef.current);
+
+    // 技術指標不應啟用 useMobileTouchHandler（僅 main 與 band 為 enabled=true）
+    const enabledHandlerRefs = new Set(
+      capturedTouchHandlerCalls
+        .filter(([, , enabledArg]) => enabledArg === true)
+        .map(([refArg]) => refArg)
+    );
+    expect(enabledHandlerRefs.size).toBe(2);
+    expect(enabledHandlerRefs.has(chartRef)).toBe(true);
+    expect(enabledHandlerRefs.has(ulbandChartRef)).toBe(true);
+
+    // 驗證拖曳中 onAfterPanFrame 以 rAF 合併同步附圖 X 軸，手勢結束才 commit 一次 onAfterZoom
+    const bandCanvas = document.createElement('canvas');
+    document.body.appendChild(bandCanvas);
+    const mockMain = { scales: { x: { min: 1000, max: 5000 } } };
+    const mockBand = {
+      canvas: bandCanvas,
+      options: { scales: { x: { min: 0, max: 10000 } } },
+      update: jest.fn()
+    };
+    chartRef.current = mockMain;
+    ulbandChartRef.current = mockBand;
+    expect(bandCall[3].getPanTarget()).toBe(mockMain);
+
+    const rafCallbacks = [];
+    const origRaf = window.requestAnimationFrame;
+    const origCancelRaf = window.cancelAnimationFrame;
+    window.requestAnimationFrame = jest.fn((cb) => {
+      rafCallbacks.push(cb);
+      return rafCallbacks.length;
+    });
+    window.cancelAnimationFrame = jest.fn();
+
+    try {
+      bandCall[3].onAfterPanFrame();
+      bandCall[3].onAfterPanFrame();
+      expect(window.requestAnimationFrame).toHaveBeenCalledTimes(1);
+      expect(onAfterZoom).not.toHaveBeenCalled();
+
+      rafCallbacks.shift()();
+      expect(mockBand.options.scales.x).toEqual({ min: 1000, max: 5000 });
+      expect(mockBand.update).toHaveBeenCalledWith('none');
+      expect(onAfterZoom).not.toHaveBeenCalled();
+
+      // 代理 callback 最終仍執行 Workspace 的既有 onAfterZoom／band range sync。
+      bandCall[3].onPanComplete();
+      expect(onAfterZoom).toHaveBeenCalledTimes(1);
+    } finally {
+      window.requestAnimationFrame = origRaf;
+      window.cancelAnimationFrame = origCancelRaf;
+      bandCanvas.remove();
+    }
   });
 
   it('保留 ULBandChart follower 手機版自適應右緣價格標籤修正（僅顯示 label-2 且 xAdjust 為 -6）', () => {
@@ -153,6 +221,7 @@ describe('PriceAnalysis 手機版圖表同步與右緣價格標籤回歸', () =>
 
     const mobileOptions = capturedLineOptions[capturedLineOptions.length - 1];
     const mobileAnnotations = mobileOptions.plugins.annotation.annotations;
+    expect(mobileOptions.events).toEqual(['mousemove', 'mouseout']);
     expect(Object.keys(mobileAnnotations)).toEqual(['line-2', 'label-2']);
     expect(mobileAnnotations['label-2']).toEqual(
       expect.objectContaining({
@@ -162,7 +231,7 @@ describe('PriceAnalysis 手機版圖表同步與右緣價格標籤回歸', () =>
       })
     );
 
-    // 桌機版 follower 保持 xAdjust: -76
+    // 桌機版 follower 保持 xAdjust: -76，且維持 Chart.js 預設 events
     useMediaQuery.mockReturnValue(false);
     render(
       <ULBandChart
@@ -177,6 +246,7 @@ describe('PriceAnalysis 手機版圖表同步與右緣價格標籤回歸', () =>
       />
     );
     const desktopOptions = capturedLineOptions[capturedLineOptions.length - 1];
+    expect(desktopOptions.events).toBeUndefined();
     expect(desktopOptions.plugins.annotation.annotations['label-2'].xAdjust).toBe(-76);
   });
 

@@ -2,6 +2,7 @@ import React, { lazy, Suspense, useCallback, useEffect, useRef, useState } from 
 import { Line } from 'react-chartjs-2';
 import { Tooltip } from 'chart.js';
 import ULBandChart from '../ULBandChart/ULBandChart';
+import { useMobileTouchHandler } from '../ULBandChart/useMobileTouchHandler';
 import { ensureChartZoomRegistered } from '../../utils/chartZoomRegistry';
 import { ensureChartAnnotationRegistered } from '../../utils/chartAnnotationRegistry';
 import { useDeferredFeature } from '../../hooks/useDeferredFeature';
@@ -79,10 +80,16 @@ function PriceAnalysisChartWorkspace({
   const shouldRenderEnhancements = shouldLoadEnhancements && hasAnalysisContent;
   const contentRef = useRef(null);
   const indicatorChartRef = useRef(null);
+  const isMobileRef = useRef(isMobile);
+  isMobileRef.current = isMobile;
+  const panSyncFrameRef = useRef(null);
+  const [mainChartReadyVersion, setMainChartReadyVersion] = useState(0);
+  const [bandChartReadyVersion, setBandChartReadyVersion] = useState(0);
   const chartLinkSchedulerRef = useRef(null);
   if (!chartLinkSchedulerRef.current) {
     chartLinkSchedulerRef.current = createLinkedChartsScheduler(
-      () => [chartRef.current, ulbandChartRef.current, indicatorChartRef.current]
+      () => [chartRef.current, ulbandChartRef.current, indicatorChartRef.current],
+      { enableTouchListeners: () => !isMobileRef.current }
     );
   }
   const { user, loading: authLoading } = useAuth();
@@ -110,7 +117,11 @@ function PriceAnalysisChartWorkspace({
   // handles the technical-indicator chunk mounting long after the first two
   // charts; rAF coalesces refs that become ready in the same commit.
   const handleMainChartReady = useCallback((chart) => {
+    const changed = chartRef.current !== chart;
     chartRef.current = chart;
+    if (changed) {
+      setMainChartReadyVersion((version) => version + 1);
+    }
     chartLinkSchedulerRef.current?.schedule();
     if (chart) {
       onMainChartReady?.(chart);
@@ -118,7 +129,11 @@ function PriceAnalysisChartWorkspace({
   }, [chartRef, onMainChartReady]);
 
   const handleBandChartReady = useCallback((chart) => {
+    const changed = ulbandChartRef.current !== chart;
     ulbandChartRef.current = chart;
+    if (changed) {
+      setBandChartReadyVersion((version) => version + 1);
+    }
     chartLinkSchedulerRef.current?.schedule();
   }, [ulbandChartRef]);
 
@@ -131,11 +146,84 @@ function PriceAnalysisChartWorkspace({
     chartLinkSchedulerRef.current?.clear();
   }, []);
 
-  const handleSyncLinkedCharts = useCallback((sourceChart, clientX) => {
-    chartLinkSchedulerRef.current?.syncAtClientX(sourceChart, clientX);
-  }, []);
+  const handleSyncLinkedCharts = useCallback((sourceChart, clientX) => (
+    chartLinkSchedulerRef.current?.syncAtClientX(sourceChart, clientX, { includeSource: true })
+  ), []);
+
+  const getMainPanTarget = useCallback(() => chartRef.current, [chartRef]);
+
+  const mirrorFollowersToMainX = useCallback(() => {
+    const xScale = chartRef.current?.scales?.x;
+    if (!xScale || !Number.isFinite(xScale.min) || !Number.isFinite(xScale.max)) {
+      return;
+    }
+
+    [ulbandChartRef.current, indicatorChartRef.current].forEach((followerChart) => {
+      if (!isChartAttached(followerChart) || !followerChart.options?.scales?.x) {
+        return;
+      }
+      followerChart.options.scales.x.min = xScale.min;
+      followerChart.options.scales.x.max = xScale.max;
+      followerChart.update('none');
+    });
+  }, [chartRef, ulbandChartRef]);
+
+  const scheduleFollowerPanSync = useCallback(() => {
+    if (panSyncFrameRef.current !== null) {
+      return;
+    }
+    if (typeof window !== 'undefined' && typeof window.requestAnimationFrame === 'function') {
+      panSyncFrameRef.current = window.requestAnimationFrame(() => {
+        panSyncFrameRef.current = null;
+        mirrorFollowersToMainX();
+      });
+    } else {
+      mirrorFollowersToMainX();
+    }
+  }, [mirrorFollowersToMainX]);
+
+  const handlePanComplete = useCallback(() => {
+    if (panSyncFrameRef.current !== null) {
+      if (typeof window !== 'undefined' && typeof window.cancelAnimationFrame === 'function') {
+        window.cancelAnimationFrame(panSyncFrameRef.current);
+      }
+      panSyncFrameRef.current = null;
+    }
+    mirrorFollowersToMainX();
+    onAfterZoom?.();
+  }, [mirrorFollowersToMainX, onAfterZoom]);
+
+  // 手機版由五線譜主圖唯一擁有 pan／pinch；樂活通道只作為手勢起點，將位移換算後代理給主圖。
+  // 技術指標圖維持被動同步目標，不掛手勢控制器以保留頁面垂直捲動。
+  useMobileTouchHandler(chartRef, isMobile, !loading && Boolean(chartData), {
+    getPanTarget: getMainPanTarget,
+    onAfterPanFrame: scheduleFollowerPanSync,
+    onPanComplete: handlePanComplete,
+    onClearLinkedCharts: handleClearLinkedCharts,
+    onSyncLinkedCharts: handleSyncLinkedCharts,
+    allowPinch: true,
+    canvasReadyKey: mainChartReadyVersion
+  });
+
+  useMobileTouchHandler(ulbandChartRef, isMobile, !loading && Boolean(ulbandData), {
+    getPanTarget: getMainPanTarget,
+    onAfterPanFrame: scheduleFollowerPanSync,
+    onPanComplete: handlePanComplete,
+    onClearLinkedCharts: handleClearLinkedCharts,
+    onSyncLinkedCharts: handleSyncLinkedCharts,
+    allowPinch: false,
+    canvasReadyKey: bandChartReadyVersion
+  });
+
+  useEffect(() => {
+    chartLinkSchedulerRef.current?.schedule();
+  }, [isMobile]);
 
   useEffect(() => () => {
+    if (panSyncFrameRef.current !== null && typeof window !== 'undefined' && typeof window.cancelAnimationFrame === 'function') {
+      window.cancelAnimationFrame(panSyncFrameRef.current);
+      panSyncFrameRef.current = null;
+    }
     chartLinkSchedulerRef.current?.destroy();
   }, []);
 
@@ -226,12 +314,8 @@ function PriceAnalysisChartWorkspace({
                     isMobile={isMobile}
                     chartRef={chartRef}
                     chartCardRef={chartCardRef}
-                    ulbandChartRef={ulbandChartRef}
                     chartData={chartData}
-                    ulbandData={ulbandData}
                     onAfterZoom={onAfterZoom}
-                    onClearLinkedCharts={handleClearLinkedCharts}
-                    onSyncLinkedCharts={handleSyncLinkedCharts}
                   />
                 </Suspense>
               ) : null}

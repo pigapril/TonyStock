@@ -151,6 +151,8 @@ const ULBandChart = ({ data, onChartReady, follower = false, hideXAxisLabels = f
         responsive: true,
         maintainAspectRatio: false,
         animation: false,
+        // follower 在手機由 Workspace 統一手勢控制器接管觸控，排除 Chart.js 原生 touch/click 防止單指輕觸彈出 external tooltip。
+        ...(isMobile && follower ? { events: ['mousemove', 'mouseout'] } : {}),
         plugins: {
             legend: { display: false },
             tooltip: {

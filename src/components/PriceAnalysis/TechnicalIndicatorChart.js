@@ -173,6 +173,8 @@ function TechnicalIndicatorChart({
       responsive: true,
       maintainAspectRatio: false,
       animation: false,
+      // 技術指標在手機僅作被動同步目標，排除 Chart.js 原生 touch/click 避免捲動或輕觸時誤開 tooltip，同時保留桌機滑鼠 hover。
+      ...(isMobile ? { events: ['mousemove', 'mouseout'] } : {}),
       interaction: { mode: 'index', intersect: false },
       elements: { point: { radius: 0 } },
       plugins: {

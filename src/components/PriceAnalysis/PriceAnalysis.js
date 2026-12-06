@@ -1707,6 +1707,9 @@ export function PriceAnalysis() {
       responsive: true,
       maintainAspectRatio: false,
       animation: false,
+      // 手機由 useMobileTouchHandler 統一掌控觸控，不讓 Chart.js 直接吃 touchstart/touchmove/click 提前開 tooltip；
+      // 保留 mousemove/mouseout 以維持窄視窗桌機滑鼠 hover，且不影響 Hammer.js 雙指 pinch。
+      ...(isMobile ? { events: ['mousemove', 'mouseout'] } : {}),
       scales: {
         x: {
           type: 'time',

@@ -1,6 +1,13 @@
 import React from 'react';
 import { render, act } from '@testing-library/react';
-import { clearLinkedCharts, createLinkedChartsScheduler, linkCharts } from '../linkedCrosshair';
+import {
+  clearLinkedCharts,
+  createLinkedChartsScheduler,
+  findNearestDataIndexByTime,
+  linkCharts,
+  parseLabelTime,
+  syncLinkedChartsAtClientX
+} from '../linkedCrosshair';
 import { useMobileTouchHandler } from '../../components/ULBandChart/useMobileTouchHandler';
 
 // 圖表面板未來會往下加（更多市場情緒資訊），所以連動不能寫死兩張。
@@ -218,7 +225,8 @@ describe('linkCharts', () => {
     const all = [main, band, indicator];
     const scheduler = createLinkedChartsScheduler(() => all, {
       requestFrame: (cb) => { cb(); return 1; },
-      cancelFrame: jest.fn()
+      cancelFrame: jest.fn(),
+      enableTouchListeners: false
     });
     scheduler.schedule();
 
@@ -238,8 +246,14 @@ describe('linkCharts', () => {
     const { unmount } = render(<Harness />);
 
     try {
-      // 長壓並放開：三張圖都保留標線與 tooltip
+      // 按下但未滿 500ms：不應預先觸發任何聯動標線或附圖 tooltip
       dispatchTouch('touchstart', [{ clientX: 100, clientY: 50 }]);
+      expect(main.$crosshairX).toBeNull();
+      expect(band.$crosshairX).toBeNull();
+      expect(indicator.$crosshairX).toBeNull();
+      expect(band.render).not.toHaveBeenCalled();
+
+      // 滿 500ms 長壓並放開：三張圖都顯示並保留標線與 tooltip
       act(() => {
         jest.advanceTimersByTime(500);
       });
@@ -285,6 +299,250 @@ describe('linkCharts', () => {
         { clientX: 70, clientY: 50 },
         { clientX: 150, clientY: 50 }
       ]);
+      expect(main.$crosshairX).toBeNull();
+      expect(band.$crosshairX).toBeNull();
+      expect(indicator.$crosshairX).toBeNull();
+    } finally {
+      unmount();
+      scheduler.destroy();
+      all.forEach((c) => c.container.remove());
+      jest.useRealTimers();
+    }
+  });
+
+  it('enableTouchListeners=false 時只記錄 touchstart/end/cancel，並抑制 touchend 後的合成 mousemove，同時保留桌機 mousemove', () => {
+    jest.useFakeTimers();
+    const main = makeChart(['2026-03-20']);
+    const band = makeChart(['2026-03-20']);
+    const indicator = makeChart(['2026-03-20']);
+    const unlink = linkCharts(() => [main, band, indicator], { enableTouchListeners: false });
+
+    expect(indicator.listeners.touchmove || []).toHaveLength(0);
+    expect(indicator.listeners.touchend || []).toHaveLength(1);
+    expect(indicator.listeners.touchcancel || []).toHaveLength(1);
+
+    // 模擬桌機純 mousemove（無觸控前置）：正常聯動
+    fire(main, 'mousemove', 75);
+    expect(main.$crosshairX).toBe(75);
+    expect(band.$crosshairX).toBe(75);
+    expect(indicator.$crosshairX).toBe(75);
+    clearLinkedCharts([main, band, indicator]);
+
+    // 模擬行動裝置輕觸被動 indicator 後瀏覽器補發合成 mousemove：應被抑制不開聯動標線
+    indicator.listeners.touchstart.forEach((fn) => fn({ touches: [{ clientX: 80, clientY: 20 }] }));
+    jest.advanceTimersByTime(1000); // 長按超過原先 guard 視窗
+    indicator.listeners.touchend.forEach((fn) => fn({ touches: [] })); // touchend 後重新啟動 guard
+    fire(indicator, 'mousemove', 80);
+    expect(main.$crosshairX).toBeNull();
+    expect(band.$crosshairX).toBeNull();
+    expect(indicator.$crosshairX).toBeNull();
+
+    unlink();
+    expect(indicator.listeners.touchstart).toHaveLength(0);
+    expect(indicator.listeners.touchend).toHaveLength(0);
+    expect(indicator.listeners.touchcancel).toHaveLength(0);
+    jest.useRealTimers();
+  });
+
+
+  it('clientX 會依 canvas CSS 寬度換算成 Chart.js 邏輯座標', () => {
+    const source = makeChart(['2026-03-20']);
+    const target = makeChart(['2026-03-20']);
+    source.width = 200;
+    source.canvas.width = 200;
+    source.canvas.getBoundingClientRect = () => ({ left: 20, top: 0, width: 400, height: 100 });
+    source.chartArea = { left: 0, right: 200, top: 0, bottom: 100 };
+    source.scales.x.getValueForPixel = (px) => px;
+    target.scales.x.getPixelForValue = (value) => value;
+
+    const synced = syncLinkedChartsAtClientX([source, target], source, 120, { includeSource: true });
+
+    expect(synced).toBe(true);
+    expect(source.$crosshairX).toBe(50);
+    expect(target.$crosshairX).toBe(50);
+  });
+
+  it('台北 UTC+8 本地時間下日線主圖與週線通道圖依日期對齊且不偏移 1 天', () => {
+    const parseTaipeiMidnight = (dateStr) => new Date(`${dateStr}T00:00:00+08:00`).getTime();
+    const dailyLabels = ['2026-03-18', '2026-03-19', '2026-03-20', '2026-03-23'];
+    const weeklyLabels = ['2026-03-13', '2026-03-20', '2026-03-27'];
+    const minTime = parseTaipeiMidnight('2026-03-13');
+    const maxTime = parseTaipeiMidnight('2026-03-27');
+
+    const makeTimeChart = (labels, values, area) => ({
+      canvas: {
+        ownerDocument: { contains: () => true },
+        getBoundingClientRect: () => ({ left: 0, top: 0, width: area.right + 20, height: 100 }),
+        addEventListener: jest.fn(),
+        removeEventListener: jest.fn()
+      },
+      chartArea: area,
+      data: { labels, datasets: [{ data: values }] },
+      scales: {
+        x: {
+          parse: parseTaipeiMidnight,
+          getValueForPixel: (px) => minTime + ((px - area.left) / (area.right - area.left)) * (maxTime - minTime),
+          getPixelForValue: (time) => area.left + ((time - minTime) / (maxTime - minTime)) * (area.right - area.left)
+        }
+      },
+      setActiveElements: jest.fn(),
+      tooltip: { setActiveElements: jest.fn() },
+      render: jest.fn(),
+      $crosshairX: null
+    });
+
+    const main = makeTimeChart(dailyLabels, [100, 102, 105, 108], { left: 20, right: 300, top: 0, bottom: 100 });
+    const band = makeTimeChart(weeklyLabels, [98, 105, 112], { left: 10, right: 210, top: 0, bottom: 100 });
+    const indicator = makeTimeChart(dailyLabels, [50, 55, 60, 62], { left: 15, right: 255, top: 0, bottom: 100 });
+
+    // 2026-03-19 22:00+08:00（僅比 3/19 00:00 晚 22h、距 3/20 00:00 差 2h；若誤用 UTC 午夜 3/20 08:00 會偏移）
+    const targetTime = new Date('2026-03-20T01:00:00+08:00').getTime();
+    expect(parseLabelTime(main, '2026-03-20')).toBe(parseTaipeiMidnight('2026-03-20'));
+    expect(findNearestDataIndexByTime(main, targetTime)).toBe(2); // 2026-03-20
+    expect(findNearestDataIndexByTime(band, targetTime)).toBe(1); // 2026-03-20 (週線非 index 2)
+
+    const bandPxForMar20 = band.scales.x.getPixelForValue(targetTime);
+    const synced = syncLinkedChartsAtClientX([main, band, indicator], band, bandPxForMar20, { includeSource: true });
+    expect(synced).toBe(true);
+
+    // band(index 1 = 2026-03-20) 同步到 daily main(index 2 = 2026-03-20) 與 indicator(index 2 = 2026-03-20)
+    expect(band.setActiveElements).toHaveBeenCalledWith([{ datasetIndex: 0, index: 1 }]);
+    expect(main.setActiveElements).toHaveBeenCalledWith([{ datasetIndex: 0, index: 2 }]);
+    expect(indicator.setActiveElements).toHaveBeenCalledWith([{ datasetIndex: 0, index: 2 }]);
+  });
+
+  it('主圖與通道圖皆為手機手勢來源時：單指輕觸皆無 tooltip、通道拖曳代理主圖換算 pan、任一圖長壓同步三圖並保留', () => {
+    jest.useFakeTimers();
+    const parseTaipeiMidnight = (dateStr) => new Date(`${dateStr}T00:00:00+08:00`).getTime();
+    const minTime = parseTaipeiMidnight('2026-03-13');
+    const maxTime = parseTaipeiMidnight('2026-03-27');
+
+    const makeDomChart = ({ labels, values, area, rectLeft = 0, tooltipEnabled = true }) => {
+      const container = document.createElement('div');
+      const canvas = document.createElement('canvas');
+      container.appendChild(canvas);
+      document.body.appendChild(container);
+      container.getBoundingClientRect = () => ({ left: rectLeft, top: 0, width: area.right + 20, height: 100 });
+      canvas.getBoundingClientRect = () => ({ left: rectLeft, top: 0, width: area.right + 20, height: 100 });
+      return {
+        canvas,
+        container,
+        chartArea: area,
+        data: { labels, datasets: [{ label: '數列', data: values }] },
+        options: { plugins: { tooltip: { enabled: tooltipEnabled } } },
+        scales: {
+          x: {
+            parse: parseTaipeiMidnight,
+            getValueForPixel: (px) => minTime + ((px - area.left) / (area.right - area.left)) * (maxTime - minTime),
+            getPixelForValue: (time) => area.left + ((time - minTime) / (maxTime - minTime)) * (area.right - area.left)
+          }
+        },
+        setActiveElements: jest.fn(),
+        tooltip: { setActiveElements: jest.fn() },
+        update: jest.fn(),
+        render: jest.fn(),
+        pan: jest.fn(),
+        $crosshairX: null
+      };
+    };
+
+    const main = makeDomChart({
+      labels: ['2026-03-13', '2026-03-19', '2026-03-20', '2026-03-27'],
+      values: [100, 104, 105, 110],
+      area: { left: 20, right: 320, top: 0, bottom: 100 }, // width 300
+      rectLeft: 10,
+      tooltipEnabled: true
+    });
+    const band = makeDomChart({
+      labels: ['2026-03-13', '2026-03-20', '2026-03-27'],
+      values: [100, 105, 110],
+      area: { left: 10, right: 210, top: 0, bottom: 100 }, // width 200
+      rectLeft: 10,
+      tooltipEnabled: false
+    });
+    const indicator = makeDomChart({
+      labels: ['2026-03-13', '2026-03-19', '2026-03-20', '2026-03-27'],
+      values: [40, 50, 55, 65],
+      area: { left: 10, right: 210, top: 0, bottom: 100 },
+      rectLeft: 10,
+      tooltipEnabled: true
+    });
+    const all = [main, band, indicator];
+
+    const scheduler = createLinkedChartsScheduler(() => all, {
+      requestFrame: (cb) => { cb(); return 1; },
+      cancelFrame: jest.fn(),
+      enableTouchListeners: false
+    });
+    scheduler.schedule();
+
+    const onPanComplete = jest.fn();
+    const onAfterPanFrame = jest.fn();
+
+    const dispatchTouch = (canvas, type, touches) => {
+      const ev = new Event(type, { bubbles: true, cancelable: true });
+      Object.defineProperty(ev, 'touches', { value: touches });
+      canvas.dispatchEvent(ev);
+      return ev;
+    };
+
+    const Harness = () => {
+      useMobileTouchHandler({ current: main }, true, true, {
+        getPanTarget: () => main,
+        onAfterPanFrame,
+        onPanComplete,
+        onClearLinkedCharts: () => scheduler.clear(),
+        onSyncLinkedCharts: (source, clientX) => scheduler.syncAtClientX(source, clientX, { includeSource: true }),
+        allowPinch: true
+      });
+      useMobileTouchHandler({ current: band }, true, true, {
+        getPanTarget: () => main,
+        onAfterPanFrame,
+        onPanComplete,
+        onClearLinkedCharts: () => scheduler.clear(),
+        onSyncLinkedCharts: (source, clientX) => scheduler.syncAtClientX(source, clientX, { includeSource: true }),
+        allowPinch: false
+      });
+      return null;
+    };
+    const { unmount } = render(<Harness />);
+
+    try {
+      // 1. 單指輕觸 band 與 main：都不留下 tooltip，也不開標線
+      dispatchTouch(band.canvas, 'touchstart', [{ clientX: 120, clientY: 50 }]);
+      dispatchTouch(band.canvas, 'touchend', []);
+      expect(main.$crosshairX).toBeNull();
+      expect(band.$crosshairX).toBeNull();
+      expect(indicator.$crosshairX).toBeNull();
+      expect(band.options.plugins.tooltip.enabled).toBe(false);
+
+      // 2. 從 band 單指拖曳 -20px → 依寬度比例 300/200 換算為 -30px 代理給 main.pan
+      dispatchTouch(band.canvas, 'touchstart', [{ clientX: 120, clientY: 50 }]);
+      dispatchTouch(band.canvas, 'touchmove', [{ clientX: 100, clientY: 50 }]);
+      dispatchTouch(band.canvas, 'touchend', []);
+      expect(band.pan).not.toHaveBeenCalled();
+      expect(main.pan).toHaveBeenCalledWith({ x: -30, y: 0 }, undefined, 'none');
+      expect(onAfterPanFrame).toHaveBeenCalledWith(main);
+      expect(onPanComplete).toHaveBeenCalledWith(main);
+
+      // 3. 從 band 長壓 500ms（x 對應 2026-03-20 中點：rectLeft 10 + area.left 10 + width/2 100 = clientX 120）
+      dispatchTouch(band.canvas, 'touchstart', [{ clientX: 120, clientY: 50 }]);
+      act(() => {
+        jest.advanceTimersByTime(500);
+      });
+      dispatchTouch(band.canvas, 'touchend', []);
+
+      expect(band.$crosshairX).toBe(110);
+      expect(main.$crosshairX).toBe(170);
+      expect(indicator.$crosshairX).toBe(110);
+      expect(band.setActiveElements).toHaveBeenLastCalledWith([{ datasetIndex: 0, index: 1 }]);
+      expect(main.setActiveElements).toHaveBeenLastCalledWith([{ datasetIndex: 0, index: 2 }]);
+      expect(indicator.setActiveElements).toHaveBeenLastCalledWith([{ datasetIndex: 0, index: 2 }]);
+      expect(band.options.plugins.tooltip.enabled).toBe(false);
+
+      // 4. 在主圖普通輕觸一次 → 清除先前於通道圖長壓保留的三圖 tooltip
+      dispatchTouch(main.canvas, 'touchstart', [{ clientX: 180, clientY: 50 }]);
+      dispatchTouch(main.canvas, 'touchend', []);
       expect(main.$crosshairX).toBeNull();
       expect(band.$crosshairX).toBeNull();
       expect(indicator.$crosshairX).toBeNull();
