@@ -32,6 +32,7 @@ import { adaptDetailPayload, adaptHistoryPayload, adaptSummaryPayload } from './
 import { selectHistoricalLowPoints } from './historicalLowPointUtils';
 import { getIntlLocale } from '../../locales/localeConfig';
 import { getMarketSentimentUiCopy, resolveMarketLocaleText } from './marketLocaleCopy';
+import { getIndicatorSectionCopy } from './indicatorSectionCopy';
 import { MARKET_SENTIMENT_TOUR_STORAGE_KEY } from './tourStorageKey';
 import {
   findIndicatorEntry,
@@ -836,7 +837,7 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
   }, [isRestrictedPreview, latestAvailableHistoryTimestamp, sentimentData?.restrictionCutoffDate]);
 
   const formattedRestrictionCutoffDate = useMemo(() => {
-    if (!restrictionCutoffDate) {
+    if (!restrictionCutoffDate || !Number.isFinite(restrictionCutoffDate.getTime())) {
       return '';
     }
 
@@ -1564,6 +1565,13 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
     });
   }, [currentLang, historicalSnapshot?.resolvedDate, selectedSnapshotDate]);
 
+  const indicatorSectionCopy = getIndicatorSectionCopy({
+    isHistoricalSnapshotActive,
+    isRestrictedPreview,
+    formattedSelectedSnapshotDate,
+    formattedRestrictionCutoffDate
+  });
+
   const snapshotComparisonMeta = useMemo(() => {
     if (!isHistoricalSnapshotActive) {
       return null;
@@ -2124,16 +2132,10 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
             <div className="market-workspace__header">
               <div className="market-workspace__intro">
                 <h2 className="market-workspace__title">
-                  {(isHistoricalSnapshotActive || isRestrictedPreview)
-                    ? t('marketSentiment.indicators.snapshotTitle')
-                    : t('marketSentiment.indicators.currentTitle')}
+                  {t(indicatorSectionCopy.titleKey, indicatorSectionCopy.titleOptions)}
                 </h2>
                 <p className="market-workspace__description">
-                  {isHistoricalSnapshotActive
-                    ? t('marketSentiment.indicators.snapshotDescription', { date: formattedSelectedSnapshotDate })
-                    : (isRestrictedPreview
-                      ? t('marketSentiment.indicators.snapshotDescription', { date: formattedRestrictionCutoffDate })
-                      : t('marketSentiment.indicators.currentDescription'))}
+                  {t(indicatorSectionCopy.descriptionKey)}
                 </p>
               </div>
             </div>

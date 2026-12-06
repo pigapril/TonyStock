@@ -977,10 +977,16 @@
       }
     },
     "indicators": {
-      "currentTitle": "Which indicators are driving sentiment",
-      "snapshotTitle": "Which indicators are shaping this historical record",
-      "currentDescription": "The SIO Fear & Greed Index is built from multiple sentiment sub-indicators. This view helps you compare which signals are currently pushing market sentiment and where they sit now.",
-      "snapshotDescription": "Compare the sentiment signals behind the composite score.",
+      "currentTitle": "Indicators behind the current sentiment score",
+      "snapshotTitle": "{{date}} sentiment indicator breakdown",
+      "snapshotTitleFallback": "Historical sentiment score breakdown",
+      "previewTitle": "Sentiment indicators through {{date}}",
+      "previewTitleFallback": "Restricted preview: sentiment indicators",
+      "currentDescription": "These indicators together make up the current SIO composite sentiment score and show the sentiment direction each one reflects.",
+      "snapshotDescription": "The SIO composite sentiment score for this day is made up of the indicators below, each showing the sentiment direction it reflected at the time.",
+      "snapshotDescriptionFallback": "The SIO composite sentiment score for this period is made up of the indicators below, each showing the sentiment direction it reflected at the time.",
+      "previewDescription": "This is a restricted preview of the indicators included in the SIO composite sentiment score through this date, along with the sentiment direction each indicator reflected.",
+      "previewDescriptionFallback": "This restricted preview shows only the indicators available within the accessible range of the SIO composite sentiment score, along with the sentiment direction each reflects.",
       "mobileEyebrowCurrent": "Indicator detail",
       "mobileEyebrowSnapshot": "Historical record through {{date}}",
       "trend": {

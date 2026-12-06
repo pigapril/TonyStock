@@ -4,6 +4,7 @@ import { MemoryRouter } from 'react-router-dom';
 import { I18nextProvider } from 'react-i18next';
 
 import i18n from '../../../i18n';
+import { getIntlLocale } from '../../../locales/localeConfig';
 import { DialogProvider } from '../../Common/Dialog/DialogContext';
 import MarketSentimentIndex from '../MarketSentimentIndex';
 import { TW_MARKET_SENTIMENT_CONFIG } from '../marketConfigs';
@@ -112,6 +113,12 @@ const historyListPayload = [
   { date: '2026-03-20', compositeScore: 61, spyClose: 590 }
 ];
 
+const formatTestDate = (date) => new Date(date).toLocaleDateString(getIntlLocale(i18n.language), {
+  year: 'numeric',
+  month: 'short',
+  day: 'numeric'
+});
+
 function createMockChart(points) {
   return {
     chartArea: { left: 0, right: 500, top: 0, bottom: 200 },
@@ -205,6 +212,13 @@ describe('MarketSentimentIndex historical single-day snapshot', () => {
       expect(screen.getByTestId('market-sentiment-gauge')).toBeInTheDocument();
     });
 
+    expect(container.querySelector('.market-workspace__title')).toHaveTextContent(
+      i18n.t('marketSentiment.indicators.currentTitle')
+    );
+    expect(container.querySelector('.market-workspace__description')).toHaveTextContent(
+      i18n.t('marketSentiment.indicators.currentDescription')
+    );
+
     // 非歷史快照模式下不應顯示今日副標籤或基線刻度
     expect(container.querySelector('.indicator-summary-card__todayBaseline')).not.toBeInTheDocument();
     expect(container.querySelector('.indicator-summary-card__baselineMarker')).not.toBeInTheDocument();
@@ -228,6 +242,13 @@ describe('MarketSentimentIndex historical single-day snapshot', () => {
       );
       expect(container.querySelector('.market-snapshot-banner')).toBeInTheDocument();
     });
+
+    expect(container.querySelector('.market-workspace__title')).toHaveTextContent(
+      i18n.t('marketSentiment.indicators.snapshotTitle', { date: formatTestDate('2025-12-26') })
+    );
+    expect(container.querySelector('.market-workspace__description')).toHaveTextContent(
+      i18n.t('marketSentiment.indicators.snapshotDescription')
+    );
 
     // 狀態列顯示完整歷史紀錄句型（包含日期、當時情緒指數與今日對照）
     expect(container.querySelector('.market-snapshot-banner__sentence')).toBeInTheDocument();
@@ -568,6 +589,12 @@ describe('MarketSentimentIndex historical single-day snapshot', () => {
     );
 
     await waitFor(() => expect(screen.getByTestId('market-sentiment-gauge')).toBeInTheDocument());
+    expect(container.querySelector('.market-workspace__title')).toHaveTextContent(
+      i18n.t('marketSentiment.indicators.previewTitle', { date: formatTestDate('2026-01-31') })
+    );
+    expect(container.querySelector('.market-workspace__description')).toHaveTextContent(
+      i18n.t('marketSentiment.indicators.previewDescription')
+    );
     fireEvent.click(screen.getByRole('tab', { name: /history|歷史趨勢/i }));
     await waitFor(() => expect(capturedLineProps?.data?.datasets?.[0]?.data?.length).toBeGreaterThan(0));
 

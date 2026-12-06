@@ -974,10 +974,16 @@
       }
     },
     "indicators": {
-      "currentTitle": "哪些指标在推动情绪",
-      "snapshotTitle": "哪些指标正在塑造这份历史记录",
-      "currentDescription": "SIO 恐惧贪婪指标由多个情绪子指标组成。这里显示目前是哪些指标正在推动市场情绪，以及它们各自偏向哪一侧。",
-      "snapshotDescription": "比较各项情绪信号，了解综合分数的组成。",
+      "currentTitle": "当前情绪得分的指标构成",
+      "snapshotTitle": "{{date}}的情绪指标构成",
+      "snapshotTitleFallback": "历史综合情绪得分的指标构成",
+      "previewTitle": "截至{{date}}的情绪指标构成",
+      "previewTitleFallback": "受限预览的情绪指标构成",
+      "currentDescription": "以下指标共同构成当前的 SIO 综合情绪得分，并呈现各自反映的情绪方向。",
+      "snapshotDescription": "当日 SIO 综合情绪得分由以下指标构成，并呈现各项指标当时反映的情绪方向。",
+      "snapshotDescriptionFallback": "该期 SIO 综合情绪得分由以下指标构成，并呈现各项指标当时反映的情绪方向。",
+      "previewDescription": "目前为受限预览，以下呈现截至该日 SIO 综合情绪得分所采用的指标，以及各项指标当时反映的情绪方向。",
+      "previewDescriptionFallback": "目前为受限预览，仅呈现开放范围内 SIO 综合情绪得分所采用的指标，以及各项指标反映的情绪方向。",
       "mobileEyebrowCurrent": "指标详情",
       "mobileEyebrowSnapshot": "截至 {{date}} 的历史记录",
       "trend": {

@@ -21714,12 +21714,12 @@
     {
       "key": "marketSentiment.indicators.currentTitle",
       "source": {
-        "zhTW": "哪些指標在推動情緒",
-        "zhCN": "哪些指标在推动情绪",
-        "en": "Which indicators are driving sentiment"
+        "zhTW": "目前情緒分數的指標組成",
+        "zhCN": "当前情绪得分的指标构成",
+        "en": "Indicators behind the current sentiment score"
       },
-      "korean": "심리를 움직이는 지표",
-      "candidateSource": "docs/i18n/ko-KR-review/ko-KR.translation-review.json",
+      "korean": "현재 SIO 종합 시장 심리 점수를 구성하는 지표",
+      "candidateSource": "new product copy draft; native Korean proof pending",
       "alternatives": [],
       "englishFallback": {
         "status": "direct",
@@ -21727,7 +21727,7 @@
         "values": [
           {
             "key": "marketSentiment.indicators.currentTitle",
-            "value": "Which indicators are driving sentiment"
+            "value": "Indicators behind the current sentiment score"
           }
         ]
       },
@@ -21737,18 +21737,18 @@
         "match": true,
         "englishFallbackMatch": true
       },
-      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "approvalStatus": "new_copy_draft_native_korean_review_pending",
       "legacy171Reconciliation": "unverified_historical_membership_and_status"
     },
     {
       "key": "marketSentiment.indicators.snapshotTitle",
       "source": {
-        "zhTW": "哪些指標正在塑造這次市場快照",
-        "zhCN": "哪些指标正在塑造这次市场快照",
-        "en": "Which indicators are shaping this snapshot"
+        "zhTW": "{{date}}的情緒指標組成",
+        "zhCN": "{{date}}的情绪指标构成",
+        "en": "{{date}} sentiment indicator breakdown"
       },
-      "korean": "이번 시장 스냅샷을 형성한 지표",
-      "candidateSource": "docs/i18n/ko-KR-review/ko-KR.translation-review.json",
+      "korean": "{{date}} 시장 심리 지표 구성",
+      "candidateSource": "new product copy draft; native Korean proof pending",
       "alternatives": [],
       "englishFallback": {
         "status": "direct",
@@ -21756,7 +21756,40 @@
         "values": [
           {
             "key": "marketSentiment.indicators.snapshotTitle",
-            "value": "Which indicators are shaping this snapshot"
+            "value": "{{date}} sentiment indicator breakdown"
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [
+          "date"
+        ],
+        "proposed": [
+          "date"
+        ],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "new_copy_draft_native_korean_review_pending",
+      "legacy171Reconciliation": "unverified_historical_membership_and_status"
+    },
+    {
+      "key": "marketSentiment.indicators.snapshotTitleFallback",
+      "source": {
+        "zhTW": "歷史綜合情緒分數的指標組成",
+        "zhCN": "历史综合情绪得分的指标构成",
+        "en": "Historical sentiment score breakdown"
+      },
+      "korean": "과거 종합 시장 심리 점수의 지표 구성",
+      "candidateSource": "new product copy draft; native Korean proof pending",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "marketSentiment.indicators.snapshotTitleFallback",
+        "values": [
+          {
+            "key": "marketSentiment.indicators.snapshotTitleFallback",
+            "value": "Historical sentiment score breakdown"
           }
         ]
       },
@@ -21766,18 +21799,80 @@
         "match": true,
         "englishFallbackMatch": true
       },
-      "approvalStatus": "reviewed_by_delegated_editor_not_released",
-      "legacy171Reconciliation": "unverified_historical_membership_and_status"
+      "approvalStatus": "new_copy_draft_native_korean_review_pending",
+      "legacy171Reconciliation": "not_applicable_new_copy"
+    },
+    {
+      "key": "marketSentiment.indicators.previewTitle",
+      "source": {
+        "zhTW": "截至{{date}}的情緒指標組成",
+        "zhCN": "截至{{date}}的情绪指标构成",
+        "en": "Sentiment indicators through {{date}}"
+      },
+      "korean": "{{date}} 기준 시장 심리 지표 구성",
+      "candidateSource": "new product copy draft; native Korean proof pending",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "marketSentiment.indicators.previewTitle",
+        "values": [
+          {
+            "key": "marketSentiment.indicators.previewTitle",
+            "value": "Sentiment indicators through {{date}}"
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [
+          "date"
+        ],
+        "proposed": [
+          "date"
+        ],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "new_copy_draft_native_korean_review_pending",
+      "legacy171Reconciliation": "not_applicable_new_copy"
+    },
+    {
+      "key": "marketSentiment.indicators.previewTitleFallback",
+      "source": {
+        "zhTW": "受限預覽的情緒指標組成",
+        "zhCN": "受限预览的情绪指标构成",
+        "en": "Restricted preview: sentiment indicators"
+      },
+      "korean": "제한된 미리보기의 시장 심리 지표 구성",
+      "candidateSource": "new product copy draft; native Korean proof pending",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "marketSentiment.indicators.previewTitleFallback",
+        "values": [
+          {
+            "key": "marketSentiment.indicators.previewTitleFallback",
+            "value": "Restricted preview: sentiment indicators"
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "new_copy_draft_native_korean_review_pending",
+      "legacy171Reconciliation": "not_applicable_new_copy"
     },
     {
       "key": "marketSentiment.indicators.currentDescription",
       "source": {
-        "zhTW": "SIO 恐懼貪婪指標由多個情緒子指標組成。這裡顯示目前是哪些指標正在推動市場情緒，以及它們各自偏向哪一側。",
-        "zhCN": "SIO 恐惧贪婪指标由多个情绪子指标组成。这里显示目前是哪些指标正在推动市场情绪，以及它们各自偏向哪一侧。",
-        "en": "The SIO Fear & Greed Index is built from multiple sentiment sub-indicators. This view helps you compare which signals are currently pushing market sentiment and where they sit now."
+        "zhTW": "以下指標共同構成目前的 SIO 綜合情緒分數，並呈現各自反映的情緒方向。",
+        "zhCN": "以下指标共同构成当前的 SIO 综合情绪得分，并呈现各自反映的情绪方向。",
+        "en": "These indicators together make up the current SIO composite sentiment score and show the sentiment direction each one reflects."
       },
-      "korean": "SIO 공포·탐욕 지표는 여러 심리 하위 지표로 구성됩니다. 현재 어떤 지표가 시장 심리에 영향을 주고 있으며 각 지표가 어느 방향을 가리키는지 보여줍니다.",
-      "candidateSource": "docs/i18n/ko-KR-review/ko-KR.translation-review.json",
+      "korean": "아래 지표들이 현재 SIO 종합 시장 심리 점수를 구성하며, 각 지표가 나타내는 심리 방향을 보여줍니다.",
+      "candidateSource": "new product copy draft; native Korean proof pending",
       "alternatives": [],
       "englishFallback": {
         "status": "direct",
@@ -21785,7 +21880,7 @@
         "values": [
           {
             "key": "marketSentiment.indicators.currentDescription",
-            "value": "The SIO Fear & Greed Index is built from multiple sentiment sub-indicators. This view helps you compare which signals are currently pushing market sentiment and where they sit now."
+            "value": "These indicators together make up the current SIO composite sentiment score and show the sentiment direction each one reflects."
           }
         ]
       },
@@ -21795,18 +21890,18 @@
         "match": true,
         "englishFallbackMatch": true
       },
-      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "approvalStatus": "new_copy_draft_native_korean_review_pending",
       "legacy171Reconciliation": "unverified_historical_membership_and_status"
     },
     {
       "key": "marketSentiment.indicators.snapshotDescription",
       "source": {
-        "zhTW": "比較各項情緒訊號，了解綜合分數的組成。",
-        "zhCN": "比较各项情绪信号，了解综合分数的组成。",
-        "en": "Compare the sentiment signals behind the composite score."
+        "zhTW": "當日 SIO 綜合情緒分數由以下指標組成，並呈現各項指標當時反映的情緒方向。",
+        "zhCN": "当日 SIO 综合情绪得分由以下指标构成，并呈现各项指标当时反映的情绪方向。",
+        "en": "The SIO composite sentiment score for this day is made up of the indicators below, each showing the sentiment direction it reflected at the time."
       },
-      "korean": "각 심리 신호를 비교해 종합 점수의 구성을 확인하세요.",
-      "candidateSource": "docs/i18n/ko-KR-review/ko-KR.translation-review.json",
+      "korean": "해당일의 SIO 종합 시장 심리 점수는 아래 지표들로 구성되며, 각 지표가 당시 나타낸 심리 방향을 보여줍니다.",
+      "candidateSource": "new product copy draft; native Korean proof pending",
       "alternatives": [],
       "englishFallback": {
         "status": "direct",
@@ -21814,7 +21909,7 @@
         "values": [
           {
             "key": "marketSentiment.indicators.snapshotDescription",
-            "value": "Compare the sentiment signals behind the composite score."
+            "value": "The SIO composite sentiment score for this day is made up of the indicators below, each showing the sentiment direction it reflected at the time."
           }
         ]
       },
@@ -21824,8 +21919,95 @@
         "match": true,
         "englishFallbackMatch": true
       },
-      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "approvalStatus": "new_copy_draft_native_korean_review_pending",
       "legacy171Reconciliation": "unverified_historical_membership_and_status"
+    },
+    {
+      "key": "marketSentiment.indicators.snapshotDescriptionFallback",
+      "source": {
+        "zhTW": "該期 SIO 綜合情緒分數由以下指標組成，並呈現各項指標當時反映的情緒方向。",
+        "zhCN": "该期 SIO 综合情绪得分由以下指标构成，并呈现各项指标当时反映的情绪方向。",
+        "en": "The SIO composite sentiment score for this period is made up of the indicators below, each showing the sentiment direction it reflected at the time."
+      },
+      "korean": "해당 기간의 SIO 종합 시장 심리 점수는 아래 지표들로 구성되며, 각 지표가 당시 나타낸 심리 방향을 보여줍니다.",
+      "candidateSource": "new product copy draft; native Korean proof pending",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "marketSentiment.indicators.snapshotDescriptionFallback",
+        "values": [
+          {
+            "key": "marketSentiment.indicators.snapshotDescriptionFallback",
+            "value": "The SIO composite sentiment score for this period is made up of the indicators below, each showing the sentiment direction it reflected at the time."
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "new_copy_draft_native_korean_review_pending",
+      "legacy171Reconciliation": "not_applicable_new_copy"
+    },
+    {
+      "key": "marketSentiment.indicators.previewDescription",
+      "source": {
+        "zhTW": "目前為受限預覽，以下呈現截至該日 SIO 綜合情緒分數所採用的指標，以及各項指標當時反映的情緒方向。",
+        "zhCN": "目前为受限预览，以下呈现截至该日 SIO 综合情绪得分所采用的指标，以及各项指标当时反映的情绪方向。",
+        "en": "This is a restricted preview of the indicators included in the SIO composite sentiment score through this date, along with the sentiment direction each indicator reflected."
+      },
+      "korean": "현재는 제한된 미리보기로, 해당 날짜까지 SIO 종합 시장 심리 점수에 포함된 지표와 각 지표가 당시 나타낸 심리 방향을 보여줍니다.",
+      "candidateSource": "new product copy draft; native Korean proof pending",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "marketSentiment.indicators.previewDescription",
+        "values": [
+          {
+            "key": "marketSentiment.indicators.previewDescription",
+            "value": "This is a restricted preview of the indicators included in the SIO composite sentiment score through this date, along with the sentiment direction each indicator reflected."
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "new_copy_draft_native_korean_review_pending",
+      "legacy171Reconciliation": "not_applicable_new_copy"
+    },
+    {
+      "key": "marketSentiment.indicators.previewDescriptionFallback",
+      "source": {
+        "zhTW": "目前為受限預覽，僅呈現開放範圍內 SIO 綜合情緒分數所採用的指標，以及各項指標反映的情緒方向。",
+        "zhCN": "目前为受限预览，仅呈现开放范围内 SIO 综合情绪得分所采用的指标，以及各项指标反映的情绪方向。",
+        "en": "This restricted preview shows only the indicators available within the accessible range of the SIO composite sentiment score, along with the sentiment direction each reflects."
+      },
+      "korean": "제한된 미리보기에서는 이용 가능한 범위의 SIO 종합 시장 심리 점수에 포함된 지표와 각 지표가 나타내는 심리 방향만 확인할 수 있습니다.",
+      "candidateSource": "new product copy draft; native Korean proof pending",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "marketSentiment.indicators.previewDescriptionFallback",
+        "values": [
+          {
+            "key": "marketSentiment.indicators.previewDescriptionFallback",
+            "value": "This restricted preview shows only the indicators available within the accessible range of the SIO composite sentiment score, along with the sentiment direction each reflects."
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "new_copy_draft_native_korean_review_pending",
+      "legacy171Reconciliation": "not_applicable_new_copy"
     },
     {
       "key": "marketSentiment.indicators.mobileEyebrowCurrent",

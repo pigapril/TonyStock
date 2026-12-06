@@ -316,10 +316,16 @@
       "previousQuarter": "90日前"
     },
     "indicators": {
-      "currentTitle": "市場心理を動かしている指標",
-      "snapshotTitle": "この過去の記録を形づくる指標",
-      "currentDescription": "SIO恐怖・強欲指数は複数の市場心理サブ指標で構成されています。現在どの指標が市場心理を動かし、それぞれがどちらの方向に傾いているかを表示します。",
-      "snapshotDescription": "各市場心理シグナルを比較し、総合スコアの構成を確認します。",
+      "currentTitle": "現在の総合市場心理スコアを構成する指標",
+      "snapshotTitle": "{{date}}の市場心理指標の構成",
+      "snapshotTitleFallback": "過去の総合市場心理スコアを構成する指標",
+      "previewTitle": "{{date}}時点の市場心理指標の構成",
+      "previewTitleFallback": "制限付きプレビュー：市場心理指標の構成",
+      "currentDescription": "以下の指標が現在のSIO総合市場心理スコアを構成し、それぞれが示す市場心理の方向を確認できます。",
+      "snapshotDescription": "当日のSIO総合市場心理スコアは以下の指標で構成され、各指標が当時示していた市場心理の方向を確認できます。",
+      "snapshotDescriptionFallback": "この期間のSIO総合市場心理スコアは以下の指標で構成され、各指標が当時示していた市場心理の方向を確認できます。",
+      "previewDescription": "制限付きプレビューです。SIO総合市場心理スコアを構成する指標と、各指標が当時示していた市場心理の方向を表示しています。",
+      "previewDescriptionFallback": "制限付きプレビューでは、利用可能な範囲のSIO総合市場心理スコアを構成する指標と、各指標が示す市場心理の方向を表示しています。",
       "mobileEyebrowCurrent": "指標の詳細",
       "mobileEyebrowSnapshot": "{{date}}時点の過去の記録",
       "trend": {
