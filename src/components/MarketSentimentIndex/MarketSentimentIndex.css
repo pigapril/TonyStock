@@ -2796,17 +2796,18 @@
 }
 
 .market-sentiment-view .indicator-summary-card__top {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 14px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 6px 12px;
 }
 
 .market-sentiment-view .indicator-summary-card__heading {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  flex: 1 1 auto;
+  flex: 1 1 6rem;
   min-width: 0;
   max-width: none;
 }
@@ -2817,7 +2818,7 @@
   color: #101828;
   line-height: 1.35;
   word-break: normal;
-  overflow-wrap: normal;
+  overflow-wrap: break-word;
   hyphens: none;
 }
 
@@ -2825,11 +2826,12 @@
   display: flex;
   flex-direction: column;
   align-items: flex-end;
-  justify-content: center;
-  gap: 3px;
-  flex: 0 0 78px;
-  min-width: 78px;
-  justify-self: end;
+  justify-content: flex-start;
+  gap: 2px;
+  flex: 0 1 auto;
+  min-width: 0;
+  max-width: 100%;
+  margin-left: auto;
   padding-left: 0;
   text-align: right;
 }
@@ -2839,8 +2841,20 @@
   font-weight: 800;
   letter-spacing: -0.04em;
   color: #101828;
+  font-variant-numeric: tabular-nums;
   flex-shrink: 0;
   line-height: 1.1;
+}
+
+.market-sentiment-view .indicator-summary-card__todayBaseline {
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.25;
+  color: #667085;
+  font-variant-numeric: tabular-nums;
+  white-space: normal;
+  overflow-wrap: break-word;
+  max-width: 100%;
 }
 
 .market-sentiment-view .indicator-summary-card__meter {
@@ -3093,29 +3107,12 @@
     padding: 16px;
   }
 
-  .market-sentiment-view .indicator-summary-card__top {
-    gap: 14px;
-  }
-
   .market-sentiment-view .indicator-summary-card__score {
     font-size: 1.18rem;
-  }
-
-  .market-sentiment-view .indicator-summary-card__scoreColumn {
-    flex-basis: 68px;
-    min-width: 68px;
-    padding-left: 0;
   }
 }
 
 @media (max-width: 1320px), (max-height: 780px) {
-
-  .market-sentiment-view .indicator-summary-card__scoreColumn {
-    flex-basis: 72px;
-    min-width: 72px;
-    padding-left: 0;
-  }
-
   .market-sentiment-view .indicator-summary-card__sentiment {
     font-size: 0.72rem;
   }
@@ -3239,8 +3236,8 @@
   }
 
   .market-sentiment-view .indicator-summary-card__top {
-    gap: 12px;
-    align-items: center;
+    gap: 6px 12px;
+    align-items: flex-start;
   }
 
   .market-sentiment-view .indicator-summary-card__heading {
@@ -3251,12 +3248,6 @@
   .market-sentiment-view .indicator-summary-card__name {
     font-size: 0.96rem;
     line-height: 1.3;
-  }
-
-  .market-sentiment-view .indicator-summary-card__scoreColumn {
-    flex-basis: 74px;
-    min-width: 74px;
-    gap: 2px;
   }
 
   .market-sentiment-view .indicator-summary-card__score {
@@ -3425,22 +3416,6 @@
 .market-sentiment-view .indicators-workspace__list.is-loading-snapshot {
   opacity: 0.65;
   transition: opacity 150ms ease;
-}
-
-.market-sentiment-view .indicator-summary-card__comparison {
-  font-size: 0.76rem;
-  font-weight: 600;
-  color: #475467;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.market-sentiment-view .indicator-summary-card__comparison.is-up {
-  color: #15803d;
-}
-
-.market-sentiment-view .indicator-summary-card__comparison.is-down {
-  color: #b42318;
 }
 
 @media (max-width: 768px) {

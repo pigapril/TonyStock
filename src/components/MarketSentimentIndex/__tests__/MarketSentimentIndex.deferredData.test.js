@@ -64,7 +64,7 @@ jest.mock('../DeferredHistoryWorkspace', () => ({
 }));
 jest.mock('../../IndicatorItem/IndicatorItem', () => ({
   __esModule: true,
-  default: () => <div data-testid="indicator-item" />
+  default: ({ indicatorLabel }) => <div data-testid="indicator-item">{indicatorLabel}</div>
 }));
 
 const mockEnhancedApiClient = require('../../../utils/enhancedApiClient');
@@ -74,11 +74,13 @@ const sentimentPayload = {
   compositeScoreLastUpdate: '2026-03-20',
   indicators: {
     'AAII Bull-Bear Spread': {
+      label: 'API label must not override the frontend name',
       percentileRank: 65,
       value: 12.5,
       weight: 1.5
     },
     'Market Momentum': {
+      label: 'Wrong API name for Market Momentum',
       percentileRank: 40,
       value: 8.2,
       weight: 1
@@ -182,7 +184,7 @@ describe('MarketSentimentIndex deferred data loading', () => {
     });
   });
 
-  it('attaches the detail observer after the initial page shell is replaced and loads AAII on intersection', async () => {
+  it('uses the configured first indicator and frontend-owned label when the detail observer activates', async () => {
     const { container } = render(
       <TestWrapper>
         <MarketSentimentIndex />
@@ -202,6 +204,9 @@ describe('MarketSentimentIndex deferred data loading', () => {
     });
 
     expect(container.querySelector('.indicator-detail-skeleton')).toBeInTheDocument();
+    expect(container.querySelector('.indicator-summary-card').dataset.indicatorKey).toBe('Market Momentum');
+    expect(container.querySelector('.indicator-summary-card__name')).toHaveTextContent('S&P500 Momentum');
+    expect(screen.queryByText('Wrong API name for Market Momentum')).not.toBeInTheDocument();
     expect(mockEnhancedApiClient.get.mock.calls.some(([url]) => url === '/api/indicator-history')).toBe(false);
 
     act(() => {
@@ -213,11 +218,12 @@ describe('MarketSentimentIndex deferred data loading', () => {
       expect(mockEnhancedApiClient.get).toHaveBeenCalledWith(
         '/api/indicator-history',
         expect.objectContaining({
-          params: { indicator: 'AAII Bull-Bear Spread' }
+          params: { indicator: 'Market Momentum' }
         })
       );
     });
 
+    expect(screen.getByTestId('indicator-item')).toHaveTextContent('S&P500 Momentum');
     expect(container.querySelector('.indicator-detail-skeleton')).not.toBeInTheDocument();
   });
 

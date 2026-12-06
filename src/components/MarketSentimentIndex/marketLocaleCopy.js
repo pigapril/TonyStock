@@ -257,14 +257,6 @@ const MARKET_SENTIMENT_UI_COPY = {
     'zh-CN': '当前显示 {{date}} 的历史记录，当时的情绪指数为：{{result}}（今日：{{todayResult}}）',
     'ja-JP': '{{date}} の履歴記録を表示中 — 当時のセンチメント指数：{{result}}（本日：{{todayResult}}）',
     'ko-KR': '{{date}} 기준 과거 기록 표시 중 — 당시 심리 지수: {{result}} (오늘: {{todayResult}})'
-  },
-  thenLabel: {
-    en: 'Then',
-    'zh-TW': '當時',
-    'zh-HK': '當時',
-    'zh-CN': '当时',
-    'ja-JP': '当時',
-    'ko-KR': '당시'
   }
 };
 

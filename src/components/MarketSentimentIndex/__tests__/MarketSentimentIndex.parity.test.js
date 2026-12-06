@@ -113,7 +113,12 @@ describe('Market sentiment shared shell parity', () => {
             isRestricted: url.endsWith('-free') ? mockRestrictedPreview : false,
             restrictionCutoffDate: '2026-08-31',
             indicators: {
-              'AAII Bull-Bear Spread': { percentileRank: 65, value: 12.5, weight: 1.5 }
+              'AAII Bull-Bear Spread': {
+                label: 'API label must not override AAII translation',
+                percentileRank: 65,
+                value: 12.5,
+                weight: 1.5
+              }
             }
           }
         });
@@ -128,7 +133,13 @@ describe('Market sentiment shared shell parity', () => {
             restrictionCutoffDate: '2026-08-31',
             comparisonSnapshots: {},
             indicators: {
-              tw_vix: { id: 'tw_vix', label: '台指選擇權波動率', percentileRank: 35, value: 18.2, weight: 3 }
+              tw_vix: {
+                id: 'tw_vix',
+                label: 'API label must not override Taiwan VIX translation',
+                percentileRank: 35,
+                value: 18.2,
+                weight: 3
+              }
             }
           }
         });
@@ -152,6 +163,7 @@ describe('Market sentiment shared shell parity', () => {
     expect(screen.getByRole('tab', { name: /latest market sentiment/i })).toBeInTheDocument();
     expect(screen.getByRole('tab', { name: /history/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /AAII Investor Sentiment/i })).toBeInTheDocument();
+    expect(screen.queryByText('API label must not override AAII translation')).not.toBeInTheDocument();
     expect(mockEnhancedApiClient.get).toHaveBeenCalledWith('/api/market-sentiment-free');
     expect(mockOpenDialog).not.toHaveBeenCalled();
 
@@ -167,7 +179,8 @@ describe('Market sentiment shared shell parity', () => {
 
     expect(screen.getByRole('tab', { name: /latest market sentiment/i })).toBeInTheDocument();
     expect(screen.getByRole('tab', { name: /history/i })).toBeInTheDocument();
-    expect(screen.getByRole('button', { name: /台指選擇權波動率/ })).toBeInTheDocument();
+    expect(screen.getByRole('button', { name: /TAIEX options volatility \(TW VIX\)/i })).toBeInTheDocument();
+    expect(screen.queryByText('API label must not override Taiwan VIX translation')).not.toBeInTheDocument();
     expect(mockEnhancedApiClient.get).toHaveBeenCalledWith('/api/tw-market-sentiment-free');
     expect(mockOpenDialog).not.toHaveBeenCalled();
   });

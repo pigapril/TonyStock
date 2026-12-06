@@ -77,6 +77,16 @@ const buildTwGaugeExplainerCopy = ({ currentLang, currentCompositeScore, current
 
 export const US_MARKET_SENTIMENT_CONFIG = {
   marketKey: 'us',
+  indicatorOrder: [
+    'Market Momentum',
+    'VIX MA50',
+    'CBOE Put/Call Ratio 5-Day Avg',
+    'Safe Haven Demand',
+    'Junk Bond Spread',
+    'AAII Bull-Bear Spread',
+    'NAAIM Exposure Index',
+    'S&P 500 COT Index'
+  ],
   routePath: 'market-sentiment',
   summaryEndpointPro: '/api/market-sentiment',
   summaryEndpointFree: '/api/market-sentiment-free',
@@ -115,6 +125,17 @@ export const US_MARKET_SENTIMENT_CONFIG = {
 
 export const TW_MARKET_SENTIMENT_CONFIG = {
   marketKey: 'tw',
+  indicatorOrder: [
+    'tw_market_momentum',
+    'market_breadth',
+    'tw_vix',
+    'pcr_ratio',
+    'usd_twd',
+    'fini_futures',
+    'margin_maintenance_ratio',
+    'margin_short_ratio',
+    'eta_deviation_189d'
+  ],
   routePath: 'tw-market-sentiment',
   summaryEndpointPro: '/api/tw-market-sentiment',
   summaryEndpointFree: '/api/tw-market-sentiment-free',

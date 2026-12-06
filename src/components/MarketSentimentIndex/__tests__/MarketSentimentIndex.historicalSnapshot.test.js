@@ -166,7 +166,15 @@ describe('MarketSentimentIndex historical single-day snapshot', () => {
   it('switches indicator cards to selected date snapshot with today comparison, caches repeats, and resets on Back to today', async () => {
     mockEnhancedApiClient.get.mockImplementation((url) => {
       if (url === '/api/market-sentiment') {
-        return Promise.resolve({ data: proSummaryPayload });
+        return Promise.resolve({
+          data: {
+            ...proSummaryPayload,
+            indicators: {
+              'AAII Bull-Bear Spread': proSummaryPayload.indicators['AAII Bull-Bear Spread'],
+              'VIX MA50': proSummaryPayload.indicators['VIX MA50']
+            }
+          }
+        });
       }
       if (url === '/api/composite-historical-data') {
         return Promise.resolve({ data: historyListPayload });
@@ -196,6 +204,10 @@ describe('MarketSentimentIndex historical single-day snapshot', () => {
     await waitFor(() => {
       expect(screen.getByTestId('market-sentiment-gauge')).toBeInTheDocument();
     });
+
+    // 非歷史快照模式下不應顯示今日副標籤或基線刻度
+    expect(container.querySelector('.indicator-summary-card__todayBaseline')).not.toBeInTheDocument();
+    expect(container.querySelector('.indicator-summary-card__baselineMarker')).not.toBeInTheDocument();
 
     fireEvent.click(screen.getByRole('tab', { name: /history|歷史趨勢/i }));
 
@@ -229,20 +241,32 @@ describe('MarketSentimentIndex historical single-day snapshot', () => {
     expect(container.querySelector('.hero-history-workspace__snapshot-bar')).not.toBeInTheDocument();
     expect(container.querySelector('.hero-history-workspace__jumpBtn')).not.toBeInTheDocument();
 
-    // 卡片數值切換成 2025-12-26 快照，顯示今日基線刻度並比較當時 vs 今日
-    expect(container.querySelector('.indicator-summary-card__score')).toHaveTextContent('15%');
-    const baselineMarkers = container.querySelectorAll('.indicator-summary-card__baselineMarker');
-    expect(baselineMarkers.length).toBeGreaterThanOrEqual(2);
-    expect(baselineMarkers[0].style.left).toBe('70%');
-    const comparisons = Array.from(container.querySelectorAll('.indicator-summary-card__comparison'))
+    // 卡片數值切換成 2025-12-26 快照，主數值維持歷史百分位、下方顯示今日副標籤，移除底部冗長比較，保留今日基線刻度
+    const scores = Array.from(container.querySelectorAll('.indicator-summary-card__score'))
       .map((node) => node.textContent);
-    expect(comparisons.some((text) => text.includes('15%') && text.includes('70%') && text.includes('-55%'))).toBe(true);
-    expect(comparisons.some((text) => text.includes('60%') && text.includes('-40%'))).toBe(true);
+    expect(Array.from(container.querySelectorAll('.indicator-summary-card')).map((card) => card.dataset.indicatorKey))
+      .toEqual(['VIX MA50', 'AAII Bull-Bear Spread']);
+    expect(scores).toEqual(['15%', '20%']);
+    const todayBaselines = Array.from(container.querySelectorAll('.indicator-summary-card__scoreColumn .indicator-summary-card__todayBaseline'))
+      .map((node) => node.textContent);
+    expect(todayBaselines).toHaveLength(2);
+    expect(todayBaselines[0]).toMatch(/(Today|今日|오늘)\s+70%/);
+    expect(todayBaselines[1]).toMatch(/(Today|今日|오늘)\s+60%/);
+    expect(container.querySelector('.indicator-summary-card__comparison')).not.toBeInTheDocument();
+    Array.from(container.querySelectorAll('.indicator-summary-card__footer')).forEach((footer) => {
+      expect(footer.textContent).not.toContain('→');
+    });
+    const baselineMarkers = container.querySelectorAll('.indicator-summary-card__baselineMarker');
+    expect(baselineMarkers).toHaveLength(2);
+    expect(baselineMarkers[0].style.left).toBe('70%');
+    expect(baselineMarkers[1].style.left).toBe('60%');
 
-    // 點「回到今日」恢復今日數值且隱藏快照列
+    // 點「回到今日」恢復今日數值且隱藏快照列、今日副標籤與基線刻度
     fireEvent.click(container.querySelector('.market-snapshot-banner__reset'));
     expect(container.querySelector('.market-snapshot-banner')).not.toBeInTheDocument();
     expect(container.querySelector('.indicator-summary-card__score')).toHaveTextContent('70%');
+    expect(container.querySelector('.indicator-summary-card__todayBaseline')).not.toBeInTheDocument();
+    expect(container.querySelector('.indicator-summary-card__baselineMarker')).not.toBeInTheDocument();
 
     // 再點一次同一天應命中前端快取，不重發 API
     const snapshotCallsBefore = mockEnhancedApiClient.get.mock.calls.filter(
@@ -258,6 +282,196 @@ describe('MarketSentimentIndex historical single-day snapshot', () => {
       ([url]) => url === '/api/market-sentiment-snapshot'
     ).length;
     expect(snapshotCallsAfter).toBe(snapshotCallsBefore);
+  });
+
+  it('allows a snapshot-only indicator to be selected on mobile and falls back to the first current indicator on reset', async () => {
+    const originalInnerWidthDescriptor = Object.getOwnPropertyDescriptor(window, 'innerWidth');
+    Object.defineProperty(window, 'innerWidth', { configurable: true, value: 390 });
+
+    mockEnhancedApiClient.get.mockImplementation((url) => {
+      if (url === '/api/market-sentiment') {
+        return Promise.resolve({
+          data: {
+            ...proSummaryPayload,
+            indicators: {
+              'AAII Bull-Bear Spread': proSummaryPayload.indicators['AAII Bull-Bear Spread'],
+              'VIX MA50': proSummaryPayload.indicators['VIX MA50']
+            }
+          }
+        });
+      }
+      if (url === '/api/composite-historical-data') {
+        return Promise.resolve({ data: historyListPayload });
+      }
+      if (url === '/api/market-sentiment-snapshot') {
+        return Promise.resolve({
+          data: {
+            requestedDate: '2025-12-26',
+            resolvedDate: '2025-12-26',
+            totalScore: 22,
+            indicators: {
+              'AAII Bull-Bear Spread': { percentileRank: 24, value: -12.0, weight: 2 },
+              'Market Momentum': {
+                label: 'Retired API label must not override the product name',
+                percentileRank: 18,
+                value: -8.4,
+                weight: 1
+              },
+              'VIX MA50': { percentileRank: 16, value: 26.5, weight: 2 }
+            }
+          }
+        });
+      }
+      return Promise.resolve({ data: [] });
+    });
+
+    try {
+      const { container } = render(
+        <TestWrapper>
+          <MarketSentimentIndex />
+        </TestWrapper>
+      );
+
+      await waitFor(() => expect(screen.getByTestId('market-sentiment-gauge')).toBeInTheDocument());
+      fireEvent.click(screen.getByRole('tab', { name: /history|歷史趨勢/i }));
+      await waitFor(() => expect(capturedLineProps?.data?.datasets?.[0]?.data?.length).toBeGreaterThan(0));
+
+      const mockChart = createMockChart(historyListPayload);
+      await act(async () => {
+        capturedLineProps.options.onClick({ index: 0 }, [], mockChart);
+      });
+
+      await waitFor(() => {
+        expect(container.querySelector('.market-snapshot-banner')).toBeInTheDocument();
+        expect(container.querySelector('[data-indicator-key="Market Momentum"]')).toBeInTheDocument();
+      });
+      expect(Array.from(container.querySelectorAll('.indicator-summary-card')).map((card) => card.dataset.indicatorKey))
+        .toEqual(['Market Momentum', 'VIX MA50', 'AAII Bull-Bear Spread']);
+
+      fireEvent.click(container.querySelector('[data-indicator-key="Market Momentum"]'));
+
+      await waitFor(() => {
+        expect(container.querySelector('#indicator-mobile-sheet-title')).toHaveTextContent('S&P500 Momentum');
+      });
+      expect(screen.queryByText('Retired API label must not override the product name')).not.toBeInTheDocument();
+      expect(mockEnhancedApiClient.get.mock.calls.some(([url]) => url === '/api/indicator-history')).toBe(false);
+
+      fireEvent.click(container.querySelector('.market-snapshot-banner__reset'));
+
+      await waitFor(() => {
+        expect(container.querySelector('.market-snapshot-banner')).not.toBeInTheDocument();
+        const firstCurrentCard = container.querySelector('[data-indicator-key="VIX MA50"]');
+        expect(firstCurrentCard).toHaveClass('is-selected');
+        expect(container.querySelector('#indicator-mobile-sheet-title').textContent)
+          .toBe(firstCurrentCard.querySelector('.indicator-summary-card__name').textContent);
+      });
+      expect(Array.from(container.querySelectorAll('.indicator-summary-card')).map((card) => card.dataset.indicatorKey))
+        .toEqual(['VIX MA50', 'AAII Bull-Bear Spread']);
+
+      await waitFor(() => {
+        const indicatorHistoryCalls = mockEnhancedApiClient.get.mock.calls.filter(
+          ([url]) => url === '/api/indicator-history'
+        );
+        expect(indicatorHistoryCalls.some(([, config]) => config?.params?.indicator === 'VIX MA50')).toBe(true);
+        expect(indicatorHistoryCalls.some(([, config]) => config?.params?.indicator === 'Market Momentum')).toBe(false);
+      });
+    } finally {
+      if (originalInnerWidthDescriptor) {
+        Object.defineProperty(window, 'innerWidth', originalInnerWidthDescriptor);
+      }
+    }
+  });
+
+  it('reconciles a historical TW key alias to today’s raw API key before fetching indicator history', async () => {
+    const originalInnerWidthDescriptor = Object.getOwnPropertyDescriptor(window, 'innerWidth');
+    Object.defineProperty(window, 'innerWidth', { configurable: true, value: 390 });
+
+    mockEnhancedApiClient.get.mockImplementation((url) => {
+      if (url === '/api/tw-market-sentiment') {
+        return Promise.resolve({
+          data: {
+            market: { key: 'tw' },
+            totalScore: 55,
+            compositeScoreLastUpdate: '2026-03-20',
+            indicators: {
+              tw_market_momentum: { percentileRank: 62, value: 3.2, weight: 2 },
+              tw_vix: { percentileRank: 35, value: 18.2, weight: 3 }
+            }
+          }
+        });
+      }
+      if (url === '/api/tw-composite-historical-data') {
+        return Promise.resolve({ data: historyListPayload });
+      }
+      if (url === '/api/tw-market-sentiment-snapshot') {
+        return Promise.resolve({
+          data: {
+            requestedDate: '2025-12-26',
+            resolvedDate: '2025-12-26',
+            totalScore: 44,
+            indicators: {
+              TW_Market_Momentum: { percentileRank: 48, value: -1.2, weight: 2 },
+              tw_vix: { percentileRank: 66, value: 24.1, weight: 3 }
+            }
+          }
+        });
+      }
+      if (url === '/api/tw-indicator-history') {
+        return Promise.resolve({
+          data: {
+            indicatorId: 'tw_market_momentum',
+            history: [
+              { date: '2026-03-01', value: 1, percentileRank: 51 },
+              { date: '2026-03-20', value: 3.2, percentileRank: 62 }
+            ]
+          }
+        });
+      }
+      return Promise.resolve({ data: [] });
+    });
+
+    try {
+      const { container } = render(
+        <TestWrapper>
+          <MarketSentimentIndex marketConfig={TW_MARKET_SENTIMENT_CONFIG} />
+        </TestWrapper>
+      );
+
+      await waitFor(() => expect(screen.getByTestId('market-sentiment-gauge')).toBeInTheDocument());
+      fireEvent.click(screen.getByRole('tab', { name: /history|歷史趨勢/i }));
+      await waitFor(() => expect(capturedLineProps?.data?.datasets?.[0]?.data?.length).toBeGreaterThan(0));
+
+      const mockChart = createMockChart(historyListPayload);
+      await act(async () => {
+        capturedLineProps.options.onClick({ index: 0 }, [], mockChart);
+      });
+
+      await waitFor(() => {
+        expect(container.querySelector('.market-snapshot-banner')).toBeInTheDocument();
+        expect(container.querySelector('[data-indicator-key="TW_Market_Momentum"]')).toBeInTheDocument();
+      });
+      fireEvent.click(container.querySelector('[data-indicator-key="TW_Market_Momentum"]'));
+
+      await waitFor(() => {
+        expect(container.querySelector('#indicator-mobile-sheet-title')).toBeInTheDocument();
+      });
+      expect(mockEnhancedApiClient.get.mock.calls.some(([url]) => url === '/api/tw-indicator-history')).toBe(false);
+
+      fireEvent.click(container.querySelector('.market-snapshot-banner__reset'));
+
+      await waitFor(() => {
+        const historyCalls = mockEnhancedApiClient.get.mock.calls.filter(
+          ([url]) => url === '/api/tw-indicator-history'
+        );
+        expect(historyCalls.some(([, config]) => config?.params?.indicatorId === 'tw_market_momentum')).toBe(true);
+        expect(historyCalls.some(([, config]) => config?.params?.indicatorId === 'TW_Market_Momentum')).toBe(false);
+        expect(container.querySelector('[data-indicator-key="tw_market_momentum"]')).toHaveClass('is-selected');
+      });
+    } finally {
+      if (originalInnerWidthDescriptor) {
+        Object.defineProperty(window, 'innerWidth', originalInnerWidthDescriptor);
+      }
+    }
   });
 
   it('aborts the previous pending snapshot request when clicking another date rapidly', async () => {
@@ -375,9 +589,77 @@ describe('MarketSentimentIndex historical single-day snapshot', () => {
         expect.objectContaining({ params: { date: '2025-12-26' } })
       );
       expect(container.querySelector('.indicator-summary-card__score')).toHaveTextContent('18%');
+      expect(container.querySelector('.indicator-summary-card__todayBaseline')).not.toBeInTheDocument();
+      expect(container.querySelector('.indicator-summary-card__baselineMarker')).not.toBeInTheDocument();
       expect(container.querySelector('.indicator-summary-card__comparison')).not.toBeInTheDocument();
       expect(container.querySelector('.market-snapshot-banner__delta')).not.toBeInTheDocument();
     });
+  });
+
+  it('preserves 0% percentiles and omits Today sublabel and marker when current baseline percentile is missing', async () => {
+    mockEnhancedApiClient.get.mockImplementation((url) => {
+      if (url === '/api/market-sentiment') {
+        return Promise.resolve({
+          data: {
+            ...proSummaryPayload,
+            indicators: {
+              'VIX MA50': { percentileRank: 0, value: 35.0, weight: 2 },
+              'AAII Bull-Bear Spread': { percentileRank: null, value: 10.5, weight: 2 }
+            }
+          }
+        });
+      }
+      if (url === '/api/composite-historical-data') {
+        return Promise.resolve({ data: historyListPayload });
+      }
+      if (url === '/api/market-sentiment-snapshot') {
+        return Promise.resolve({
+          data: {
+            requestedDate: '2025-12-26',
+            resolvedDate: '2025-12-26',
+            totalScore: '12.00',
+            indicators: {
+              'VIX MA50': { percentileRank: 0, value: 34.0, weight: 2 },
+              'AAII Bull-Bear Spread': { percentileRank: 25, value: -10.0, weight: 2 }
+            }
+          }
+        });
+      }
+      return Promise.resolve({ data: [] });
+    });
+
+    const { container } = render(
+      <TestWrapper>
+        <MarketSentimentIndex />
+      </TestWrapper>
+    );
+
+    await waitFor(() => expect(screen.getByTestId('market-sentiment-gauge')).toBeInTheDocument());
+    fireEvent.click(screen.getByRole('tab', { name: /history|歷史趨勢/i }));
+    await waitFor(() => expect(capturedLineProps?.data?.datasets?.[0]?.data?.length).toBeGreaterThan(0));
+
+    const mockChart = createMockChart(historyListPayload);
+    await act(async () => {
+      capturedLineProps.options.onClick({ index: 0 }, [], mockChart);
+    });
+
+    await waitFor(() => {
+      expect(container.querySelector('.market-snapshot-banner')).toBeInTheDocument();
+    });
+
+    const cards = container.querySelectorAll('.indicator-summary-card');
+    expect(cards).toHaveLength(2);
+
+    // 0% 歷史分數與 0% 今日基準皆應正確保留
+    expect(cards[0].querySelector('.indicator-summary-card__score')).toHaveTextContent('0%');
+    expect(cards[0].querySelector('.indicator-summary-card__todayBaseline')?.textContent).toMatch(/(Today|今日|오늘)\s+0%/);
+    expect(cards[0].querySelector('.indicator-summary-card__baselineMarker')?.style.left).toBe('0%');
+
+    // 今日基準缺失時不應顯示今日副標籤與基線刻度
+    expect(cards[1].querySelector('.indicator-summary-card__score')).toHaveTextContent('25%');
+    expect(cards[1].querySelector('.indicator-summary-card__todayBaseline')).not.toBeInTheDocument();
+    expect(cards[1].querySelector('.indicator-summary-card__baselineMarker')).not.toBeInTheDocument();
+    expect(container.querySelector('.indicator-summary-card__comparison')).not.toBeInTheDocument();
   });
 
   it('auto-opens the tour once on first visit when storage key is absent', async () => {

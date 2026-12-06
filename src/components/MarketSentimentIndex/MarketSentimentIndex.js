@@ -33,6 +33,16 @@ import { selectHistoricalLowPoints } from './historicalLowPointUtils';
 import { getIntlLocale } from '../../locales/localeConfig';
 import { getMarketSentimentUiCopy, resolveMarketLocaleText } from './marketLocaleCopy';
 import { MARKET_SENTIMENT_TOUR_STORAGE_KEY } from './tourStorageKey';
+import {
+  findIndicatorEntry,
+  getDuplicateIndicatorKeyGroups,
+  getIndicatorKeysMissingTranslations,
+  getIndicatorValueByKey,
+  getUnconfiguredIndicatorKeys,
+  mergeIndicatorEntriesByNormalizedKey,
+  normalizeIndicatorKey,
+  orderIndicatorEntries
+} from './indicatorOrdering';
 
 const MarketSentimentDescriptionSection = lazy(() => import('./MarketSentimentDescriptionSection'));
 const DeferredHistoryWorkspace = lazy(() => import('./DeferredHistoryWorkspace'));
@@ -233,6 +243,12 @@ const INDICATOR_TRANSLATION_KEY_MAP = {
   'eta_deviation_189d': 'indicators.etaDeviation189d',
 };
 
+const INDICATOR_TRANSLATION_KEY_MAP_NORMALIZED = Object.fromEntries(
+  Object.entries(INDICATOR_TRANSLATION_KEY_MAP)
+    .map(([key, translationKey]) => [normalizeIndicatorKey(key), translationKey])
+);
+const warnedUnconfiguredIndicatorKeys = new Set();
+
 function getTrendDirection(delta, threshold = 3) {
   if (delta > threshold) {
     return 'up';
@@ -347,6 +363,19 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
     return Number.isFinite(weight) && weight > 0;
   }, []);
 
+  const getVisibleIndicatorEntries = useCallback((data) => (
+    Object.entries(data || {}).filter(
+      ([key, indicator]) => key !== 'Investment Grade Bond Yield'
+        && key !== 'Junk Bond Yield'
+        && isVisibleIndicator(indicator)
+    )
+  ), [isVisibleIndicator]);
+
+  const currentIndicatorEntries = useMemo(
+    () => orderIndicatorEntries(getVisibleIndicatorEntries(indicatorsData), marketConfig.indicatorOrder),
+    [getVisibleIndicatorEntries, indicatorsData, marketConfig.indicatorOrder]
+  );
+
   // 檢查用戶計劃
   const isTemporaryFreeMode = process.env.REACT_APP_TEMPORARY_FREE_MODE === 'true';
   const userPlan = user?.plan || 'free';
@@ -392,6 +421,7 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
   const [historicalSnapshot, setHistoricalSnapshot] = useState(null);
   const [isLoadingSnapshot, setIsLoadingSnapshot] = useState(false);
   const [snapshotError, setSnapshotError] = useState(null);
+  const isHistoricalSnapshotActive = Boolean(selectedSnapshotDate && historicalSnapshot);
   const snapshotCacheRef = useRef(new Map());
   const snapshotAbortRef = useRef(null);
   const shouldLoadHistoricalData = heroView === 'history' || isIndicatorWorkspaceActivated || isMobileIndicatorSheetOpen;
@@ -658,22 +688,6 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
   }, [selectedTimeRange, historicalData, sliderMinMax]);
 
   useEffect(() => {
-    const keys = Object.keys(indicatorsData).filter(
-      (key) => key !== 'Investment Grade Bond Yield'
-        && key !== 'Junk Bond Yield'
-        && isVisibleIndicator(indicatorsData[key])
-    );
-
-    if (keys.length === 0) {
-      return;
-    }
-
-    if (!selectedIndicatorKey || !indicatorsData[selectedIndicatorKey]) {
-      setSelectedIndicatorKey(keys[0]);
-    }
-  }, [indicatorsData, isVisibleIndicator, selectedIndicatorKey]);
-
-  useEffect(() => {
     if (!sentimentData) {
       setIndicatorTrendData({});
       setDirectTrendSummaries(null);
@@ -681,9 +695,17 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
   }, [sentimentData]);
 
   useEffect(() => {
-    const canLoadIndicatorTrend = Boolean(sentimentData && selectedIndicatorKey && shouldLoadIndicatorTrend);
+    const matchingCurrentEntry = findIndicatorEntry(currentIndicatorEntries, selectedIndicatorKey);
+    const activeCurrentIndicatorKey = matchingCurrentEntry?.[0] || currentIndicatorEntries[0]?.[0] || null;
+    const canLoadIndicatorTrend = Boolean(
+      sentimentData
+      && activeCurrentIndicatorKey
+      && selectedIndicatorKey === activeCurrentIndicatorKey
+      && shouldLoadIndicatorTrend
+      && !isHistoricalSnapshotActive
+    );
 
-    if (!canLoadIndicatorTrend || indicatorTrendData[selectedIndicatorKey]) {
+    if (!canLoadIndicatorTrend || getIndicatorValueByKey(indicatorTrendData, activeCurrentIndicatorKey)) {
       return;
     }
 
@@ -693,7 +715,7 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
       try {
         const response = await enhancedApiClient.get(marketConfig.detailEndpoint, {
           params: {
-            [marketConfig.detailQueryParam]: selectedIndicatorKey,
+            [marketConfig.detailQueryParam]: activeCurrentIndicatorKey,
             ...(marketConfig.detailIncludesRange ? { range: selectedTimeRange } : {})
           },
           skipAuthHandling: true,
@@ -713,7 +735,7 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
         if (!cancelled) {
           setIndicatorTrendData((prev) => ({
             ...prev,
-            [selectedIndicatorKey]: normalized
+            [activeCurrentIndicatorKey]: normalized
           }));
         }
       } catch (error) {
@@ -721,15 +743,15 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
         const isUnauthorized = error?.response?.status === 401;
 
         if (!cancelled && !isCanceled && !isUnauthorized) {
-          console.error(`Failed to fetch indicator trend data for ${selectedIndicatorKey}:`, error);
+          console.error(`Failed to fetch indicator trend data for ${activeCurrentIndicatorKey}:`, error);
           setIndicatorTrendData((prev) => ({
             ...prev,
-            [selectedIndicatorKey]: []
+            [activeCurrentIndicatorKey]: []
           }));
         } else if (!cancelled && isUnauthorized) {
           setIndicatorTrendData((prev) => ({
             ...prev,
-            [selectedIndicatorKey]: []
+            [activeCurrentIndicatorKey]: []
           }));
         }
       }
@@ -740,7 +762,7 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
     return () => {
       cancelled = true;
     };
-  }, [indicatorTrendData, marketConfig.detailEndpoint, marketConfig.detailIncludesRange, marketConfig.detailQueryParam, selectedIndicatorKey, selectedTimeRange, sentimentData, shouldLoadIndicatorTrend]);
+  }, [currentIndicatorEntries, indicatorTrendData, isHistoricalSnapshotActive, marketConfig.detailEndpoint, marketConfig.detailIncludesRange, marketConfig.detailQueryParam, selectedIndicatorKey, selectedTimeRange, sentimentData, shouldLoadIndicatorTrend]);
 
   useEffect(() => {
     if (!sentimentData || !marketConfig.trendSummaryEndpoint || directTrendSummaries !== null) {
@@ -1525,7 +1547,6 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
     }
   }, []);
 
-  const isHistoricalSnapshotActive = Boolean(selectedSnapshotDate && historicalSnapshot);
   const displayedIndicatorsData = useMemo(
     () => (isHistoricalSnapshotActive ? (historicalSnapshot.indicators || {}) : indicatorsData),
     [historicalSnapshot, indicatorsData, isHistoricalSnapshotActive]
@@ -1571,28 +1592,98 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
     t
   ]);
 
-  const indicatorEntries = useMemo(() => {
-    return Object.entries(displayedIndicatorsData).filter(
-      ([key, indicator]) => key !== 'Investment Grade Bond Yield'
-        && key !== 'Junk Bond Yield'
-        && isVisibleIndicator(indicator)
-    );
-  }, [displayedIndicatorsData, isVisibleIndicator]);
+  const indicatorEntries = useMemo(
+    () => getVisibleIndicatorEntries(displayedIndicatorsData),
+    [displayedIndicatorsData, getVisibleIndicatorEntries]
+  );
 
-  const sortedIndicatorEntries = useMemo(() => {
-    return [...indicatorEntries].sort(([, a], [, b]) => {
-      const aDistance = Math.abs((a?.percentileRank ?? 50) - 50);
-      const bDistance = Math.abs((b?.percentileRank ?? 50) - 50);
-      return bDistance - aDistance;
+  const sortedIndicatorEntries = useMemo(
+    () => orderIndicatorEntries(indicatorEntries, marketConfig.indicatorOrder),
+    [indicatorEntries, marketConfig.indicatorOrder]
+  );
+
+  useEffect(() => {
+    if (process.env.NODE_ENV !== 'development') {
+      return;
+    }
+
+    const unconfiguredKeys = new Set(
+      getUnconfiguredIndicatorKeys(indicatorEntries, marketConfig.indicatorOrder).map(normalizeIndicatorKey)
+    );
+    const keysMissingTranslations = new Set(
+      getIndicatorKeysMissingTranslations(indicatorEntries, INDICATOR_TRANSLATION_KEY_MAP_NORMALIZED)
+        .map(normalizeIndicatorKey)
+    );
+
+    indicatorEntries.forEach(([key]) => {
+      const normalizedKey = normalizeIndicatorKey(key);
+      const missingConfiguration = [];
+      if (unconfiguredKeys.has(normalizedKey)) {
+        missingConfiguration.push('indicatorOrder');
+      }
+      if (keysMissingTranslations.has(normalizedKey)) {
+        missingConfiguration.push('INDICATOR_TRANSLATION_KEY_MAP');
+      }
+      if (missingConfiguration.length === 0) {
+        return;
+      }
+
+      const warningKey = `${marketConfig.marketKey}:${normalizedKey}:missing-config`;
+      if (warnedUnconfiguredIndicatorKeys.has(warningKey)) {
+        return;
+      }
+
+      warnedUnconfiguredIndicatorKeys.add(warningKey);
+      console.warn(
+        `[MarketSentimentIndex] Indicator key "${key}" for market "${marketConfig.marketKey}" is missing `
+        + `${missingConfiguration.join(' and ')}. Add the missing frontend configuration before release; API labels are ignored.`
+      );
     });
-  }, [indicatorEntries]);
+
+    getDuplicateIndicatorKeyGroups(indicatorEntries).forEach(({ normalizedKey, keys }) => {
+      const warningKey = `${marketConfig.marketKey}:${normalizedKey}:duplicate-alias`;
+      if (warnedUnconfiguredIndicatorKeys.has(warningKey)) {
+        return;
+      }
+
+      warnedUnconfiguredIndicatorKeys.add(warningKey);
+      console.warn(
+        `[MarketSentimentIndex] Multiple indicator keys for "${normalizedKey}" in market "${marketConfig.marketKey}": `
+        + `${keys.join(', ')}. Check the API payload to avoid duplicate cards.`
+      );
+    });
+  }, [indicatorEntries, marketConfig.indicatorOrder, marketConfig.marketKey]);
+
+  useEffect(() => {
+    if (isHistoricalSnapshotActive) {
+      if (!selectedIndicatorKey && sortedIndicatorEntries.length > 0) {
+        setSelectedIndicatorKey(sortedIndicatorEntries[0][0]);
+      }
+      return;
+    }
+
+    if (currentIndicatorEntries.length === 0) {
+      return;
+    }
+
+    const matchingCurrentEntry = findIndicatorEntry(currentIndicatorEntries, selectedIndicatorKey);
+
+    if (!matchingCurrentEntry) {
+      setSelectedIndicatorKey(currentIndicatorEntries[0][0]);
+    } else if (matchingCurrentEntry[0] !== selectedIndicatorKey) {
+      // Reconcile case aliases to today's raw API key before detail/trend requests.
+      setSelectedIndicatorKey(matchingCurrentEntry[0]);
+    }
+  }, [currentIndicatorEntries, isHistoricalSnapshotActive, selectedIndicatorKey, sortedIndicatorEntries]);
 
   const selectedIndicatorEntry = useMemo(() => {
     if (!selectedIndicatorKey) {
       return sortedIndicatorEntries[0] || null;
     }
 
-    return sortedIndicatorEntries.find(([key]) => key === selectedIndicatorKey) || sortedIndicatorEntries[0] || null;
+    return findIndicatorEntry(sortedIndicatorEntries, selectedIndicatorKey)
+      || sortedIndicatorEntries[0]
+      || null;
   }, [selectedIndicatorKey, sortedIndicatorEntries]);
 
   const handleIndicatorCardSelect = useCallback((key) => {
@@ -1605,14 +1696,18 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
   }, [isMobileViewport]);
 
   const getIndicatorLabel = useCallback((key) => {
-    return displayedIndicatorsData[key]?.label || indicatorsData[key]?.label || t(INDICATOR_TRANSLATION_KEY_MAP[key] || key);
-  }, [displayedIndicatorsData, indicatorsData, t]);
+    const translationKey = INDICATOR_TRANSLATION_KEY_MAP_NORMALIZED[normalizeIndicatorKey(key)];
+    // API-provided labels are intentionally ignored: frontend locale resources own indicator names.
+    return translationKey ? t(translationKey) : String(key);
+  }, [t]);
 
   const getIndicatorDetailSummary = useCallback((key) => {
-    if (displayedIndicatorsData[key]?.detailSummary || indicatorsData[key]?.detailSummary) {
-      return displayedIndicatorsData[key]?.detailSummary || indicatorsData[key]?.detailSummary;
+    const displayedIndicator = getIndicatorValueByKey(displayedIndicatorsData, key);
+    const currentIndicator = getIndicatorValueByKey(indicatorsData, key);
+    if (displayedIndicator?.detailSummary || currentIndicator?.detailSummary) {
+      return displayedIndicator?.detailSummary || currentIndicator?.detailSummary;
     }
-    const translationKey = INDICATOR_TRANSLATION_KEY_MAP[key];
+    const translationKey = INDICATOR_TRANSLATION_KEY_MAP_NORMALIZED[normalizeIndicatorKey(key)];
     if (!translationKey) {
       return getMarketSentimentUiCopy('genericIndicatorDetailSummary', currentLang);
     }
@@ -1659,15 +1754,13 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
       return fromHistory;
     }
 
-    const result = { ...fromHistory };
-    Object.entries(directTrendSummaries).forEach(([key, direction]) => {
-      result[key] = {
+    const directTrendEntries = Object.fromEntries(Object.entries(directTrendSummaries).map(([key, direction]) => [key, {
         direction,
         label: t(`marketSentiment.indicators.trend.${direction}`),
         icon: direction === 'up' ? '↑' : direction === 'down' ? '↓' : '→'
-      };
-    });
-    return result;
+    }]));
+
+    return mergeIndicatorEntriesByNormalizedKey(fromHistory, directTrendEntries);
   }, [directTrendSummaries, indicatorTrendData, isRestrictedPreview, latestAvailableHistoryTimestamp, restrictionCutoffDate, t]);
 
   const indicatorSentimentDistribution = useMemo(() => {
@@ -2127,23 +2220,28 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
                     <div className={`indicators-workspace__list ${isLoadingSnapshot ? 'is-loading-snapshot' : ''}`}>
                       <div ref={indicatorCardListRef} className="indicator-card-list">
                         {sortedIndicatorEntries.map(([key, ind]) => {
-                          const percentile = ind?.percentileRank != null ? Math.round(ind.percentileRank) : null;
+                          const rawPercentile = ind?.percentileRank;
+                          const percentile = rawPercentile != null && rawPercentile !== '' && Number.isFinite(Number(rawPercentile))
+                            ? Math.round(Number(rawPercentile))
+                            : null;
                           const sentimentKey = getSentiment(percentile);
                           const tone = sentimentKey.split('.').pop();
                           const isSelected = selectedIndicatorEntry?.[0] === key;
-                          const baselinePercentile = indicatorsData[key]?.percentileRank != null
-                            ? Math.round(indicatorsData[key].percentileRank)
+                          const indicatorTrendSummary = getIndicatorValueByKey(indicatorTrendSummaries, key);
+                          const rawBaselinePercentile = getIndicatorValueByKey(indicatorsData, key)?.percentileRank;
+                          const baselinePercentile = rawBaselinePercentile != null && rawBaselinePercentile !== '' && Number.isFinite(Number(rawBaselinePercentile))
+                            ? Math.round(Number(rawBaselinePercentile))
                             : null;
-                          const percentileDelta = (isHistoricalSnapshotActive && !isRestrictedPreview && percentile != null && baselinePercentile != null)
-                            ? percentile - baselinePercentile
-                            : null;
-                          const todayLabel = getMarketSentimentUiCopy('compareTodayLabel', currentLang);
-                          const thenLabel = getMarketSentimentUiCopy('thenLabel', currentLang);
+                          const showTodayBaseline = isHistoricalSnapshotActive && !isRestrictedPreview && baselinePercentile != null;
+                          const todayLabel = showTodayBaseline
+                            ? getMarketSentimentUiCopy('compareTodayLabel', currentLang)
+                            : '';
 
                           return (
                             <button
                               key={key}
                               type="button"
+                              data-indicator-key={key}
                               className={`indicator-summary-card ${isSelected ? 'is-selected' : ''}`}
                               onClick={() => handleIndicatorCardSelect(key)}
                             >
@@ -2155,6 +2253,11 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
                                   <span className="indicator-summary-card__score">
                                     {percentile != null ? `${percentile}%` : '-'}
                                   </span>
+                                  {showTodayBaseline && (
+                                    <span className="indicator-summary-card__todayBaseline">
+                                      {`${todayLabel} ${baselinePercentile}%`}
+                                    </span>
+                                  )}
                                 </div>
                               </div>
                               <div className="indicator-summary-card__meter" aria-hidden="true">
@@ -2162,7 +2265,7 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
                                   className={`indicator-summary-card__meterFill sentiment-${tone}`}
                                   style={{ width: `${Math.max(0, Math.min(percentile ?? 0, 100))}%` }}
                                 />
-                                {isHistoricalSnapshotActive && !isRestrictedPreview && baselinePercentile != null && (
+                                {showTodayBaseline && (
                                   <span
                                     className="indicator-summary-card__baselineMarker"
                                     style={{ left: `${Math.max(0, Math.min(baselinePercentile, 100))}%` }}
@@ -2174,18 +2277,12 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
                                 <span className={`indicator-summary-card__sentiment sentiment-${tone}`}>
                                   {t(sentimentKey)}
                                 </span>
-                                {isHistoricalSnapshotActive ? (
-                                  !isRestrictedPreview && baselinePercentile != null ? (
-                                    <span className={`indicator-summary-card__comparison ${percentileDelta > 0 ? 'is-up' : percentileDelta < 0 ? 'is-down' : 'is-flat'}`}>
-                                      {`${thenLabel} ${percentile ?? '-'}% → ${todayLabel} ${baselinePercentile}%${percentileDelta != null ? ` (${percentileDelta > 0 ? `+${percentileDelta}` : percentileDelta}%)` : ''}`}
-                                    </span>
-                                  ) : null
-                                ) : (
-                                  <span className={`indicator-summary-card__trend trend-${indicatorTrendSummaries[key]?.direction || 'flat'}`}>
+                                {!isHistoricalSnapshotActive && (
+                                  <span className={`indicator-summary-card__trend trend-${indicatorTrendSummary?.direction || 'flat'}`}>
                                     <span className="indicator-summary-card__trendIcon" aria-hidden="true">
-                                      {indicatorTrendSummaries[key]?.icon || '→'}
+                                      {indicatorTrendSummary?.icon || '→'}
                                     </span>
-                                    <span>{indicatorTrendSummaries[key]?.label || t('marketSentiment.indicators.trend.flat')}</span>
+                                    <span>{indicatorTrendSummary?.label || t('marketSentiment.indicators.trend.flat')}</span>
                                   </span>
                                 )}
                               </div>
@@ -2235,7 +2332,7 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
                                 key={selectedIndicatorEntry[0]}
                                 indicatorKey={selectedIndicatorEntry[0]}
                                 indicator={selectedIndicatorEntry[1]}
-                                indicatorLabel={selectedIndicatorEntry[1]?.label || getIndicatorLabel(selectedIndicatorEntry[0])}
+                                indicatorLabel={getIndicatorLabel(selectedIndicatorEntry[0])}
                                 selectedTimeRange={selectedTimeRange}
                                 handleTimeRangeChange={handleTimeRangeChange}
                                 historicalSPYData={historicalData}
@@ -2308,7 +2405,7 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
                       key={`mobile-${selectedIndicatorEntry[0]}`}
                       indicatorKey={selectedIndicatorEntry[0]}
                       indicator={selectedIndicatorEntry[1]}
-                      indicatorLabel={selectedIndicatorEntry[1]?.label || getIndicatorLabel(selectedIndicatorEntry[0])}
+                      indicatorLabel={getIndicatorLabel(selectedIndicatorEntry[0])}
                       selectedTimeRange={selectedTimeRange}
                       handleTimeRangeChange={handleTimeRangeChange}
                       historicalSPYData={historicalData}
