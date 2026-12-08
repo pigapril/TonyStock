@@ -29,7 +29,7 @@ The four steps below take you from sectors to stocks and help you observe possib
 
 ## 1. Find strong groups
 
-Select “Sectors & themes” and “Recent Momentum.” Each category tile shows the average momentum score of its assets. Start with higher-scoring groups. The small line shows the group's average score over the past 60 trading sessions; a rising line means its ranking is improving.
+Select “Sectors & themes” and “Recent momentum.” Each category tile shows the average momentum score of its assets. Start with higher-scoring groups. The small line shows the group's average score over the past 60 trading sessions; a rising line means its ranking is improving.
 
 ![Market Momentum Dashboard category map showing colors and momentum scores](./image-map-en.jpg)
 
@@ -37,7 +37,7 @@ Select a category to see its ETFs. This reveals which funds are leading and whet
 
 The other tabs serve different comparisons. “Major assets” covers U.S. and international equities, bonds and commodities. “Market structure” covers market-cap groups, equal-weight funds and stock-selection strategies. ETFs are ranked separately within each tab, so choose a comparison group first.
 
-To see the latest session's moves, switch to “Daily Change.” Category tiles then show the median daily return of their members, and you can sort the asset list by daily change.
+To see the latest session's moves, switch to “Daily change.” Category tiles then show the median daily return of their members, and you can sort the asset list by daily change.
 
 ## 2. Compare ETFs and check whether they keep leading
 
@@ -70,7 +70,7 @@ Some ETFs currently provide only their top holdings. These lists are marked “p
 
 ## 4. Use RSI to observe a pullback
 
-Once you have candidates, use **14-session RSI** to observe recent buying and selling strength. RSI ranges from 0 to 100. Higher values indicate stronger recent gains; lower values indicate stronger losses. Readings above 70 are commonly considered overbought, while readings below 30 are considered oversold. [RSI indicator guide](https://www.fidelity.com/learning-center/trading-investing/technical-analysis/technical-indicator-guide/RSI)
+Once you have candidates, use **14-session RSI** to observe recent buying and selling strength. RSI ranges from 0 to 100. Higher values indicate stronger recent gains; lower values indicate stronger losses. Readings above 70 are commonly considered overbought, while readings below 30 are considered oversold. See the [RSI indicator guide](https://www.fidelity.com/learning-center/trading-investing/technical-analysis/technical-indicator-guide/RSI) for background.
 
 If you prefer to assess an entry during a pullback, watch RSI retreat from higher levels while checking whether the momentum score stays high and the relative strength line remains above a rising average. Together, these measures help assess whether the asset retains its leadership through a short-term pullback.
 

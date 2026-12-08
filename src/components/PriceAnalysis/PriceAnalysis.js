@@ -1420,9 +1420,7 @@ export function PriceAnalysis() {
       fetchStockData(fetchStock, numYears, fetchDate);
     } else if (urlYears && (isNaN(numYears) || numYears <= 0)) {
       console.error("Invalid years parameter from URL:", fetchYears);
-      // 使用 t() 翻譯錯誤訊息 (假設有此 key)
-      // showToast(t('priceAnalysis.toast.invalidUrlYears'), 'error');
-      showToast('從 URL 讀取的查詢期間無效。', 'error'); // 暫時保留硬編碼，或添加新 key
+      showToast(t('priceAnalysis.toast.invalidYears'), 'error');
       // 清除圖表數據        setChartData(null);
       setUlbandData(null);
       // 清空時也清空 key 和 value

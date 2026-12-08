@@ -256,9 +256,9 @@ export function ArticleDetail() {
                             p: ({ node, children, ...props }) => {
                                 const first = node?.children?.[0];
                                 const text = first?.type === 'text' ? first.value : '';
-                                const isNote = text.startsWith('註：') || text.startsWith('Note: ');
+                                const isNote = text.startsWith('註：') || text.startsWith('注：') || text.startsWith('Note: ') || text.startsWith('참고:');
                                 // 開頭的重點摘要：這一段當標頭，緊接的清單當內容，CSS 把兩者接成一塊。
-                                const isSummary = text === '重點摘要' || text === 'In short';
+                                const isSummary = ['重點摘要', 'In short', 'Key findings', '核心结论', '핵심 결과'].includes(text);
                                 const cls = isNote ? 'article-note' : isSummary ? 'article-summary' : undefined;
                                 return <p className={cls} {...props}>{children}</p>;
                             },

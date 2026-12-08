@@ -90,6 +90,25 @@ describe('PlanCard 的免綁卡試用入口', () => {
         expect(trialButton()).toBeNull();
     });
 
+    it('定價 API 失敗（pricingUnavailable）時不顯示假價格且停用付費按鈕', () => {
+        renderCard({
+            plan: {
+                id: 'pro',
+                name: 'Pro',
+                price: { monthly: null, yearly: null },
+                displayPrice: { monthly: '--', yearly: '--' },
+                showRealPrice: false,
+                pricingUnavailable: true,
+                features: []
+            }
+        });
+
+        expect(screen.getByText('--')).toBeInTheDocument();
+        const button = screen.getByRole('button', { name: 'payment.error.pricingLoadFailed' });
+        expect(button).toBeDisabled();
+        expect(screen.queryByText(/599|299/)).toBeNull();
+    });
+
     it('明確不合資格時也看不到', () => {
         renderCard({ freeTrialEligible: false });
 

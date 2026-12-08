@@ -120,8 +120,8 @@ export const PlanCard = ({
   })();
 
   const handlePlanSelect = async () => {
-    // 檢查價格待定狀態
-    if (plan.displayPrice && !plan.showRealPrice) {
+    // 檢查價格無法載入或待定狀態
+    if (plan.pricingUnavailable || (plan.displayPrice && !plan.showRealPrice)) {
       return;
     }
 
@@ -322,6 +322,12 @@ export const PlanCard = ({
   const pricingData = getPricingDisplayData(plan, billingPeriod);
 
   const formatPriceDisplay = (price) => {
+    if (plan.pricingUnavailable) {
+      return billingPeriod === 'yearly'
+        ? (plan.displayPrice?.yearly || '--')
+        : (plan.displayPrice?.monthly || '--');
+    }
+
     if (price === 0) return t('subscription.subscriptionPlans.freePlan.price');
     
     // 檢查是否有自定義顯示價格
@@ -363,6 +369,10 @@ export const PlanCard = ({
 
   const getButtonText = () => {
     if (loading) return t('payment.form.processing');
+
+    if (plan.pricingUnavailable) {
+      return t('payment.error.pricingLoadFailed');
+    }
 
     // 檢查是否為價格待定狀態
     if (plan.displayPrice && !plan.showRealPrice) {
@@ -467,7 +477,7 @@ export const PlanCard = ({
             <span className="plan-card__price-amount">
               {formatPriceDisplay(adjustedPricing.displayPrice)}
             </span>
-            {!isFree && !(plan.displayPrice && !plan.showRealPrice) && (
+            {!isFree && !plan.pricingUnavailable && !(plan.displayPrice && !plan.showRealPrice) && (
               <span className="plan-card__price-period">
                 {adjustedPricing.periodKey ? t(adjustedPricing.periodKey) : ''}
               </span>
@@ -508,7 +518,7 @@ export const PlanCard = ({
           )}
         </div>
 
-        {!isFree && !(plan.displayPrice && !plan.showRealPrice) && (!plan.currency || plan.currency === 'TWD') && (
+        {!isFree && !plan.pricingUnavailable && !(plan.displayPrice && !plan.showRealPrice) && (!plan.currency || plan.currency === 'TWD') && (
           <p className="plan-card__currency-note">{t('subscription.billingPeriod.currencyNote')}</p>
         )}
 
@@ -606,7 +616,7 @@ export const PlanCard = ({
             variant={getButtonVariant()}
             size="large"
             onClick={handlePlanSelect}
-            disabled={isCurrentPlan || isActiveProTrial || loading || (plan.displayPrice && !plan.showRealPrice)}
+            disabled={isCurrentPlan || isActiveProTrial || loading || plan.pricingUnavailable || (plan.displayPrice && !plan.showRealPrice)}
             loading={loading}
             className="plan-card__button"
           >

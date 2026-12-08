@@ -5552,7 +5552,7 @@
         "zhCN": "{{symbol}}与 SPY 的累积收益比较",
         "en": "{{symbol}} cumulative returns compared with SPY"
       },
-      "korean": "{{symbol}}과 SPY의 누적 수익률 비교",
+      "korean": "{{symbol}} 및 SPY 누적 수익률 비교",
       "candidateSource": "docs/i18n/ko-KR-review/ko-KR.translation-review.json",
       "alternatives": [],
       "englishFallback": {
@@ -6463,7 +6463,7 @@
         "zhCN": "{{column}}：点击改为{{order}}",
         "en": "{{column}}: sort {{order}}"
       },
-      "korean": "{{column}}: 클릭하면 {{order}} 순으로 변경",
+      "korean": "{{column}}: 클릭하면 {{order}}으로 변경",
       "candidateSource": "docs/i18n/ko-KR-review/ko-KR.translation-review.json",
       "alternatives": [],
       "englishFallback": {
@@ -17860,7 +17860,7 @@
         "zhCN": "无需绑定信用卡，免费试用 Pro 14 天",
         "en": "Try Pro free for 14 days\nNo card needed"
       },
-      "korean": "카드 등록 없이 Pro 30일 무료 체험",
+      "korean": "카드 등록 없이 Pro 14일 무료 체험",
       "candidateSource": "docs/i18n/ko-KR-review/03-core-google-home.draft.json",
       "alternatives": [],
       "englishFallback": {
@@ -17889,7 +17889,7 @@
         "zhCN": "无需绑定信用卡，免费试用 Pro 14 天",
         "en": "Try Pro free for 14 days\nNo card needed"
       },
-      "korean": "카드 등록 없이 Pro 30일 무료 체험",
+      "korean": "카드 등록 없이 Pro 14일 무료 체험",
       "candidateSource": "docs/i18n/ko-KR-review/03-core-google-home.draft.json",
       "alternatives": [],
       "englishFallback": {
@@ -18643,7 +18643,7 @@
         "zhCN": "登录后即可确认是否符合资格，并开始 Pro 14 天免费试用。",
         "en": "Sign in to check your eligibility and start a 14-day Pro trial."
       },
-      "korean": "로그인한 후 자격 요건을 충족하면 Pro 30일 무료 체험을 시작할 수 있습니다.",
+      "korean": "로그인한 후 자격 요건을 충족하면 Pro 14일 무료 체험을 시작할 수 있습니다.",
       "candidateSource": "docs/i18n/ko-KR-review/03-core-google-home.draft.json",
       "alternatives": [],
       "englishFallback": {
@@ -27628,11 +27628,11 @@
     {
       "key": "legal.lastUpdated",
       "source": {
-        "zhTW": "最後更新日期：2026年10月8日",
-        "zhCN": "最后更新日期：2026年10月8日",
-        "en": "Last Updated: October 8, 2026"
+        "zhTW": "最後更新日期：2026年12月8日",
+        "zhCN": "最后更新日期：2026年12月8日",
+        "en": "Last Updated: December 8, 2026"
       },
-      "korean": "최종 업데이트: 2026년 10월 8일",
+      "korean": "최종 업데이트: 2026년 12월 8일",
       "candidateSource": "docs/i18n/ko-KR-review/04-utility-errors-feature.draft.json",
       "alternatives": [],
       "englishFallback": {
@@ -27641,7 +27641,7 @@
         "values": [
           {
             "key": "legal.lastUpdated",
-            "value": "Last Updated: October 8, 2026"
+            "value": "Last Updated: December 8, 2026"
           }
         ]
       },
@@ -28448,7 +28448,7 @@
         "zhCN": "已复制账号：{{text}}",
         "en": "Account copied: {{text}}"
       },
-      "korean": "계정 정보가 복사되었습니다: {{text}}",
+      "korean": "계좌번호가 복사되었습니다: {{text}}",
       "candidateSource": "docs/i18n/ko-KR-review/04-utility-errors-feature.draft.json",
       "alternatives": [],
       "englishFallback": {
@@ -34385,7 +34385,7 @@
         "zhCN": "香港国旗",
         "en": "HK Flag"
       },
-      "korean": "홍콩 국기",
+      "korean": "홍콩 깃발",
       "candidateSource": "docs/i18n/ko-KR-review/07-watchlist-sentiment-board.draft.json",
       "alternatives": [],
       "englishFallback": {
@@ -67677,7 +67677,7 @@
         "zhCN": "我们对固定的一组标的逐一计算乐活五线谱，统计有多少只标的的股价已跌至趋势线下方两个标准差以外，也就是网站标示为“极度恐惧”的位置。将这个数量除以当日可计算的标的数量，就是恐惧广度。美股使用 28 只覆盖主要国家和行业板块的 ETF；台湾股市则使用 38 只覆盖多个行业的大盘股。",
         "en": "We run the LOHAS five-line analysis over a fixed list of holdings and count how many have fallen more than two standard deviations below their trend line — the position labelled \"extreme fear\" across the site. Dividing that count by the number we can evaluate that day gives the breadth. The US list is 28 ETFs covering major countries and sectors; Taiwan uses 38 large caps spanning industries."
       },
-      "korean": "고정된 종목군의 각 종목에 LOHAS 5선 분석을 적용해 주가가 추세선보다 2 표준편차 이상 낮은지 계산합니다. 이 구간은 사이트에서 '극도의 공포'로 표시합니다. 해당 종목 수를 당일 계산 가능한 전체 종목 수로 나눈 값이 극단적 공포 종목 비율입니다. 미국 주식시장에서는 주요 국가와 업종을 대표하는 ETF 28개를, 대만 주식시장에서는 여러 업종의 대형주 38개를 사용합니다.",
+      "korean": "고정된 종목군의 각 종목에 LOHAS 5선 분석을 적용해 주가가 추세선보다 2 표준편차를 넘어 하락했는지 계산합니다. 이 구간은 사이트에서 '극도의 공포'로 표시합니다. 해당 종목 수를 당일 계산 가능한 전체 종목 수로 나눈 값이 극단적 공포 종목 비율입니다. 미국 주식시장에서는 주요 국가와 업종을 대표하는 ETF 28개를, 대만 주식시장에서는 여러 업종의 대형주 38개를 사용합니다.",
       "candidateSource": "docs/korean-review/drafts/08-indicator-pages.revised.ko-KR.json",
       "alternatives": [
         {
@@ -75805,7 +75805,7 @@
         "zhCN": "免费试用 14 天",
         "en": "14-day free trial"
       },
-      "korean": "30일 무료 체험",
+      "korean": "14일 무료 체험",
       "candidateSource": "docs/i18n/ko-KR-review/01-content-payments.draft.json",
       "alternatives": [],
       "englishFallback": {
@@ -75950,7 +75950,7 @@
         "zhCN": "Pro 14 天免费体验",
         "en": "14 days of Pro free"
       },
-      "korean": "Pro 30일 무료 체험",
+      "korean": "Pro 14일 무료 체험",
       "candidateSource": "docs/i18n/ko-KR-review/01-content-payments.draft.json",
       "alternatives": [],
       "englishFallback": {
@@ -76066,7 +76066,7 @@
         "zhCN": "免费试用 14 天",
         "en": "Start a 14-day free trial"
       },
-      "korean": "30일 무료 체험 시작",
+      "korean": "14일 무료 체험 시작",
       "candidateSource": "docs/i18n/ko-KR-review/01-content-payments.draft.json",
       "alternatives": [],
       "englishFallback": {
@@ -76186,7 +76186,7 @@
         "zhCN": "试用期 14 天，期间可使用全部 Pro 功能",
         "en": "Use all Pro features for 14 days"
       },
-      "korean": "30일 동안 모든 Pro 기능을 이용할 수 있습니다.",
+      "korean": "14일 동안 모든 Pro 기능을 이용할 수 있습니다.",
       "candidateSource": "docs/i18n/ko-KR-review/01-content-payments.draft.json",
       "alternatives": [],
       "englishFallback": {
@@ -76360,7 +76360,7 @@
         "zhCN": "Pro 功能已开启 14 天。试用结束后不会自动扣款。",
         "en": "Pro features are available for 14 days. You will not be charged when the trial ends."
       },
-      "korean": "30일 동안 Pro 기능을 이용할 수 있습니다. 체험이 끝나도 자동 결제되지 않습니다.",
+      "korean": "14일 동안 Pro 기능을 이용할 수 있습니다. 체험이 끝나도 자동 결제되지 않습니다.",
       "candidateSource": "docs/i18n/ko-KR-review/01-content-payments.draft.json",
       "alternatives": [],
       "englishFallback": {
@@ -76601,7 +76601,7 @@
         "zhCN": "免费试用 14 天",
         "en": "14-day free trial"
       },
-      "korean": "30일 무료 체험",
+      "korean": "14일 무료 체험",
       "candidateSource": "docs/i18n/ko-KR-review/01-content-payments.draft.json",
       "alternatives": [],
       "englishFallback": {
@@ -76630,7 +76630,7 @@
         "zhCN": "免费试用 14 天",
         "en": "Start a 14-day free trial"
       },
-      "korean": "30일 무료 체험 시작",
+      "korean": "14일 무료 체험 시작",
       "candidateSource": "docs/i18n/ko-KR-review/01-content-payments.draft.json",
       "alternatives": [],
       "englishFallback": {
@@ -76688,7 +76688,7 @@
         "zhCN": "试用期 14 天，期间可使用全部 Pro 功能",
         "en": "The trial runs for 14 days, with every Pro feature available"
       },
-      "korean": "30일 동안 모든 Pro 기능을 이용할 수 있습니다.",
+      "korean": "14일 동안 모든 Pro 기능을 이용할 수 있습니다.",
       "candidateSource": "docs/i18n/ko-KR-review/01-content-payments.draft.json",
       "alternatives": [],
       "englishFallback": {

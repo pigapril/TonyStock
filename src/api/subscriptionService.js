@@ -12,6 +12,12 @@ const debugCSRFStatus = () => {
 };
 
 class SubscriptionService {
+  constructor() {
+    this.plansCache = null;
+    this.plansCacheTimestamp = null;
+    this.PLANS_CACHE_TTL_MS = 30 * 60 * 1000;
+  }
+
   /**
    * Get user's current plan information
    */
@@ -318,6 +324,8 @@ class SubscriptionService {
           };
         });
 
+        this.plansCache = formattedPlans;
+        this.plansCacheTimestamp = Date.now();
         console.log('🔄 SubscriptionService: 方案資料格式化完成', formattedPlans);
         return formattedPlans;
 
@@ -326,10 +334,13 @@ class SubscriptionService {
       }
 
     } catch (error) {
-      console.error('❌ SubscriptionService: 從 API 獲取方案失敗，使用 fallback', error);
+      if (this.plansCache && this.plansCacheTimestamp && (Date.now() - this.plansCacheTimestamp) < this.PLANS_CACHE_TTL_MS) {
+        console.warn('⚠️ SubscriptionService: API 獲取方案失敗，使用有效快取資料', error);
+        return this.plansCache;
+      }
 
-      // 使用 fallback 方案資料
-      return this.getAvailablePlans();
+      console.error('❌ SubscriptionService: 從 API 獲取方案失敗且無有效快取', error);
+      throw error;
     }
   }
 
@@ -387,9 +398,10 @@ class SubscriptionService {
       {
         id: 'pro',
         name: 'Pro',
-        price: { monthly: 599, yearly: 5990 }, // 這些將被 API 資料覆蓋
-        displayPrice: { monthly: '$---', yearly: '$---' },
-        showRealPrice: true,
+        price: { monthly: null, yearly: null },
+        displayPrice: { monthly: '--', yearly: '--' },
+        showRealPrice: false,
+        pricingUnavailable: true,
         currency: 'TWD',
         features: {
           lohasSpectrum: { limit: -1, description: 'Unlimited, all stocks, custom date ranges' },

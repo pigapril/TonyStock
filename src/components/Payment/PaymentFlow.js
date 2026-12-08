@@ -72,11 +72,8 @@ const PaymentFlow = ({
                 
             } catch (error) {
                 console.error('❌ PaymentFlow: 定價資料載入失敗', error);
-                setPricingError(error.message);
-                
-                // 使用 fallback 定價
-                const fallbackPricing = paymentService.getPlanPricing();
-                setPlanPricing(fallbackPricing);
+                setPricingError(true);
+                setPlanPricing(null);
                 
             } finally {
                 setPricingLoading(false);
@@ -716,15 +713,14 @@ const PaymentFlow = ({
                             <svg className="w-12 h-12 text-red-600 mx-auto mb-4" fill="currentColor" viewBox="0 0 20 20">
                                 <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
                             </svg>
-                            <h3 className="text-lg font-semibold text-red-800 mb-2">
-                                {t('payment.error.pricingLoadFailed', '載入方案資料失敗')}
+                            <h3 className="text-lg font-semibold text-red-800 mb-4">
+                                {t('payment.error.pricingLoadFailed')}
                             </h3>
-                            <p className="text-red-600 mb-4">{pricingError}</p>
                             <button
                                 onClick={() => window.location.reload()}
                                 className="px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors"
                             >
-                                {t('payment.error.retry', '重新載入')}
+                                {t('payment.error.retry')}
                             </button>
                         </div>
                     </div>

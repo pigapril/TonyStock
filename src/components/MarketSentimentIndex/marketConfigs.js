@@ -13,7 +13,38 @@ const buildTwGaugeExplainerCopy = ({ currentLang, currentCompositeScore, current
       ]
     };
   }
-  if (locale === 'zh-TW' || locale === 'zh-HK') {
+  if (locale === 'ja-JP') {
+    return {
+      title: 'SIO台湾株恐怖・強欲指数について',
+      subtitle: `今回の総合スコアは${currentCompositeScore ?? '-'}点で、全体として「${currentCompositeSentimentLabel}」に傾いています。台湾株の9つのシグナルを0〜100点に統合し、市場全体の心理を確認したうえで背景の変化を把握できます。`,
+      sections: [
+        { title: '1. 台湾株の多角的な市場心理シグナルを統合', body: 'オプション、信用取引（融資・融券）、外国人投資家の先物ポジションから為替、モメンタム、市場参加度までを組み合わせて台湾株のリスク選好を把握します。個別のシグナルが異なる方向に動くこともあるため、総合スコアで全体の傾向を先に確認できます。' },
+        { title: '2. 市場心理が極端な水準に達しているかを確認', body: 'スコアが低いほど全体として恐怖に傾き、高いほど強欲に傾いていることを示します。極端な数値が出た場合は各指標を開いてどのシグナルがスコアを動かしているかを確認し、台湾加権指数の推移と照らし合わせてください。' },
+        { title: '3. データで高値追い・狼狽売りの衝動を点検', body: '急落時に売りたくなったり、急騰時に乗り遅れを恐れたりしたときは、まずデータに立ち返ってください。市場心理スコア、構成指標、過去の位置を比較したうえで、元のポートフォリオ配分を調整するか判断できます。' }
+      ]
+    };
+  }
+  if (locale === 'zh-HK') {
+    return {
+      title: '關於台股恐懼貪婪指標',
+      subtitle: `本次綜合分數為 ${currentCompositeScore ?? '-'}，整體偏向「${currentCompositeSentimentLabel}」。九項台股訊號合成 0 到 100 分，讓你先看整體情緒，再找出背後的變化。`,
+      sections: [
+        {
+          title: '1. 整合台股多面向情緒訊號',
+          body: '從期權、融資融券、外資期貨持倉到匯率、動能與市場參與度，合併觀察台股的風險偏好。不同訊號可能各走各的，綜合分數讓你先掌握整體傾向。'
+        },
+        {
+          title: '2. 留意情緒是否走到極端',
+          body: '低分代表合成後偏向恐懼，高分代表偏向貪婪。遇到極端讀數，打開各項指標，確認哪些訊號推動分數，再對照加權指數走勢。'
+        },
+        {
+          title: '3. 用數據檢查追高與殺低的衝動',
+          body: '大跌時想離場、急升時怕錯過，都可以先回到數據。比較情緒分數、指標組成與歷史位置，再決定是否調整原本的配置。'
+        }
+      ]
+    };
+  }
+  if (locale === 'zh-TW') {
     return {
       title: '關於台股恐懼貪婪指標',
       subtitle: `本次綜合分數為 ${currentCompositeScore ?? '-'}，整體偏向「${currentCompositeSentimentLabel}」。九項台股訊號合成 0 到 100 分，讓你先看整體情緒，再找出背後的變化。`,
@@ -100,8 +131,10 @@ export const US_MARKET_SENTIMENT_CONFIG = {
   showDescriptionSection: true,
   currentGaugeHeadline: {
     'zh-TW': '當前美股市場情緒',
+    'zh-HK': '當前美股市場情緒',
     'zh-CN': '当前美股市场情绪',
     en: 'Current US market sentiment',
+    'ja-JP': '現在の米国株市場心理',
     'ko-KR': '현재 미국 시장 심리'
   },
   snapshotGaugeHeadlineKey: 'marketSentiment.dataLimitation.snapshotGaugeHeadline',
@@ -109,8 +142,10 @@ export const US_MARKET_SENTIMENT_CONFIG = {
   titleBrand: 'Sentiment Inside Out (SIO)',
   titleIndex: {
     'zh-TW': '美股恐懼貪婪指標',
+    'zh-HK': '美股恐懼貪婪指標',
     'zh-CN': '美股恐惧与贪婪指数',
     en: 'US Fear & Greed Index',
+    'ja-JP': '米国株恐怖・強欲指数',
     'ko-KR': '미국 시장 공포·탐욕 지수'
   },
   seo: {
@@ -149,14 +184,18 @@ export const TW_MARKET_SENTIMENT_CONFIG = {
   showDescriptionSection: true,
   currentGaugeHeadline: {
     'zh-TW': '當前台股市場情緒',
+    'zh-HK': '當前台股市場情緒',
     'zh-CN': '当前台湾股市情绪',
     en: 'Current Taiwan market sentiment',
+    'ja-JP': '現在の台湾株市場心理',
     'ko-KR': '현재 대만 시장 심리'
   },
   snapshotGaugeHeadlineFormatter: ({ currentLang, formattedRestrictionCutoffDate }) => {
     const template = resolveMarketLocaleText({
       'zh-TW': '{{date}} 的台股市場情緒',
+      'zh-HK': '{{date}} 的台股市場情緒',
       'zh-CN': '{{date}} 的台湾股市情绪',
+      'ja-JP': '{{date}}時点の台湾株市場心理',
       'ko-KR': '{{date}} 기준 대만 시장 심리',
       en: 'Taiwan market sentiment on {{date}}'
     }, currentLang);
@@ -164,15 +203,19 @@ export const TW_MARKET_SENTIMENT_CONFIG = {
   },
   benchmarkAxisLabel: {
     'zh-TW': '台股加權指數',
+    'zh-HK': '台灣加權指數',
     'zh-CN': '台湾加权指数',
+    'ja-JP': '台湾加権指数',
     'ko-KR': '대만 가권지수',
     en: 'TAIEX'
   },
   titleBrand: 'Sentiment Inside Out (SIO)',
   titleIndex: {
     'zh-TW': '台股恐懼貪婪指標',
+    'zh-HK': '台股恐懼貪婪指標',
     'zh-CN': '台湾股市恐惧与贪婪指数',
     en: 'Taiwan Fear & Greed Index',
+    'ja-JP': '台湾株恐怖・強欲指数',
     'ko-KR': '대만 시장 공포·탐욕 지수'
   },
   seo: {

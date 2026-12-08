@@ -5,7 +5,7 @@
  */
 
 // Import date-fns dynamically to avoid Jest issues
-let format, formatDistanceToNow, parseISO, zhTW, zhHK, zhCN, enUS, ko;
+let format, formatDistanceToNow, parseISO, zhTW, zhHK, zhCN, enUS, ko, ja;
 
 try {
     const dateFns = require('date-fns');
@@ -26,6 +26,7 @@ try {
         const zhCNModule = require('date-fns/locale/zh-CN');
         const enUSModule = require('date-fns/locale/en-US');
         const koModule = require('date-fns/locale/ko');
+        const jaModule = require('date-fns/locale/ja');
         // date-fns v3/v4 expose locale modules as named exports (zhTW,
         // zhCN, enUS), while older versions exposed the locale directly.
         zhTW = zhTWModule.zhTW || zhTWModule.default || zhTWModule;
@@ -33,6 +34,7 @@ try {
         zhCN = zhCNModule.zhCN || zhCNModule.default || zhCNModule;
         enUS = enUSModule.enUS || enUSModule.default || enUSModule;
         ko = koModule.ko || koModule.default || koModule;
+        ja = jaModule.ja || jaModule.default || jaModule;
     } catch (e) {
         console.warn('date-fns locales not available, using fallback');
         zhTW = null;
@@ -40,6 +42,7 @@ try {
         zhCN = null;
         enUS = null;
         ko = null;
+        ja = null;
     }
 } catch (e) {
     console.warn('date-fns not available, using fallback functions');
@@ -121,6 +124,17 @@ const LOCALE_CONFIG = {
             decimal: '.',
             thousands: ','
         }
+    },
+    'ja-JP': {
+        dateFnsLocale: ja,
+        currency: {
+            TWD: { symbol: 'NT$', position: 'before' },
+            USD: { symbol: '$', position: 'before' }
+        },
+        numberFormat: {
+            decimal: '.',
+            thousands: ','
+        }
     }
 };
 
@@ -142,6 +156,9 @@ const getCurrentLocale = () => {
         if (/^ko(?:-|$)/i.test(lang)) {
             return 'ko-KR';
         }
+        if (/^ja(?:-|$)/i.test(lang)) {
+            return 'ja-JP';
+        }
         return lang;
     }
     
@@ -158,6 +175,9 @@ const getCurrentLocale = () => {
         }
         if (/^ko(?:-|$)/i.test(lang)) {
             return 'ko-KR';
+        }
+        if (/^ja(?:-|$)/i.test(lang)) {
+            return 'ja-JP';
         }
         return lang;
     }
@@ -184,7 +204,7 @@ export const formatCurrency = (amount, currency = 'TWD', locale = null) => {
     const currencyConfig = config.currency[currency] || config.currency['TWD'];
     
     // Format number with thousands separator
-    const formattedAmount = new Intl.NumberFormat(currentLocale === 'zh-HK' ? 'zh-HK' : ['zh-TW', 'zh-CN', 'ko-KR'].includes(currentLocale) ? currentLocale : 'en-US', {
+    const formattedAmount = new Intl.NumberFormat(currentLocale === 'zh-HK' ? 'zh-HK' : ['zh-TW', 'zh-CN', 'ko-KR', 'ja-JP'].includes(currentLocale) ? currentLocale : 'en-US', {
         minimumFractionDigits: 0,
         maximumFractionDigits: 2
     }).format(Number(amount));
@@ -239,7 +259,7 @@ export const formatDate = (date, formatString = 'PPP', locale = null) => {
     }
     
     // Fallback formatting using native methods
-    const localeCode = currentLocale === 'zh-HK' ? 'zh-HK' : ['zh-TW', 'zh-CN', 'ko-KR'].includes(currentLocale) ? currentLocale : 'en-US';
+    const localeCode = currentLocale === 'zh-HK' ? 'zh-HK' : ['zh-TW', 'zh-CN', 'ko-KR', 'ja-JP'].includes(currentLocale) ? currentLocale : 'en-US';
     return dateObj.toLocaleDateString(localeCode, {
         year: 'numeric',
         month: 'long',
@@ -276,6 +296,14 @@ export const formatRelativeTime = (date, locale = null) => {
         if (currentLocale === 'zh-TW' || currentLocale === 'zh-HK') {
             return diffHours > 0 ? `${diffHours} 小時前` : '剛剛';
         }
+        if (currentLocale === 'ja-JP') {
+            const diffDays = Math.floor(diffHours / 24);
+            const diffMinutes = Math.floor(diffMs / (1000 * 60));
+            if (diffDays > 0) return `${diffDays}日前`;
+            if (diffHours > 0) return `${diffHours}時間前`;
+            if (diffMinutes > 0) return `${diffMinutes}分前`;
+            return 'たった今';
+        }
         if (currentLocale === 'ko-KR') {
             const diffDays = Math.floor(diffHours / 24);
             const diffMinutes = Math.floor(diffMs / (1000 * 60));
@@ -308,6 +336,10 @@ export const getPluralizedTimeUnit = (duration, unit, locale = null) => {
         };
         return unitMap[unit] || unit;
     } else {
+        if (currentLocale === 'ja-JP') {
+            const unitMap = { day: '日', month: 'カ月', year: '年' };
+            return unitMap[unit] || unit;
+        }
         if (currentLocale === 'ko-KR') {
             const unitMap = { day: '일', month: '개월', year: '년' };
             return unitMap[unit] || unit;
@@ -341,6 +373,8 @@ export const formatTimeExtension = (duration, unit, locale = null) => {
         return `延長 ${duration} ${pluralizedUnit}`;
     } else if (currentLocale === 'zh-CN') {
         return `延长 ${duration} ${pluralizedUnit}`;
+    } else if (currentLocale === 'ja-JP') {
+        return `契約期間を${duration}${pluralizedUnit}延長`;
     } else if (currentLocale === 'ko-KR') {
         return `구독 기간 ${duration}${pluralizedUnit} 연장`;
     } else {
@@ -367,6 +401,8 @@ export const formatDiscountDescription = (discount, locale = null) => {
         const percentage = discount.percentage || discount.savingsPercentage;
         if (currentLocale === 'zh-TW' || currentLocale === 'zh-HK' || currentLocale === 'zh-CN') {
             return `${percentage}% 折扣`;
+        } else if (currentLocale === 'ja-JP') {
+            return `${percentage}%割引`;
         } else if (currentLocale === 'ko-KR') {
             return `${percentage}% 할인`;
         } else {
@@ -377,6 +413,8 @@ export const formatDiscountDescription = (discount, locale = null) => {
         const formattedAmount = formatCurrency(amount, discount.currency, currentLocale);
         if (currentLocale === 'zh-TW' || currentLocale === 'zh-HK' || currentLocale === 'zh-CN') {
             return `${formattedAmount} 折扣`;
+        } else if (currentLocale === 'ja-JP') {
+            return `${formattedAmount}割引`;
         } else if (currentLocale === 'ko-KR') {
             return `${formattedAmount} 할인`;
         } else {
@@ -406,6 +444,7 @@ export const formatBenefitDescription = (benefit, locale = null) => {
                 'zh-TW': '折扣優惠',
                 'zh-HK': '折扣優惠',
                 'zh-CN': '折扣优惠',
+                'ja-JP': '割引特典',
                 'ko-KR': '할인 적용'
             }[currentLocale] || 'Discount Applied';
             
@@ -427,25 +466,33 @@ export const formatBenefitDescription = (benefit, locale = null) => {
                 ? '訂閱延長'
                 : currentLocale === 'zh-CN'
                     ? '订阅延期'
-                    : currentLocale === 'ko-KR' ? '구독 기간 연장' : 'Subscription Extended';
+                    : currentLocale === 'ja-JP'
+                        ? '期間延長'
+                        : currentLocale === 'ko-KR' ? '구독 기간 연장' : 'Subscription Extended';
             return {
                 title: extensionTitle,
                 description: formatTimeExtension(benefit.duration, benefit.unit, currentLocale),
                 icon: '⏰',
-                highlight: currentLocale === 'ko-KR'
+                highlight: (currentLocale === 'ko-KR' || currentLocale === 'ja-JP')
                     ? `+${benefit.duration}${getPluralizedTimeUnit(benefit.duration, benefit.unit, currentLocale)}`
                     : `+${benefit.duration} ${getPluralizedTimeUnit(benefit.duration, benefit.unit, currentLocale)}`
             };
             
         case 'upgrade':
             const planName = getLocalizedPlanName(benefit.targetPlan, currentLocale);
-            if (currentLocale === 'zh-TW' || currentLocale === 'zh-HK' || currentLocale === 'zh-CN' || currentLocale === 'ko-KR') {
+            if (currentLocale === 'zh-TW' || currentLocale === 'zh-HK' || currentLocale === 'zh-CN' || currentLocale === 'ja-JP' || currentLocale === 'ko-KR') {
                 const upgradeTitle = currentLocale === 'zh-CN'
                     ? '套餐升级'
-                    : currentLocale === 'zh-TW' ? '方案升級' : currentLocale === 'zh-HK' ? '計劃升級' : '요금제 업그레이드';
+                    : currentLocale === 'zh-TW'
+                        ? '方案升級'
+                        : currentLocale === 'zh-HK'
+                            ? '計劃升級'
+                            : currentLocale === 'ja-JP' ? 'プランのアップグレード' : '요금제 업그레이드';
                 const upgradeDescription = currentLocale === 'zh-CN'
                     ? `升级至 ${planName}`
-                    : (currentLocale === 'zh-TW' || currentLocale === 'zh-HK') ? `升級至 ${planName}` : `${planName}로 업그레이드`;
+                    : (currentLocale === 'zh-TW' || currentLocale === 'zh-HK')
+                        ? `升級至 ${planName}`
+                        : currentLocale === 'ja-JP' ? `${planName}にアップグレード` : `${planName}로 업그레이드`;
                 return {
                     title: upgradeTitle,
                     description: upgradeDescription,
@@ -466,6 +513,7 @@ export const formatBenefitDescription = (benefit, locale = null) => {
                 'zh-TW': { title: '特殊優惠', description: '您將獲得特殊促銷優惠', highlight: '高級權限' },
                 'zh-HK': { title: '特別優惠', description: '你將獲得特別優惠', highlight: '高級權限' },
                 'zh-CN': { title: '特别优惠', description: '您将获得特别促销优惠', highlight: '高级权限' },
+                'ja-JP': { title: '特別特典', description: '特別な特典を受け取れます', highlight: 'Pro機能' },
                 'ko-KR': { title: '특별 혜택', description: '특별 혜택이 제공됩니다.', highlight: '프리미엄 이용 권한' }
             }[currentLocale] || {
                 title: 'Special Benefits',
@@ -505,6 +553,10 @@ export const formatCountdown = (timeRemaining, locale = null) => {
         } else {
             return `${remaining} ${minutes} ${minute}`;
         }
+    } else if (currentLocale === 'ja-JP') {
+        if (days > 0) return `残り${days}日${hours}時間`;
+        if (hours > 0) return `残り${hours}時間${minutes}分`;
+        return `残り${minutes}分`;
     } else if (currentLocale === 'ko-KR') {
         if (days > 0) return `남은 기간 ${days}일 ${hours}시간`;
         if (hours > 0) return `남은 기간 ${hours}시간 ${minutes}분`;
@@ -562,7 +614,7 @@ export const formatErrorMessage = (errorCode, params = {}, locale = null) => {
 export const formatNumber = (number, options = {}, locale = null) => {
     const currentLocale = locale || getCurrentLocale();
     
-    return new Intl.NumberFormat(currentLocale === 'zh-HK' ? 'zh-HK' : ['zh-TW', 'zh-CN', 'ko-KR'].includes(currentLocale) ? currentLocale : 'en-US', {
+    return new Intl.NumberFormat(currentLocale === 'zh-HK' ? 'zh-HK' : ['zh-TW', 'zh-CN', 'ko-KR', 'ja-JP'].includes(currentLocale) ? currentLocale : 'en-US', {
         minimumFractionDigits: options.minimumFractionDigits || 0,
         maximumFractionDigits: options.maximumFractionDigits || 2,
         ...options
@@ -578,7 +630,7 @@ export const formatNumber = (number, options = {}, locale = null) => {
 export const formatPercentage = (percentage, locale = null) => {
     const currentLocale = locale || getCurrentLocale();
     
-    return new Intl.NumberFormat(currentLocale === 'zh-HK' ? 'zh-HK' : ['zh-TW', 'zh-CN', 'ko-KR'].includes(currentLocale) ? currentLocale : 'en-US', {
+    return new Intl.NumberFormat(currentLocale === 'zh-HK' ? 'zh-HK' : ['zh-TW', 'zh-CN', 'ko-KR', 'ja-JP'].includes(currentLocale) ? currentLocale : 'en-US', {
         style: 'percent',
         minimumFractionDigits: 0,
         maximumFractionDigits: 1
@@ -615,6 +667,11 @@ export const getLocalizedPlanName = (planKey, locale = null) => {
             'pro': 'Pro Plan',
             'premium': 'Premium Plan'
         },
+        'ja-JP': {
+            'free': 'Freeプラン',
+            'pro': 'Proプラン',
+            'premium': 'Premiumプラン'
+        },
         'ko-KR': {
             'free': 'Free 요금제',
             'pro': 'Pro 요금제',
@@ -640,6 +697,8 @@ export const formatEstimatedValue = (value, currency = 'TWD', locale = null) => 
         return `預估價值：${formattedAmount}`;
     } else if (currentLocale === 'zh-CN') {
         return `预估价值：${formattedAmount}`;
+    } else if (currentLocale === 'ja-JP') {
+        return `想定特典価値：${formattedAmount}`;
     } else if (currentLocale === 'ko-KR') {
         return `예상 혜택 금액: ${formattedAmount}`;
     } else {

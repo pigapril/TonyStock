@@ -846,9 +846,8 @@ class PaymentService {
                 console.warn('⚠️ PaymentService: 快取資料也無法使用', cacheError);
             }
             
-            // 使用 fallback 定價
-            console.log('🔄 PaymentService: 使用 fallback 定價');
-            return this.getPlanPricing();
+            // 無有效快取時不回傳未驗證的硬編碼價格，交由呼叫端顯示錯誤與重試 UI
+            throw error;
         }
     }
 

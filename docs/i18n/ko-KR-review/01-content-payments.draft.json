@@ -72,32 +72,32 @@
     "benefit3": "기본 분석 도구 일부 이용"
   },
   "freeTrial": {
-    "title": "30일 무료 체험",
+    "title": "14일 무료 체험",
     "ctaShort": "카드 등록 없이 Pro 체험",
     "promotion": {
       "badge": "PRO",
       "title": "시장 전체를 한눈에 살펴보세요.",
       "description": "미국·대만 시장 심리, 개별 종목 분석, 관심 종목 기능과 광고 없는 환경을 모두 이용할 수 있습니다.",
-      "visualOffer": "Pro 30일 무료 체험",
+      "visualOffer": "Pro 14일 무료 체험",
       "detail": "신용카드 등록이 필요 없으며 자동 결제되지 않습니다.",
       "cta": "무료 체험 시작",
       "later": "나중에"
     },
     "planCard": {
-      "startTrial": "30일 무료 체험 시작",
+      "startTrial": "14일 무료 체험 시작",
       "trialActive": "Pro 체험 이용 중",
       "subscribeAfterTrial": "체험 기간은 {{date}}까지입니다. 종료 후 구독을 선택할 수 있습니다."
     },
     "disclosureTitle": "시작하기 전에 확인해 주세요",
     "disclosure": {
-      "length": "30일 동안 모든 Pro 기능을 이용할 수 있습니다.",
+      "length": "14일 동안 모든 Pro 기능을 이용할 수 있습니다.",
       "noCard": "신용카드를 등록할 필요가 없으며 체험 시작 시 비용이 발생하지 않습니다.",
       "expiry": "체험 기간이 끝나면 요금제가 자동으로 Free로 전환됩니다. Pro를 계속 이용하려면 직접 구독해야 하며, 자동 결제는 발생하지 않습니다."
     },
     "start": "무료 체험 시작",
     "starting": "체험을 시작하는 중...",
     "successTitle": "체험이 시작되었습니다",
-    "successBody": "30일 동안 Pro 기능을 이용할 수 있습니다. 체험이 끝나도 자동 결제되지 않습니다.",
+    "successBody": "14일 동안 Pro 기능을 이용할 수 있습니다. 체험이 끝나도 자동 결제되지 않습니다.",
     "successCta": "시작하기",
     "accountExpiry": "체험 기간이 끝나면 요금제가 Free로 전환되며 자동 결제되지 않습니다.",
     "goToSubscription": "요금제 페이지로 돌아가기",
@@ -109,13 +109,13 @@
     "analyzeStock": "종목 분석 시작"
   },
   "cardTrial": {
-    "title": "30일 무료 체험",
+    "title": "14일 무료 체험",
     "planCard": {
-      "startTrial": "30일 무료 체험 시작"
+      "startTrial": "14일 무료 체험 시작"
     },
     "disclosureTitle": "시작하기 전에 확인해 주세요",
     "disclosure": {
-      "length": "30일 동안 모든 Pro 기능을 이용할 수 있습니다.",
+      "length": "14일 동안 모든 Pro 기능을 이용할 수 있습니다.",
       "verification": "신용카드를 등록할 때 본인 확인을 위해 NT$2가 승인되지만 실제 청구되는 금액은 아닙니다.",
       "renewal": "체험 기간이 끝나기 전에 취소하지 않으면 {{date}}에 NT$199가 자동 결제되며, 이후 매월 자동 갱신됩니다.",
       "renewalYearly": "체험 기간이 끝나기 전에 취소하지 않으면 {{date}}에 NT$1,990가 자동 결제되며, 이후 매년 자동 갱신됩니다.",

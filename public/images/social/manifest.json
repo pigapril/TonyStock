@@ -345,7 +345,7 @@
       "name": "tw-market-sentiment",
       "lang": "zh-CN",
       "title": "Sentiment Inside Out (SIO) 台湾股市恐惧贪婪指标｜台湾股市情绪跟踪",
-      "description": "跟踪台湾股市市场整体情绪偏向恐惧还是贪婪。",
+      "description": "跟踪台湾股市整体情绪偏向恐惧还是贪婪。",
       "titleKey": "marketSentiment.tw.pageTitle",
       "descriptionKey": "marketSentiment.tw.pageSubtitle"
     },
@@ -566,7 +566,7 @@
     {
       "name": "article-4",
       "lang": "zh-CN",
-      "title": "乐活五线谱出现「极度恐惧」时该不该买？1,156 万笔日线数据给出答案",
+      "title": "乐活五线谱出现“极度恐惧”时该不该买？1,156 万笔日线数据给出答案",
       "category": "工具教学",
       "date": "2026-08-30",
       "source": "articles/4.樂活五線譜1155萬筆台美股資料實測結果分析/article-4.zh-CN.ini.md"
@@ -574,7 +574,7 @@
     {
       "name": "article-4",
       "lang": "ko-KR",
-      "title": "LOHAS 5선 차트의 ‘극도의 공포’는 매수 기회일까? 1,156만 건의 일봉 데이터 분석",
+      "title": "LOHAS 5선 차트에서 ‘극도의 공포’는 매수 기회일까? 1,156만 건의 일봉 데이터 분석",
       "category": "도구 사용 가이드",
       "date": "2026-08-30",
       "source": "articles/4.樂活五線譜1155萬筆台美股資料實測結果分析/article-4.ko-KR.ini.md"
@@ -625,7 +625,7 @@
       "name": "home",
       "lang": "ja-JP",
       "title": "市場を読み解く\n恐怖と強欲を知る",
-      "description": "客観的なデータで株式市場の市場心理を把握し、恐怖や強欲に左右されない投資判断を目指しましょう。",
+      "description": "客観的なデータで株式市場の現在の心理を把握し、恐怖や強欲に左右されない投資判断を目指しましょう。",
       "titleKey": null,
       "descriptionKey": null
     },

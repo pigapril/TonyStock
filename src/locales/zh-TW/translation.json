@@ -387,10 +387,10 @@
     "section2Title": "恐懼與貪婪",
     "section2Text": "經濟數據和公司財報變化需要以月、季來看待，但資本市場卻可以在短時間內大幅上下波動，可見情緒對價格的影響不亞於基本面，有人擔心貴了所以賣出；有人害怕錯過所以買進。身為市場參與者，應該要了解市場當前是處於恐懼或是貪婪。",
     "section3Title": "克服自己的人性",
-    "section3Text": "我認為股價除了反應基本面，也有同樣的比重在反應市場的情緒，創立網站的初衷就是要用簡單的圖表和數據，將市場當前的情緒轉化爲重要的投資指標，幫助大家克服自身的不理性，避免跟著情緒追高殺低。",
+    "section3Text": "我認為股價除了反映基本面，也有同樣的比重在反映市場的情緒，創立網站的初衷就是要用簡單的圖表和數據，將市場當前的情緒轉化為重要的投資指標，幫助大家克服自身的不理性，避免跟著情緒追高殺低。",
     "contactTitle": "聯絡我",
     "jsonLdName": "關於 Sentiment Inside Out",
-    "jsonLdDescription": "了解 Sentiment Inside Out 網站的理念，以及如何使用簡單的分析工具，將市場當前的情緒轉化爲重要的投資指標，幫助大家克服自身的恐懼與貪婪心態。"
+    "jsonLdDescription": "了解 Sentiment Inside Out 網站的理念，以及如何使用簡單的分析工具，將市場當前的情緒轉化為重要的投資指標，幫助大家克服自身的恐懼與貪婪心態。"
   },
   "authDialog": {
     "title": "追蹤市場情緒，從這裡開始",
@@ -442,7 +442,7 @@
           "description": "升級至 {{plan}} 方案 {{duration}} {{unit}}"
         },
         "general": {
-          "description": "您將獲得特殊優惠優惠"
+          "description": "您將獲得特殊優惠"
         }
       }
     },
@@ -1322,7 +1322,7 @@
     "pageTitle": "隱私權政策與服務條款",
     "pageDescription": "Sentiment Inside Out 網站的服務條款、隱私政策、免責聲明及用戶權利說明",
     "keywords": "隱私政策,服務條款,法律聲明,用戶權利,資料保護,免責聲明",
-    "lastUpdated": "最後更新日期：2026年10月8日",
+    "lastUpdated": "最後更新日期：2026年12月8日",
     "effectiveDate": "生效日期：2025年9月14日",
     "documentLoading": "載入條款中…",
     "documentError": "無法載入條款，請重新整理頁面後再試。"
@@ -1382,7 +1382,7 @@
         "ulband": "樂活通道"
       },
       "loading": {
-        "fetching": "Loading...",
+        "fetching": "載入中…",
         "generating": "圖表生成中..."
       },
       "label": {
@@ -1661,7 +1661,7 @@
         "news": "新聞",
         "twFlagAlt": "台灣國旗",
         "usFlagAlt": "美國國旗",
-        "hkFlagAlt": "香港國旗",
+        "hkFlagAlt": "香港區旗",
         "logoAlt": "{{symbol}} 標誌",
         "jpFlagAlt": "日本國旗",
         "cnFlagAlt": "中國國旗",

@@ -7192,7 +7192,7 @@ exact_historical_text_and_item_level_approval_status_not_recoverable_from_curren
 - **簡中對照：** 无需绑定信用卡，免费试用 Pro 14 天
 - **英文對照：** Try Pro free for 14 days<br>No card needed
 - **英文 fallback：** direct — home.hero.primaryFreeTrial: Try Pro free for 14 days<br>No card needed
-- **韓文候選：** 카드 등록 없이 Pro 30일 무료 체험
+- **韓文候選：** 카드 등록 없이 Pro 14일 무료 체험
 - **候選來源：** docs/i18n/ko-KR-review/03-core-google-home.draft.json
 - **替代候選：** 無
 - **動態參數：** 無（韓文匹配：是；英文 fallback 匹配：是）
@@ -7204,7 +7204,7 @@ exact_historical_text_and_item_level_approval_status_not_recoverable_from_curren
 - **簡中對照：** 无需绑定信用卡，免费试用 Pro 14 天
 - **英文對照：** Try Pro free for 14 days<br>No card needed
 - **英文 fallback：** direct — home.hero.primaryGuest: Try Pro free for 14 days<br>No card needed
-- **韓文候選：** 카드 등록 없이 Pro 30일 무료 체험
+- **韓文候選：** 카드 등록 없이 Pro 14일 무료 체험
 - **候選來源：** docs/i18n/ko-KR-review/03-core-google-home.draft.json
 - **替代候選：** 無
 - **動態參數：** 無（韓文匹配：是；英文 fallback 匹配：是）
@@ -7516,7 +7516,7 @@ exact_historical_text_and_item_level_approval_status_not_recoverable_from_curren
 - **簡中對照：** 登录后即可确认是否符合资格，并开始 Pro 14 天免费试用。
 - **英文對照：** Sign in to check your eligibility and start a 14-day Pro trial.
 - **英文 fallback：** direct — home.hero.trialLoginPrompt: Sign in to check your eligibility and start a 14-day Pro trial.
-- **韓文候選：** 로그인한 후 자격 요건을 충족하면 Pro 30일 무료 체험을 시작할 수 있습니다.
+- **韓文候選：** 로그인한 후 자격 요건을 충족하면 Pro 14일 무료 체험을 시작할 수 있습니다.
 - **候選來源：** docs/i18n/ko-KR-review/03-core-google-home.draft.json
 - **替代候選：** 無
 - **動態參數：** 無（韓文匹配：是；英文 fallback 匹配：是）
@@ -30400,7 +30400,7 @@ exact_historical_text_and_item_level_approval_status_not_recoverable_from_curren
 - **簡中對照：** 免费试用 14 天
 - **英文對照：** 14-day free trial
 - **英文 fallback：** direct — freeTrial.title: 14-day free trial
-- **韓文候選：** 30일 무료 체험
+- **韓文候選：** 14일 무료 체험
 - **候選來源：** docs/i18n/ko-KR-review/01-content-payments.draft.json
 - **替代候選：** 無
 - **動態參數：** 無（韓文匹配：是；英文 fallback 匹配：是）
@@ -30460,7 +30460,7 @@ exact_historical_text_and_item_level_approval_status_not_recoverable_from_curren
 - **簡中對照：** Pro 14 天免费体验
 - **英文對照：** 14 days of Pro free
 - **英文 fallback：** direct — freeTrial.promotion.visualOffer: 14 days of Pro free
-- **韓文候選：** Pro 30일 무료 체험
+- **韓文候選：** Pro 14일 무료 체험
 - **候選來源：** docs/i18n/ko-KR-review/01-content-payments.draft.json
 - **替代候選：** 無
 - **動態參數：** 無（韓文匹配：是；英文 fallback 匹配：是）
@@ -30508,7 +30508,7 @@ exact_historical_text_and_item_level_approval_status_not_recoverable_from_curren
 - **簡中對照：** 免费试用 14 天
 - **英文對照：** Start a 14-day free trial
 - **英文 fallback：** direct — freeTrial.planCard.startTrial: Start a 14-day free trial
-- **韓文候選：** 30일 무료 체험 시작
+- **韓文候選：** 14일 무료 체험 시작
 - **候選來源：** docs/i18n/ko-KR-review/01-content-payments.draft.json
 - **替代候選：** 無
 - **動態參數：** 無（韓文匹配：是；英文 fallback 匹配：是）
@@ -30556,7 +30556,7 @@ exact_historical_text_and_item_level_approval_status_not_recoverable_from_curren
 - **簡中對照：** 试用期 14 天，期间可使用全部 Pro 功能
 - **英文對照：** Use all Pro features for 14 days
 - **英文 fallback：** direct — freeTrial.disclosure.length: Use all Pro features for 14 days
-- **韓文候選：** 30일 동안 모든 Pro 기능을 이용할 수 있습니다.
+- **韓文候選：** 14일 동안 모든 Pro 기능을 이용할 수 있습니다.
 - **候選來源：** docs/i18n/ko-KR-review/01-content-payments.draft.json
 - **替代候選：** 無
 - **動態參數：** 無（韓文匹配：是；英文 fallback 匹配：是）
@@ -30628,7 +30628,7 @@ exact_historical_text_and_item_level_approval_status_not_recoverable_from_curren
 - **簡中對照：** Pro 功能已开启 14 天。试用结束后不会自动扣款。
 - **英文對照：** Pro features are available for 14 days. You will not be charged when the trial ends.
 - **英文 fallback：** direct — freeTrial.successBody: Pro features are available for 14 days. You will not be charged when the trial ends.
-- **韓文候選：** 30일 동안 Pro 기능을 이용할 수 있습니다. 체험이 끝나도 자동 결제되지 않습니다.
+- **韓文候選：** 14일 동안 Pro 기능을 이용할 수 있습니다. 체험이 끝나도 자동 결제되지 않습니다.
 - **候選來源：** docs/i18n/ko-KR-review/01-content-payments.draft.json
 - **替代候選：** 無
 - **動態參數：** 無（韓文匹配：是；英文 fallback 匹配：是）
@@ -30724,7 +30724,7 @@ exact_historical_text_and_item_level_approval_status_not_recoverable_from_curren
 - **簡中對照：** 免费试用 14 天
 - **英文對照：** 14-day free trial
 - **英文 fallback：** direct — cardTrial.title: 14-day free trial
-- **韓文候選：** 30일 무료 체험
+- **韓文候選：** 14일 무료 체험
 - **候選來源：** docs/i18n/ko-KR-review/01-content-payments.draft.json
 - **替代候選：** 無
 - **動態參數：** 無（韓文匹配：是；英文 fallback 匹配：是）
@@ -30736,7 +30736,7 @@ exact_historical_text_and_item_level_approval_status_not_recoverable_from_curren
 - **簡中對照：** 免费试用 14 天
 - **英文對照：** Start a 14-day free trial
 - **英文 fallback：** direct — cardTrial.planCard.startTrial: Start a 14-day free trial
-- **韓文候選：** 30일 무료 체험 시작
+- **韓文候選：** 14일 무료 체험 시작
 - **候選來源：** docs/i18n/ko-KR-review/01-content-payments.draft.json
 - **替代候選：** 無
 - **動態參數：** 無（韓文匹配：是；英文 fallback 匹配：是）
@@ -30760,7 +30760,7 @@ exact_historical_text_and_item_level_approval_status_not_recoverable_from_curren
 - **簡中對照：** 试用期 14 天，期间可使用全部 Pro 功能
 - **英文對照：** The trial runs for 14 days, with every Pro feature available
 - **英文 fallback：** direct — cardTrial.disclosure.length: The trial runs for 14 days, with every Pro feature available
-- **韓文候選：** 30일 동안 모든 Pro 기능을 이용할 수 있습니다.
+- **韓文候選：** 14일 동안 모든 Pro 기능을 이용할 수 있습니다.
 - **候選來源：** docs/i18n/ko-KR-review/01-content-payments.draft.json
 - **替代候選：** 無
 - **動態參數：** 無（韓文匹配：是；英文 fallback 匹配：是）

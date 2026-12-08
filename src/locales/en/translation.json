@@ -415,7 +415,7 @@
       "title": "Code Benefits",
       "percentageDiscount": "{{percentage}}% discount",
       "fixedDiscount": "{{amount}} {{currency}} discount",
-      "timeExtension": "Extend {{duration}} {{unit}}",
+      "timeExtension": "Extend by {{duration}} {{unit}}",
       "planUpgrade": "Upgrade to {{plan}}",
       "benefits": "Special benefits"
     },
@@ -628,7 +628,7 @@
     "closeButton": "✖",
     "inputPlaceholder": "Enter message...",
     "sendButton": "Send",
-    "quickReplyTitle": "Have questions about the website features?<br />Click on the FAQ below,<br > or chat with Piggy Customer Service",
+    "quickReplyTitle": "Have questions about the website features?<br />Click on the FAQ below,<br /> or chat with Piggy Customer Service",
     "sendMessageError": "Oops, the message seems lost. Please try again later!",
     "typingIndicator": "Agent is replying",
     "unreadBadge": "You have unread messages"
@@ -824,7 +824,7 @@
     },
     "methodology": {
       "historyPreview": {
-        "title": "Extreme fear = market lows",
+        "title": "Looking back at extreme fear in history",
         "description": "When the market is most afraid, long-term investors need to be at their calmest.",
         "empty": "This history preview is temporarily unavailable.",
         "kicker": "Historical performance"
@@ -841,14 +841,14 @@
     "story": {
       "blocks": {
         "sentiment": {
-          "title": "Be greedy when others are fearful",
+          "title": "Stay calm when the market panics",
           "description": "When sentiment falls into extreme fear, the better move is often to re-examine your risk allocation instead of selling in panic.",
           "cta": "See past fear lows",
           "eyebrow": "Looking back at moments of market panic"
         },
         "price": {
           "title": "Analyze extreme sentiment through price trends",
-          "description": "No one can predict price moves, but understanding the sentiment implied by today's price can improve entry and exit decisions.",
+          "description": "No one can predict price moves, but understanding the sentiment implied by today's price gives you a reference point for entry and exit decisions.",
           "cta": "Analyze other symbols"
         },
         "watchlist": {
@@ -888,7 +888,7 @@
   "indicators": {
     "aaiiSpread": "AAII Investor Sentiment",
     "cboeRatio": "CBOE Put/Call Ratio",
-    "marketMomentum": "S&P500 Momentum",
+    "marketMomentum": "S&P 500 Momentum",
     "vixMA50": "VIX Volatility Index",
     "safeHaven": "Safe Haven Demand",
     "junkBond": "Junk Bond Spread",
@@ -997,8 +997,8 @@
       "summary": {
         "currentEyebrow": "Current indicator mix",
         "snapshotEyebrow": "Indicator mix through {{date}}",
-        "currentLine": "Out of {{total}} indicators, {{extremeFear}} are in extreme fear, {{fear}} in fear, {{neutral}} in neutral, {{greed}} in greed, and {{extremeGreed}} in extreme greed.",
-        "snapshotLine": "Through {{date}}, {{extremeFear}} indicators were in extreme fear, {{fear}} in fear, {{neutral}} in neutral, {{greed}} in greed, and {{extremeGreed}} in extreme greed out of {{total}} total indicators.",
+        "currentLine": "Of {{total}} indicators: {{extremeFear}} Extreme Fear, {{fear}} Fear, {{neutral}} Neutral, {{greed}} Greed, and {{extremeGreed}} Extreme Greed.",
+        "snapshotLine": "On {{date}}, of {{total}} indicators: {{extremeFear}} Extreme Fear, {{fear}} Fear, {{neutral}} Neutral, {{greed}} Greed, and {{extremeGreed}} Extreme Greed.",
         "currentInsight": {
           "fearDominant": "Fear-leaning indicators currently outnumber greed-leaning ones, so overall risk appetite still looks defensive.",
           "greedDominant": "Greed-leaning indicators currently outnumber fear-leaning ones, suggesting risk appetite is warming up.",
@@ -1023,7 +1023,7 @@
       "historicalMessage": "You're viewing the past 10 years of market sentiment trends. This historical data helps you identify market lows and highs.",
       "upgradeMessage": "Data is updated up to two months ago. Upgrade to Pro to access the latest market sentiment data.",
       "gotIt": "Got it",
-      "upgradeCTA": "Upgrade Pro"
+      "upgradeCTA": "Upgrade to Pro"
     },
     "dataLimitation": {
       "toastMessage": "💡 Latest data requires Pro. Free version data up to two months ago.",
@@ -1062,7 +1062,7 @@
         ]
       },
       "aaiiSpread": {
-        "shortDescription": "The AAII Investor Sentiment Survey weekly asks members their outlook for the stock market over the next six months (bullish, bearish, neutral). The Bull-Bear Spread (bullish percentage minus bearish percentage) is a common measure of retail investor sentiment.",
+        "shortDescription": "The AAII Investor Sentiment Survey asks members weekly their outlook for the stock market over the next six months (bullish, bearish, neutral). The Bull-Bear Spread (bullish percentage minus bearish percentage) is a common measure of retail investor sentiment.",
         "detailDescription": "The weekly survey asks members about stocks over the next six months. A higher bull-minus-bear spread signals greater optimism. Compare it with historical extremes to spot crowded sentiment.",
         "sections": [
           {
@@ -1112,7 +1112,7 @@
         ]
       },
       "etaDeviation189d": {
-        "shortDescription": "Effective trading accounts measures actively trading Taiwan accounts versus their 189-day trend, highlighting shifts in participation.",
+        "shortDescription": "This indicator measures actively trading Taiwan accounts versus their 189-day trend, highlighting shifts in participation.",
         "detailDescription": "Compare active trading accounts with their 189-day trend. Above it, participation is stronger; below it, trading is quieter. Read it alongside prices to see whether a move is attracting more accounts.",
         "sections": [
           {
@@ -1167,7 +1167,7 @@
         "sections": [
           {
             "title": "Interpretation Method",
-            "content": "Very large foreign net longs often mark top risk (contrarian fear signal). Very deep foreign net shorts often mark exhausted pessimism."
+            "content": "Very large foreign net longs often mark top risk (contrarian sentiment signal). Very deep foreign net shorts often mark exhausted pessimism."
           }
         ]
       },
@@ -1192,7 +1192,7 @@
         ]
       },
       "safeHaven": {
-        "shortDescription": "The Safe Haven Demand indicator compares the difference between the total return of stocks (risk asset) and US Treasury bonds (safe-haven asset)over the past 20 trading days. It reflects the extent of fund flows into safe-haven assets.",
+        "shortDescription": "The Safe Haven Demand indicator compares the difference between the total return of stocks (risk asset) and US Treasury bonds (safe-haven asset) over the past 20 trading days. It reflects the extent of fund flows into safe-haven assets.",
         "detailDescription": "Compare SPY and US Treasury ETF IEF returns over the past 20 trading days. Stocks leading bonds usually suggest stronger risk appetite; bonds leading stocks suggest a more defensive market.",
         "sections": [
           {
@@ -1263,7 +1263,7 @@
           "q9": "If the indicator shows 'Extreme Greed (96+)', should I sell everything or go short immediately?",
           "a9": "That's not recommended. When the indicator enters the >96 Extreme Greed zone, the market often stays greedy for a while. Selling everything might make you miss the main rally, and shorting is extremely risky. We suggest you stop chasing highs at this point and moderately take profits in batches.",
           "q10": "Why is the composite score up at 90+ when none of the individual indicators have reached extreme greed?",
-          "a10": "Because the model values 'breadth.' When retail investors, whales, the hedging market, and the bond market all turn optimistic *at the same time*, that consensus is actually rarer historically than just one indicator hitting an extreme. This high level of consistency pushes up the composite percentile ranking, alerting investors to potential structural risks."
+          "a10": "The composite score does not count how many indicators are in Extreme Greed at the same time. SIO standardizes each indicator against its own historical distribution, aligns its direction, combines them using preset weights, and converts the composite value into a 0-to-100 historical percentile. As a result, the composite score can exceed 90 even when no individual indicator is in its own extreme band, and this does not mean all eight indicators are moving in the same direction."
         }
       }
     },
@@ -1277,15 +1277,15 @@
     },
     "tw": {
       "pageTitle": "Sentiment Inside Out (SIO) Taiwan Fear & Greed Index | TAIEX Sentiment Tracking",
-      "pageDescription": "The Sentiment Inside Out (SIO) Taiwan Fear & Greed Index aggregates nine TAIEX-specific signals — options-implied volatility, Put/Call Ratio, USD/TWD, margin maintenance ratio, foreign-institution futures positioning, market breadth, margin-to-short ratio, index momentum, and effective trading accounts — into a single 0-to-100 score. Lower readings signal extreme fear and potential bear-market bottoms; higher readings signal greed and late-cycle tops. Built for long-term investors tracking Taiwan stock sentiment.",
-      "keywords": "Taiwan stock sentiment, TAIEX fear greed index, TAIEX options volatility, Put Call Ratio, margin maintenance ratio, foreign institutional futures, margin-to-short ratio, Taiwan market indicators, TAIEX sentiment tracking",
+      "pageDescription": "The Sentiment Inside Out (SIO) Taiwan Fear & Greed Index aggregates nine TAIEX-specific signals — options-implied volatility, Put/Call Ratio, USD/TWD, margin maintenance ratio, foreign-institution futures positioning, market breadth, short-to-margin ratio, index momentum, and effective trading accounts — into a single 0-to-100 score. Lower readings signal extreme fear and potential bear-market bottoms; higher readings signal greed and late-cycle tops. Built for long-term investors tracking Taiwan stock sentiment.",
+      "keywords": "Taiwan stock sentiment, TAIEX fear greed index, TAIEX options volatility, Put Call Ratio, margin maintenance ratio, foreign institutional futures, short-to-margin ratio, Taiwan market indicators, TAIEX sentiment tracking",
       "pageSubtitle": "Track whether overall Taiwan market sentiment leans toward fear or greed.",
       "heading": "Taiwan Market Sentiment Analysis",
       "faq": {
         "q1": "What is the SIO Taiwan Sentiment Indicator?",
         "a1": "The SIO Taiwan Sentiment Indicator measures the overall sentiment of the Taiwan stock market. It combines nine TAIEX-specific signals — options-implied volatility, foreign-institution futures positioning, margin maintenance ratio and more — into a single 0-to-100 score, helping long-term investors identify when Taiwan's market has entered an extreme zone.",
         "q2": "How is this different from the 'CNN Fear & Greed Index' or the 'BofA Bull & Bear Indicator'?",
-        "a2": "Both CNN and BofA indicators are built for the US market, using VIX, Put/Call Ratio, AAII and other US-specific data that can't capture what moves Taiwan stocks — foreign-institution futures positioning, margin maintenance ratio, margin-to-short ratio and USD/TWD. The SIO Taiwan Fear & Greed Index is a TAIEX-customized version that aggregates nine Taiwan-native signals: options-implied volatility, retail and foreign positioning, FX pressure and market breadth. It keeps the same long-horizon allocation logic as the BofA Bull & Bear Indicator, but properly reflects Taiwan's capital flow and sentiment structure.",
+        "a2": "Both CNN and BofA indicators are built for the US market, using VIX, Put/Call Ratio, AAII and other US-specific data that can't capture what moves Taiwan stocks — foreign-institution futures positioning, margin maintenance ratio, short-to-margin ratio and USD/TWD. The SIO Taiwan Fear & Greed Index is a TAIEX-customized version that aggregates nine Taiwan-native signals: options-implied volatility, retail and foreign positioning, FX pressure and market breadth. It keeps the same long-horizon allocation logic as the BofA Bull & Bear Indicator, but properly reflects Taiwan's capital flow and sentiment structure.",
         "q3": "What does the 0 to 100 score mean? How do I interpret it?",
         "a3": "The score represents Taiwan's sentiment in its historical context. 0-20 is Extreme Fear, 21-40 Fear, 41-60 Neutral, 61-80 Greed, 81-100 Extreme Greed. A high score doesn't mean an immediate reversal — TAIEX can stay elevated while foreign institutions keep buying. The signal worth watching is when multiple indicators approach extremes simultaneously.",
         "q4": "How often is the data updated?",
@@ -1294,7 +1294,7 @@
         "a5": "All signals are normalized using Z-scores. Volatility is a percentage, margin maintenance is a ratio, foreign futures are contract counts — the Z-score converts each to its relative position against its own historical distribution, letting them be weighted and aggregated on a comparable scale.",
         "q6": "How does the indicator avoid look-ahead bias for weekly or post-close data, like foreign futures positioning?",
         "a6": "We enforce Point-in-Time calibration throughout the calculation. Foreign-institution futures data is released after market close; margin and short-interest balances are released the following day. During backtesting the system reconstructs the information state that was actually available at each moment, adding the corresponding lag, to prevent 'peeking into the future.'",
-        "q7": "Has the below-15 buy / above-96 trim strategy gone through out-of-sample stress testing?",
+        "q7": "Has the strategy of scaling in at low scores and trimming at high scores gone through out-of-sample stress testing?",
         "a7": "Yes. We use Walk-Forward Validation: model parameters are locked to pre-2019 Taiwan data, with 2020 through 2026 as a blind test period. Across the 2020 pandemic crash, the 2022 rate-hike drawdown, and the 2024 TAIEX all-time highs, the strategy delivered better risk-adjusted returns than buy-and-hold TAIEX, with materially lower maximum drawdown.",
         "q8": "At what score should I start entering? Is there one best entry point?",
         "a8": "There isn't one best score. Historically, larger TAIEX corrections have tended to push the indicator below 15, but whether any given correction reaches that level — and how much further it might go — isn't predictable. Some pullbacks stabilize near 15; others grind all the way into single digits. How you stage entries should therefore depend on your own risk tolerance, time horizon and position size: a conservative investor may begin small tranches earlier (around 15-20), while a more aggressive one may wait for deeper readings. The point isn't to wait for a specific number; it's to decide in advance — based on the drawdown you can actually sit through — how you'll scale in, so that discipline rather than emotion drives each entry.",
@@ -1325,7 +1325,7 @@
     "pageTitle": "Legal Notice & Privacy Policy",
     "pageDescription": "Sentiment Inside Out website's terms of service, privacy policy, disclaimers, and user rights information",
     "keywords": "privacy policy, terms of service, legal notice, user rights, data protection, disclaimer",
-    "lastUpdated": "Last Updated: October 8, 2026",
+    "lastUpdated": "Last Updated: December 8, 2026",
     "effectiveDate": "Effective Date: September 14, 2025",
     "documentLoading": "Loading terms…",
     "documentError": "Unable to load the terms. Refresh the page and try again."
@@ -1373,14 +1373,14 @@
     },
     "form": {
       "title": "Stock Price Sentiment",
-      "stockCodeLabel": "Stock Symbol：",
+      "stockCodeLabel": "Stock Symbol:",
       "stockCodePlaceholder": "e.g., Taiwan: 2330; US: AAPL",
-      "analysisPeriodLabel": "Analysis Period：",
+      "analysisPeriodLabel": "Analysis Period:",
       "periodShort": "0.5 years",
       "periodMedium": "1.5 years",
       "periodLong": "3.5 years",
       "yearsPlaceholder": "Enter years, e.g., 3.5",
-      "backTestDateLabel": "Backtest Date：",
+      "backTestDateLabel": "Backtest Date:",
       "backTestDatePlaceholder": "Backtest date (today)",
       "switchToAdvanced": "Advanced Settings",
       "switchToSimple": "Simple Settings",
@@ -1496,7 +1496,7 @@
     "watchlistQuickAccess": {
       "noData": "Your watchlist is empty",
       "addStocksHint": "Go to 'My Watchlist' to add stocks",
-      "loginRequired": "Please login to view your watchlist"
+      "loginRequired": "Please log in to view your watchlist"
     },
     "freeStockList": {
       "regions": {
@@ -2180,7 +2180,7 @@
       "description": "Have a promo code? Enter the code to get discount offers",
       "placeholder": "Enter redemption code",
       "applied": "Redemption code applied",
-      "savings": "Save NT$ {{amount}}",
+      "savings": "Save NT${{amount}}",
       "notApplicable": "This redemption code is not applicable to this plan"
     },
     "loading": {

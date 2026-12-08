@@ -13,14 +13,14 @@ Following up on our previous article, [Analyzing Price Trends and Sentiment with
 2. [Pros and Cons of Common Sentiment Indicators](#pros-and-cons-of-common-sentiment-indicators)
 3. [SIO Fear & Greed Index: A Long-Term Fear & Greed Indicator](#sio-fear--greed-index-a-long-term-fear--greed-indicator)
 4. [Analyzing Individual Sentiment Indicators](#analyzing-individual-sentiment-indicators)
-   - [AAII Investor Sentiment Survey](#1-aaii-investor-sentiment-survey-the-aaii-investor-sentiment-survey)
+   - [AAII Investor Sentiment Survey](#1-aaii-investor-sentiment-survey)
    - [CBOE Put/Call Ratio](#2-cboe-putcall-ratio-cboe-putcall-ratio-5-day-avg)
    - [Market Momentum](#3-market-momentum)
    - [VIX Volatility Index](#4-vix-volatility-index-vix-ma50)
    - [Safe Haven Demand](#5-safe-haven-demand)
    - [Junk Bond Spread](#6-junk-bond-spread)
-   - [S&P 500 COT Index](#7-sp-500-cot-index-sp-500-cot-index)
-   - [NAAIM Exposure Index](#8-naaim-exposure-index-naaim-exposure-index)
+   - [S&P 500 COT Index](#7-sp-500-cot-index)
+   - [NAAIM Exposure Index](#8-naaim-exposure-index)
 5. [How to Interpret the SIO Fear & Greed Index?](#how-to-interpret-the-sio-fear--greed-index)
 
 ## Why You Need to Know Current Market Sentiment
@@ -57,7 +57,7 @@ In contrast to the CNN index, the [SIO Fear & Greed Index](/en/market-sentiment/
 
 Below, we'll break down the meaning behind the important market sentiment indicators included in our Composite Index:
 
-### 1. AAII Investor Sentiment Survey (The AAII Investor Sentiment Survey)
+### 1. AAII Investor Sentiment Survey
 
 ![image-aaii](./image-aaii-en.png)
 
@@ -160,14 +160,14 @@ Data definitions: [FRED high-yield OAS](https://fred.stlouisfed.org/series/BAMLH
 
 The Junk Bond Spread is a contrarian indicator: a very wide spread often occurs near market bottoms, while a very narrow spread can signal complacency near market tops.
 
-### 7. S&P 500 COT Index (S&P 500 COT Index)
+### 7. S&P 500 COT Index
 
 ![image-cot](./image-cot-en.png)
 
 Intro: The S&P 500 Commitment of Traders (COT) Index measures the sentiment of speculators in the futures market, based on the weekly COT report from the CFTC (Commodity Futures Trading Commission).
 
 Calculation & Interpretation:
-Based on the CFTC's COT report, it aggregates the long positions of leveraged funds and asset managers, subtracts their short positions (speculator net position). It also calculates the net position of dealers (hedgers). The index reflects the difference between speculator and hedger net positions relative to total open interest.
+Based on the CFTC's COT report, it aggregates the long positions of leveraged funds and asset managers and subtracts their short positions to obtain the speculator net position. It also calculates the net position of dealers (hedgers). The index reflects the difference between speculator and hedger net positions relative to total open interest.
 
 Higher Value: Speculators are net long; market sentiment leans optimistic.
 Lower Value: Speculators are net short (or less net long); market sentiment leans pessimistic.
@@ -177,7 +177,7 @@ The COT Index is a contrarian indicator: extreme speculator optimism (high readi
 
 Further reading: [A full guide to the COT report](/en/sentiment-indicators/cot-sp500-index)
 
-### 8. NAAIM Exposure Index (NAAIM Exposure Index)
+### 8. NAAIM Exposure Index
 
 ![image-naaim](./image-naaim-en.png)
 

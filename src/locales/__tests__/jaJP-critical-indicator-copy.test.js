@@ -22,6 +22,11 @@ test('Taiwan SIO components are not mislabeled as US index components', () => {
     expect(relation).toContain('SIO台湾株恐怖・強欲指数');
     expect(relation).not.toContain('米国株');
   });
+  [...included, 'us10yYield', 'effectiveTradingAccounts', 'retailSentimentSmallFutures'].forEach(key => {
+    const cta = japanese.sentimentIndicatorPages[key].relationToSioCta;
+    expect(cta).toContain('SIO台湾株恐怖・強欲指数');
+    expect(cta).not.toContain('米国株');
+  });
 });
 
 test('supplemental Taiwan market indicators explicitly remain outside the weighted SIO index', () => {

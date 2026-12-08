@@ -21,7 +21,7 @@ keywords: 시장 심리, 심리 지수, 공포·탐욕, 투자 지표, 시장 �
    - [안전자산 수요](#5-안전자산-수요)
    - [하이일드 채권 스프레드](#6-하이일드-채권-스프레드)
    - [S&P 500 COT 지수](#7-sp-500-cot-지수-sp-500-cot-index)
-   - [NAAIM Exposure Index](#8-naaim-exposure-index-naaim-exposure-index)
+   - [NAAIM 익스포저 지수](#8-naaim-익스포저-지수-naaim-exposure-index)
 5. [SIO 공포·탐욕 지수 해석하기](#sio-공포탐욕-지수-해석하기)
 
 ## 현재 시장 심리를 알아야 하는 이유
@@ -189,7 +189,7 @@ COT 지수는 역발상 지표입니다. 투기자의 낙관이 극단적으로 
 
 더 읽어보기: [COT 보고서 상세 가이드](/ko-KR/sentiment-indicators/cot-sp500-index)
 
-### 8. NAAIM Exposure Index (NAAIM Exposure Index)
+### 8. NAAIM 익스포저 지수 (NAAIM Exposure Index)
 
 ![NAAIM Exposure Index](./image-naaim-en.png)
 
@@ -207,7 +207,7 @@ NAAIM 지수는 역발상 지표입니다. 운용사의 익스포저가 매우 �
 
 > **시장 심리는 추상적으로 보일 수 있지만 데이터로 측정하고 해석할 수 있습니다.**
 
-더 읽어보기: [NAAIM Exposure Index 상세 가이드](/ko-KR/sentiment-indicators/naaim-exposure-index)
+더 읽어보기: [NAAIM 익스포저 지수 상세 가이드](/ko-KR/sentiment-indicators/naaim-exposure-index)
 
 ## SIO 공포·탐욕 지수 해석하기
 

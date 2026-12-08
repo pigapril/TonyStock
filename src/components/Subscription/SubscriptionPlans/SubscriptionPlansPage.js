@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 import { useLocation, useNavigate } from 'react-router-dom';
@@ -101,35 +101,35 @@ export const SubscriptionPlansPage = () => {
   }, [dialog, freeTrialEligibilityAccountKey, freeTrialEligibilityReady, freeTrialEligible, language, location.search, navigate, trialAccountKey, user]);
 
   // 載入方案資料
-  useEffect(() => {
-    const loadPlans = async () => {
-      try {
-        setPlansLoading(true);
-        setPlansError(null);
-        
-        console.log('🔄 SubscriptionPlansPage: 開始載入方案資料');
-        
-        // 使用新的 API 方法載入方案
-        const plans = await subscriptionService.getAvailablePlansFromAPI();
-        
-        setAvailablePlans(plans);
-        console.log('✅ SubscriptionPlansPage: 方案資料載入成功', plans);
-        
-      } catch (error) {
-        console.error('❌ SubscriptionPlansPage: 方案資料載入失敗', error);
-        setPlansError(error.message);
-        
-        // 使用 fallback 方案
-        const fallbackPlans = subscriptionService.getAvailablePlans();
-        setAvailablePlans(fallbackPlans);
-        
-      } finally {
-        setPlansLoading(false);
-      }
-    };
+  const loadPlans = useCallback(async () => {
+    try {
+      setPlansLoading(true);
+      setPlansError(null);
 
-    loadPlans();
+      console.log('🔄 SubscriptionPlansPage: 開始載入方案資料');
+
+      // 使用新的 API 方法載入方案
+      const plans = await subscriptionService.getAvailablePlansFromAPI();
+
+      setAvailablePlans(plans);
+      console.log('✅ SubscriptionPlansPage: 方案資料載入成功', plans);
+
+    } catch (error) {
+      console.error('❌ SubscriptionPlansPage: 方案資料載入失敗', error);
+      setPlansError(error.message || 'pricing_load_failed');
+
+      // 使用不含未驗證金額的結構 fallback（pricingUnavailable: true）
+      const fallbackPlans = subscriptionService.getAvailablePlans();
+      setAvailablePlans(fallbackPlans);
+
+    } finally {
+      setPlansLoading(false);
+    }
   }, []);
+
+  useEffect(() => {
+    loadPlans();
+  }, [loadPlans]);
 
   useEffect(() => {
     Analytics.track('subscription_plans_page_viewed', {
@@ -414,11 +414,17 @@ export const SubscriptionPlansPage = () => {
               </p>
             </div>
           ) : plansError ? (
-            <div className="subscription-plans-page__api-error">
+            <div className="subscription-plans-page__api-error" role="alert">
               <p className="subscription-plans-page__api-error-message">
-                {t('subscription.subscriptionPlans.loadError', '載入方案失敗，使用預設資料')}
+                {t('payment.error.pricingLoadFailed')}
               </p>
-              <small className="subscription-plans-page__api-error-details">{plansError}</small>
+              <button
+                type="button"
+                className="ui-button ui-button--secondary"
+                onClick={loadPlans}
+              >
+                {t('payment.error.retry')}
+              </button>
             </div>
           ) : null}
           

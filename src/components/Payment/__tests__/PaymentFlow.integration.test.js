@@ -111,12 +111,27 @@ describe('PaymentFlow integration', () => {
     });
   });
 
-  it('falls back to cached pricing when the pricing API is unavailable', async () => {
-    mockPaymentService.getPlanPricingFromAPI.mockRejectedValue(new Error('pricing api down'));
+  it('fails closed with localized error and retry UI without exposing raw backend error message', async () => {
+    const rawError = new Error('ECONNREFUSED upstream pricing backend 503');
+    const consoleErrorSpy = jest.spyOn(console, 'error').mockImplementation(() => {});
+    mockPaymentService.getPlanPricingFromAPI.mockRejectedValue(rawError);
 
-    await renderFlow({ billingPeriod: 'yearly' });
+    try {
+      render(
+        <I18nextProvider i18n={i18n}>
+          <PaymentFlow billingPeriod="yearly" />
+        </I18nextProvider>
+      );
 
-    expect(screen.getByText('顯示備用價格,請重新整理以取得最新資訊')).toBeInTheDocument();
-    expect(screen.getByText('NT$ 2,990')).toBeInTheDocument();
+      expect(await screen.findByText('價格資訊載入失敗')).toBeInTheDocument();
+      expect(screen.getByRole('button', { name: '重試' })).toBeInTheDocument();
+      expect(screen.queryByText(/ECONNREFUSED|upstream pricing backend|503/i)).not.toBeInTheDocument();
+      expect(screen.queryByRole('button', { name: '確認方案' })).not.toBeInTheDocument();
+      expect(screen.queryByText('NT$ 2,990')).not.toBeInTheDocument();
+      expect(screen.queryByText('NT$ 3,990')).not.toBeInTheDocument();
+      expect(consoleErrorSpy).toHaveBeenCalledWith('❌ PaymentFlow: 定價資料載入失敗', rawError);
+    } finally {
+      consoleErrorSpy.mockRestore();
+    }
   });
 });
