@@ -372,7 +372,9 @@ describe('MarketSentimentIndex historical single-day snapshot', () => {
       fireEvent.click(container.querySelector('[data-indicator-key="Market Momentum"]'));
 
       await waitFor(() => {
-        expect(container.querySelector('#indicator-mobile-sheet-title')).toHaveTextContent('S&P500 Momentum');
+        expect(container.querySelector('#indicator-mobile-sheet-title')).toHaveTextContent(
+          i18n.t('indicators.marketMomentum')
+        );
       });
       expect(screen.queryByText('Retired API label must not override the product name')).not.toBeInTheDocument();
       expect(mockEnhancedApiClient.get.mock.calls.some(([url]) => url === '/api/indicator-history')).toBe(false);

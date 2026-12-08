@@ -205,7 +205,9 @@ describe('MarketSentimentIndex deferred data loading', () => {
 
     expect(container.querySelector('.indicator-detail-skeleton')).toBeInTheDocument();
     expect(container.querySelector('.indicator-summary-card').dataset.indicatorKey).toBe('Market Momentum');
-    expect(container.querySelector('.indicator-summary-card__name')).toHaveTextContent('S&P500 Momentum');
+    expect(container.querySelector('.indicator-summary-card__name')).toHaveTextContent(
+      i18n.t('indicators.marketMomentum')
+    );
     expect(screen.queryByText('Wrong API name for Market Momentum')).not.toBeInTheDocument();
     expect(mockEnhancedApiClient.get.mock.calls.some(([url]) => url === '/api/indicator-history')).toBe(false);
 
@@ -223,7 +225,9 @@ describe('MarketSentimentIndex deferred data loading', () => {
       );
     });
 
-    expect(screen.getByTestId('indicator-item')).toHaveTextContent('S&P500 Momentum');
+    expect(screen.getByTestId('indicator-item')).toHaveTextContent(
+      i18n.t('indicators.marketMomentum')
+    );
     expect(container.querySelector('.indicator-detail-skeleton')).not.toBeInTheDocument();
   });
 
