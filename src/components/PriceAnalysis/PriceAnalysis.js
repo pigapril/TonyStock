@@ -1044,7 +1044,9 @@ export function PriceAnalysis() {
       if (prices?.length > 0 && sdAnalysis) {
         trackProductEvent('price_analysis_completed', { source: 'price_analysis' });
         if (isManualSearch) {
-          requestTrialPromotion('price_analysis_completed', location.pathname);
+          requestTrialPromotion('price_analysis_completed', location.pathname, {
+            returnPath: analysisReturnPath(stock)
+          });
         }
       }
 
@@ -1084,7 +1086,7 @@ export function PriceAnalysis() {
       // 注意：如果 transition 非常慢，Loading 可能會比數據出現早消失
       setLoading(false);
     }
-  }, [checkAuthStatus, openDialog, showToast, startTransition, t, buildStockAccessDialogProps, requestTrialPromotion, location.pathname]); // 確保 t 在依賴項中
+  }, [analysisReturnPath, checkAuthStatus, openDialog, showToast, startTransition, t, buildStockAccessDialogProps, requestTrialPromotion, location.pathname]); // 確保 t 在依賴項中
 
   const resolveAnalysisYears = useCallback((invalidYearsMessage) => {
     if (isAdvancedQuery) {

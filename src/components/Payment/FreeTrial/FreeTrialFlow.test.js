@@ -131,4 +131,49 @@ describe('免綁卡試用頁', () => {
     await userEvent.click(await screen.findByRole('button', { name: 'freeTrial.goToSubscription' }));
     expect(mockNavigate).toHaveBeenCalledWith(`/zh-TW/subscription-plans${query}`);
   });
+
+  it('從 Market Sentiment 彈窗進入時，事件歸因原始來源並於試用後返回原市場頁', async () => {
+    mockLocation.search = '?returnTo=%2Fzh-TW%2Fmarket-sentiment&source=us_market_sentiment_history';
+    render(<FreeTrialFlow />);
+
+    expect(trackProductEvent).toHaveBeenCalledWith('free_trial_page_viewed', {
+      source: 'us_market_sentiment_history',
+      trial_days: 14
+    });
+
+    await userEvent.click(screen.getByRole('button', { name: 'freeTrial.start' }));
+    await waitFor(() => expect(screen.getByRole('button', { name: 'freeTrial.returnToPage' })).toBeInTheDocument());
+
+    expect(trackProductEvent).toHaveBeenCalledWith('free_trial_start_clicked', {
+      source: 'us_market_sentiment_history',
+      trial_days: 14
+    });
+    expect(trackProductEvent).toHaveBeenCalledWith('free_trial_started', {
+      source: 'us_market_sentiment_history',
+      trial_days: 14
+    });
+
+    await userEvent.click(screen.getByRole('button', { name: 'freeTrial.returnToPage' }));
+    expect(trackProductEvent).toHaveBeenCalledWith('free_trial_analysis_clicked', {
+      source: 'us_market_sentiment_history'
+    });
+    expect(mockNavigate).toHaveBeenCalledWith('/zh-TW/market-sentiment', {
+      state: { resumeAfterTrial: true }
+    });
+  });
+
+  it('無效 source 參數安全回退為 free_trial_page，失敗時仍保留安全 returnTo', async () => {
+    mockLocation.search = '?returnTo=%2Fzh-TW%2Fwatchlist&source=BAD-SOURCE!';
+    mockStartFreeTrial.mockRejectedValue({ response: { status: 409 } });
+    render(<FreeTrialFlow />);
+
+    expect(trackProductEvent).toHaveBeenCalledWith('free_trial_page_viewed', {
+      source: 'free_trial_page',
+      trial_days: 14
+    });
+
+    await userEvent.click(screen.getByRole('button', { name: 'freeTrial.start' }));
+    await userEvent.click(await screen.findByRole('button', { name: 'freeTrial.goToSubscription' }));
+    expect(mockNavigate).toHaveBeenCalledWith('/zh-TW/subscription-plans?returnTo=%2Fzh-TW%2Fwatchlist');
+  });
 });

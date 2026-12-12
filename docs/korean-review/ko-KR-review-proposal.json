@@ -80310,6 +80310,151 @@
     {
       "key": "payment.loading.orderData",
       "korean": "주문 금액을 확인하는 중…"
+    },
+    {
+      "key": "freeTrial.promotion.variants.priceAnalysis.title",
+      "source": {
+        "zhTW": "解鎖全部個股與進階分析。",
+        "zhCN": "解锁全部个股与进阶分析。",
+        "en": "Unlock every stock and deeper analysis."
+      },
+      "korean": "전체 종목과 심화 분석을 열어보세요.",
+      "candidateSource": "free-trial-promotion-optimization",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "freeTrial.promotion.variants.priceAnalysis.title",
+        "values": [
+          {
+            "key": "freeTrial.promotion.variants.priceAnalysis.title",
+            "value": "Unlock every stock and deeper analysis."
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "unverified_historical_membership_and_status"
+    },
+    {
+      "key": "freeTrial.promotion.variants.priceAnalysis.description",
+      "source": {
+        "zhTW": "開放查詢全部台美股、進階回測日期與個人追蹤清單，並移除全站廣告。",
+        "zhCN": "开放查询全部美股与台股、自定义回测日期与个人自选列表，并移除全站广告。",
+        "en": "Analyze all US and Taiwan stocks, run custom backtest dates, build personal watchlists, and browse ad-free."
+      },
+      "korean": "미국·대만 전체 종목 분석, 기준일 백테스트, 개인 관심 종목 관리와 광고 없는 환경을 모두 이용할 수 있습니다.",
+      "candidateSource": "free-trial-promotion-optimization",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "freeTrial.promotion.variants.priceAnalysis.description",
+        "values": [
+          {
+            "key": "freeTrial.promotion.variants.priceAnalysis.description",
+            "value": "Analyze all US and Taiwan stocks, run custom backtest dates, build personal watchlists, and browse ad-free."
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "unverified_historical_membership_and_status"
+    },
+    {
+      "key": "freeTrial.promotion.variants.marketSentimentHistory.title",
+      "source": {
+        "zhTW": "查看近兩個月最新市場情緒。",
+        "zhCN": "查看近两个月最新市场情绪。",
+        "en": "Unlock the latest two months of market sentiment."
+      },
+      "korean": "최근 두 달의 최신 시장 심리를 확인하세요.",
+      "candidateSource": "free-trial-promotion-optimization",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "freeTrial.promotion.variants.marketSentimentHistory.title",
+        "values": [
+          {
+            "key": "freeTrial.promotion.variants.marketSentimentHistory.title",
+            "value": "Unlock the latest two months of market sentiment."
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "unverified_historical_membership_and_status"
+    },
+    {
+      "key": "freeTrial.promotion.variants.marketSentimentHistory.description",
+      "source": {
+        "zhTW": "解鎖完整歷史情緒走勢與近期轉折數據，同步開放全部個股分析與無廣告體驗。",
+        "zhCN": "解锁完整历史情绪走势与近期转折数据，同步开放全部个股分析与无广告体验。",
+        "en": "View complete historical sentiment trends and recent turning points, plus full stock analysis and an ad-free experience."
+      },
+      "korean": "전체 과거 시장 심리 추이와 최근 전환점 데이터를 열고, 전체 종목 분석과 광고 없는 환경도 함께 이용할 수 있습니다.",
+      "candidateSource": "free-trial-promotion-optimization",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "freeTrial.promotion.variants.marketSentimentHistory.description",
+        "values": [
+          {
+            "key": "freeTrial.promotion.variants.marketSentimentHistory.description",
+            "value": "View complete historical sentiment trends and recent turning points, plus full stock analysis and an ad-free experience."
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "unverified_historical_membership_and_status"
+    },
+    {
+      "key": "freeTrial.returnToPage",
+      "source": {
+        "zhTW": "返回原頁面",
+        "zhCN": "返回原页面",
+        "en": "Return to previous page"
+      },
+      "korean": "이전 페이지로 돌아가기",
+      "candidateSource": "free-trial-promotion-optimization",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "freeTrial.returnToPage",
+        "values": [
+          {
+            "key": "freeTrial.returnToPage",
+            "value": "Return to previous page"
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "unverified_historical_membership_and_status"
     }
   ],
   "checks": {

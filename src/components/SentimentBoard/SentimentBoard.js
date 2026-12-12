@@ -4,6 +4,7 @@ import { useTranslation } from 'react-i18next';
 import apiClient from '../../api/apiClient';
 import { fetchFreeTrialEligibility } from '../../services/freeTrialService';
 import { canSeeFreeTrial } from '../../utils/freeTrialRollout';
+import { buildTrialReturnPath, withTrialContext } from '../../utils/trialNavigation';
 import PageContainer from '../PageContainer/PageContainer';
 import { useAuth } from '../Auth/useAuth';
 import { useDialog } from '../Common/Dialog/useDialog';
@@ -48,6 +49,10 @@ const SentimentBoard = () => {
   const accountKey = user?.id || user?.userId || user?.email || null;
 
   const goToPlans = useCallback(() => navigate(`/${language}/subscription-plans`), [language, navigate]);
+  const trialDestination = withTrialContext(`/${language}/payment/free-trial`, {
+    returnPath: buildTrialReturnPath(language, `/${language}/sentiment-indicators`),
+    source: 'sentiment_board_cta'
+  });
 
   useEffect(() => {
     if (!user || !accountKey) {
@@ -73,7 +78,7 @@ const SentimentBoard = () => {
         setTrialEligibility({ accountKey, eligible, checked: true });
         if (pendingTrialAfterLogin.current) {
           pendingTrialAfterLogin.current = false;
-          navigate(eligible ? `/${language}/payment/free-trial` : `/${language}/subscription-plans`);
+          navigate(eligible ? trialDestination : `/${language}/subscription-plans`);
         }
       })
       .catch(() => {
@@ -86,7 +91,7 @@ const SentimentBoard = () => {
       });
 
     return () => { abandoned = true; };
-  }, [accountKey, goToPlans, language, navigate, user?.email]);
+  }, [accountKey, goToPlans, language, navigate, trialDestination, user?.email]);
 
   useEffect(() => {
     if (!user && pendingTrialAfterLogin.current && (!dialog?.isOpen || dialog.type !== 'auth')) {
@@ -111,7 +116,7 @@ const SentimentBoard = () => {
     }
 
     if (trialEligibility.accountKey === accountKey && trialEligibility.eligible) {
-      navigate(`/${language}/payment/free-trial`);
+      navigate(trialDestination);
     } else {
       goToPlans();
     }

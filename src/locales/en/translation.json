@@ -3491,7 +3491,17 @@
       "visualOffer": "14 days of Pro free",
       "detail": "No credit card and no automatic charges.",
       "cta": "Start free trial",
-      "later": "Maybe later"
+      "later": "Maybe later",
+      "variants": {
+        "priceAnalysis": {
+          "title": "Unlock every stock and deeper analysis.",
+          "description": "Analyze all US and Taiwan stocks, run custom backtest dates, build personal watchlists, and browse ad-free."
+        },
+        "marketSentimentHistory": {
+          "title": "Unlock the latest two months of market sentiment.",
+          "description": "View complete historical sentiment trends and recent turning points, plus full stock analysis and an ad-free experience."
+        }
+      }
     },
     "planCard": {
       "startTrial": "Start a 14-day free trial",
@@ -3516,7 +3526,8 @@
       "generic": "The trial could not be started. Please try again later."
     },
     "resumeAnalysis": "Continue your analysis",
-    "analyzeStock": "Analyze a stock"
+    "analyzeStock": "Analyze a stock",
+    "returnToPage": "Return to previous page"
   },
   "cardTrial": {
     "title": "14-day free trial",

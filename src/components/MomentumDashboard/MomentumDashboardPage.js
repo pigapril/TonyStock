@@ -10,6 +10,7 @@ import { useAuth } from '../Auth/useAuth';
 import { useDialog } from '../Common/Dialog/useDialog';
 import { fetchFreeTrialEligibility } from '../../services/freeTrialService';
 import { canSeeFreeTrial } from '../../utils/freeTrialRollout';
+import { buildTrialReturnPath, withTrialContext } from '../../utils/trialNavigation';
 import { trackProductEvent } from '../../utils/productAnalytics';
 import { isAvailableNumber, sortRowsByDailyMove, sortRowsByRank, summarizeGroups } from './momentumViewModel';
 import { GroupSparkline } from './MomentumTrendChart';
@@ -52,6 +53,10 @@ export default function MomentumDashboardPage() {
   const pendingTrialAfterLogin = useRef(null);
   const language = LOCALE_CODES.includes(i18n.language) ? i18n.language : DEFAULT_LOCALE;
   const plansPath = `/${language}/subscription-plans`;
+  const trialPath = withTrialContext(`/${language}/payment/free-trial`, {
+    returnPath: buildTrialReturnPath(language, `/${language}/momentum`),
+    source: 'momentum_dashboard_cta'
+  });
   const guideEntry = ARTICLE_CATALOG.find((item) => item.id === '5');
   const guideLocale = guideEntry?.locales?.[language] ? language : DEFAULT_LOCALE;
   const guideSlug = guideEntry?.locales?.[guideLocale]?.slug || 'market-momentum-dashboard-guide';
@@ -168,7 +173,7 @@ export default function MomentumDashboardPage() {
       setCheckedTrialAccount(trialAccountKey);
       if (pendingTrialAfterLogin.current) {
         pendingTrialAfterLogin.current = null;
-        navigate(eligible ? `/${language}/payment/free-trial` : plansPath);
+        navigate(eligible ? trialPath : plansPath);
       }
     };
 
@@ -182,7 +187,7 @@ export default function MomentumDashboardPage() {
       .catch(() => { if (!abandoned) finish(false); });
 
     return () => { abandoned = true; };
-  }, [authLoading, language, navigate, plansPath, trialAccountKey, user]);
+  }, [authLoading, language, navigate, plansPath, trialAccountKey, trialPath, user]);
 
   useEffect(() => {
     if (!user && pendingTrialAfterLogin.current && (!dialog?.isOpen || dialog.type !== 'auth')) {
@@ -206,7 +211,7 @@ export default function MomentumDashboardPage() {
     }
 
     navigate(eligibleTrialAccount === trialAccountKey && checkedTrialAccount === trialAccountKey
-      ? `/${language}/payment/free-trial`
+      ? trialPath
       : plansPath);
   };
 

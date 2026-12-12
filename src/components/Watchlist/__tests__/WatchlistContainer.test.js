@@ -7,6 +7,7 @@ import { WatchlistContainer } from '../WatchlistContainer';
 
 const mockNavigate = jest.fn();
 const mockRequestAdDisplay = jest.fn();
+const mockFetchFreeTrialEligibility = jest.fn();
 const mockShowToast = jest.fn();
 const mockHideToast = jest.fn();
 const mockAuthState = {
@@ -44,6 +45,10 @@ jest.mock('react-router-dom', () => ({
 
 jest.mock('../../Auth/useAuth', () => ({
   useAuth: () => mockAuthState
+}));
+
+jest.mock('../../../services/freeTrialService', () => ({
+  fetchFreeTrialEligibility: (...args) => mockFetchFreeTrialEligibility(...args)
 }));
 
 jest.mock('../../Common/InterstitialAdModal/AdContext', () => ({
@@ -308,6 +313,52 @@ describe('WatchlistContainer', () => {
       </TestWrapper>
     );
 
+    await waitFor(() => {
+      expect(screen.getByTestId('watchlist-edit-mode-button')).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByTestId('watchlist-edit-mode-button'));
+    expect(mockNavigate).toHaveBeenCalledWith('/en/subscription-plans', {
+      state: { reason: 'watchlist_upgrade_required' }
+    });
+  });
+
+  it('routes eligible Free users from locked Watchlist actions to the 14-day free trial with returnTo', async () => {
+    mockAuthState.user = { id: 'eligible-user', email: 'eligible@example.com', plan: 'free' };
+    mockFetchFreeTrialEligibility.mockResolvedValueOnce({ eligible: true });
+
+    render(
+      <TestWrapper>
+        <WatchlistContainer />
+      </TestWrapper>
+    );
+
+    await waitFor(() => {
+      expect(mockFetchFreeTrialEligibility).toHaveBeenCalledTimes(1);
+    });
+    await waitFor(() => {
+      expect(screen.getByTestId('watchlist-edit-mode-button')).toBeInTheDocument();
+    });
+
+    fireEvent.click(screen.getByTestId('watchlist-edit-mode-button'));
+    expect(mockNavigate).toHaveBeenCalledWith(
+      '/en/payment/free-trial?returnTo=%2Fen%2Fwatchlist&source=watchlist_locked_cta'
+    );
+  });
+
+  it('falls back to Pro plans when a Free user is not eligible for the free trial', async () => {
+    mockAuthState.user = { id: 'returning-user', email: 'returning@example.com', plan: 'free' };
+    mockFetchFreeTrialEligibility.mockResolvedValueOnce({ eligible: false });
+
+    render(
+      <TestWrapper>
+        <WatchlistContainer />
+      </TestWrapper>
+    );
+
+    await waitFor(() => {
+      expect(mockFetchFreeTrialEligibility).toHaveBeenCalledTimes(1);
+    });
     await waitFor(() => {
       expect(screen.getByTestId('watchlist-edit-mode-button')).toBeInTheDocument();
     });

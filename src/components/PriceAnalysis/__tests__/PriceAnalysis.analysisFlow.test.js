@@ -260,7 +260,8 @@ describe('PriceAnalysis analysis flow', () => {
 
     await waitFor(() => expect(mockAdContext.requestTrialPromotion).toHaveBeenCalledWith(
       'price_analysis_completed',
-      '/zh-TW/priceanalysis'
+      '/zh-TW/priceanalysis',
+      { returnPath: expect.stringMatching(/^\/[^/]+\/priceanalysis\?stockCode=AAPL&years=3\.5$/) }
     ));
   });
 

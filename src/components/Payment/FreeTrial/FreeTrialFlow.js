@@ -5,7 +5,12 @@ import { useAuth } from '../../Auth/useAuth';
 import { useSubscription } from '../../Subscription/SubscriptionContext';
 import { startFreeTrial } from '../../../services/freeTrialService';
 import { trackProductEvent } from '../../../utils/productAnalytics';
-import { getAnalysisReturnPath, withAnalysisReturnPath } from '../../../utils/trialNavigation';
+import {
+  getReturnPathRoute,
+  getTrialReturnPath,
+  getTrialSource,
+  withTrialContext
+} from '../../../utils/trialNavigation';
 import { FREE_TRIAL_DAYS } from '../../../utils/trialConfig';
 import { getPaymentServiceLocale } from '../../../locales/localeConfig';
 import '../CardTrial/CardTrial.css';
@@ -20,35 +25,42 @@ const FreeTrialFlow = () => {
   const [phase, setPhase] = useState('ready');
   const [error, setError] = useState(null);
   const language = lang || i18n.language;
-  const returnPath = getAnalysisReturnPath(location.search, language);
+  const returnPath = getTrialReturnPath(location.search, language);
+  const returnRoute = getReturnPathRoute(returnPath);
+  const querySource = getTrialSource(location.search);
+  const trackingSource = querySource || 'free_trial_page';
   const trackedPageView = useRef(false);
 
   useEffect(() => {
     if (trackedPageView.current) return;
     trackedPageView.current = true;
-    trackProductEvent('free_trial_page_viewed', { source: 'free_trial_page', trial_days: FREE_TRIAL_DAYS });
-  }, []);
+    trackProductEvent('free_trial_page_viewed', { source: trackingSource, trial_days: FREE_TRIAL_DAYS });
+  }, [trackingSource]);
 
   const handleStart = async () => {
     if (phase !== 'ready') return;
-    trackProductEvent('free_trial_start_clicked', { source: 'free_trial_page', trial_days: FREE_TRIAL_DAYS });
+    trackProductEvent('free_trial_start_clicked', { source: trackingSource, trial_days: FREE_TRIAL_DAYS });
     setPhase('starting');
     setError(null);
     try {
       await startFreeTrial(getPaymentServiceLocale(language), language);
-      trackProductEvent('free_trial_started', { source: 'free_trial_page', trial_days: FREE_TRIAL_DAYS });
+      trackProductEvent('free_trial_started', { source: trackingSource, trial_days: FREE_TRIAL_DAYS });
       await Promise.allSettled([checkAuthStatus(), refreshUserPlan(), refreshSubscriptionHistory()]);
       setPhase('success');
     } catch (requestError) {
       const status = requestError.response?.status;
       trackProductEvent('free_trial_start_failed', {
-        source: 'free_trial_page', trial_days: FREE_TRIAL_DAYS,
+        source: trackingSource, trial_days: FREE_TRIAL_DAYS,
         error_type: status === 409 ? 'not_eligible' : 'request_failed'
       });
       setError(status === 409 ? 'freeTrial.errors.notEligible' : 'freeTrial.errors.generic');
       setPhase('failed');
     }
   };
+
+  const successCtaKey = returnRoute === 'priceanalysis'
+    ? 'freeTrial.resumeAnalysis'
+    : (returnPath ? 'freeTrial.returnToPage' : 'freeTrial.analyzeStock');
 
   return (
     <div className="card-trial">
@@ -67,10 +79,10 @@ const FreeTrialFlow = () => {
           <h2>{t('freeTrial.successTitle')}</h2>
           <p>{t('freeTrial.successBody')}</p>
           <button type="button" className="card-trial__primary" onClick={() => {
-            trackProductEvent('free_trial_analysis_clicked', { source: 'free_trial_page' });
+            trackProductEvent('free_trial_analysis_clicked', { source: trackingSource });
             navigate(returnPath || `/${language}/priceanalysis`, { state: { resumeAfterTrial: true } });
           }}>
-            {t(returnPath ? 'freeTrial.resumeAnalysis' : 'freeTrial.analyzeStock')}
+            {t(successCtaKey)}
           </button>
         </section>
       ) : (
@@ -93,7 +105,14 @@ const FreeTrialFlow = () => {
             {phase === 'starting' ? t('freeTrial.starting') : t('freeTrial.start')}
           </button>
           {phase === 'failed' && (
-            <button type="button" className="card-trial__primary" onClick={() => navigate(withAnalysisReturnPath(`/${language}/subscription-plans`, returnPath))}>
+            <button
+              type="button"
+              className="card-trial__primary"
+              onClick={() => navigate(withTrialContext(`/${language}/subscription-plans`, {
+                returnPath,
+                source: querySource
+              }))}
+            >
               {t('freeTrial.goToSubscription')}
             </button>
           )}

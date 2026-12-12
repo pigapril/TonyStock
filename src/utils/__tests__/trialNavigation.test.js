@@ -1,7 +1,13 @@
 import {
   buildAnalysisReturnPath,
+  buildTrialReturnPath,
   getAnalysisReturnPath,
-  withAnalysisReturnPath
+  getReturnPathRoute,
+  getTrialReturnPath,
+  getTrialSource,
+  sanitizeTrialSource,
+  withAnalysisReturnPath,
+  withTrialContext
 } from '../trialNavigation';
 
 const returnSearch = (returnTo) => `?${new URLSearchParams({ returnTo })}`;
@@ -98,5 +104,42 @@ describe('analysis context through the trial flow', () => {
     expect(withAnalysisReturnPath('/en/subscription-plans', context)).toBe('/en/subscription-plans');
     expect(withAnalysisReturnPath('/zh-TW/payment/free-trial?source=home', context))
       .toBe('/zh-TW/payment/free-trial?source=home');
+  });
+
+  test.each([
+    ['market-sentiment', '/zh-TW/market-sentiment', '/en/market-sentiment'],
+    ['tw-market-sentiment', '/en/tw-market-sentiment', '/en/tw-market-sentiment'],
+    ['sentiment-indicators', '/zh-TW/sentiment-indicators', '/en/sentiment-indicators'],
+    ['momentum', '/zh-TW/momentum', '/en/momentum'],
+    ['watchlist', '/zh-TW/watchlist', '/en/watchlist']
+  ])('supports allowlisted %s return paths and strips unexpected queries', (route, rawPath, expected) => {
+    expect(buildTrialReturnPath('en', rawPath)).toBe(expected);
+    expect(getTrialReturnPath(returnSearch(`${rawPath}?utm_source=promo&token=secret`), 'en')).toBe(expected);
+    expect(getReturnPathRoute(expected)).toBe(route);
+  });
+
+  test('builds priceanalysis return paths from current pathname and query', () => {
+    expect(buildTrialReturnPath('zh-TW', '/zh-TW/priceanalysis', '?stockCode=2330&years=7&token=bad'))
+      .toBe('/zh-TW/priceanalysis?stockCode=2330&years=7');
+    expect(getReturnPathRoute('/zh-TW/priceanalysis?stockCode=2330')).toBe('priceanalysis');
+    expect(buildTrialReturnPath('zh-TW', '/zh-TW/NK-Admin')).toBeNull();
+  });
+
+  test('sanitizes and forwards trial source alongside returnTo', () => {
+    expect(sanitizeTrialSource('us_market_sentiment_history')).toBe('us_market_sentiment_history');
+    expect(sanitizeTrialSource('BAD-SOURCE!')).toBeNull();
+    expect(sanitizeTrialSource('a'.repeat(65))).toBeNull();
+
+    const destination = withTrialContext('/zh-TW/payment/free-trial', {
+      returnPath: '/zh-TW/market-sentiment',
+      source: 'us_market_sentiment_history'
+    });
+    expect(destination).toBe(
+      '/zh-TW/payment/free-trial?returnTo=%2Fzh-TW%2Fmarket-sentiment&source=us_market_sentiment_history'
+    );
+    const query = destination.slice(destination.indexOf('?'));
+    expect(getTrialReturnPath(query, 'zh-TW')).toBe('/zh-TW/market-sentiment');
+    expect(getTrialSource(query)).toBe('us_market_sentiment_history');
+    expect(getTrialSource('?source=javascript:alert(1)')).toBeNull();
   });
 });

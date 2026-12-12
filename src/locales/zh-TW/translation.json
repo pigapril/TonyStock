@@ -3483,7 +3483,17 @@
       "visualOffer": "Pro 14 天免費體驗",
       "detail": "免綁信用卡，不會自動扣款。",
       "cta": "開始免費試用",
-      "later": "稍後再說"
+      "later": "稍後再說",
+      "variants": {
+        "priceAnalysis": {
+          "title": "解鎖全部個股與進階分析。",
+          "description": "開放查詢全部台美股、進階回測日期與個人追蹤清單，並移除全站廣告。"
+        },
+        "marketSentimentHistory": {
+          "title": "查看近兩個月最新市場情緒。",
+          "description": "解鎖完整歷史情緒走勢與近期轉折數據，同步開放全部個股分析與無廣告體驗。"
+        }
+      }
     },
     "planCard": {
       "startTrial": "免費試用 14 天",
@@ -3508,7 +3518,8 @@
       "generic": "目前無法開始試用，請稍後再試。"
     },
     "resumeAnalysis": "繼續原本的分析",
-    "analyzeStock": "開始分析股票"
+    "analyzeStock": "開始分析股票",
+    "returnToPage": "返回原頁面"
   },
   "cardTrial": {
     "title": "免費試用 14 天",

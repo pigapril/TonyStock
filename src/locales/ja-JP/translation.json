@@ -2459,7 +2459,17 @@
       "visualOffer": "Proを14日間無料で体験",
       "detail": "クレジットカードの登録は不要です。自動請求もありません。",
       "cta": "無料トライアルを開始",
-      "later": "後で"
+      "later": "後で",
+      "variants": {
+        "priceAnalysis": {
+          "title": "全銘柄と高度な分析を開放。",
+          "description": "米国株・台湾株の全銘柄、指定日のバックテスト、個人ウォッチリスト、広告なしの閲覧をすべて利用できます。"
+        },
+        "marketSentimentHistory": {
+          "title": "直近2か月の最新市場心理を確認。",
+          "description": "完全な市場心理の推移と直近の転換点データを開放し、全銘柄分析と広告なしの体験もまとめて利用できます。"
+        }
+      }
     },
     "planCard": {
       "startTrial": "14日間無料トライアル",
@@ -2484,7 +2494,8 @@
       "generic": "現在トライアルを開始できません。しばらくしてからもう一度お試しください。"
     },
     "resumeAnalysis": "元の分析を続ける",
-    "analyzeStock": "銘柄を分析"
+    "analyzeStock": "銘柄を分析",
+    "returnToPage": "元のページに戻る"
   },
   "cardTrial": {
     "title": "14日間無料トライアル",

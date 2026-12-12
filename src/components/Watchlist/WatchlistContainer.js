@@ -22,6 +22,9 @@ import { StaticStockList } from './components/StockCard/StaticStockList';
 import { SortMenu } from './components/SortMenu';
 import { PriceSentimentNotificationSettings } from './PriceSentimentNotificationSettings';
 import { sortStocks, SORTABLE_COLUMNS } from './utils/sortStocks';
+import { fetchFreeTrialEligibility } from '../../services/freeTrialService';
+import { canSeeFreeTrial } from '../../utils/freeTrialRollout';
+import { buildTrialReturnPath, withTrialContext } from '../../utils/trialNavigation';
 
 const loadDraggableStockList = () => import('./components/StockCard/DraggableStockList');
 
@@ -68,13 +71,46 @@ export function WatchlistContainer() {
     const { user, isAuthenticated, checkAuthStatus } = useAuth();
     const isTemporaryFreeMode = process.env.REACT_APP_TEMPORARY_FREE_MODE === 'true';
     const isProUser = isTemporaryFreeMode || ['pro', 'premium'].includes(user?.plan);
+    const trialAccountKey = user?.id || user?.userId || user?.email || null;
+    const [eligibleTrialAccount, setEligibleTrialAccount] = useState(null);
     const { toast, showToast, hideToast } = useToastManager();
 
+    useEffect(() => {
+        if (!isAuthenticated || isProUser || !trialAccountKey || !canSeeFreeTrial(user?.email)) {
+            setEligibleTrialAccount(null);
+            return undefined;
+        }
+
+        let abandoned = false;
+        setEligibleTrialAccount(null);
+        fetchFreeTrialEligibility()
+            .then((result) => {
+                if (!abandoned) {
+                    setEligibleTrialAccount(result?.eligible === true ? trialAccountKey : null);
+                }
+            })
+            .catch(() => {
+                if (!abandoned) {
+                    setEligibleTrialAccount(null);
+                }
+            });
+
+        return () => { abandoned = true; };
+    }, [isAuthenticated, isProUser, trialAccountKey, user?.email]);
+
     const handleUpgrade = useCallback(() => {
+        if (trialAccountKey && eligibleTrialAccount === trialAccountKey) {
+            const watchlistReturnPath = buildTrialReturnPath(currentLang, `/${currentLang}/watchlist`);
+            navigate(withTrialContext(`/${currentLang}/payment/free-trial`, {
+                returnPath: watchlistReturnPath,
+                source: 'watchlist_locked_cta'
+            }));
+            return;
+        }
         navigate(`/${currentLang}/subscription-plans`, {
             state: { reason: 'watchlist_upgrade_required' }
         });
-    }, [currentLang, navigate]);
+    }, [currentLang, eligibleTrialAccount, navigate, trialAccountKey]);
 
     const [error, setError] = useState(null);
     const [freePreviewCategories, setFreePreviewCategories] = useState([]);

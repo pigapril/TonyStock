@@ -4,6 +4,7 @@ import { useSubscription } from '../../Subscription/SubscriptionContext';
 import FreeTrialPromotion from '../../Payment/FreeTrial/FreeTrialPromotion';
 import { useAuth } from '../../Auth/useAuth';
 import { useDialog } from '../Dialog/useDialog';
+import { canSeeFreeTrial } from '../../../utils/freeTrialRollout';
 
 // Temporarily disable the custom full-screen AdSense interstitial shell.
 // Keep ConditionalAdSense and the site's regular AdSense placements enabled.
@@ -17,7 +18,9 @@ export const AdProvider = ({ children }) => {
   const { userPlan } = useSubscription();
   const { user } = useAuth();
   const { dialog } = useDialog();
-  const otherDialogOpen = Boolean(dialog?.isOpen);
+  const activeBlockersRef = useRef(new Set());
+  const [hasLocalBlocker, setHasLocalBlocker] = useState(false);
+  const otherDialogOpen = Boolean(dialog?.isOpen) || hasLocalBlocker;
   const [showInterstitialAd, setShowInterstitialAd] = useState(false);
   const [showTrialPromotion, setShowTrialPromotion] = useState(false);
   const [trialPromotionRequest, setTrialPromotionRequest] = useState(null);
@@ -31,12 +34,32 @@ export const AdProvider = ({ children }) => {
   // 檢查是否為 Pro 用戶
   const isProUser = userPlan?.type === 'pro' || userPlan?.type === 'premium';
 
-  const requestTrialPromotion = useCallback((triggerSource, pathname) => {
+  const setPromotionBlocker = useCallback((blockerId, isBlocked) => {
+    if (!blockerId) return;
+    const blockers = activeBlockersRef.current;
+    const hadBlocker = blockers.has(blockerId);
+    if (isBlocked && !hadBlocker) {
+      blockers.add(blockerId);
+      setHasLocalBlocker(blockers.size > 0);
+    } else if (!isBlocked && hadBlocker) {
+      blockers.delete(blockerId);
+      setHasLocalBlocker(blockers.size > 0);
+    }
+  }, []);
+
+  const requestTrialPromotion = useCallback((triggerSource, pathname, options = {}) => {
     const userId = user?.id || user?.userId;
     if (!userId || user?.plan !== 'free' || userPlan?.type !== 'free'
-      || isProUser || modalLockRef.current === 'trial' || showTrialPromotion) return false;
+      || isProUser || !canSeeFreeTrial(user?.email)
+      || modalLockRef.current === 'trial' || showTrialPromotion) return false;
     const id = ++trialPromotionRequestIdRef.current;
-    setTrialPromotionRequest({ id, userId, pathname, triggerSource });
+    setTrialPromotionRequest({
+      id,
+      userId,
+      pathname,
+      triggerSource,
+      returnPath: options?.returnPath || null
+    });
     return true;
   }, [user, userPlan?.type, isProUser, showTrialPromotion]);
 
@@ -47,13 +70,15 @@ export const AdProvider = ({ children }) => {
   const acquireTrialPromotion = useCallback(() => {
     const userId = user?.id || user?.userId;
     if (!userId || user?.plan !== 'free' || userPlan?.type !== 'free' || isProUser
-      || modalLockRef.current !== null || showInterstitialAd || isAdCooldownActive || otherDialogOpen) {
+      || !canSeeFreeTrial(user?.email)
+      || modalLockRef.current !== null || showInterstitialAd || isAdCooldownActive
+      || Boolean(dialog?.isOpen) || activeBlockersRef.current.size > 0) {
       return false;
     }
     modalLockRef.current = 'trial';
     setShowTrialPromotion(true);
     return true;
-  }, [user, userPlan?.type, isProUser, showInterstitialAd, isAdCooldownActive, otherDialogOpen]);
+  }, [user, userPlan?.type, isProUser, showInterstitialAd, isAdCooldownActive, dialog?.isOpen]);
 
   const releaseTrialPromotion = useCallback(() => {
     if (modalLockRef.current !== 'trial') return;
@@ -139,6 +164,7 @@ export const AdProvider = ({ children }) => {
   const value = {
     requestAdDisplay,
     requestTrialPromotion,
+    setPromotionBlocker,
     closeAd,
     isProUser, // 暴露 Pro 用戶狀態供其他組件使用
     // 注意：我們不在這裡直接暴露 showInterstitialAd，

@@ -14,7 +14,9 @@ const mockToastApi = {
 };
 
 const mockAdContext = {
-  requestAdDisplay: jest.fn()
+  requestAdDisplay: jest.fn(),
+  requestTrialPromotion: jest.fn(() => true),
+  setPromotionBlocker: jest.fn()
 };
 
 const mockAuthState = {
@@ -258,7 +260,9 @@ describe('Market sentiment shared shell parity', () => {
     );
 
     await waitFor(() => {
-      expect(mockNavigate).toHaveBeenCalledWith('/en/payment/free-trial');
+      expect(mockNavigate).toHaveBeenCalledWith(
+        '/en/payment/free-trial?returnTo=%2Fen%2Fmarket-sentiment&source=us_market_sentiment_cta'
+      );
     });
   });
 
@@ -279,7 +283,9 @@ describe('Market sentiment shared shell parity', () => {
       await waitFor(() => expect(mockFetchFreeTrialEligibility).toHaveBeenCalledTimes(1));
     });
     fireEvent.click(screen.getByRole('button', { name: 'Try Pro free' }));
-    expect(mockNavigate).toHaveBeenCalledWith('/en/payment/free-trial');
+    expect(mockNavigate).toHaveBeenCalledWith(
+      '/en/payment/free-trial?returnTo=%2Fen%2Fmarket-sentiment&source=us_market_sentiment_cta'
+    );
 
     mockNavigate.mockClear();
     mockAuthState.user = { id: 'existing-subscriber', email: 'subscriber@example.com', plan: 'free' };
@@ -296,5 +302,104 @@ describe('Market sentiment shared shell parity', () => {
     // eligible: false → showFreeTrialCta = false → 按鈕文字改為升級文案
     fireEvent.click(await screen.findByRole('button', { name: 'Upgrade for latest data' }));
     expect(mockNavigate).toHaveBeenCalledWith('/en/subscription-plans', expect.objectContaining({ state: expect.any(Object) }));
+  });
+
+  it('triggers US and TW market sentiment history trial promotion once for signed-in restricted Free users', async () => {
+    window.localStorage.setItem('sio.marketSentiment.tourSeen.v1', '1');
+    mockRestrictedPreview = true;
+    mockAuthState.user = { id: 'free-user', email: 'free@example.com', plan: 'free' };
+    mockFetchFreeTrialEligibility.mockResolvedValue({ eligible: true });
+
+    const { unmount } = render(
+      <TestWrapper initialEntries={['/en/market-sentiment']}>
+        <MarketSentimentIndex />
+      </TestWrapper>
+    );
+
+    await screen.findByTestId('market-sentiment-gauge');
+    await waitFor(() => expect(mockFetchFreeTrialEligibility).toHaveBeenCalledTimes(1));
+
+    const historyTab = screen.getByRole('tab', { name: /History|歷史數據/i });
+    const currentTab = screen.getByRole('tab', { name: /Latest Market Sentiment|最新市場情緒/i });
+
+    fireEvent.click(historyTab);
+    expect(mockAdContext.requestTrialPromotion).toHaveBeenCalledTimes(1);
+    expect(mockAdContext.requestTrialPromotion).toHaveBeenCalledWith(
+      'us_market_sentiment_history',
+      '/en/market-sentiment',
+      { returnPath: '/en/market-sentiment' }
+    );
+
+    // Toggling Current / History should not re-request within the same page visit.
+    fireEvent.click(currentTab);
+    fireEvent.click(historyTab);
+    expect(mockAdContext.requestTrialPromotion).toHaveBeenCalledTimes(1);
+
+    unmount();
+    mockAdContext.requestTrialPromotion.mockClear();
+
+    render(
+      <TestWrapper initialEntries={['/en/tw-market-sentiment']}>
+        <TwMarketSentimentIndex />
+      </TestWrapper>
+    );
+
+    await screen.findByTestId('market-sentiment-gauge');
+    fireEvent.click(screen.getByRole('tab', { name: /History|歷史數據/i }));
+    expect(mockAdContext.requestTrialPromotion).toHaveBeenCalledTimes(1);
+    expect(mockAdContext.requestTrialPromotion).toHaveBeenCalledWith(
+      'tw_market_sentiment_history',
+      '/en/tw-market-sentiment',
+      { returnPath: '/en/tw-market-sentiment' }
+    );
+    window.localStorage.removeItem('sio.marketSentiment.tourSeen.v1');
+  });
+
+  it('does not trigger history promotion for guests, unrestricted previews, or while tour is active', async () => {
+    window.localStorage.setItem('sio.marketSentiment.tourSeen.v1', '1');
+    mockRestrictedPreview = true;
+    mockAuthState.user = null;
+
+    const { rerender, unmount } = render(
+      <TestWrapper initialEntries={['/en/market-sentiment']}>
+        <MarketSentimentIndex />
+      </TestWrapper>
+    );
+    await screen.findByTestId('market-sentiment-gauge');
+    fireEvent.click(screen.getByRole('tab', { name: /History|歷史數據/i }));
+    expect(mockAdContext.requestTrialPromotion).not.toHaveBeenCalled();
+
+    unmount();
+
+    // Unrestricted preview should not trigger even for signed-in Free users.
+    mockRestrictedPreview = false;
+    mockAuthState.user = { id: 'free-user', email: 'free@example.com', plan: 'free' };
+    const view2 = render(
+      <TestWrapper initialEntries={['/en/market-sentiment']}>
+        <MarketSentimentIndex />
+      </TestWrapper>
+    );
+    await screen.findByTestId('market-sentiment-gauge');
+    fireEvent.click(screen.getByRole('tab', { name: /History|歷史數據/i }));
+    expect(mockAdContext.requestTrialPromotion).not.toHaveBeenCalled();
+    view2.unmount();
+
+    // Active tour registers a promotion blocker and prevents history tab promotion trigger.
+    mockRestrictedPreview = true;
+    mockAuthState.user = { id: 'free-user', email: 'free@example.com', plan: 'free' };
+    mockFetchFreeTrialEligibility.mockResolvedValue({ eligible: true });
+    render(
+      <TestWrapper initialEntries={['/en/market-sentiment']}>
+        <MarketSentimentIndex />
+      </TestWrapper>
+    );
+    await screen.findByTestId('market-sentiment-gauge');
+    fireEvent.click(screen.getByRole('button', { name: /Tutorial|使用教學/i }));
+    await waitFor(() => {
+      expect(mockAdContext.setPromotionBlocker).toHaveBeenCalledWith('market-sentiment', true);
+    });
+    fireEvent.click(screen.getByRole('tab', { name: /History|歷史數據/i }));
+    expect(mockAdContext.requestTrialPromotion).not.toHaveBeenCalled();
+    window.localStorage.removeItem('sio.marketSentiment.tourSeen.v1');
   });
 });

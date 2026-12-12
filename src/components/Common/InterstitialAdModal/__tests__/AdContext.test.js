@@ -2,7 +2,7 @@ import React from 'react';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { AdProvider, useAdContext } from '../AdContext';
 
-const mockAuthState = { user: { id: 'user-1', plan: 'free' } };
+const mockAuthState = { user: { id: 'user-1', email: 'free@example.com', plan: 'free' } };
 const mockSubscriptionState = { userPlan: { type: 'free' } };
 const mockDialogState = { dialog: null };
 
@@ -13,9 +13,9 @@ jest.mock('../../../Payment/FreeTrial/FreeTrialPromotion', () => {
   const React = require('react');
   return {
     __esModule: true,
-    default: ({ request, adOpen, adCooldownActive, onAcquire, onRelease }) => {
+    default: ({ request, adOpen, adCooldownActive, otherDialogOpen, onAcquire, onRelease }) => {
       global.trialPromotionRequest = request;
-      global.trialPromotionGate = { adOpen, adCooldownActive };
+      global.trialPromotionGate = { adOpen, adCooldownActive, otherDialogOpen };
       return React.createElement(React.Fragment, null,
       React.createElement('button', {
         onClick: () => { global.trialLockResult = onAcquire(); }
@@ -42,13 +42,25 @@ function AdRequester() {
 function TrialRequester() {
   const { requestTrialPromotion } = useAdContext();
   return <button onClick={() => {
-    global.trialRequestResult = requestTrialPromotion('price_analysis_completed', '/zh-TW/priceanalysis');
+    global.trialRequestResult = requestTrialPromotion('price_analysis_completed', '/zh-TW/priceanalysis', {
+      returnPath: '/zh-TW/priceanalysis?stockCode=AAPL'
+    });
   }}>request trial promotion</button>;
+}
+
+function BlockerControl() {
+  const { setPromotionBlocker } = useAdContext();
+  return (
+    <>
+      <button onClick={() => setPromotionBlocker('market-sentiment', true)}>block promo</button>
+      <button onClick={() => setPromotionBlocker('market-sentiment', false)}>unblock promo</button>
+    </>
+  );
 }
 
 describe('AdProvider modal mutex', () => {
   beforeEach(() => {
-    mockAuthState.user = { id: 'user-1', plan: 'free' };
+    mockAuthState.user = { id: 'user-1', email: 'free@example.com', plan: 'free' };
     mockSubscriptionState.userPlan = { type: 'free' };
     mockDialogState.dialog = null;
     global.trialLockResult = undefined;
@@ -80,13 +92,41 @@ describe('AdProvider modal mutex', () => {
     fireEvent.click(screen.getByText('trigger AdSense'));
 
     expect(screen.queryByTestId('adsense-modal')).not.toBeInTheDocument();
-    expect(global.trialPromotionGate).toEqual({ adOpen: false, adCooldownActive: false });
+    expect(global.trialPromotionGate).toEqual({ adOpen: false, adCooldownActive: false, otherDialogOpen: false });
 
     fireEvent.click(screen.getByText('request trial promotion'));
     expect(global.trialRequestResult).toBe(true);
     expect(global.trialPromotionRequest).toEqual(expect.objectContaining({
-      triggerSource: 'price_analysis_completed', pathname: '/zh-TW/priceanalysis'
+      triggerSource: 'price_analysis_completed',
+      pathname: '/zh-TW/priceanalysis',
+      returnPath: '/zh-TW/priceanalysis?stockCode=AAPL'
     }));
+  });
+
+  it('頁面局部覆蓋層（如導覽或升級視窗）透過 blocker 同步阻擋試用插頁', () => {
+    render(<AdProvider><BlockerControl /></AdProvider>);
+
+    fireEvent.click(screen.getByText('block promo'));
+    expect(global.trialPromotionGate.otherDialogOpen).toBe(true);
+    fireEvent.click(screen.getByText('acquire trial'));
+    expect(global.trialLockResult).toBe(false);
+
+    fireEvent.click(screen.getByText('unblock promo'));
+    expect(global.trialPromotionGate.otherDialogOpen).toBe(false);
+    fireEvent.click(screen.getByText('acquire trial'));
+    expect(global.trialLockResult).toBe(true);
+  });
+
+  it('未符合 canSeeFreeTrial（無有效 email）的帳號無法請求或取得試用插頁鎖', () => {
+    mockAuthState.user = { id: 'user-no-email', email: '', plan: 'free' };
+    render(<AdProvider><TrialRequester /></AdProvider>);
+
+    fireEvent.click(screen.getByText('request trial promotion'));
+    expect(global.trialRequestResult).toBe(false);
+    expect(global.trialPromotionRequest).toBeNull();
+
+    fireEvent.click(screen.getByText('acquire trial'));
+    expect(global.trialLockResult).toBe(false);
   });
 
   it('試用插頁持有鎖時，同步阻擋 AdSense 插頁', () => {

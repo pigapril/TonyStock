@@ -1,12 +1,13 @@
 import { socialImagePath } from '../../utils/socialMetadata';
 import React, { useState, useEffect, useRef, useMemo, useCallback, lazy, Suspense } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import { handleApiError } from '../../utils/errorHandler';
 import { Analytics } from '../../utils/analytics';
 import { useAuth } from '../Auth/useAuth';
 import { useDialog } from '../Common/Dialog/useDialog';
 import { fetchFreeTrialEligibility } from '../../services/freeTrialService';
 import { canSeeFreeTrial } from '../../utils/freeTrialRollout';
+import { buildTrialReturnPath, withTrialContext } from '../../utils/trialNavigation';
 import './MarketSentimentIndex.css';
 
 import MarketSentimentGauge from './MarketSentimentGauge';
@@ -319,6 +320,7 @@ const getTimeRangeBounds = (timeRange, endDate = new Date()) => {
 
 const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => {
   const { t, i18n } = useTranslation();
+  const location = useLocation();
   const navigate = useNavigate();
   const { showToast, toast, hideToast } = useToastManager();
   const { user, loading: authLoading, checkAuthStatus } = useAuth();
@@ -337,9 +339,14 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
   const [directTrendSummaries, setDirectTrendSummaries] = useState(null);
   const [historicalData, setHistoricalData] = useState([]);
   const [isDataLoaded, setIsDataLoaded] = useState(false);
-  const { requestAdDisplay } = useAdContext();
+  const { requestAdDisplay, requestTrialPromotion, setPromotionBlocker } = useAdContext();
   const currentLang = i18n.language;
   const pageRoutePath = `/${i18n.language}/${marketConfig.routePath}`;
+  const isTaiwanMarket = marketConfig.routePath === 'tw-market-sentiment';
+  const historyPromotionSource = isTaiwanMarket ? 'tw_market_sentiment_history' : 'us_market_sentiment_history';
+  const ctaTrialSource = isTaiwanMarket ? 'tw_market_sentiment_cta' : 'us_market_sentiment_cta';
+  const marketReturnPath = buildTrialReturnPath(currentLang, pageRoutePath);
+  const historyPromotionRequestedRef = useRef(false);
 
   // SEO keys with fallback to shared defaults (so missing TW translations degrade to US copy
   // rather than rendering "marketSentiment.tw.pageTitle" literally).
@@ -418,6 +425,16 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
   const [isMobileSummaryExpanded, setIsMobileSummaryExpanded] = useState(false);
   const [showTour, setShowTour] = useState(false);
   const autoTourTriggeredRef = useRef(false);
+  const hasBlockingOverlay = showTour || upgradeDialog.isOpen || isMobileIndicatorSheetOpen;
+
+  useEffect(() => {
+    historyPromotionRequestedRef.current = false;
+  }, [marketConfig.routePath, trialAccountKey]);
+
+  useEffect(() => {
+    setPromotionBlocker?.('market-sentiment', hasBlockingOverlay);
+    return () => setPromotionBlocker?.('market-sentiment', false);
+  }, [hasBlockingOverlay, setPromotionBlocker]);
   const [selectedSnapshotDate, setSelectedSnapshotDate] = useState(null);
   const [historicalSnapshot, setHistoricalSnapshot] = useState(null);
   const [isLoadingSnapshot, setIsLoadingSnapshot] = useState(false);
@@ -1019,7 +1036,10 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
           const pending = pendingTrialAfterLoginRef.current;
           pendingTrialAfterLoginRef.current = null;
           if (eligible) {
-            navigate(`/${currentLang}/payment/free-trial`);
+            navigate(withTrialContext(`/${currentLang}/payment/free-trial`, {
+              returnPath: marketReturnPath,
+              source: ctaTrialSource
+            }));
           } else {
             navigateToSubscriptionPlans(pending.feature, pending.source);
           }
@@ -1038,7 +1058,7 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
       });
 
     return () => { abandoned = true; };
-  }, [currentLang, isAuthenticated, isRestrictedPreview, navigate, navigateToSubscriptionPlans, trialAccountKey, user?.email]);
+  }, [ctaTrialSource, currentLang, isAuthenticated, isRestrictedPreview, marketReturnPath, navigate, navigateToSubscriptionPlans, trialAccountKey, user?.email]);
 
   useEffect(() => {
     if (!isAuthenticated && pendingTrialAfterLoginRef.current && (!dialog?.isOpen || dialog.type !== 'auth')) {
@@ -1062,12 +1082,15 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
     }
 
     if (trialAccountKey && eligibleTrialAccount === trialAccountKey) {
-      navigate(`/${currentLang}/payment/free-trial`);
+      navigate(withTrialContext(`/${currentLang}/payment/free-trial`, {
+        returnPath: marketReturnPath,
+        source: ctaTrialSource
+      }));
       return;
     }
 
     navigateToSubscriptionPlans(feature, source);
-  }, [checkedTrialAccount, currentLang, effectiveUserPlan, eligibleTrialAccount, isAuthenticated, navigate, navigateToSubscriptionPlans, openDialog, t, trialAccountKey]);
+  }, [checkedTrialAccount, ctaTrialSource, currentLang, effectiveUserPlan, eligibleTrialAccount, isAuthenticated, marketReturnPath, navigate, navigateToSubscriptionPlans, openDialog, t, trialAccountKey]);
 
   const handleDelayBannerClick = useCallback(() => {
     handleRestrictedFeatureClick('currentData', 'marketSentimentDelayBanner');
@@ -2042,8 +2065,33 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
                 <button
                   className={`hero-workspace__tab ${heroView === 'history' ? 'active' : ''}`}
                   onClick={() => {
+                    const switchingToHistory = heroView !== 'history';
                     setHeroView('history');
                     requestAdDisplay('marketSentimentHeroHistory', 1);
+                    const knownIneligible = Boolean(
+                      trialAccountKey
+                      && checkedTrialAccount === trialAccountKey
+                      && eligibleTrialAccount !== trialAccountKey
+                    );
+                    if (
+                      switchingToHistory
+                      && !historyPromotionRequestedRef.current
+                      && isAuthenticated
+                      && !isProUser
+                      && !isTemporaryFreeMode
+                      && isRestrictedPreview
+                      && !hasBlockingOverlay
+                      && !dialog?.isOpen
+                      && canSeeFreeTrial(user?.email)
+                      && !knownIneligible
+                    ) {
+                      const requested = requestTrialPromotion?.(historyPromotionSource, location.pathname, {
+                        returnPath: marketReturnPath
+                      });
+                      if (requested !== false) {
+                        historyPromotionRequestedRef.current = true;
+                      }
+                    }
                   }}
                   role="tab"
                   aria-selected={heroView === 'history'}

@@ -7,11 +7,17 @@ import { Dialog } from '../../Common/Dialog/Dialog';
 import { claimFreeTrialPromotion } from '../../../services/freeTrialService';
 import { trackProductEvent } from '../../../utils/productAnalytics';
 import { FREE_TRIAL_DAYS } from '../../../utils/trialConfig';
-import { getAnalysisReturnPath, withAnalysisReturnPath } from '../../../utils/trialNavigation';
+import { canSeeFreeTrial } from '../../../utils/freeTrialRollout';
+import { buildTrialReturnPath, getTrialReturnPath, withTrialContext } from '../../../utils/trialNavigation';
 import './FreeTrialPromotion.css';
 
 const PROMOTION_DELAY_MS = 3000;
-const excludedPage = (pathname) => /\/(subscription-plans|user-account|payment|admin)(\/|$)/.test(pathname);
+const excludedPage = (pathname) => /\/(subscription-plans|user-account|payment|admin|nk-admin(?:-diagnostic)?)(\/|$)/i.test(pathname);
+const VARIANT_KEY_BY_SOURCE = {
+  price_analysis_completed: 'priceAnalysis',
+  us_market_sentiment_history: 'marketSentimentHistory',
+  tw_market_sentiment_history: 'marketSentimentHistory'
+};
 const noop = () => {};
 const allowAcquire = () => true;
 
@@ -34,8 +40,25 @@ export default function FreeTrialPromotion({
   const [pendingPromotion, setPendingPromotion] = useState(null);
   const [activePromotion, setActivePromotion] = useState(null);
   const userId = user?.id || user?.userId;
-  const isFree = user?.plan === 'free' && userPlan?.type === 'free';
+  const isFree = user?.plan === 'free' && userPlan?.type === 'free' && canSeeFreeTrial(user?.email);
   const isVisible = (open && isFree) || (isLocalPreview && !previewDismissed);
+  const latestStateRef = useRef({
+    userId,
+    isFree,
+    pathname: location.pathname,
+    adOpen,
+    adCooldownActive,
+    otherDialogOpen
+  });
+  latestStateRef.current = {
+    userId,
+    isFree,
+    pathname: location.pathname,
+    adOpen,
+    adCooldownActive,
+    otherDialogOpen
+  };
+
   const releasePromotionLock = useCallback(() => {
     if (!hasPromotionLock.current) return;
     hasPromotionLock.current = false;
@@ -59,6 +82,7 @@ export default function FreeTrialPromotion({
     const requestUserId = request.userId;
     const requestPathname = request.pathname;
     const triggerSource = request.triggerSource;
+    const requestReturnPath = request.returnPath || null;
     const consume = () => {
       handledRequests.current.add(requestId);
       onRequestConsumed(requestId);
@@ -77,23 +101,37 @@ export default function FreeTrialPromotion({
 
     const timeoutId = window.setTimeout(async () => {
       if (handledRequests.current.has(requestId)) return;
+      const beforeClaim = latestStateRef.current;
+      if (beforeClaim.adOpen || beforeClaim.adCooldownActive || beforeClaim.otherDialogOpen) return;
       consume();
-      if (inFlightAccounts.current.has(userId)) return;
-      inFlightAccounts.current.add(userId);
+      if (beforeClaim.userId !== requestUserId || beforeClaim.pathname !== requestPathname
+        || !beforeClaim.isFree || excludedPage(beforeClaim.pathname)) {
+        return;
+      }
+      if (inFlightAccounts.current.has(requestUserId)) return;
+      inFlightAccounts.current.add(requestUserId);
       try {
         const result = await claimFreeTrialPromotion();
-        if (result?.show && location.pathname === requestPathname) {
-          setPendingPromotion({ userId, pathname: requestPathname, triggerSource });
+        const afterClaim = latestStateRef.current;
+        if (result?.show && afterClaim.pathname === requestPathname
+          && afterClaim.userId === requestUserId && afterClaim.isFree
+          && !excludedPage(afterClaim.pathname)) {
+          setPendingPromotion({
+            userId: requestUserId,
+            pathname: requestPathname,
+            triggerSource,
+            returnPath: requestReturnPath
+          });
         }
       } catch {
         // Failed checks are not cached; a later deliberate action may retry.
       } finally {
-        inFlightAccounts.current.delete(userId);
+        inFlightAccounts.current.delete(requestUserId);
       }
     }, PROMOTION_DELAY_MS);
     return () => window.clearTimeout(timeoutId);
   }, [
-    request?.id, request?.userId, request?.pathname, request?.triggerSource,
+    request?.id, request?.userId, request?.pathname, request?.triggerSource, request?.returnPath,
     isLocalPreview, userId, isFree, adOpen, adCooldownActive, otherDialogOpen,
     location.pathname, onRequestConsumed
   ]);
@@ -110,7 +148,11 @@ export default function FreeTrialPromotion({
     hasPromotionLock.current = true;
 
     setPendingPromotion(null);
-    setActivePromotion({ placement: 'interstitial', triggerSource: pendingPromotion.triggerSource });
+    setActivePromotion({
+      placement: 'interstitial',
+      triggerSource: pendingPromotion.triggerSource,
+      returnPath: pendingPromotion.returnPath || null
+    });
     setOpen(true);
     trackProductEvent('free_trial_promotion_viewed', {
       trial_days: FREE_TRIAL_DAYS, placement: 'interstitial', trigger_source: pendingPromotion.triggerSource
@@ -133,20 +175,38 @@ export default function FreeTrialPromotion({
   };
 
   const startTrial = () => {
+    const promotionSnapshot = activePromotion;
     setOpen(false);
     setPendingPromotion(null);
     releasePromotionLock();
     if (!isLocalPreview) {
       trackProductEvent('free_trial_promotion_clicked', {
         trial_days: FREE_TRIAL_DAYS,
-        placement: activePromotion?.placement || 'interstitial',
-        trigger_source: activePromotion?.triggerSource || null
+        placement: promotionSnapshot?.placement || 'interstitial',
+        trigger_source: promotionSnapshot?.triggerSource || null
       });
     }
     setActivePromotion(null);
     const lang = location.pathname.split('/')[1] || i18n.language || 'zh-TW';
-    navigate(withAnalysisReturnPath(`/${lang}/payment/free-trial`, getAnalysisReturnPath(location.search, lang)));
+    const explicitReturnPath = promotionSnapshot?.returnPath
+      ? getTrialReturnPath(`?${new URLSearchParams({ returnTo: promotionSnapshot.returnPath })}`, lang)
+      : null;
+    const returnPath = getTrialReturnPath(location.search, lang)
+      || explicitReturnPath
+      || buildTrialReturnPath(lang, location.pathname, location.search);
+    navigate(withTrialContext(`/${lang}/payment/free-trial`, {
+      returnPath,
+      source: promotionSnapshot?.triggerSource
+    }));
   };
+
+  const variantKey = VARIANT_KEY_BY_SOURCE[activePromotion?.triggerSource];
+  const titleText = variantKey
+    ? t(`freeTrial.promotion.variants.${variantKey}.title`, { defaultValue: t('freeTrial.promotion.title') })
+    : t('freeTrial.promotion.title');
+  const descriptionText = variantKey
+    ? t(`freeTrial.promotion.variants.${variantKey}.description`, { defaultValue: t('freeTrial.promotion.description') })
+    : t('freeTrial.promotion.description');
 
   return (
     <Dialog
@@ -155,10 +215,10 @@ export default function FreeTrialPromotion({
       title={(
         <>
           <span className="free-trial-promotion__eyebrow">{t('freeTrial.promotion.badge')}</span>
-          <span>{t('freeTrial.promotion.title')}</span>
+          <span>{titleText}</span>
         </>
       )}
-      description={t('freeTrial.promotion.description')}
+      description={descriptionText}
       className="free-trial-promotion"
       maxWidth="lg"
     >

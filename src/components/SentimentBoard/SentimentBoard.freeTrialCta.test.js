@@ -137,7 +137,9 @@ describe('情緒指標總覽的試用 CTA', () => {
     await screen.findAllByRole('button', { name: '免綁卡試用 Pro' });
     const trialButton = screen.getAllByRole('button', { name: '免綁卡試用 Pro' })[0];
     fireEvent.click(trialButton);
-    expect(mockNavigate).toHaveBeenCalledWith('/en/payment/free-trial');
+    expect(mockNavigate).toHaveBeenCalledWith(
+      '/en/payment/free-trial?returnTo=%2Fen%2Fsentiment-indicators&source=sentiment_board_cta'
+    );
 
     mockNavigate.mockClear();
     mockAuth.user = { id: 'existing', email: 'existing@example.com' };
@@ -165,6 +167,8 @@ describe('情緒指標總覽的試用 CTA', () => {
       </MemoryRouter>
     );
 
-    await waitFor(() => expect(mockNavigate).toHaveBeenCalledWith('/en/payment/free-trial'));
+    await waitFor(() => expect(mockNavigate).toHaveBeenCalledWith(
+      '/en/payment/free-trial?returnTo=%2Fen%2Fsentiment-indicators&source=sentiment_board_cta'
+    ));
   });
 });

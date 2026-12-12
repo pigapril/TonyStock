@@ -1,8 +1,18 @@
 import { DEFAULT_LOCALE, LOCALE_CODES, getCanonicalLocale } from '../locales/localeConfig';
 
 const localePattern = LOCALE_CODES.map(locale => locale.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
-const priceAnalysisPath = new RegExp(`^/(${localePattern})/priceanalysis(?:\\?|$)`);
+const ALLOWED_STATIC_ROUTES = [
+  'market-sentiment',
+  'tw-market-sentiment',
+  'sentiment-indicators',
+  'momentum',
+  'watchlist'
+];
+const staticRoutePattern = ALLOWED_STATIC_ROUTES.join('|');
+const allowedReturnPathPrefix = new RegExp(`^/(${localePattern})/(priceanalysis|${staticRoutePattern})(?:\\?|$)`);
 const exactPriceAnalysisPath = new RegExp(`^/(${localePattern})/priceanalysis$`);
+const exactStaticReturnPath = new RegExp(`^/(${localePattern})/(${staticRoutePattern})$`);
+const VALID_TRIAL_SOURCE = /^[a-z0-9_]{1,64}$/;
 
 const localeFor = (language) => getCanonicalLocale(language) || DEFAULT_LOCALE;
 
@@ -20,16 +30,77 @@ export function buildAnalysisReturnPath(language, { stockCode, years, backTestDa
   return `/${localeFor(language)}/priceanalysis${search ? `?${search}` : ''}`;
 }
 
-export function getAnalysisReturnPath(search, language) {
-  const candidate = new URLSearchParams(search).get('returnTo');
-  if (!candidate || candidate.length > 2048 || !priceAnalysisPath.test(candidate)) return null;
-  const url = new URL(candidate, 'https://local.invalid');
-  if (!exactPriceAnalysisPath.test(url.pathname) || url.hash) return null;
-  return buildAnalysisReturnPath(language, Object.fromEntries(url.searchParams));
+export function buildTrialReturnPath(language, pathname, search = '') {
+  if (typeof pathname !== 'string' || !pathname || pathname.length > 2048) return null;
+  const normalizedPath = pathname.replace(/\/+$/, '');
+  if (exactPriceAnalysisPath.test(normalizedPath)) {
+    const params = new URLSearchParams(search || '');
+    return buildAnalysisReturnPath(language, Object.fromEntries(params));
+  }
+  const staticMatch = normalizedPath.match(exactStaticReturnPath);
+  if (staticMatch) {
+    return `/${localeFor(language)}/${staticMatch[2]}`;
+  }
+  return null;
+}
+
+export function getTrialReturnPath(search, language) {
+  const candidate = new URLSearchParams(search || '').get('returnTo');
+  if (!candidate || candidate.length > 2048 || !allowedReturnPathPrefix.test(candidate)) return null;
+  let url;
+  try {
+    url = new URL(candidate, 'https://local.invalid');
+  } catch {
+    return null;
+  }
+  if (url.hash) return null;
+  if (exactPriceAnalysisPath.test(url.pathname)) {
+    return buildAnalysisReturnPath(language, Object.fromEntries(url.searchParams));
+  }
+  const staticMatch = url.pathname.match(exactStaticReturnPath);
+  if (staticMatch) {
+    return `/${localeFor(language)}/${staticMatch[2]}`;
+  }
+  return null;
+}
+
+export const getAnalysisReturnPath = getTrialReturnPath;
+
+export function getReturnPathRoute(returnPath) {
+  if (typeof returnPath !== 'string' || !returnPath) return null;
+  let url;
+  try {
+    url = new URL(returnPath, 'https://local.invalid');
+  } catch {
+    return null;
+  }
+  if (exactPriceAnalysisPath.test(url.pathname)) return 'priceanalysis';
+  const staticMatch = url.pathname.match(exactStaticReturnPath);
+  return staticMatch ? staticMatch[2] : null;
+}
+
+export function sanitizeTrialSource(source) {
+  if (typeof source !== 'string') return null;
+  const trimmed = source.trim();
+  return VALID_TRIAL_SOURCE.test(trimmed) ? trimmed : null;
+}
+
+export function getTrialSource(search) {
+  return sanitizeTrialSource(new URLSearchParams(search || '').get('source'));
+}
+
+export function withTrialContext(destination, { returnPath, source } = {}) {
+  const safeSource = sanitizeTrialSource(source);
+  if (!returnPath && !safeSource) return destination;
+  const queryStart = destination.indexOf('?');
+  const basePath = queryStart >= 0 ? destination.slice(0, queryStart) : destination;
+  const query = new URLSearchParams(queryStart >= 0 ? destination.slice(queryStart + 1) : '');
+  if (returnPath) query.set('returnTo', returnPath);
+  if (safeSource) query.set('source', safeSource);
+  const serialized = query.toString();
+  return serialized ? `${basePath}?${serialized}` : basePath;
 }
 
 export function withAnalysisReturnPath(destination, returnPath) {
-  if (!returnPath) return destination;
-  const query = new URLSearchParams({ returnTo: returnPath });
-  return `${destination}?${query}`;
+  return withTrialContext(destination, { returnPath });
 }
