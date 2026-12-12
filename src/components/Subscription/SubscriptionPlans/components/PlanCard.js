@@ -607,7 +607,7 @@ export const PlanCard = ({
             onClick={handleFreeTrialSelect}
             disabled={loading}
             loading={loading}
-            className="plan-card__button"
+            className="plan-card__button plan-card__button--free-trial"
           >
             {t('freeTrial.planCard.startTrial')}
           </AppleButton>
@@ -618,7 +618,7 @@ export const PlanCard = ({
             onClick={handlePlanSelect}
             disabled={isCurrentPlan || isActiveProTrial || loading || plan.pricingUnavailable || (plan.displayPrice && !plan.showRealPrice)}
             loading={loading}
-            className="plan-card__button"
+            className={`plan-card__button${(!isCurrentUser && isPro && !appliedRedemption && onTrialLoginRequired) ? ' plan-card__button--free-trial' : ''}`}
           >
             {getButtonText()}
           </AppleButton>

@@ -136,12 +136,16 @@ const Overlay = ({ isVisible, onClick }) => (
 );
 
 // 建立 AppContent
-function AppContent() {
+export function AppContent() {
   const { t, i18n } = useTranslation();
   const { lang } = useParams();
   const { user, clearAuthState } = useAuth();
-  const { userPlan } = useSubscription();
+  const { userPlan, freeTrialEligible } = useSubscription();
   const { openDialog, dialog } = useDialog();
+  const showNavFreeTrial = Boolean(
+    user && user.plan === 'free' && userPlan?.type === 'free' && freeTrialEligible
+  );
+  const subscriptionNavLabel = t(showNavFreeTrial ? 'nav.freeTrial' : 'nav.subscription');
   const { showToast, toast, hideToast } = useToastManager();
   
 
@@ -152,7 +156,7 @@ function AppContent() {
     markFeatureAsSeen: markWatchlistSeen
   } = useNewFeatureNotification(FEATURES.WATCHLIST);
   
-  const isMobile = useMediaQuery({ query: '(max-width: 1300px)' });
+  const isMobile = useMediaQuery({ query: '(max-width: 1024px)' });
   const location = useLocation();
   const shouldNoindex = isNonIndexableRoute(location.pathname, lang);
   const isHomePage = location.pathname === `/${lang}` || location.pathname === `/${lang}/`;
@@ -169,12 +173,19 @@ function AppContent() {
   const { 
     shouldUseSideNav, 
     navRef, 
+    triggerCheck,
     resetNavigation
   } = useSmartNavigation({
     enabled: !isMobile,
     debounceMs: 150,
     threshold: 8
   });
+
+  useEffect(() => {
+    if (!isMobile) {
+      triggerCheck();
+    }
+  }, [isMobile, showNavFreeTrial, i18n.language, triggerCheck]);
 
   // 決定是否使用側邊導航：手機版 OR 智能檢測到需要切換
   const useSideNavigation = isMobile || shouldUseSideNav;
@@ -437,11 +448,14 @@ function AppContent() {
               <NavLink
                 to={`/${lang}/subscription-plans`}
                 onClick={handleNavItemClick}
-                className={({ isActive }) => isActive ? "active-nav-link" : ""}
+                className={({ isActive }) => [
+                  isActive ? "active-nav-link" : "",
+                  showNavFreeTrial ? "nav-free-trial-link" : ""
+                ].filter(Boolean).join(" ")}
                 aria-current={({ isActive }) => isActive ? "page" : undefined}
               >
                 <FaPiggyBank />
-                <span>{t('nav.subscription')}</span>
+                <span>{subscriptionNavLabel}</span>
               </NavLink>
             </li>
             {/* AdminNavigation 已移除以提高安全性 */}
@@ -544,11 +558,14 @@ function AppContent() {
                   </NavLink>
                   <NavLink
                     to={`/${lang}/subscription-plans`}
-                    className={({ isActive }) => isActive ? "active-nav-link" : ""}
+                    className={({ isActive }) => [
+                      isActive ? "active-nav-link" : "",
+                      showNavFreeTrial ? "nav-free-trial-link" : ""
+                    ].filter(Boolean).join(" ")}
                     aria-current={({ isActive }) => isActive ? "page" : undefined}
                   >
                     <FaPiggyBank />
-                    <span>{t('nav.subscription')}</span>
+                    <span>{subscriptionNavLabel}</span>
                   </NavLink>
                 </div>
               )}

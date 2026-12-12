@@ -281,6 +281,64 @@
   justify-content: center;
 }
 
+@keyframes planCardTrialSheen {
+  0%, 74% {
+    transform: translateX(-160%) skewX(-20deg);
+    opacity: 0;
+  }
+  82% {
+    opacity: 0.26;
+  }
+  96% {
+    transform: translateX(280%) skewX(-20deg);
+    opacity: 0;
+  }
+  100% {
+    transform: translateX(280%) skewX(-20deg);
+    opacity: 0;
+  }
+}
+
+.plan-card__button--free-trial {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(115deg, #1ea7dc 0%, #7c5fd3 52%, #de3e90 100%) !important;
+  border-color: transparent !important;
+  color: #ffffff !important;
+}
+
+.plan-card__button--free-trial:hover:not(:disabled) {
+  background: linear-gradient(115deg, #1795c7 0%, #6b4cc4 52%, #c9327f 100%) !important;
+}
+
+.plan-card__button--free-trial::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 42%;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.35) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  pointer-events: none;
+  transform: translateX(-160%) skewX(-20deg);
+  animation: planCardTrialSheen 5.5s ease-out infinite;
+}
+
+.plan-card__button--free-trial:disabled::after {
+  animation: none;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plan-card__button--free-trial::after {
+    animation: none;
+    opacity: 0;
+  }
+}
+
 .plan-card__trial-note {
   margin: 10px 0 0;
   color: var(--color-text-secondary, rgba(0, 0, 0, 0.60));

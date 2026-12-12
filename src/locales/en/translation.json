@@ -28,19 +28,20 @@
   },
   "nav": {
     "home": "Home",
-    "priceAnalysis": "LOHAS Five-Line",
-    "marketSentiment": "Market Sentiment",
-    "momentumDashboard": "Market Momentum",
-    "watchlist": "My Watchlist",
-    "articles": "Insights & Analysis",
-    "subscription": "Subscription",
+    "priceAnalysis": "Stock Analysis",
+    "marketSentiment": "Sentiment",
+    "momentumDashboard": "Momentum",
+    "watchlist": "Watchlist",
+    "articles": "Insights",
+    "subscription": "Pricing",
     "facebook": "Facebook",
     "facebookLong": "Facebook Page",
     "admin": "Admin Panel",
     "adminBadge": "Admin",
     "indicatorOverview": "All indicators",
     "usMarket": "US market",
-    "twMarket": "Taiwan market"
+    "twMarket": "Taiwan market",
+    "freeTrial": "Try Pro Free"
   },
   "momentumDashboard": {
     "navigation": {

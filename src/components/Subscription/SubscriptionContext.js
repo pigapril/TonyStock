@@ -1,17 +1,22 @@
 import React, { createContext, useContext, useState, useEffect, useCallback } from 'react';
 import { useAuth } from '../Auth/useAuth';
 import { subscriptionService } from '../../api/subscriptionService';
+import { fetchFreeTrialEligibility } from '../../services/freeTrialService';
+import { canSeeFreeTrial } from '../../utils/freeTrialRollout';
 import { Analytics } from '../../utils/analytics';
 
 const SubscriptionContext = createContext({
   userPlan: null,
   usageStats: null,
   subscriptionHistory: null,
+  freeTrialEligible: false,
+  freeTrialEligibilityReady: false,
   loading: false,
   error: null,
   refreshUsageStats: () => {},
   refreshUserPlan: () => {},
   refreshSubscriptionHistory: () => {},
+  refreshFreeTrialEligibility: () => {},
   updatePlan: () => {},
   cancelSubscription: () => {},
   // Redemption integration
@@ -36,6 +41,11 @@ export const SubscriptionProvider = ({ children }) => {
   const [userPlan, setUserPlan] = useState(null);
   const [usageStats, setUsageStats] = useState(null);
   const [subscriptionHistory, setSubscriptionHistory] = useState(null);
+  const [freeTrialEligibility, setFreeTrialEligibility] = useState({
+    accountKey: null,
+    eligible: false,
+    ready: false
+  });
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [retryCount, setRetryCount] = useState(0);
@@ -375,15 +385,104 @@ export const SubscriptionProvider = ({ children }) => {
     return () => clearInterval(interval);
   }, [isAuthenticated, user, refreshUsageStats]);
 
+  const trialAccountKey = user?.id || user?.userId || user?.email || null;
+  const hasResolvedUserPlan = userPlan !== null;
+  const isFreeTrialCandidate = Boolean(
+    isAuthenticated
+    && user
+    && trialAccountKey
+    && user.plan === 'free'
+    && userPlan?.type === 'free'
+    && canSeeFreeTrial(user.email)
+  );
+
+  const refreshFreeTrialEligibility = useCallback(async () => {
+    if (!isFreeTrialCandidate) {
+      setFreeTrialEligibility({
+        accountKey: trialAccountKey,
+        eligible: false,
+        ready: Boolean(!isAuthenticated || !trialAccountKey || hasResolvedUserPlan)
+      });
+      return false;
+    }
+
+    try {
+      const result = await fetchFreeTrialEligibility();
+      const eligible = result?.eligible === true;
+      setFreeTrialEligibility({
+        accountKey: trialAccountKey,
+        eligible,
+        ready: true
+      });
+      return eligible;
+    } catch {
+      setFreeTrialEligibility({
+        accountKey: trialAccountKey,
+        eligible: false,
+        ready: true
+      });
+      return false;
+    }
+  }, [hasResolvedUserPlan, isAuthenticated, isFreeTrialCandidate, trialAccountKey]);
+
+  useEffect(() => {
+    if (!isFreeTrialCandidate) {
+      setFreeTrialEligibility({
+        accountKey: trialAccountKey,
+        eligible: false,
+        ready: Boolean(!isAuthenticated || !trialAccountKey || hasResolvedUserPlan)
+      });
+      return undefined;
+    }
+
+    let abandoned = false;
+    setFreeTrialEligibility({ accountKey: trialAccountKey, eligible: false, ready: false });
+    fetchFreeTrialEligibility()
+      .then((result) => {
+        if (!abandoned) {
+          setFreeTrialEligibility({
+            accountKey: trialAccountKey,
+            eligible: result?.eligible === true,
+            ready: true
+          });
+        }
+      })
+      .catch(() => {
+        if (!abandoned) {
+          setFreeTrialEligibility({
+            accountKey: trialAccountKey,
+            eligible: false,
+            ready: true
+          });
+        }
+      });
+
+    return () => { abandoned = true; };
+  }, [hasResolvedUserPlan, isAuthenticated, isFreeTrialCandidate, trialAccountKey]);
+
+  const freeTrialEligible = Boolean(
+    isFreeTrialCandidate
+    && freeTrialEligibility.accountKey === trialAccountKey
+    && freeTrialEligibility.eligible
+  );
+  const freeTrialEligibilityReady = Boolean(
+    !isFreeTrialCandidate
+    ? (!isAuthenticated || !user || userPlan !== null)
+    : (freeTrialEligibility.accountKey === trialAccountKey && freeTrialEligibility.ready)
+  );
+
   const value = {
     userPlan,
     usageStats,
     subscriptionHistory,
+    freeTrialEligible,
+    freeTrialEligibilityReady,
     loading,
     error,
     refreshUsageStats,
     refreshUserPlan,
     refreshSubscriptionHistory,
+    refreshFreeTrialEligibility,
     updatePlan,
     cancelSubscription,
     hasActivePromotions,

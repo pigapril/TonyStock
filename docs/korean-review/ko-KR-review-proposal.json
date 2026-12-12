@@ -80455,6 +80455,35 @@
       },
       "approvalStatus": "reviewed_by_delegated_editor_not_released",
       "legacy171Reconciliation": "unverified_historical_membership_and_status"
+    },
+    {
+      "key": "nav.freeTrial",
+      "source": {
+        "zhTW": "免費試用 Pro",
+        "zhCN": "免费试用 Pro",
+        "en": "Try Pro Free"
+      },
+      "korean": "Pro 무료 체험",
+      "candidateSource": "nav-free-trial-label",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "nav.freeTrial",
+        "values": [
+          {
+            "key": "nav.freeTrial",
+            "value": "Try Pro Free"
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "unverified_historical_membership_and_status"
     }
   ],
   "checks": {

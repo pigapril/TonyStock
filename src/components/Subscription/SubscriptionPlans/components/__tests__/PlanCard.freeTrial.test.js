@@ -119,6 +119,7 @@ describe('PlanCard 的免綁卡試用入口', () => {
         renderCard({ freeTrialEligible: true });
 
         expect(trialButton()).not.toBeNull();
+        expect(trialButton().closest('button')).toHaveClass('plan-card__button--free-trial');
         expect(existingButton()).toBeNull();
     });
 
@@ -130,6 +131,7 @@ describe('PlanCard 的免綁卡試用入口', () => {
 
         // 即使顯示文案意外為 Free，只要 plan.id 是 pro，仍走 Pro 的既有試用入口。
         expect(trialButton()).not.toBeNull();
+        expect(trialButton().closest('button')).toHaveClass('plan-card__button--free-trial');
         expect(existingButton()).toBeNull();
     });
 
@@ -137,7 +139,9 @@ describe('PlanCard 的免綁卡試用入口', () => {
         const onTrialLoginRequired = jest.fn();
         renderCard({ isCurrentUser: false, onTrialLoginRequired });
 
-        fireEvent.click(screen.getByText('freeTrial.ctaShort'));
+        const guestTrialBtn = screen.getByRole('button', { name: 'freeTrial.ctaShort' });
+        expect(guestTrialBtn).toHaveClass('plan-card__button--free-trial');
+        fireEvent.click(guestTrialBtn);
 
         expect(onTrialLoginRequired).toHaveBeenCalledTimes(1);
         expect(mockNavigate).not.toHaveBeenCalled();
@@ -148,6 +152,7 @@ describe('PlanCard 的免綁卡試用入口', () => {
 
         expect(trialButton()).toBeNull();
         expect(existingButton()).not.toBeNull();
+        expect(existingButton().closest('button')).not.toHaveClass('plan-card__button--free-trial');
     });
 
     it('試用導向免綁卡頁，與當前計費週期無關', () => {

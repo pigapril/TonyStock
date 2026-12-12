@@ -1201,19 +1201,20 @@
   },
   "nav": {
     "home": "ホーム",
-    "priceAnalysis": "LOHAS Five-Line",
-    "marketSentiment": "市場心理分析",
-    "momentumDashboard": "市場モメンタム",
+    "priceAnalysis": "銘柄分析",
+    "marketSentiment": "市場心理",
+    "momentumDashboard": "モメンタム",
     "watchlist": "ウォッチリスト",
-    "articles": "分析コラム",
-    "subscription": "料金プラン",
+    "articles": "コラム",
+    "subscription": "プラン",
     "facebook": "Facebook",
     "facebookLong": "Facebookページ",
     "admin": "管理画面",
     "adminBadge": "管理",
     "indicatorOverview": "指標一覧",
     "usMarket": "米国株",
-    "twMarket": "台湾株"
+    "twMarket": "台湾株",
+    "freeTrial": "Pro無料体験"
   },
   "language": {
     "change": "言語を変更",

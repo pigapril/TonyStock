@@ -4,6 +4,7 @@ import { renderHook, act, waitFor } from '@testing-library/react';
 const mockGetUserPlan = jest.fn();
 const mockGetUserUsageStats = jest.fn();
 const mockGetSubscriptionHistory = jest.fn();
+const mockFetchFreeTrialEligibility = jest.fn();
 const mockAnalyticsTrack = jest.fn();
 const mockAnalyticsError = jest.fn();
 
@@ -25,6 +26,10 @@ jest.mock('../../../api/subscriptionService', () => ({
         updateUserPlan: jest.fn(),
         cancelSubscription: jest.fn()
     }
+}));
+
+jest.mock('../../../services/freeTrialService', () => ({
+    fetchFreeTrialEligibility: (...args) => mockFetchFreeTrialEligibility(...args)
 }));
 
 jest.mock('../../../utils/analytics', () => ({
@@ -50,6 +55,7 @@ describe('SubscriptionContext regression gate', () => {
             total: 3
         });
         mockGetSubscriptionHistory.mockResolvedValue([]);
+        mockFetchFreeTrialEligibility.mockResolvedValue({ eligible: false });
     });
 
     it('maps redemption-backed plans into promotional subscription state on load', async () => {
@@ -200,5 +206,74 @@ describe('SubscriptionContext regression gate', () => {
         expect(result.current.promotionalBenefits).toBeNull();
         expect(result.current.isPromotionalSubscription).toBe(false);
         expect(result.current.promotionExpiresAt).toBeNull();
+        expect(result.current.freeTrialEligible).toBe(false);
+    });
+
+    it('resolves freeTrialEligible for signed-in Free users and clears it once upgraded to Pro', async () => {
+        mockAuthState.user = { id: 'free-1', email: 'new@example.com', plan: 'free' };
+        mockGetUserPlan.mockResolvedValueOnce(null);
+        mockFetchFreeTrialEligibility.mockResolvedValueOnce({ eligible: true });
+
+        const { result, rerender } = renderHook(() => useSubscription(), { wrapper });
+
+        await waitFor(() => {
+            expect(result.current.freeTrialEligible).toBe(true);
+        });
+        expect(result.current.freeTrialEligibilityReady).toBe(true);
+        expect(mockFetchFreeTrialEligibility).toHaveBeenCalledTimes(1);
+
+        mockAuthState.user = { id: 'free-1', email: 'new@example.com', plan: 'pro' };
+        mockGetUserPlan.mockResolvedValueOnce({ planType: 'pro', status: 'active' });
+        rerender();
+
+        await waitFor(() => {
+            expect(result.current.freeTrialEligible).toBe(false);
+        });
+    });
+
+    it('skips free-trial eligibility lookup for guests, Pro accounts, and accounts without email', async () => {
+        mockAuthState.user = { id: 'pro-1', email: 'pro@example.com', plan: 'pro' };
+        mockGetUserPlan.mockResolvedValueOnce({ planType: 'pro', status: 'active' });
+
+        const { result, rerender } = renderHook(() => useSubscription(), { wrapper });
+
+        await waitFor(() => {
+            expect(result.current.userPlan?.type).toBe('pro');
+        });
+        expect(result.current.freeTrialEligible).toBe(false);
+        expect(mockFetchFreeTrialEligibility).not.toHaveBeenCalled();
+
+        mockAuthState.user = { id: 'free-no-email', email: '', plan: 'free' };
+        mockGetUserPlan.mockResolvedValueOnce(null);
+        rerender();
+
+        await waitFor(() => {
+            expect(result.current.userPlan?.type).toBe('free');
+        });
+        expect(result.current.freeTrialEligible).toBe(false);
+        expect(mockFetchFreeTrialEligibility).not.toHaveBeenCalled();
+
+        mockAuthState.user = null;
+        mockAuthState.isAuthenticated = false;
+        rerender();
+
+        await waitFor(() => {
+            expect(result.current.userPlan).toBeNull();
+        });
+        expect(result.current.freeTrialEligible).toBe(false);
+        expect(mockFetchFreeTrialEligibility).not.toHaveBeenCalled();
+    });
+
+    it('fails closed when the free-trial eligibility check fails', async () => {
+        mockAuthState.user = { id: 'free-err', email: 'err@example.com', plan: 'free' };
+        mockGetUserPlan.mockResolvedValueOnce(null);
+        mockFetchFreeTrialEligibility.mockRejectedValueOnce(new Error('network'));
+
+        const { result } = renderHook(() => useSubscription(), { wrapper });
+
+        await waitFor(() => {
+            expect(result.current.freeTrialEligibilityReady).toBe(true);
+        });
+        expect(result.current.freeTrialEligible).toBe(false);
     });
 });
