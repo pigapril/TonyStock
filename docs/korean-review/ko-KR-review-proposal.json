@@ -80484,6 +80484,72 @@
       },
       "approvalStatus": "reviewed_by_delegated_editor_not_released",
       "legacy171Reconciliation": "unverified_historical_membership_and_status"
+    },
+    {
+      "key": "subscription.userAccount.renewalAmount",
+      "source": {
+        "zhTW": "續約金額",
+        "zhCN": "续约金额",
+        "en": "Renewal Amount"
+      },
+      "korean": "갱신 금액",
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true
+      }
+    },
+    {
+      "key": "subscription.userAccount.discountedRenewalNote",
+      "source": {
+        "zhTW": "（原價 {{listPrice}}）",
+        "zhCN": "（原价 {{listPrice}}）",
+        "en": "(Regular price {{listPrice}})"
+      },
+      "korean": "(정가 {{listPrice}})",
+      "placeholders": {
+        "source": [
+          "listPrice"
+        ],
+        "proposed": [
+          "listPrice"
+        ],
+        "match": true
+      }
+    },
+    {
+      "key": "subscription.userAccount.cancelDiscountWarningTitle",
+      "source": {
+        "zhTW": "取消後將無法恢復優惠價",
+        "zhCN": "取消后将无法恢复优惠价",
+        "en": "Discounted rate will not be restored"
+      },
+      "korean": "취소 후에는 할인 가격이 복구되지 않습니다",
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true
+      }
+    },
+    {
+      "key": "subscription.userAccount.cancelDiscountWarningBody",
+      "source": {
+        "zhTW": "您目前享有 {{renewalPrice}} 的優惠續約價。取消訂閱後，未來若重新訂閱將以目前原價 {{listPrice}} 計費。",
+        "zhCN": "您目前享有 {{renewalPrice}} 的优惠续约价。取消订阅后，未来如重新订阅将按当前原价 {{listPrice}} 计费。",
+        "en": "You currently renew at a discounted rate of {{renewalPrice}}. If you cancel and resubscribe later, you will be billed at the current regular price of {{listPrice}}."
+      },
+      "korean": "현재 {{renewalPrice}} 할인 요금으로 자동 갱신 중입니다. 구독을 취소한 뒤 다시 구독하면 현재 정가인 {{listPrice}}로 결제됩니다.",
+      "placeholders": {
+        "source": [
+          "renewalPrice",
+          "listPrice"
+        ],
+        "proposed": [
+          "renewalPrice",
+          "listPrice"
+        ],
+        "match": true
+      }
     }
   ],
   "checks": {

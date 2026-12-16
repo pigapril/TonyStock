@@ -1875,7 +1875,11 @@
       "confirmCancel": "Confirm Cancellation",
       "keepSubscription": "Keep Subscription",
       "cancelledNotice": "Your subscription has been set to cancel and will stop renewing after {{endDate}}.",
-      "cancelSuccess": "Subscription cancelled successfully! You can continue using all features until the current period ends."
+      "cancelSuccess": "Subscription cancelled successfully! You can continue using all features until the current period ends.",
+      "renewalAmount": "Renewal Amount",
+      "discountedRenewalNote": "(Regular price {{listPrice}})",
+      "cancelDiscountWarningTitle": "Discounted rate will not be restored",
+      "cancelDiscountWarningBody": "You currently renew at a discounted rate of {{renewalPrice}}. If you cancel and resubscribe later, you will be billed at the current regular price of {{listPrice}}."
     },
     "billingPeriod": {
       "monthly": "Monthly",

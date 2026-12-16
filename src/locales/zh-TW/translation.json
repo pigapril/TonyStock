@@ -1867,7 +1867,11 @@
       "confirmCancel": "確認取消",
       "keepSubscription": "維持訂閱",
       "cancelledNotice": "您的訂閱已設定為取消，將在 {{endDate}} 到期後停止續約。",
-      "cancelSuccess": "訂閱取消成功！您可以繼續使用所有功能直到當前週期結束。"
+      "cancelSuccess": "訂閱取消成功！您可以繼續使用所有功能直到當前週期結束。",
+      "renewalAmount": "續約金額",
+      "discountedRenewalNote": "（原價 {{listPrice}}）",
+      "cancelDiscountWarningTitle": "取消後將無法恢復優惠價",
+      "cancelDiscountWarningBody": "您目前享有 {{renewalPrice}} 的優惠續約價。取消訂閱後，未來若重新訂閱將以目前原價 {{listPrice}} 計費。"
     },
     "billingPeriod": {
       "monthly": "月繳",

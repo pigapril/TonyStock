@@ -65,7 +65,9 @@ class SubscriptionService {
         billingRail: subscription.billingRail,
         billingPeriod: subscription.billingPeriod,
         trialEnd: subscription.trialEnd ? new Date(subscription.trialEnd) : null,
-        renewalAmount: subscription.renewalAmount
+        renewalAmount: subscription.renewalAmount ?? null,
+        currentListPrice: subscription.currentListPrice ?? null,
+        hasLockedDiscount: Boolean(subscription.hasLockedDiscount)
       };
     } catch (error) {
       console.error('❌ Failed to get user plan:', error);

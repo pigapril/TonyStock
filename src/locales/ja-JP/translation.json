@@ -1862,7 +1862,11 @@
       "confirmCancel": "自動更新を停止する",
       "keepSubscription": "自動更新を続ける",
       "cancelledNotice": "自動更新は停止されています。Proプランは{{endDate}}までご利用いただけます。",
-      "cancelSuccess": "自動更新を停止しました。現在の契約期間が終了するまでは、引き続きすべての機能をご利用いただけます。"
+      "cancelSuccess": "自動更新を停止しました。現在の契約期間が終了するまでは、引き続きすべての機能をご利用いただけます。",
+      "renewalAmount": "更新金額",
+      "discountedRenewalNote": "（通常価格 {{listPrice}}）",
+      "cancelDiscountWarningTitle": "割引価格は再契約時に引き継がれません",
+      "cancelDiscountWarningBody": "現在の更新金額は割引価格の {{renewalPrice}} です。自動更新を停止した後に再契約される場合は、現在の通常価格 {{listPrice}} が適用されます。"
     },
     "billingPeriod": {
       "monthly": "月払い",

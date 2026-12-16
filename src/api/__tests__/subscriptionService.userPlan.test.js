@@ -113,7 +113,40 @@ describe('subscriptionService.getUserPlan - bound card fields', () => {
       billingRail: 'bound_card',
       billingPeriod: 'yearly',
       trialEnd: new Date('2026-10-13T16:00:00.000Z'),
-      renewalAmount: 1990
+      renewalAmount: 1990,
+      currentListPrice: null,
+      hasLockedDiscount: false
+    }));
+  });
+
+  it('carries renewalAmount, currentListPrice and hasLockedDiscount for discounted ecpay_period subscriptions', async () => {
+    enhancedApiClient.get.mockResolvedValue({
+      data: {
+        status: 'success',
+        data: {
+          subscription: {
+            id: 'sub-3',
+            planType: 'pro',
+            status: 'active',
+            billingRail: 'ecpay_period',
+            billingPeriod: 'yearly',
+            trialEnd: null,
+            renewalAmount: 990,
+            currentListPrice: 1990,
+            hasLockedDiscount: true
+          }
+        }
+      }
+    });
+
+    const plan = await subscriptionService.getUserPlan();
+
+    expect(plan).toEqual(expect.objectContaining({
+      billingRail: 'ecpay_period',
+      billingPeriod: 'yearly',
+      renewalAmount: 990,
+      currentListPrice: 1990,
+      hasLockedDiscount: true
     }));
   });
 });

@@ -19,6 +19,8 @@ const trialRenewalDateText = (date, lang) => new Intl.DateTimeFormat(getIntlLoca
   day: 'numeric'
 }).format(date);
 
+const formatTwdPrice = (amount) => `NT$${new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(amount)}`;
+
 export const PlanInfo = ({ plan, loading }) => {
   const { t } = useTranslation();
   const navigate = useNavigate();
@@ -140,6 +142,27 @@ export const PlanInfo = ({ plan, loading }) => {
     && plan.autoRenew === false
     && trialEnd.getTime() > Date.now();
 
+  const hasValidRenewalAmount = typeof plan.renewalAmount === 'number' && plan.renewalAmount > 0;
+  const showsRenewalAmount = plan.type !== 'free'
+    && isSubscriptionActive
+    && !plan.cancelAtPeriodEnd
+    && Boolean(plan.autoRenew)
+    && !showsTrialRenewal
+    && hasValidRenewalAmount;
+  const periodSuffix = plan.billingPeriod === 'yearly'
+    ? t('subscription.billingPeriod.perYear')
+    : plan.billingPeriod === 'monthly'
+      ? t('subscription.billingPeriod.perMonth')
+      : '';
+  const renewalPriceText = hasValidRenewalAmount ? `${formatTwdPrice(plan.renewalAmount)}${periodSuffix}` : null;
+  const hasLockedDiscount = Boolean(
+    plan.hasLockedDiscount
+    && hasValidRenewalAmount
+    && typeof plan.currentListPrice === 'number'
+    && plan.currentListPrice > plan.renewalAmount
+  );
+  const listPriceText = hasLockedDiscount ? `${formatTwdPrice(plan.currentListPrice)}${periodSuffix}` : null;
+
   return (
     <div className="plan-info">
       <div className="plan-info__main">
@@ -168,6 +191,22 @@ export const PlanInfo = ({ plan, loading }) => {
               <span className="plan-info__date-value">
                 {formatDate(plan.endDate)}
               </span>
+            </div>
+          )}
+
+          {showsRenewalAmount && (
+            <div className="plan-info__date plan-info__renewal-amount">
+              <span className="plan-info__date-label">
+                {t('subscription.userAccount.renewalAmount')}:
+              </span>
+              <span className="plan-info__date-value">
+                {renewalPriceText}
+              </span>
+              {hasLockedDiscount && listPriceText && (
+                <span className="plan-info__discount-note">
+                  {t('subscription.userAccount.discountedRenewalNote', { listPrice: listPriceText })}
+                </span>
+              )}
             </div>
           )}
           
@@ -238,6 +277,20 @@ export const PlanInfo = ({ plan, loading }) => {
           contentClassName="plan-info__cancel-dialog-body"
           maxWidth="sm"
         >
+          {hasLockedDiscount && renewalPriceText && listPriceText && (
+            <div className="plan-info__cancel-discount-warning" role="alert">
+              <p className="plan-info__cancel-discount-title">
+                {t('subscription.userAccount.cancelDiscountWarningTitle')}
+              </p>
+              <p className="plan-info__cancel-discount-body">
+                {t('subscription.userAccount.cancelDiscountWarningBody', {
+                  renewalPrice: renewalPriceText,
+                  listPrice: listPriceText
+                })}
+              </p>
+            </div>
+          )}
+
           <div className="plan-info__cancel-dialog-actions">
             <AppleButton
               variant="outline"

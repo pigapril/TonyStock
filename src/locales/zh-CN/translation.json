@@ -1867,7 +1867,11 @@
       "confirmCancel": "确认取消",
       "keepSubscription": "维持订阅",
       "cancelledNotice": "您的订阅已设置为取消，将在 {{endDate}} 到期后停止续约。",
-      "cancelSuccess": "订阅取消成功！您可以继续使用所有功能直到当前周期结束。"
+      "cancelSuccess": "订阅取消成功！您可以继续使用所有功能直到当前周期结束。",
+      "renewalAmount": "续约金额",
+      "discountedRenewalNote": "（原价 {{listPrice}}）",
+      "cancelDiscountWarningTitle": "取消后将无法恢复优惠价",
+      "cancelDiscountWarningBody": "您目前享有 {{renewalPrice}} 的优惠续约价。取消订阅后，未来如重新订阅将按当前原价 {{listPrice}} 计费。"
     },
     "billingPeriod": {
       "monthly": "月付",
