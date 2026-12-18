@@ -1239,10 +1239,10 @@
       },
       "content": {
         "tips": {
-          "basicUsage": "Basic Usage",
-          "tip1": "When the indicator shows extreme fear (0-20), it's typically a good buying opportunity",
-          "tip2": "When the indicator shows extreme greed (80-100), be cautious about chasing highs and consider profit-taking",
-          "tip3": "Observe multiple timeframes to avoid being misled by short-term fluctuations"
+          "basicUsage": "How should I interpret the SIO Fear & Greed Index?",
+          "tip1": "The Sentiment Inside Out (SIO) Fear & Greed Index scores market sentiment from 0 to 100 to show whether investors lean toward fear or greed, similar in purpose to the CNN Fear & Greed Index and the BofA Bull & Bear Indicator. It helps long-term investors stay objective during volatile swings instead of chasing rallies or panic-selling.",
+          "tip2": "Extreme fear may signal that the market is overly pessimistic and present potential buying opportunities, while extreme greed may indicate excessive optimism and a reason to consider taking profits. Use these readings alongside price trends and other market information.",
+          "tip3": "When the index falls below 15, lower readings indicate bear-market conditions, and levels near 0 typically reflect extreme fear late in a downturn. When it rises above 96, higher readings indicate bull-market conditions, and pulling back from near 100 typically signals that risk appetite is starting to cool. Market sentiment is asymmetric, and optimism or greed can persist for a long time."
         },
         "faq": {
           "q1": "What is the SIO Market Sentiment Indicator?",

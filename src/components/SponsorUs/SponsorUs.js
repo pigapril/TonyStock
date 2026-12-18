@@ -15,7 +15,9 @@ import creditcard_qrcode from '../../assets/images/sponsor-us/creditcard_qrcode.
 import wiretransfer_logo from '../../assets/images/sponsor-us/wiretransfer_logo.png';
 import wiretransfer_qrcode from '../../assets/images/sponsor-us/wiretransfer_qrcode.png';
 import PageContainer from '../PageContainer/PageContainer';
+import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
+import { SITE_ORIGIN } from '../../utils/socialMetadata';
 
 const SponsorUs = () => {
   const { t, i18n } = useTranslation();
@@ -154,6 +156,8 @@ const SponsorUs = () => {
     };
   }, [expandedCard, cardRefs, setIsCollapsing, setExpandedCard]);
 
+  const sponsorCanonicalUrl = `${SITE_ORIGIN}/zh-TW/sponsor-us/`;
+
   // 定義用於結構化數據的 JSON-LD (使用 useMemo)
   const sponsorUsJsonLd = useMemo(() => ({
     "@context": "https://schema.org",
@@ -161,7 +165,7 @@ const SponsorUs = () => {
     "name": t('sponsorUs.pageTitle'),
     "description": t('sponsorUs.pageDescription'),
     // 動態生成包含語言的 URL
-    "url": `${window.location.origin}/${currentLang}/sponsor-us`,
+    "url": sponsorCanonicalUrl,
     "inLanguage": currentLang, // 明確指定內容語言
     "potentialAction": {
       "@type": "DonateAction",
@@ -171,7 +175,7 @@ const SponsorUs = () => {
       }
       // DonateAction 通常不需要 target URL，但如果您的收款頁面有語言版本，可以考慮添加
     }
-  }), [t, currentLang]); // 依賴 t 和 currentLang
+  }), [t, currentLang, sponsorCanonicalUrl]); // 依賴 t 和 currentLang
 
   return (
     <PageContainer
@@ -179,11 +183,17 @@ const SponsorUs = () => {
       description={t('sponsorUs.pageDescription')}
       keywords={t('sponsorUs.keywords')}
 
+      ogUrl={sponsorCanonicalUrl}
       ogType="website"
       twitterCard="summary_large_image"
+      includeHreflang={false}
 
       jsonLd={sponsorUsJsonLd} // 傳遞更新後的 JSON-LD
     >
+      <Helmet>
+        <link rel="alternate" hrefLang="zh-TW" href={sponsorCanonicalUrl} />
+        <link rel="alternate" hrefLang="x-default" href={sponsorCanonicalUrl} />
+      </Helmet>
       <div className="sponsor-us-page">
         <div className="sponsor-us-container">
           {/* 主要圖片區塊 */}

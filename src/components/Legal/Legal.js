@@ -23,6 +23,8 @@ export const Legal = () => {
         return { filePath: `${basePath}/zh-cn_T&C_20261008.md`, contentLocale: 'zh-CN' };
       case 'ko-KR':
         return { filePath: `${basePath}/ko-kr_T&C_20261008.md`, contentLocale: 'ko-KR' };
+      case 'ja-JP':
+        return { filePath: `${basePath}/ja-jp_T&C_20261008.md`, contentLocale: 'ja-JP' };
       case 'en':
       default:
         return { filePath: `${basePath}/en_T&C_20261008.md`, contentLocale: 'en' };
