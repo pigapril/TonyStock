@@ -18,6 +18,7 @@ import { InfoTool } from '../Common/InfoTool/InfoTool';
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 import { buildSeoTitle, normalizeMetaDescription } from '../../utils/socialMetadata';
+import { useAnalyticsPageTitle } from '../Common/PageViewTracker';
 import { StaticStockList } from './components/StockCard/StaticStockList';
 import { SortMenu } from './components/SortMenu';
 import { PriceSentimentNotificationSettings } from './PriceSentimentNotificationSettings';
@@ -66,6 +67,8 @@ const readStoredSort = (categoryId) => {
 // Watchlist 主元件
 export function WatchlistContainer() {
     const { t, i18n } = useTranslation();
+    const pageTitle = buildSeoTitle(t('watchlist.pageTitle'), t('pageContainer.defaultTitle'));
+    useAnalyticsPageTitle(pageTitle);
     const currentLang = i18n.language; // 取得當前語言
     const navigate = useNavigate();
     const { user, isAuthenticated, checkAuthStatus } = useAuth();
@@ -680,7 +683,7 @@ export function WatchlistContainer() {
         >
             {/* 7. 在 Helmet 中使用定義好的 watchlistJsonLd */}
             <Helmet>
-                <title>{buildSeoTitle(t('watchlist.pageTitle'), t('pageContainer.defaultTitle'))}</title>
+                <title>{pageTitle}</title>
                 <meta name="description" content={normalizeMetaDescription(t('watchlist.pageDescription'))} />
                 {/* 其他 meta 標籤... */}
                 <script type="application/ld+json">

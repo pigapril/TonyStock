@@ -3,6 +3,7 @@ import './PageContainer.css';
 import { Helmet } from 'react-helmet-async';
 import { useTranslation } from 'react-i18next';
 import { useParams, useLocation } from 'react-router-dom';
+import { useAnalyticsPageTitle } from '../Common/PageViewTracker';
 import {
   socialImagePath,
   canonicalUrl,
@@ -48,6 +49,7 @@ const PageContainer = ({
   const defaultKeywords = t('pageContainer.defaultKeywords');
 
   const pageTitle = buildSeoTitle(title, defaultTitle);
+  useAnalyticsPageTitle(pageTitle);
   const pageDescription = normalizeMetaDescription(description, defaultDescription);
   const pageKeywords = keywords || defaultKeywords;
   

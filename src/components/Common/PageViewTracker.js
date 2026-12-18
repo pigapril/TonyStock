@@ -56,7 +56,36 @@ export function buildAnalyticsPageLocation(origin, pathname, search = '') {
   return `${origin}${normalizedPath}${sanitizeAnalyticsSearch(search)}`;
 }
 
-export const DEFAULT_SPA_TITLE_WAIT_MS = 1200;
+export const DEFAULT_SPA_TITLE_WAIT_MS = 2000;
+
+const announcedTitlesByPath = new Map();
+const titleListeners = new Set();
+
+export function announceAnalyticsPageTitle(pathname, title) {
+  const normalizedPath = normalizeAnalyticsPathname(pathname);
+  const cleanTitle = String(title || '').replace(/\s+/g, ' ').trim();
+  if (!cleanTitle) {
+    return;
+  }
+
+  announcedTitlesByPath.set(normalizedPath, cleanTitle);
+  titleListeners.forEach((listener) => {
+    listener(normalizedPath, cleanTitle);
+  });
+}
+
+export function resetAnnouncedAnalyticsPageTitles() {
+  announcedTitlesByPath.clear();
+  titleListeners.clear();
+}
+
+export function useAnalyticsPageTitle(title) {
+  const { pathname } = useLocation();
+
+  useEffect(() => {
+    announceAnalyticsPageTitle(pathname, title);
+  }, [pathname, title]);
+}
 
 export function PageViewTracker({ titleWaitMs = DEFAULT_SPA_TITLE_WAIT_MS } = {}) {
   const { pathname, search } = useLocation();
@@ -64,7 +93,6 @@ export function PageViewTracker({ titleWaitMs = DEFAULT_SPA_TITLE_WAIT_MS } = {}
   const latestSearchRef = useRef(search);
   latestSearchRef.current = search;
   const hasTrackedInitialRef = useRef(false);
-  const lastTrackedTitleRef = useRef('');
 
   useEffect(() => {
     if (typeof window === 'undefined') {
@@ -78,7 +106,6 @@ export function PageViewTracker({ titleWaitMs = DEFAULT_SPA_TITLE_WAIT_MS } = {}
     );
 
     const pushPageView = (title) => {
-      lastTrackedTitleRef.current = title;
       ensureDataLayer().push({
         event: 'page_view',
         page_path: normalizedPath,
@@ -89,22 +116,27 @@ export function PageViewTracker({ titleWaitMs = DEFAULT_SPA_TITLE_WAIT_MS } = {}
 
     if (!hasTrackedInitialRef.current) {
       hasTrackedInitialRef.current = true;
-      pushPageView(document.title);
+      pushPageView(announcedTitlesByPath.get(normalizedPath) || document.title);
       return undefined;
     }
 
-    const previousTitle = lastTrackedTitleRef.current;
-    if (document.title && document.title !== previousTitle) {
-      pushPageView(document.title);
+    if (announcedTitlesByPath.has(normalizedPath)) {
+      pushPageView(announcedTitlesByPath.get(normalizedPath));
       return undefined;
     }
 
+    const titleAtNavigationStart = document.title;
     let emitted = false;
     let observer = null;
     let fallbackTimer = null;
+    let onTitleAnnounced = null;
 
     const cleanup = () => {
       emitted = true;
+      if (onTitleAnnounced) {
+        titleListeners.delete(onTitleAnnounced);
+        onTitleAnnounced = null;
+      }
       if (observer) {
         observer.disconnect();
         observer = null;
@@ -115,19 +147,26 @@ export function PageViewTracker({ titleWaitMs = DEFAULT_SPA_TITLE_WAIT_MS } = {}
       }
     };
 
-    const emitPageView = () => {
+    const emitPageView = (title) => {
       if (emitted) {
         return;
       }
       cleanup();
-      pushPageView(document.title);
+      pushPageView(title);
     };
+
+    onTitleAnnounced = (announcedPath, announcedTitle) => {
+      if (announcedPath === normalizedPath) {
+        emitPageView(announcedTitle);
+      }
+    };
+    titleListeners.add(onTitleAnnounced);
 
     const observerTarget = document.head || document.documentElement;
     if (typeof MutationObserver === 'function' && observerTarget) {
       observer = new MutationObserver(() => {
-        if (document.title && document.title !== previousTitle) {
-          emitPageView();
+        if (document.title && document.title !== titleAtNavigationStart) {
+          emitPageView(document.title);
         }
       });
       observer.observe(observerTarget, {
@@ -137,7 +176,7 @@ export function PageViewTracker({ titleWaitMs = DEFAULT_SPA_TITLE_WAIT_MS } = {}
       });
     }
 
-    fallbackTimer = window.setTimeout(emitPageView, titleWaitMs);
+    fallbackTimer = window.setTimeout(() => emitPageView(document.title), titleWaitMs);
 
     return cleanup;
   }, [normalizedPath, titleWaitMs]);

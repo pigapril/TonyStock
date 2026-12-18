@@ -1,12 +1,15 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { MemoryRouter, Routes, Route, useNavigate } from 'react-router-dom';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 import {
   DEFAULT_SPA_TITLE_WAIT_MS,
   PageViewTracker,
+  announceAnalyticsPageTitle,
   normalizeAnalyticsPathname,
-  sanitizeAnalyticsSearch
+  resetAnnouncedAnalyticsPageTitles,
+  sanitizeAnalyticsSearch,
+  useAnalyticsPageTitle
 } from './PageViewTracker';
 
 function NavigationControls({ targets }) {
@@ -26,6 +29,7 @@ function NavigationControls({ targets }) {
 describe('PageViewTracker', () => {
   beforeEach(() => {
     delete window.dataLayer;
+    resetAnnouncedAnalyticsPageTitles();
     document.title = 'Sentiment Inside Out';
   });
 
@@ -99,9 +103,9 @@ describe('PageViewTracker', () => {
     );
 
     fireEvent.click(screen.getByRole('button', { name: 'Same Path Query' }));
-    document.title = 'Subscription Plans';
+    announceAnalyticsPageTitle('/zh-TW/subscription-plans', 'Subscription Plans');
     fireEvent.click(screen.getByRole('button', { name: 'Plans With ReturnTo' }));
-    document.title = 'Market Sentiment';
+    announceAnalyticsPageTitle('/zh-TW/market-sentiment', 'Market Sentiment');
     fireEvent.click(screen.getByRole('button', { name: 'Sentiment' }));
 
     expect(window.dataLayer).toEqual([
@@ -240,7 +244,139 @@ describe('PageViewTracker', () => {
     expect(JSON.stringify(window.dataLayer)).not.toMatch(/AAPL|secret/);
   });
 
-  it('waits for async document.title update on SPA navigation before emitting page_view once', async () => {
+  it('waits for async useAnalyticsPageTitle across lazy SPA routes even if document.title is unchanged', async () => {
+    document.title = '美股恐懼貪婪指數｜整合 8 項指標的市場情緒分析 | Sentiment Inside Out';
+
+    function DelayedTitleRoute({ title, ready }) {
+      useAnalyticsPageTitle(ready ? title : '');
+      return null;
+    }
+
+    function Harness() {
+      const [momentumReady, setMomentumReady] = useState(false);
+      const [plansReady, setPlansReady] = useState(false);
+      return (
+        <>
+          <PageViewTracker titleWaitMs={5000} />
+          <NavigationControls
+            targets={[
+              { label: 'Momentum', to: '/zh-TW/momentum' },
+              { label: 'Plans', to: '/zh-TW/subscription-plans' }
+            ]}
+          />
+          <button type="button" onClick={() => setMomentumReady(true)}>Mount Momentum</button>
+          <button type="button" onClick={() => setPlansReady(true)}>Mount Plans</button>
+          <Routes>
+            <Route
+              path="/zh-TW/market-sentiment"
+              element={<DelayedTitleRoute title="美股恐懼貪婪指數｜整合 8 項指標的市場情緒分析 | Sentiment Inside Out" ready />}
+            />
+            <Route
+              path="/zh-TW/momentum"
+              element={<DelayedTitleRoute title="市場動能儀表板｜ETF 排名與強勢分類 | Sentiment Inside Out" ready={momentumReady} />}
+            />
+            <Route
+              path="/zh-TW/subscription-plans"
+              element={<DelayedTitleRoute title="訂閱方案 | Sentiment Inside Out" ready={plansReady} />}
+            />
+          </Routes>
+        </>
+      );
+    }
+
+    render(
+      <MemoryRouter initialEntries={['/zh-TW/market-sentiment?utm_source=redaction_verify']}>
+        <Harness />
+      </MemoryRouter>
+    );
+
+    expect(window.dataLayer).toHaveLength(1);
+    expect(window.dataLayer[0]).toEqual({
+      event: 'page_view',
+      page_path: '/zh-TW/market-sentiment',
+      page_location: `${window.location.origin}/zh-TW/market-sentiment?utm_source=redaction_verify`,
+      page_title: '美股恐懼貪婪指數｜整合 8 項指標的市場情緒分析 | Sentiment Inside Out'
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Momentum' }));
+    expect(window.dataLayer).toHaveLength(1);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Mount Momentum' }));
+    expect(window.dataLayer).toHaveLength(2);
+    expect(window.dataLayer[1]).toEqual({
+      event: 'page_view',
+      page_path: '/zh-TW/momentum',
+      page_location: `${window.location.origin}/zh-TW/momentum`,
+      page_title: '市場動能儀表板｜ETF 排名與強勢分類 | Sentiment Inside Out'
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Plans' }));
+    expect(window.dataLayer).toHaveLength(2);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Mount Plans' }));
+    expect(window.dataLayer).toHaveLength(3);
+    expect(window.dataLayer[2]).toEqual({
+      event: 'page_view',
+      page_path: '/zh-TW/subscription-plans',
+      page_location: `${window.location.origin}/zh-TW/subscription-plans`,
+      page_title: '訂閱方案 | Sentiment Inside Out'
+    });
+  });
+
+  it('does not suffer from the 1-page domino lag when previous route updated document.title after initial emit', async () => {
+    document.title = 'Default Shell Title';
+
+    render(
+      <MemoryRouter initialEntries={['/zh-TW/market-sentiment']}>
+        <PageViewTracker titleWaitMs={5000} />
+        <NavigationControls targets={[{ label: 'Momentum', to: '/zh-TW/momentum' }]} />
+      </MemoryRouter>
+    );
+
+    expect(window.dataLayer).toHaveLength(1);
+    expect(window.dataLayer[0].page_title).toBe('Default Shell Title');
+
+    // Simulate Helmet finishing the initial route's title update after initial page_view already fired.
+    document.title = 'Market Sentiment Late Title';
+
+    // Navigating to /zh-TW/momentum must wait for Momentum's own title rather than immediately emitting Market Sentiment's.
+    fireEvent.click(screen.getByRole('button', { name: 'Momentum' }));
+    expect(window.dataLayer).toHaveLength(1);
+
+    announceAnalyticsPageTitle('/zh-TW/momentum', 'Momentum Dashboard');
+    expect(window.dataLayer).toHaveLength(2);
+    expect(window.dataLayer[1]).toEqual({
+      event: 'page_view',
+      page_path: '/zh-TW/momentum',
+      page_location: `${window.location.origin}/zh-TW/momentum`,
+      page_title: 'Momentum Dashboard'
+    });
+  });
+
+  it('emits immediately when revisiting a previously announced route', () => {
+    announceAnalyticsPageTitle('/zh-TW/market-sentiment', 'Market Sentiment');
+    announceAnalyticsPageTitle('/zh-TW/momentum', 'Momentum Dashboard');
+
+    render(
+      <MemoryRouter initialEntries={['/zh-TW/market-sentiment']}>
+        <PageViewTracker />
+        <NavigationControls targets={[{ label: 'Momentum', to: '/zh-TW/momentum' }]} />
+      </MemoryRouter>
+    );
+
+    document.title = 'Market Sentiment';
+    fireEvent.click(screen.getByRole('button', { name: 'Momentum' }));
+
+    expect(window.dataLayer).toHaveLength(2);
+    expect(window.dataLayer[1]).toEqual({
+      event: 'page_view',
+      page_path: '/zh-TW/momentum',
+      page_location: `${window.location.origin}/zh-TW/momentum`,
+      page_title: 'Momentum Dashboard'
+    });
+  });
+
+  it('waits for async document.title MutationObserver update when route does not use useAnalyticsPageTitle', async () => {
     document.title = 'Market Sentiment';
 
     render(
@@ -251,11 +387,6 @@ describe('PageViewTracker', () => {
     );
 
     expect(window.dataLayer).toHaveLength(1);
-    expect(window.dataLayer[0]).toMatchObject({
-      page_path: '/zh-TW/market-sentiment',
-      page_title: 'Market Sentiment'
-    });
-
     fireEvent.click(screen.getByRole('button', { name: 'Momentum' }));
     expect(window.dataLayer).toHaveLength(1);
 
@@ -270,9 +401,6 @@ describe('PageViewTracker', () => {
       page_location: `${window.location.origin}/zh-TW/momentum`,
       page_title: 'Momentum Dashboard'
     });
-
-    await new Promise((resolve) => setTimeout(resolve, 50));
-    expect(window.dataLayer).toHaveLength(2);
   });
 
   it('falls back after titleWaitMs when destination route keeps the same document.title', () => {
@@ -331,36 +459,11 @@ describe('PageViewTracker', () => {
 
     fireEvent.click(screen.getByRole('button', { name: 'Go B' }));
     fireEvent.click(screen.getByRole('button', { name: 'Go C' }));
-    document.title = 'Title C';
+    announceAnalyticsPageTitle('/zh-TW/c', 'Title C');
 
-    await waitFor(() => {
-      expect(window.dataLayer).toHaveLength(2);
-    });
     expect(window.dataLayer.map((entry) => [entry.page_path, entry.page_title])).toEqual([
       ['/zh-TW/a', 'Title A'],
       ['/zh-TW/c', 'Title C']
     ]);
-  });
-
-  it('emits immediately when document.title has already changed before navigation', () => {
-    document.title = 'Initial Title';
-
-    render(
-      <MemoryRouter initialEntries={['/zh-TW/a']}>
-        <PageViewTracker />
-        <NavigationControls targets={[{ label: 'Go B', to: '/zh-TW/b' }]} />
-      </MemoryRouter>
-    );
-
-    document.title = 'New Title';
-    fireEvent.click(screen.getByRole('button', { name: 'Go B' }));
-
-    expect(window.dataLayer).toHaveLength(2);
-    expect(window.dataLayer[1]).toEqual({
-      event: 'page_view',
-      page_path: '/zh-TW/b',
-      page_location: `${window.location.origin}/zh-TW/b`,
-      page_title: 'New Title'
-    });
   });
 });

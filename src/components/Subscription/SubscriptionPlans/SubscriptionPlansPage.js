@@ -16,6 +16,7 @@ import { fetchFreeTrialEligibility } from '../../../services/freeTrialService';
 import { getAnalysisReturnPath, withAnalysisReturnPath } from '../../../utils/trialNavigation';
 import { Dialog } from '../../Common/Dialog/Dialog';
 import { buildSeoTitle, normalizeMetaDescription } from '../../../utils/socialMetadata';
+import { useAnalyticsPageTitle } from '../../Common/PageViewTracker';
 import './SubscriptionPlansPage.css';
 
 export const SubscriptionPlansPage = () => {
@@ -50,6 +51,8 @@ export const SubscriptionPlansPage = () => {
   // This value is used for client-side navigation, not an API locale.
   const language = i18n.language;
   const trialAccountKey = user?.id || user?.userId || user?.email || null;
+  const pageTitle = buildSeoTitle(t('subscription.pageTitle'), t('pageContainer.defaultTitle'));
+  useAnalyticsPageTitle(pageTitle);
 
   useEffect(() => {
     if (!user || !canEnterFreeTrial) {
@@ -363,7 +366,7 @@ export const SubscriptionPlansPage = () => {
           Helmet 注入 title/description，不含 canonical/hreflang（此頁不在
           sitemap 內，刻意不產生 SEO 殼）。 */}
       <Helmet>
-        <title>{buildSeoTitle(t('subscription.pageTitle'), t('pageContainer.defaultTitle'))}</title>
+        <title>{pageTitle}</title>
         <meta name="description" content={normalizeMetaDescription(t('subscription.pageDescription'))} />
       </Helmet>
       <div className="subscription-plans-container">
