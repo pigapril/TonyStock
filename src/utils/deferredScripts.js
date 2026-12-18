@@ -75,10 +75,20 @@ export function ensureGoogleTagManager(containerId) {
   const alreadyBootstrapped = window.__gtmContainerId === containerId;
 
   if (!alreadyBootstrapped) {
-    dataLayer.push({
-      'gtm.start': Date.now(),
-      event: 'gtm.js'
-    });
+    const hasGtmStartEvent = Array.isArray(dataLayer)
+      && dataLayer.some((entry) => entry && entry.event === 'gtm.js');
+
+    if (!hasGtmStartEvent) {
+      const bootstrapEvent = {
+        'gtm.start': Date.now(),
+        event: 'gtm.js'
+      };
+      if (typeof dataLayer.unshift === 'function') {
+        dataLayer.unshift(bootstrapEvent);
+      } else {
+        dataLayer.push(bootstrapEvent);
+      }
+    }
     window.__gtmContainerId = containerId;
   }
 
