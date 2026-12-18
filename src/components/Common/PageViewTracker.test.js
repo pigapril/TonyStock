@@ -1,8 +1,9 @@
 import React from 'react';
 import { MemoryRouter, Routes, Route, useNavigate } from 'react-router-dom';
-import { fireEvent, render, screen } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 import {
+  DEFAULT_SPA_TITLE_WAIT_MS,
   PageViewTracker,
   normalizeAnalyticsPathname,
   sanitizeAnalyticsSearch
@@ -98,7 +99,9 @@ describe('PageViewTracker', () => {
     );
 
     fireEvent.click(screen.getByRole('button', { name: 'Same Path Query' }));
+    document.title = 'Subscription Plans';
     fireEvent.click(screen.getByRole('button', { name: 'Plans With ReturnTo' }));
+    document.title = 'Market Sentiment';
     fireEvent.click(screen.getByRole('button', { name: 'Sentiment' }));
 
     expect(window.dataLayer).toEqual([
@@ -112,13 +115,13 @@ describe('PageViewTracker', () => {
         event: 'page_view',
         page_path: '/zh-TW/subscription-plans',
         page_location: `${window.location.origin}/zh-TW/subscription-plans?utm_campaign=launch`,
-        page_title: 'Sentiment Inside Out'
+        page_title: 'Subscription Plans'
       },
       {
         event: 'page_view',
         page_path: '/zh-TW/market-sentiment',
         page_location: `${window.location.origin}/zh-TW/market-sentiment`,
-        page_title: 'Sentiment Inside Out'
+        page_title: 'Market Sentiment'
       }
     ]);
     expect(JSON.stringify(window.dataLayer)).not.toMatch(/AAPL|TSLA|returnTo|upgrade/);
@@ -235,5 +238,129 @@ describe('PageViewTracker', () => {
       page_title: 'Sentiment Inside Out'
     });
     expect(JSON.stringify(window.dataLayer)).not.toMatch(/AAPL|secret/);
+  });
+
+  it('waits for async document.title update on SPA navigation before emitting page_view once', async () => {
+    document.title = 'Market Sentiment';
+
+    render(
+      <MemoryRouter initialEntries={['/zh-TW/market-sentiment']}>
+        <PageViewTracker />
+        <NavigationControls targets={[{ label: 'Momentum', to: '/zh-TW/momentum' }]} />
+      </MemoryRouter>
+    );
+
+    expect(window.dataLayer).toHaveLength(1);
+    expect(window.dataLayer[0]).toMatchObject({
+      page_path: '/zh-TW/market-sentiment',
+      page_title: 'Market Sentiment'
+    });
+
+    fireEvent.click(screen.getByRole('button', { name: 'Momentum' }));
+    expect(window.dataLayer).toHaveLength(1);
+
+    document.title = 'Momentum Dashboard';
+
+    await waitFor(() => {
+      expect(window.dataLayer).toHaveLength(2);
+    });
+    expect(window.dataLayer[1]).toEqual({
+      event: 'page_view',
+      page_path: '/zh-TW/momentum',
+      page_location: `${window.location.origin}/zh-TW/momentum`,
+      page_title: 'Momentum Dashboard'
+    });
+
+    await new Promise((resolve) => setTimeout(resolve, 50));
+    expect(window.dataLayer).toHaveLength(2);
+  });
+
+  it('falls back after titleWaitMs when destination route keeps the same document.title', () => {
+    jest.useFakeTimers();
+    try {
+      document.title = 'Shared Title';
+
+      render(
+        <MemoryRouter initialEntries={['/zh-TW/about']}>
+          <PageViewTracker />
+          <NavigationControls targets={[{ label: 'Legal', to: '/zh-TW/legal' }]} />
+        </MemoryRouter>
+      );
+
+      expect(window.dataLayer).toHaveLength(1);
+
+      fireEvent.click(screen.getByRole('button', { name: 'Legal' }));
+      expect(window.dataLayer).toHaveLength(1);
+
+      act(() => {
+        jest.advanceTimersByTime(DEFAULT_SPA_TITLE_WAIT_MS - 1);
+      });
+      expect(window.dataLayer).toHaveLength(1);
+
+      act(() => {
+        jest.advanceTimersByTime(1);
+      });
+      expect(window.dataLayer).toHaveLength(2);
+      expect(window.dataLayer[1]).toEqual({
+        event: 'page_view',
+        page_path: '/zh-TW/legal',
+        page_location: `${window.location.origin}/zh-TW/legal`,
+        page_title: 'Shared Title'
+      });
+    } finally {
+      jest.useRealTimers();
+    }
+  });
+
+  it('cancels stale pending page_view emission on rapid route changes', async () => {
+    document.title = 'Title A';
+
+    render(
+      <MemoryRouter initialEntries={['/zh-TW/a']}>
+        <PageViewTracker titleWaitMs={500} />
+        <NavigationControls
+          targets={[
+            { label: 'Go B', to: '/zh-TW/b' },
+            { label: 'Go C', to: '/zh-TW/c' }
+          ]}
+        />
+      </MemoryRouter>
+    );
+
+    expect(window.dataLayer).toHaveLength(1);
+
+    fireEvent.click(screen.getByRole('button', { name: 'Go B' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Go C' }));
+    document.title = 'Title C';
+
+    await waitFor(() => {
+      expect(window.dataLayer).toHaveLength(2);
+    });
+    expect(window.dataLayer.map((entry) => [entry.page_path, entry.page_title])).toEqual([
+      ['/zh-TW/a', 'Title A'],
+      ['/zh-TW/c', 'Title C']
+    ]);
+  });
+
+  it('emits immediately when document.title has already changed before navigation', () => {
+    document.title = 'Initial Title';
+
+    render(
+      <MemoryRouter initialEntries={['/zh-TW/a']}>
+        <PageViewTracker />
+        <NavigationControls targets={[{ label: 'Go B', to: '/zh-TW/b' }]} />
+      </MemoryRouter>
+    );
+
+    document.title = 'New Title';
+    fireEvent.click(screen.getByRole('button', { name: 'Go B' }));
+
+    expect(window.dataLayer).toHaveLength(2);
+    expect(window.dataLayer[1]).toEqual({
+      event: 'page_view',
+      page_path: '/zh-TW/b',
+      page_location: `${window.location.origin}/zh-TW/b`,
+      page_title: 'New Title'
+    });
   });
 });

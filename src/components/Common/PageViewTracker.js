@@ -56,31 +56,91 @@ export function buildAnalyticsPageLocation(origin, pathname, search = '') {
   return `${origin}${normalizedPath}${sanitizeAnalyticsSearch(search)}`;
 }
 
-export function PageViewTracker() {
+export const DEFAULT_SPA_TITLE_WAIT_MS = 1200;
+
+export function PageViewTracker({ titleWaitMs = DEFAULT_SPA_TITLE_WAIT_MS } = {}) {
   const { pathname, search } = useLocation();
   const normalizedPath = normalizeAnalyticsPathname(pathname);
   const latestSearchRef = useRef(search);
   latestSearchRef.current = search;
+  const hasTrackedInitialRef = useRef(false);
+  const lastTrackedTitleRef = useRef('');
 
   useEffect(() => {
     if (typeof window === 'undefined') {
-      return;
+      return undefined;
     }
 
-    const dataLayer = ensureDataLayer();
     const pageLocation = buildAnalyticsPageLocation(
       window.location.origin,
       normalizedPath,
       latestSearchRef.current
     );
 
-    dataLayer.push({
-      event: 'page_view',
-      page_path: normalizedPath,
-      page_location: pageLocation,
-      page_title: document.title
-    });
-  }, [normalizedPath]);
+    const pushPageView = (title) => {
+      lastTrackedTitleRef.current = title;
+      ensureDataLayer().push({
+        event: 'page_view',
+        page_path: normalizedPath,
+        page_location: pageLocation,
+        page_title: title
+      });
+    };
+
+    if (!hasTrackedInitialRef.current) {
+      hasTrackedInitialRef.current = true;
+      pushPageView(document.title);
+      return undefined;
+    }
+
+    const previousTitle = lastTrackedTitleRef.current;
+    if (document.title && document.title !== previousTitle) {
+      pushPageView(document.title);
+      return undefined;
+    }
+
+    let emitted = false;
+    let observer = null;
+    let fallbackTimer = null;
+
+    const cleanup = () => {
+      emitted = true;
+      if (observer) {
+        observer.disconnect();
+        observer = null;
+      }
+      if (fallbackTimer !== null) {
+        window.clearTimeout(fallbackTimer);
+        fallbackTimer = null;
+      }
+    };
+
+    const emitPageView = () => {
+      if (emitted) {
+        return;
+      }
+      cleanup();
+      pushPageView(document.title);
+    };
+
+    const observerTarget = document.head || document.documentElement;
+    if (typeof MutationObserver === 'function' && observerTarget) {
+      observer = new MutationObserver(() => {
+        if (document.title && document.title !== previousTitle) {
+          emitPageView();
+        }
+      });
+      observer.observe(observerTarget, {
+        subtree: true,
+        childList: true,
+        characterData: true
+      });
+    }
+
+    fallbackTimer = window.setTimeout(emitPageView, titleWaitMs);
+
+    return cleanup;
+  }, [normalizedPath, titleWaitMs]);
 
   return null;
 }
