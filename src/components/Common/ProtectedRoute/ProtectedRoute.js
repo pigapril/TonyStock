@@ -53,10 +53,5 @@ export function ProtectedRoute({ children, requireAuth = true, dismissTo }) {
         return null;
     }
 
-    Analytics.auth.routeProtection({
-        status: 'success',
-        path: location.pathname
-    });
-
     return children;
 } 

@@ -6,7 +6,6 @@ import { ensureGoogleTagManager } from '../../../utils/deferredScripts';
 import { getLocaleConfig } from '../../../locales/localeConfig';
 
 const DEFAULT_INTERACTION_EVENTS = ['pointerdown', 'keydown', 'touchstart', 'scroll'];
-const ANALYSIS_INTERACTION_EVENTS = ['pointerdown', 'keydown', 'touchstart'];
 
 export function getTagManagerDeferConfig(pathname = '') {
   const normalizedPath = pathname.toLowerCase();
@@ -14,12 +13,22 @@ export function getTagManagerDeferConfig(pathname = '') {
   const hasLocalePrefix = pathSegments.length > 0 && Boolean(getLocaleConfig(pathSegments[0]));
   const routeSegments = hasLocalePrefix ? pathSegments.slice(1) : pathSegments;
   const normalizedRoute = `/${routeSegments.join('/')}`;
-  // Only these already interaction-first routes use the 45-second strategy.
-  // TW sentiment and Momentum retain the shorter automatic fallback so short,
-  // scroll-only desktop visits are still included in analytics.
+  const isPaymentRoute = /^\/payment(?:\/|$)/.test(normalizedRoute);
+  // Analysis routes keep deferred loading for CWV while listening to scroll
+  // and falling back after 8 seconds so short reads are not dropped.
   const isAnalysisRoute = hasLocalePrefix
     && /^\/(?:priceanalysis|market-sentiment|sentiment-indicators)(?:\/|$)/.test(normalizedRoute);
   const isLocalizedRoot = hasLocalePrefix && routeSegments.length === 0;
+
+  if (isPaymentRoute) {
+    return {
+      timeoutMs: 0,
+      minDelayMs: 0,
+      useIdleCallback: false,
+      triggerOnInteraction: false,
+      interactionEvents: DEFAULT_INTERACTION_EVENTS
+    };
+  }
 
   if (isLocalizedRoot) {
     return {
@@ -33,10 +42,10 @@ export function getTagManagerDeferConfig(pathname = '') {
 
   if (isAnalysisRoute) {
     return {
-      timeoutMs: 45000,
+      timeoutMs: 8000,
       useIdleCallback: false,
       triggerOnInteraction: true,
-      interactionEvents: ANALYSIS_INTERACTION_EVENTS
+      interactionEvents: DEFAULT_INTERACTION_EVENTS
     };
   }
 

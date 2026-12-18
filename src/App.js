@@ -875,13 +875,18 @@ function LanguageWrapper() {
 }
 
 // --- 確保 InitialRedirect 的定義存在 ---
-function InitialRedirect() {
+export function InitialRedirect() {
   const navigate = useNavigate();
+  const location = useLocation();
 
   useEffect(() => {
     const targetLang = getInitialLanguage('/', navigator.language || navigator.userLanguage || '');
-    navigate(`/${targetLang}`, { replace: true });
-  }, [navigate]);
+    navigate({
+      pathname: `/${targetLang}`,
+      search: location.search,
+      hash: location.hash
+    }, { replace: true });
+  }, [navigate, location.search, location.hash]);
 
   return null;
 }

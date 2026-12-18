@@ -17,7 +17,15 @@ export function DialogProvider({ children }) {
             props
         });
         if (Analytics.ui && Analytics.ui.dialog) {
-            Analytics.ui.dialog.open({ type, ...props });
+            const { source, feature } = props || {};
+            const analyticsPayload = { type };
+            if (source !== undefined) {
+                analyticsPayload.source = source;
+            }
+            if (feature !== undefined) {
+                analyticsPayload.feature = feature;
+            }
+            Analytics.ui.dialog.open(analyticsPayload);
         }
     }, []);
 

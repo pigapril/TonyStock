@@ -1,11 +1,56 @@
 import { ensureDataLayer } from './deferredScripts';
 
+const SENSITIVE_ANALYTICS_KEYS = new Set(['userid', 'useremail', 'email']);
+
+const isSensitiveAnalyticsKey = (key) => (
+  SENSITIVE_ANALYTICS_KEYS.has(String(key).toLowerCase().replace(/_/g, ''))
+);
+
+const sanitizeValue = (value, ancestors) => {
+  if (value === null || typeof value !== 'object') {
+    return value;
+  }
+
+  if (value instanceof Date || value instanceof RegExp) {
+    return value;
+  }
+
+  if (ancestors.has(value)) {
+    return undefined;
+  }
+
+  ancestors.add(value);
+  try {
+    if (Array.isArray(value)) {
+      return value.map((item) => sanitizeValue(item, ancestors));
+    }
+
+    const sanitized = {};
+    Object.keys(value).forEach((key) => {
+      if (isSensitiveAnalyticsKey(key)) {
+        return;
+      }
+      sanitized[key] = sanitizeValue(value[key], ancestors);
+    });
+    return sanitized;
+  } finally {
+    ancestors.delete(value);
+  }
+};
+
+export const sanitizeAnalyticsPayload = (payload) => {
+  if (payload === null || payload === undefined || typeof payload !== 'object' || Array.isArray(payload)) {
+    return {};
+  }
+  return sanitizeValue(payload, new WeakSet());
+};
+
 // GTM 延後載入時仍保留事件；追蹤失敗不能中斷產品或付款操作。
 const pushToDataLayer = (eventName, eventData) => {
   try {
     ensureDataLayer().push({
       event: eventName,
-      ...eventData
+      ...sanitizeAnalyticsPayload(eventData)
     });
     return true;
   } catch { return false; /* Analytics is best effort. */ }
@@ -112,18 +157,21 @@ export const Analytics = {
   },
 
   // 錯誤追蹤
-  error: ({ status, errorCode, message, ...metadata }) => {
-    if (window.dataLayer) {
-      window.dataLayer.push({
-        event: 'error',
-        error: {
-          status,
-          errorCode,
-          message,
-          ...metadata
-        }
-      });
-    }
+  error: (errorData = {}) => {
+    try {
+      if (typeof window !== 'undefined' && window.dataLayer) {
+        const { status, errorCode, message, ...metadata } = errorData || {};
+        window.dataLayer.push({
+          event: 'error',
+          error: sanitizeAnalyticsPayload({
+            status,
+            errorCode,
+            message,
+            ...metadata
+          })
+        });
+      }
+    } catch { /* Analytics is best effort. */ }
   },
 
   // 新增按鈕相關追蹤

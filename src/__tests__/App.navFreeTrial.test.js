@@ -1,6 +1,6 @@
 import React from 'react';
 import { render, screen } from '@testing-library/react';
-import { MemoryRouter, Route, Routes } from 'react-router-dom';
+import { MemoryRouter, Route, Routes, useLocation, useNavigationType } from 'react-router-dom';
 
 const mockAuthState = {
   user: null,
@@ -88,7 +88,21 @@ jest.mock('../components/Home/loadHomePage', () => ({
   HomePage: () => <div data-testid="home-page" />
 }));
 
-import { AppContent } from '../App';
+import { AppContent, InitialRedirect } from '../App';
+
+function RedirectLocationProbe() {
+  const location = useLocation();
+  const navigationType = useNavigationType();
+  return (
+    <div
+      data-testid="redirect-location"
+      data-pathname={location.pathname}
+      data-search={location.search}
+      data-hash={location.hash}
+      data-navigation-type={navigationType}
+    />
+  );
+}
 
 const renderNav = (path = '/zh-TW/') => render(
   <MemoryRouter initialEntries={[path]}>
@@ -146,5 +160,41 @@ describe('Top navigation and sidebar free-trial label', () => {
     expect(link).toHaveAttribute('href', '/zh-TW/subscription-plans');
     expect(link).not.toHaveClass('nav-free-trial-link');
     expect(screen.queryByRole('link', { name: 'nav.freeTrial' })).not.toBeInTheDocument();
+  });
+});
+
+describe('InitialRedirect', () => {
+  it('preserves query parameters and hash when redirecting the root path to the initial locale', async () => {
+    render(
+      <MemoryRouter initialEntries={['/?utm_source=google&utm_campaign=launch&token=secret#home-methodology']}>
+        <Routes>
+          <Route path="/" element={<InitialRedirect />} />
+          <Route path="/:lang/*" element={<RedirectLocationProbe />} />
+        </Routes>
+      </MemoryRouter>
+    );
+
+    const redirectedLocation = await screen.findByTestId('redirect-location');
+    expect(redirectedLocation.dataset.pathname).toMatch(/^\/[^/]+$/);
+    expect(redirectedLocation.dataset.search).toBe('?utm_source=google&utm_campaign=launch&token=secret');
+    expect(redirectedLocation.dataset.hash).toBe('#home-methodology');
+    expect(redirectedLocation.dataset.navigationType).toBe('REPLACE');
+  });
+
+  it('redirects a plain root path without adding an empty query or hash', async () => {
+    render(
+      <MemoryRouter initialEntries={['/']}>
+        <Routes>
+          <Route path="/" element={<InitialRedirect />} />
+          <Route path="/:lang/*" element={<RedirectLocationProbe />} />
+        </Routes>
+      </MemoryRouter>
+    );
+
+    const redirectedLocation = await screen.findByTestId('redirect-location');
+    expect(redirectedLocation.dataset.pathname).toMatch(/^\/[^/]+$/);
+    expect(redirectedLocation.dataset.search).toBe('');
+    expect(redirectedLocation.dataset.hash).toBe('');
+    expect(redirectedLocation.dataset.navigationType).toBe('REPLACE');
   });
 });

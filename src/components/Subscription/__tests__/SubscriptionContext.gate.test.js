@@ -264,6 +264,36 @@ describe('SubscriptionContext regression gate', () => {
         expect(mockFetchFreeTrialEligibility).not.toHaveBeenCalled();
     });
 
+    it('does not emit loaded telemetry events during initial subscription hydration', async () => {
+        mockGetUserPlan.mockResolvedValueOnce({
+            planType: 'pro',
+            status: 'active'
+        });
+        mockGetUserUsageStats.mockResolvedValueOnce({
+            total: 5
+        });
+        mockGetSubscriptionHistory.mockResolvedValueOnce([
+            { id: 'hist-1', status: 'active' }
+        ]);
+
+        const { result } = renderHook(() => useSubscription(), { wrapper });
+
+        await waitFor(() => {
+            expect(result.current.userPlan?.type).toBe('pro');
+        });
+        await waitFor(() => {
+            expect(result.current.usageStats).toEqual({ total: 5 });
+        });
+        await waitFor(() => {
+            expect(result.current.subscriptionHistory).toEqual([{ id: 'hist-1', status: 'active' }]);
+        });
+
+        const trackedEvents = mockAnalyticsTrack.mock.calls.map(([eventName]) => eventName);
+        expect(trackedEvents).not.toContain('subscription_usage_stats_loaded');
+        expect(trackedEvents).not.toContain('subscription_plan_loaded');
+        expect(trackedEvents).not.toContain('subscription_history_loaded');
+    });
+
     it('fails closed when the free-trial eligibility check fails', async () => {
         mockAuthState.user = { id: 'free-err', email: 'err@example.com', plan: 'free' };
         mockGetUserPlan.mockResolvedValueOnce(null);

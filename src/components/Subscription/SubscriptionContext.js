@@ -90,11 +90,6 @@ export const SubscriptionProvider = ({ children }) => {
       const stats = await subscriptionService.getUserUsageStats();
       setUsageStats(stats);
       setRetryCount(0);
-
-      Analytics.track('subscription_usage_stats_loaded', {
-        userId: user.id,
-        totalUsage: stats?.total || 0
-      });
     } catch (err) {
       if (err.response?.status === 403 && retryCount < 2) {
         setRetryCount(prev => prev + 1);
@@ -184,13 +179,6 @@ export const SubscriptionProvider = ({ children }) => {
       }
       // Update redemption-related state
       updateRedemptionState(resolvedPlan);
-
-      Analytics.track('subscription_plan_loaded', {
-        userId: user.id,
-        planType: resolvedPlan?.type || 'unknown',
-        hasPromotions: resolvedPlan?.activePromotions?.length > 0,
-        redemptionSource: resolvedPlan?.redemptionSource
-      });
     } catch (err) {
       if (process.env.NODE_ENV === 'development') {
         // mock data etc.
@@ -228,11 +216,6 @@ export const SubscriptionProvider = ({ children }) => {
       } else {
         setSubscriptionHistory([]);
       }
-
-      Analytics.track('subscription_history_loaded', {
-        userId: user.id,
-        historyCount: Array.isArray(historyResult) ? historyResult.length : (historyResult?.data?.length || 0)
-      });
     } catch (err) {
       if (process.env.NODE_ENV === 'development') {
         // mock data etc.

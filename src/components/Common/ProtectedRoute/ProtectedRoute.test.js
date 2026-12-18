@@ -50,18 +50,24 @@ describe('ProtectedRoute', () => {
         });
     });
 
-    it('renders children and tracks success for authenticated users', () => {
-        render(
+    it('renders children without tracking render-body success for authenticated users', () => {
+        const { rerender } = render(
             <ProtectedRoute>
                 <TestChild />
             </ProtectedRoute>
         );
 
         expect(screen.getByTestId('protected-content')).toBeInTheDocument();
-        expect(mockRouteProtection).toHaveBeenCalledWith({
-            status: 'success',
-            path: '/'
-        });
+        expect(mockRouteProtection).not.toHaveBeenCalled();
+
+        rerender(
+            <ProtectedRoute>
+                <TestChild />
+            </ProtectedRoute>
+        );
+
+        expect(screen.getByTestId('protected-content')).toBeInTheDocument();
+        expect(mockRouteProtection).not.toHaveBeenCalled();
     });
 
     it('opens the auth dialog and preserves the requested URL for unauthenticated users', async () => {

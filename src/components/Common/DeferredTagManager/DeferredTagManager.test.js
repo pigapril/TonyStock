@@ -1,6 +1,6 @@
 import React from 'react';
-import { MemoryRouter } from 'react-router-dom';
-import { act, render, waitFor } from '@testing-library/react';
+import { MemoryRouter, useNavigate } from 'react-router-dom';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 import DeferredTagManager, { getTagManagerDeferConfig } from './DeferredTagManager';
 
@@ -31,10 +31,103 @@ describe('DeferredTagManager', () => {
       </MemoryRouter>
     );
 
-    jest.advanceTimersByTime(2600);
+    act(() => jest.advanceTimersByTime(2600));
     expect(ensureGoogleTagManager).not.toHaveBeenCalled();
 
-    window.dispatchEvent(new Event('pointerdown'));
+    act(() => window.dispatchEvent(new Event('pointerdown')));
+
+    await waitFor(() => {
+      expect(ensureGoogleTagManager).toHaveBeenCalledWith('GTM-NR4P4S7W');
+    });
+  });
+
+  it.each([
+    '/zh-TW/priceanalysis',
+    '/zh-TW/market-sentiment',
+    '/zh-TW/sentiment-indicators'
+  ])('loads GTM asynchronously on scroll interaction for analysis routes (%s)', async pathname => {
+    render(
+      <MemoryRouter initialEntries={[pathname]}>
+        <DeferredTagManager environment="production" />
+      </MemoryRouter>
+    );
+
+    expect(ensureGoogleTagManager).not.toHaveBeenCalled();
+
+    act(() => window.dispatchEvent(new Event('scroll')));
+
+    await waitFor(() => {
+      expect(ensureGoogleTagManager).toHaveBeenCalledWith('GTM-NR4P4S7W');
+    });
+  });
+
+  it('falls back to loading GTM after 8 seconds on analysis routes without interaction', async () => {
+    render(
+      <MemoryRouter initialEntries={['/zh-TW/priceanalysis']}>
+        <DeferredTagManager environment="production" />
+      </MemoryRouter>
+    );
+
+    expect(ensureGoogleTagManager).not.toHaveBeenCalled();
+
+    act(() => jest.advanceTimersByTime(7999));
+    expect(ensureGoogleTagManager).not.toHaveBeenCalled();
+
+    act(() => jest.advanceTimersByTime(1));
+
+    await waitFor(() => {
+      expect(ensureGoogleTagManager).toHaveBeenCalledWith('GTM-NR4P4S7W');
+    });
+  });
+
+  it.each([
+    '/zh-TW/payment',
+    '/zh-TW/payment/flow',
+    '/zh-TW/payment/status',
+    '/zh-TW/payment/result',
+    '/zh-TW/payment/card-trial/result',
+    '/en/payment/free-trial',
+    '/payment/result'
+  ])('initiates GTM promptly and asynchronously on payment routes (%s)', async pathname => {
+    render(
+      <MemoryRouter initialEntries={[pathname]}>
+        <DeferredTagManager environment="production" />
+      </MemoryRouter>
+    );
+
+    expect(ensureGoogleTagManager).not.toHaveBeenCalled();
+
+    act(() => jest.advanceTimersByTime(0));
+
+    await waitFor(() => {
+      expect(ensureGoogleTagManager).toHaveBeenCalledWith('GTM-NR4P4S7W');
+    });
+  });
+
+  it('switches to prompt asynchronous GTM loading when navigating into a payment route', async () => {
+    function GoToPayment() {
+      const navigate = useNavigate();
+      return (
+        <button type="button" onClick={() => navigate('/zh-TW/payment/flow')}>
+          Go to payment
+        </button>
+      );
+    }
+
+    render(
+      <MemoryRouter initialEntries={['/zh-TW/']}>
+        <DeferredTagManager environment="production" />
+        <GoToPayment />
+      </MemoryRouter>
+    );
+
+    act(() => jest.advanceTimersByTime(500));
+    expect(ensureGoogleTagManager).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole('button', { name: 'Go to payment' }));
+    expect(ensureGoogleTagManager).not.toHaveBeenCalled();
+
+    act(() => jest.advanceTimersByTime(0));
 
     await waitFor(() => {
       expect(ensureGoogleTagManager).toHaveBeenCalledWith('GTM-NR4P4S7W');
@@ -98,12 +191,12 @@ describe('DeferredTagManager', () => {
     });
   });
 
-  it('returns the long interaction-first strategy for analysis routes', () => {
+  it('returns the interaction-first 8-second fallback strategy for analysis routes', () => {
     expect(getTagManagerDeferConfig('/zh-TW/market-sentiment')).toEqual({
-      timeoutMs: 45000,
+      timeoutMs: 8000,
       useIdleCallback: false,
       triggerOnInteraction: true,
-      interactionEvents: ['pointerdown', 'keydown', 'touchstart']
+      interactionEvents: ['pointerdown', 'keydown', 'touchstart', 'scroll']
     });
   });
 
@@ -112,12 +205,29 @@ describe('DeferredTagManager', () => {
     '/zh-TW/sentiment-indicators/bofa-bull-bear',
     '/zh-TW/market-sentiment',
     '/zh-TW/priceanalysis',
-  ])('uses interaction-first tag loading for sentiment indicator routes (%s)', pathname => {
+  ])('uses interaction-first tag loading with scroll and 8s fallback for analysis routes (%s)', pathname => {
     expect(getTagManagerDeferConfig(pathname)).toEqual({
-      timeoutMs: 45000,
+      timeoutMs: 8000,
       useIdleCallback: false,
       triggerOnInteraction: true,
-      interactionEvents: ['pointerdown', 'keydown', 'touchstart']
+      interactionEvents: ['pointerdown', 'keydown', 'touchstart', 'scroll']
+    });
+  });
+
+  it.each([
+    '/zh-TW/payment',
+    '/zh-TW/payment/flow',
+    '/zh-TW/payment/result',
+    '/zh-TW/payment/card-trial/result',
+    '/en/payment/free-trial',
+    '/payment/result'
+  ])('returns prompt non-blocking config for payment route family (%s)', pathname => {
+    expect(getTagManagerDeferConfig(pathname)).toEqual({
+      timeoutMs: 0,
+      minDelayMs: 0,
+      useIdleCallback: false,
+      triggerOnInteraction: false,
+      interactionEvents: ['pointerdown', 'keydown', 'touchstart', 'scroll']
     });
   });
 
