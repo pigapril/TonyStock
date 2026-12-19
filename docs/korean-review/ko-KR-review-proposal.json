@@ -58872,11 +58872,11 @@
     {
       "key": "sentimentBoard.generatedAt",
       "source": {
-        "zhTW": "本頁資料更新於",
-        "zhCN": "本页数据更新于",
-        "en": "Data on this page updated"
+        "zhTW": "公開指標最後同步於",
+        "zhCN": "公开指标最后同步于",
+        "en": "Public indicators last synced"
       },
-      "korean": "이 페이지의 데이터 업데이트 시각:",
+      "korean": "공개 지표 마지막 동기화",
       "candidateSource": "docs/i18n/ko-KR-review/07-watchlist-sentiment-board.draft.json",
       "alternatives": [],
       "englishFallback": {
@@ -58885,7 +58885,7 @@
         "values": [
           {
             "key": "sentimentBoard.generatedAt",
-            "value": "Data on this page updated"
+            "value": "Public indicators last synced"
           }
         ]
       },
@@ -58959,11 +58959,11 @@
     {
       "key": "sentimentBoard.upsellCopy",
       "source": {
-        "zhTW": "各機構的原始數值免費開放。升級 Pro 可看 SIO 綜合指標、各項指標如何影響分數，以及不同市場訊號是否一致。",
-        "zhCN": "各机构的原始数值免费开放。升级 Pro 可看 SIO 综合指标、各项指标如何影响分数，以及不同市场信号是否一致。",
-        "en": "Each publisher's own reading is free. Upgrade to Pro for the SIO composite, how each indicator affects the score, and whether different market signals agree."
+        "zhTW": "各機構的公開讀數免費即時開放。升級 Pro 解鎖今日最新 SIO 綜合分數、近 60 天即時走勢，以及各項進階指標最新變化。",
+        "zhCN": "各机构的公开读数免费实时开放。升级 Pro 解锁今日最新 SIO 综合分数、近 60 天实时走势，以及各项进阶指标最新变化。",
+        "en": "Public readings from each publisher are live and free. Upgrade to Pro to unlock today’s SIO composite scores, the latest 60-day trends, and live derived indicators."
       },
-      "korean": "각 기관이 공개한 원본 수치는 무료로 확인할 수 있습니다. Pro로 업그레이드하면 SIO 종합 지표, 각 지표가 점수에 미치는 영향, 시장 신호 간의 일치 여부를 확인할 수 있습니다.",
+      "korean": "각 기관의 공개 지표는 무료로 최신 수치를 바로 볼 수 있습니다. Pro로 업그레이드하면 오늘 최신 SIO 종합 점수, 최근 60일 추이, 모든 파생 지표 변화를 확인할 수 있습니다.",
       "candidateSource": "docs/i18n/ko-KR-review/07-watchlist-sentiment-board.draft.json",
       "alternatives": [],
       "englishFallback": {
@@ -58972,7 +58972,7 @@
         "values": [
           {
             "key": "sentimentBoard.upsellCopy",
-            "value": "Each publisher's own reading is free. Upgrade to Pro for the SIO composite, how each indicator affects the score, and whether different market signals agree."
+            "value": "Public readings from each publisher are live and free. Upgrade to Pro to unlock today’s SIO composite scores, the latest 60-day trends, and live derived indicators."
           }
         ]
       },
@@ -60210,11 +60210,11 @@
     {
       "key": "sentimentBoard.delayBannerBody",
       "source": {
-        "zhTW": "CNN、BofA、AAII 等第三方指標顯示最新公開讀數；SIO 計算的綜合指標與歷史百分位則只更新至上述日期。",
-        "zhCN": "CNN、BofA、AAII 等第三方指标显示最新公开读数；SIO 计算的综合指标与历史百分位则仅更新至上述日期。",
-        "en": "CNN, BofA, AAII and other third-party indicators show their latest published readings. SIO composites and historical percentiles are updated only through the date above."
+        "zhTW": "免費版可查看公開市場指標的最新讀數；標示 🔒 的 SIO 綜合指標與進階衍生指標則延遲約 60 天（目前截至 {{date}}）。",
+        "zhCN": "免费版可查看公开市场指标的最新读数；标示 🔒 的 SIO 综合指标与进阶衍生指标则延迟约 60 天（目前截至 {{date}}）。",
+        "en": "Free accounts see live public market indicators. SIO composite indices and derived indicators marked with 🔒 are delayed by about 60 days (currently through {{date}})."
       },
-      "korean": "CNN, BofA, AAII 등 제3자 지표는 최신 공개 수치를 표시합니다. SIO가 계산한 종합 지표와 과거 백분위는 Free 버전에서 두 달 전까지 제공되며 해당 카드에 '지연'으로 표시됩니다.",
+      "korean": "무료 플랜에서도 공개 시장 지표는 최신 수치를 바로 확인할 수 있습니다. 🔒 표시가 있는 SIO 종합 지수와 파생 지표는 약 60일 지연됩니다(현재 {{date}} 기준).",
       "candidateSource": "docs/i18n/ko-KR-review/07-watchlist-sentiment-board.draft.json",
       "alternatives": [],
       "englishFallback": {
@@ -60223,18 +60223,374 @@
         "values": [
           {
             "key": "sentimentBoard.delayBannerBody",
-            "value": "CNN, BofA, AAII and other third-party indicators show their latest published readings. SIO composites and historical percentiles are updated only through the date above."
+            "value": "Free accounts see live public market indicators. SIO composite indices and derived indicators marked with 🔒 are delayed by about 60 days (currently through {{date}})."
           }
         ]
       },
       "placeholders": {
-        "source": [],
-        "proposed": [],
+        "source": ["date"],
+        "proposed": ["date"],
         "match": true,
         "englishFallbackMatch": true
       },
       "approvalStatus": "reviewed_by_delegated_editor_not_released",
       "legacy171Reconciliation": "unverified_historical_membership_and_status"
+    },
+    {
+      "key": "sentimentBoard.delayBannerBodyWithWeekly",
+      "source": {
+        "zhTW": "免費版可查看公開市場指標的最新讀數；標示 🔒 的 SIO 綜合指標與進階衍生指標則延遲約 60 天（目前截至 {{date}}，週頻指標為 {{weeklyDate}}）。",
+        "zhCN": "免费版可查看公开市场指标的最新读数；标示 🔒 的 SIO 综合指标与进阶衍生指标则延迟约 60 天（目前截至 {{date}}，周频指标为 {{weeklyDate}}）。",
+        "en": "Free accounts see live public market indicators. SIO composite indices and derived indicators marked with 🔒 are delayed by about 60 days (currently through {{date}}; weekly indicators through {{weeklyDate}})."
+      },
+      "korean": "무료 플랜에서도 공개 시장 지표는 최신 수치를 바로 확인할 수 있습니다. 🔒 표시가 있는 SIO 종합 지수와 파생 지표는 약 60일 지연됩니다(현재 {{date}} 기준, 주간 지표는 {{weeklyDate}} 기준).",
+      "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
+      "alternatives": [],
+      "englishFallback": { "status": "direct", "key": "sentimentBoard.delayBannerBodyWithWeekly", "values": [] },
+      "placeholders": { "source": ["date", "weeklyDate"], "proposed": ["date", "weeklyDate"], "match": true, "englishFallbackMatch": true },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "not_applicable"
+    },
+    {
+      "key": "sentimentBoard.viewHistoricalDetail",
+      "source": { "zhTW": "查看歷史深度分析", "zhCN": "查看历史深度分析", "en": "View historical analysis" },
+      "korean": "과거 심층 분석 보기",
+      "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
+      "alternatives": [],
+      "englishFallback": { "status": "direct", "key": "sentimentBoard.viewHistoricalDetail", "values": [] },
+      "placeholders": { "source": [], "proposed": [], "match": true, "englishFallbackMatch": true },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "not_applicable"
+    },
+    {
+      "key": "sentimentBoard.snapshotBadge",
+      "source": { "zhTW": "歷史快照 · {{date}}", "zhCN": "历史快照 · {{date}}", "en": "Historical snapshot · {{date}}" },
+      "korean": "과거 스냅샷 · {{date}}",
+      "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
+      "alternatives": [],
+      "englishFallback": { "status": "direct", "key": "sentimentBoard.snapshotBadge", "values": [] },
+      "placeholders": { "source": ["date"], "proposed": ["date"], "match": true, "englishFallbackMatch": true },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "not_applicable"
+    },
+    {
+      "key": "sentimentBoard.historicalScoreLabel",
+      "source": { "zhTW": "{{date}} 歷史分數", "zhCN": "{{date}} 历史分数", "en": "{{date}} historical score" },
+      "korean": "{{date}} 과거 점수",
+      "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
+      "alternatives": [],
+      "englishFallback": { "status": "direct", "key": "sentimentBoard.historicalScoreLabel", "values": [] },
+      "placeholders": { "source": ["date"], "proposed": ["date"], "match": true, "englishFallbackMatch": true },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "not_applicable"
+    },
+    {
+      "key": "sentimentBoard.todayScoreLabel",
+      "source": { "zhTW": "今日最新分數：", "zhCN": "今日最新分数：", "en": "Today’s latest score:" },
+      "korean": "오늘 최신 점수:",
+      "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
+      "alternatives": [],
+      "englishFallback": { "status": "direct", "key": "sentimentBoard.todayScoreLabel", "values": [] },
+      "placeholders": { "source": [], "proposed": [], "match": true, "englishFallbackMatch": true },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "not_applicable"
+    },
+    {
+      "key": "sentimentBoard.todayScoreLocked",
+      "source": { "zhTW": "僅限 Pro 會員查看", "zhCN": "仅限 Pro 会员查看", "en": "Pro members only" },
+      "korean": "Pro 회원 전용",
+      "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
+      "alternatives": [],
+      "englishFallback": { "status": "direct", "key": "sentimentBoard.todayScoreLocked", "values": [] },
+      "placeholders": { "source": [], "proposed": [], "match": true, "englishFallbackMatch": true },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "not_applicable"
+    },
+    {
+      "key": "sentimentBoard.delayedBadgeShort",
+      "source": { "zhTW": "延遲 60 天", "zhCN": "延迟 60 天", "en": "60d delay" },
+      "korean": "60일 지연",
+      "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
+      "alternatives": [],
+      "englishFallback": { "status": "direct", "key": "sentimentBoard.delayedBadgeShort", "values": [] },
+      "placeholders": { "source": [], "proposed": [], "match": true, "englishFallbackMatch": true },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "not_applicable"
+    },
+    {
+      "key": "sentimentBoard.delayedBadgeTooltip",
+      "source": { "zhTW": "免費版延遲約 60 天（截至 {{date}}）。點擊試用 Pro 解鎖今日最新數據。", "zhCN": "免费版延迟约 60 天（截至 {{date}}）。点击试用 Pro 解锁今日最新数据。", "en": "Delayed by about 60 days on the free plan (through {{date}}). Click to try Pro for today’s latest reading." },
+      "korean": "무료 플랜에서는 약 60일 지연됩니다({{date}} 기준). 클릭하여 Pro 체험으로 최신 수치를 확인하세요.",
+      "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
+      "alternatives": [],
+      "englishFallback": { "status": "direct", "key": "sentimentBoard.delayedBadgeTooltip", "values": [] },
+      "placeholders": { "source": ["date"], "proposed": ["date"], "match": true, "englishFallbackMatch": true },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "not_applicable"
+    },
+    {
+      "key": "sentimentBoard.delayedSectionHeading",
+      "source": { "zhTW": "進階衍生指標 · 免費版延遲 60 天（截至 {{date}}）", "zhCN": "进阶衍生指标 · 免费版延迟 60 天（截至 {{date}}）", "en": "Derived indicators · 60-day free delay (through {{date}})" },
+      "korean": "파생 지표 · 무료 플랜 60일 지연({{date}} 기준)",
+      "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
+      "alternatives": [],
+      "englishFallback": { "status": "direct", "key": "sentimentBoard.delayedSectionHeading", "values": [] },
+      "placeholders": { "source": ["date"], "proposed": ["date"], "match": true, "englishFallbackMatch": true },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "not_applicable"
+    },
+    {
+      "key": "sentimentBoard.delayedSectionCta",
+      "source": { "zhTW": "升級 Pro 解鎖最新", "zhCN": "升级 Pro 解锁最新", "en": "Upgrade to Pro for live data" },
+      "korean": "Pro로 최신 수치 열기",
+      "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
+      "alternatives": [],
+      "englishFallback": { "status": "direct", "key": "sentimentBoard.delayedSectionCta", "values": [] },
+      "placeholders": { "source": [], "proposed": [], "match": true, "englishFallbackMatch": true },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "not_applicable"
+    },
+    {
+      "key": "sentimentBoard.generatedAtDelayedNote",
+      "source": { "zhTW": "（免費版延遲指標資料截至 {{date}}）", "zhCN": "（免费版延迟指标数据截至 {{date}}）", "en": "(free plan delayed indicators through {{date}})" },
+      "korean": "(무료 플랜 지연 지표는 {{date}} 기준)",
+      "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
+      "alternatives": [],
+      "englishFallback": { "status": "direct", "key": "sentimentBoard.generatedAtDelayedNote", "values": [] },
+      "placeholders": { "source": ["date"], "proposed": ["date"], "match": true, "englishFallbackMatch": true },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "not_applicable"
+    },
+    {
+      "key": "sentimentBoard.breadthAboveThreshold",
+      "source": { "zhTW": "高於警戒線（{{threshold}}%）", "zhCN": "高于警戒线（{{threshold}}%）", "en": "Above alert level ({{threshold}}%)" },
+      "korean": "경계선 초과({{threshold}}%)",
+      "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
+      "alternatives": [],
+      "englishFallback": { "status": "direct", "key": "sentimentBoard.breadthAboveThreshold", "values": [] },
+      "placeholders": { "source": ["threshold"], "proposed": ["threshold"], "match": true, "englishFallbackMatch": true },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "not_applicable"
+    },
+    {
+      "key": "sentimentBoard.breadthNormal",
+      "source": { "zhTW": "正常區間（<{{threshold}}%）", "zhCN": "正常区间（<{{threshold}}%）", "en": "Normal range (<{{threshold}}%)" },
+      "korean": "정상 구간({{threshold}}% 미만)",
+      "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
+      "alternatives": [],
+      "englishFallback": { "status": "direct", "key": "sentimentBoard.breadthNormal", "values": [] },
+      "placeholders": { "source": ["threshold"], "proposed": ["threshold"], "match": true, "englishFallbackMatch": true },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "not_applicable"
+    },
+    {
+      "key": "sentimentBoard.indicatorNames.market-fear-breadth-us",
+      "source": { "zhTW": "市場恐懼廣度", "zhCN": "市场恐惧广度", "en": "Market Fear Breadth" },
+      "korean": "극단적 공포 종목 비율",
+      "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
+      "alternatives": [],
+      "englishFallback": { "status": "direct", "key": "sentimentBoard.indicatorNames.market-fear-breadth-us", "values": [] },
+      "placeholders": { "source": [], "proposed": [], "match": true, "englishFallbackMatch": true },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "not_applicable"
+    },
+    {
+      "key": "sentimentBoard.indicatorNames.market-fear-breadth-tw",
+      "source": { "zhTW": "市場恐懼廣度", "zhCN": "市场恐惧广度", "en": "Market Fear Breadth" },
+      "korean": "극단적 공포 종목 비율",
+      "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
+      "alternatives": [],
+      "englishFallback": { "status": "direct", "key": "sentimentBoard.indicatorNames.market-fear-breadth-tw", "values": [] },
+      "placeholders": { "source": [], "proposed": [], "match": true, "englishFallbackMatch": true },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "not_applicable"
+    },
+    {
+      "key": "sentimentBoard.publishers.taifex",
+      "source": { "zhTW": "臺灣期貨交易所", "zhCN": "台湾期货交易所", "en": "TAIFEX" },
+      "korean": "TAIFEX",
+      "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
+      "alternatives": [],
+      "englishFallback": { "status": "direct", "key": "sentimentBoard.publishers.taifex", "values": [] },
+      "placeholders": { "source": [], "proposed": [], "match": true, "englishFallbackMatch": true },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "not_applicable"
+    },
+    {
+      "key": "sentimentBoard.publishers.twse",
+      "source": { "zhTW": "臺灣證券交易所", "zhCN": "台湾证券交易所", "en": "TWSE" },
+      "korean": "TWSE",
+      "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
+      "alternatives": [],
+      "englishFallback": { "status": "direct", "key": "sentimentBoard.publishers.twse", "values": [] },
+      "placeholders": { "source": [], "proposed": [], "match": true, "englishFallbackMatch": true },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "not_applicable"
+    },
+    {
+      "key": "authDialog.proTrialBenefit1",
+      "source": { "zhTW": "立即解鎖今日最新 SIO 美股／台股綜合情緒分數", "zhCN": "立即解锁今日最新 SIO 美股／台股综合情绪分数", "en": "Unlock today’s latest SIO US & Taiwan composite sentiment scores" },
+      "korean": "오늘 최신 SIO 미국·대만 종합 시장 심리 점수 즉시 열기",
+      "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
+      "alternatives": [],
+      "englishFallback": { "status": "direct", "key": "authDialog.proTrialBenefit1", "values": [] },
+      "placeholders": { "source": [], "proposed": [], "match": true, "englishFallbackMatch": true },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "not_applicable"
+    },
+    {
+      "key": "authDialog.proTrialBenefit2",
+      "source": { "zhTW": "查看近 60 天即時走勢與所有進階指標最新讀數", "zhCN": "查看近 60 天实时走势与所有进阶指标最新读数", "en": "View the latest 60-day trends and live readings for all derived indicators" },
+      "korean": "최근 60일 추이와 모든 파생 지표 최신 수치 확인",
+      "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
+      "alternatives": [],
+      "englishFallback": { "status": "direct", "key": "authDialog.proTrialBenefit2", "values": [] },
+      "placeholders": { "source": [], "proposed": [], "match": true, "englishFallbackMatch": true },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "not_applicable"
+    },
+    {
+      "key": "authDialog.proTrialBenefit3",
+      "source": { "zhTW": "免綁卡完整體驗 Pro 功能", "zhCN": "免绑卡完整体验 Pro 功能", "en": "Explore full Pro features with no credit card required" },
+      "korean": "카드 등록 없이 Pro 기능 전체 체험",
+      "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
+      "alternatives": [],
+      "englishFallback": { "status": "direct", "key": "authDialog.proTrialBenefit3", "values": [] },
+      "placeholders": { "source": [], "proposed": [], "match": true, "englishFallbackMatch": true },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "not_applicable"
+    },
+    {
+      "key": "sentimentIndicatorPages.historicalSnapshotReading",
+      "source": { "zhTW": "歷史快照讀數（免費版截至 {{date}}）", "zhCN": "历史快照读数（免费版截至 {{date}}）", "en": "Historical snapshot (free plan through {{date}})" },
+      "korean": "과거 스냅샷 수치(무료 플랜 {{date}} 기준)",
+      "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
+      "alternatives": [],
+      "englishFallback": { "status": "direct", "key": "sentimentIndicatorPages.historicalSnapshotReading", "values": [] },
+      "placeholders": { "source": ["date"], "proposed": ["date"], "match": true, "englishFallbackMatch": true },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "not_applicable"
+    },
+    {
+      "key": "sentimentIndicatorPages.unlockLatestTrialCta",
+      "source": { "zhTW": "免綁卡查看今日最新", "zhCN": "免绑卡查看今日最新", "en": "Try Pro free for today’s latest" },
+      "korean": "무료 체험으로 오늘 수치 보기",
+      "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
+      "alternatives": [],
+      "englishFallback": { "status": "direct", "key": "sentimentIndicatorPages.unlockLatestTrialCta", "values": [] },
+      "placeholders": { "source": [], "proposed": [], "match": true, "englishFallbackMatch": true },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "not_applicable"
+    },
+    {
+      "key": "sentimentIndicatorPages.unlockLatestUpgradeCta",
+      "source": { "zhTW": "升級查看今日最新", "zhCN": "升级查看今日最新", "en": "Upgrade for today’s latest" },
+      "korean": "업그레이드하고 최신 수치 보기",
+      "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
+      "alternatives": [],
+      "englishFallback": { "status": "direct", "key": "sentimentIndicatorPages.unlockLatestUpgradeCta", "values": [] },
+      "placeholders": { "source": [], "proposed": [], "match": true, "englishFallbackMatch": true },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "not_applicable"
+    },
+    {
+      "key": "sentimentIndicatorPages.breadthMarketUs",
+      "source": { "zhTW": "美股", "zhCN": "美股", "en": "US" },
+      "korean": "미국",
+      "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
+      "alternatives": [],
+      "englishFallback": { "status": "direct", "key": "sentimentIndicatorPages.breadthMarketUs", "values": [] },
+      "placeholders": { "source": [], "proposed": [], "match": true, "englishFallbackMatch": true },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "not_applicable"
+    },
+    {
+      "key": "sentimentIndicatorPages.breadthMarketTw",
+      "source": { "zhTW": "台股", "zhCN": "台股", "en": "Taiwan" },
+      "korean": "대만",
+      "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
+      "alternatives": [],
+      "englishFallback": { "status": "direct", "key": "sentimentIndicatorPages.breadthMarketTw", "values": [] },
+      "placeholders": { "source": [], "proposed": [], "match": true, "englishFallbackMatch": true },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "not_applicable"
+    },
+    {
+      "key": "sentimentIndicatorPages.breadthMarketSwitchAria",
+      "source": { "zhTW": "切換市場恐懼廣度市場", "zhCN": "切换市场恐惧广度市场", "en": "Switch market for Market Fear Breadth" },
+      "korean": "시장 전환",
+      "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
+      "alternatives": [],
+      "englishFallback": { "status": "direct", "key": "sentimentIndicatorPages.breadthMarketSwitchAria", "values": [] },
+      "placeholders": { "source": [], "proposed": [], "match": true, "englishFallbackMatch": true },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "not_applicable"
+    },
+    {
+      "key": "timeRangeSelector.ariaLabel",
+      "source": { "zhTW": "選擇歷史時間區間", "zhCN": "选择历史时间区间", "en": "Select history time range" },
+      "korean": "과거 기간 선택",
+      "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
+      "alternatives": [],
+      "englishFallback": { "status": "direct", "key": "timeRangeSelector.ariaLabel", "values": [] },
+      "placeholders": { "source": [], "proposed": [], "match": true, "englishFallbackMatch": true },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "not_applicable"
+    },
+    {
+      "key": "timeRangeSelector.lockedRangeAria",
+      "source": { "zhTW": "{{range}}（Pro 專屬，點擊了解免費試用）", "zhCN": "{{range}}（Pro 专属，点击了解免费试用）", "en": "{{range}} (Pro only — click to explore free trial)" },
+      "korean": "{{range}}(Pro 전용, 클릭하여 무료 체험 확인)",
+      "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
+      "alternatives": [],
+      "englishFallback": { "status": "direct", "key": "timeRangeSelector.lockedRangeAria", "values": [] },
+      "placeholders": { "source": ["range"], "proposed": ["range"], "match": true, "englishFallbackMatch": true },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "not_applicable"
+    },
+    {
+      "key": "marketSentiment.dataLimitation.locked1mDialogTitle",
+      "source": { "zhTW": "近 1 個月屬於 Pro 最新資料區", "zhCN": "近 1 个月属于 Pro 最新数据区", "en": "The last 1 month is Pro latest data" },
+      "korean": "최근 1개월은 Pro 최신 데이터 구간입니다",
+      "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
+      "alternatives": [],
+      "englishFallback": { "status": "direct", "key": "marketSentiment.dataLimitation.locked1mDialogTitle", "values": [] },
+      "placeholders": { "source": [], "proposed": [], "match": true, "englishFallbackMatch": true },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "not_applicable"
+    },
+    {
+      "key": "marketSentiment.dataLimitation.locked1mDialogBody",
+      "source": { "zhTW": "近 1 個月（{{start}}–{{end}}）全數屬於 Pro 最新資料區，升級後可查看即時趨勢。", "zhCN": "近 1 个月（{{start}}–{{end}}）全数属于 Pro 最新数据区，升级后可查看实时趋势。", "en": "The past 1 month ({{start}}–{{end}}) falls entirely within Pro’s latest-data window. Upgrade to follow live trends." },
+      "korean": "최근 1개월({{start}}~{{end}})은 모두 Pro 최신 데이터 구간입니다. 업그레이드하면 최신 추이를 바로 확인할 수 있습니다.",
+      "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
+      "alternatives": [],
+      "englishFallback": { "status": "direct", "key": "marketSentiment.dataLimitation.locked1mDialogBody", "values": [] },
+      "placeholders": { "source": ["start", "end"], "proposed": ["start", "end"], "match": true, "englishFallbackMatch": true },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "not_applicable"
+    },
+    {
+      "key": "marketSentiment.dataLimitation.locked1mDialogDismiss",
+      "source": { "zhTW": "繼續看歷史走勢", "zhCN": "继续看历史走势", "en": "Keep browsing history" },
+      "korean": "과거 추이 계속 보기",
+      "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
+      "alternatives": [],
+      "englishFallback": { "status": "direct", "key": "marketSentiment.dataLimitation.locked1mDialogDismiss", "values": [] },
+      "placeholders": { "source": [], "proposed": [], "match": true, "englishFallbackMatch": true },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "not_applicable"
+    },
+    {
+      "key": "marketSentiment.dataLimitation.resetToSafeRangeCta",
+      "source": { "zhTW": "回到最近 6 個月歷史", "zhCN": "回到最近 6 个月历史", "en": "Back to last 6 months" },
+      "korean": "최근 6개월 기록으로 돌아가기",
+      "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
+      "alternatives": [],
+      "englishFallback": { "status": "direct", "key": "marketSentiment.dataLimitation.resetToSafeRangeCta", "values": [] },
+      "placeholders": { "source": [], "proposed": [], "match": true, "englishFallbackMatch": true },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "not_applicable"
     },
     {
       "key": "sentimentBoard.delayedTag",

@@ -1,6 +1,7 @@
 import React, { lazy, Suspense, useCallback, useEffect, useRef, useState } from 'react';
 import { Link, useLocation, useNavigate, useParams, Navigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { FiLock } from 'react-icons/fi';
 import apiClient from '../../api/apiClient';
 import PageContainer from '../PageContainer/PageContainer';
 import { useNearViewport } from '../../hooks/useNearViewport';
@@ -11,8 +12,10 @@ import { canSeeFreeTrial } from '../../utils/freeTrialRollout';
 import { buildTrialReturnPath, withTrialContext } from '../../utils/trialNavigation';
 import { trackProductEvent } from '../../utils/productAnalytics';
 import { getDecimalPlaces } from '../../utils/priceUtils';
+import { translateSentimentRating } from '../../utils/sentimentUtils';
 import { getIntlLocale } from '../../locales/localeConfig';
 import { findIndicatorPage } from './indicatorPages';
+import { translatePublisher } from './sentimentBoardUtils';
 import './SentimentIndicatorPage.css';
 
 // The historical case-study chart is unique to BofA; do not ship its SVG code,
@@ -44,18 +47,27 @@ const SentimentIndicatorPage = () => {
   const language = lang || 'zh-TW';
   const accountKey = user?.id || user?.userId || user?.email || null;
   const isBofa = page?.slug === 'bofa-bull-bear';
+  const isBreadthPage = page?.slug === 'market-fear-breadth';
+  const marketParam = new URLSearchParams(search).get('market');
+  const breadthMarket = marketParam === 'tw' ? 'tw' : 'us';
+  const effectiveBoardItemId = isBreadthPage ? `market-fear-breadth-${breadthMarket}` : page?.boardItemId;
 
   // 路由切換後舊回應不屬於新指標，不能在新頁的載入期間顯示。
-  const reading = readingState?.pageId === page?.boardItemId ? readingState?.item : null;
-  const loadingReading = Boolean(page?.boardItemId && readingState?.pageId !== page.boardItemId);
+  const isReadingForPage = readingState?.pageId === page?.boardItemId;
+  const reading = isReadingForPage ? (readingState?.itemsById?.[effectiveBoardItemId] || null) : null;
+  const loadingReading = Boolean(page?.boardItemId && !isReadingForPage);
   const hasReading = reading?.value !== null && reading?.value !== undefined;
   const numericValue = hasReading ? Number(reading.value) : null;
-  const isPro = user?.plan === 'pro' || (readingState?.pageId === page?.boardItemId && readingState?.userPlan === 'pro');
+  const isPro = user?.plan === 'pro' || (isReadingForPage && readingState?.userPlan === 'pro');
+  const isDelayedReading = Boolean(reading?.delayed && !isPro);
 
   const buildTrialDestination = useCallback((source) => withTrialContext(`/${language}/payment/free-trial`, {
-    returnPath: buildTrialReturnPath(language, `/${language}/market-sentiment`),
+    returnPath: buildTrialReturnPath(
+      language,
+      isBofa ? `/${language}/market-sentiment` : `/${language}/sentiment-indicators/${page?.slug || ''}`
+    ),
     source
-  }), [language]);
+  }), [isBofa, language, page?.slug]);
 
   useEffect(() => {
     if (!page) return undefined;
@@ -67,14 +79,23 @@ const SentimentIndicatorPage = () => {
           if (cancelled) return;
           const boardData = res.data?.data;
           const items = (boardData?.groups || []).flatMap((group) => group.items);
+          const itemsById = Object.fromEntries(items.map((item) => [item.id, item]));
           setReadingState({
             pageId: page.boardItemId,
-            item: items.find((item) => item.id === page.boardItemId) || null,
-            userPlan: boardData?.userPlan || 'free'
+            itemsById,
+            userPlan: boardData?.userPlan || 'free',
+            delayedUntil: boardData?.delayed?.until || null
           });
         })
         .catch(() => {
-          if (!cancelled) setReadingState({ pageId: page.boardItemId, item: null, userPlan: 'free' });
+          if (!cancelled) {
+            setReadingState({
+              pageId: page.boardItemId,
+              itemsById: {},
+              userPlan: 'free',
+              delayedUntil: null
+            });
+          }
         });
     }
 
@@ -82,7 +103,7 @@ const SentimentIndicatorPage = () => {
   }, [page]);
 
   useEffect(() => {
-    if (!isBofa) return undefined;
+    if (!isBofa && !isDelayedReading) return undefined;
 
     if (!user || !accountKey) {
       setTrialEligibility({ accountKey: null, eligible: false, checked: false });
@@ -92,7 +113,7 @@ const SentimentIndicatorPage = () => {
     if (!canSeeFreeTrial(user.email)) {
       setTrialEligibility({ accountKey, eligible: false, checked: true });
       if (pendingTrialSourceRef.current) {
-        pendingTrialSourceRef.current = false;
+        pendingTrialSourceRef.current = null;
         navigate(`/${language}/subscription-plans`);
       }
       return undefined;
@@ -121,7 +142,7 @@ const SentimentIndicatorPage = () => {
       });
 
     return () => { abandoned = true; };
-  }, [accountKey, buildTrialDestination, isBofa, language, navigate, user]);
+  }, [accountKey, buildTrialDestination, isBofa, isDelayedReading, language, navigate, user]);
 
   useEffect(() => {
     if (!user && pendingTrialSourceRef.current && (!dialog?.isOpen || dialog.type !== 'auth')) {
@@ -130,7 +151,7 @@ const SentimentIndicatorPage = () => {
   }, [dialog?.isOpen, dialog?.type, user]);
 
   const handleTrialCta = useCallback((source = 'bofa_explainer_hero') => {
-    trackProductEvent('bofa_cta_clicked', {
+    trackProductEvent(isBofa ? 'bofa_cta_clicked' : 'indicator_page_cta_clicked', {
       action: 'start_free_trial',
       placement: source,
       source
@@ -141,7 +162,8 @@ const SentimentIndicatorPage = () => {
       openDialog('auth', {
         customTitle: t('home.hero.trialLoginTitle'),
         customDescription: t('home.hero.trialLoginPrompt'),
-        source
+        source,
+        variant: 'proTrial'
       });
       return;
     }
@@ -156,7 +178,13 @@ const SentimentIndicatorPage = () => {
     } else {
       navigate(`/${language}/subscription-plans`);
     }
-  }, [accountKey, buildTrialDestination, language, navigate, openDialog, t, trialEligibility.accountKey, trialEligibility.eligible, user]);
+  }, [accountKey, buildTrialDestination, isBofa, language, navigate, openDialog, t, trialEligibility.accountKey, trialEligibility.eligible, user]);
+
+  const handleBreadthMarketChange = useCallback((nextMarket) => {
+    const nextParams = new URLSearchParams(search);
+    nextParams.set('market', nextMarket);
+    navigate({ pathname, search: `?${nextParams.toString()}` }, { replace: true });
+  }, [navigate, pathname, search]);
 
   if (!page) {
     return <Navigate to={`/${language}/sentiment-indicators`} replace />;
@@ -218,43 +246,103 @@ const SentimentIndicatorPage = () => {
         </header>
 
         {page.boardItemId && (
-          <section id={isBofa ? 'bofa-reading' : undefined} className="indicator-page__current" aria-busy={loadingReading}>
-            <div className="indicator-page__currentHead">
-              <p className="indicator-page__currentLabel">{t('sentimentIndicatorPages.currentReading')}</p>
-              {bofaZone && (
-                <span className={`indicator-page__zoneBadge indicator-page__zoneBadge--${bofaZone.tone}`}>
-                  {t(`${key}.${bofaZone.key}`)}
-                </span>
+          <section
+            id={isBofa ? 'bofa-reading' : undefined}
+            className={`indicator-page__current${isDelayedReading ? ' indicator-page__current--delayed' : ''}`}
+            aria-busy={loadingReading}
+          >
+            <div className="indicator-page__currentBody">
+              <div className="indicator-page__currentMain">
+                <div className="indicator-page__currentHead">
+                  <p className="indicator-page__currentLabel">
+                    {isDelayedReading
+                      ? t('sentimentIndicatorPages.historicalSnapshotReading', {
+                        date: reading.date || readingState?.delayedUntil || ''
+                      })
+                      : t('sentimentIndicatorPages.currentReading')}
+                  </p>
+                  {isDelayedReading && (
+                    <span className="indicator-page__delayBadge">
+                      <FiLock aria-hidden="true" />
+                      <span>{t('sentimentBoard.delayedBadgeShort')}</span>
+                    </span>
+                  )}
+                  {bofaZone && (
+                    <span className={`indicator-page__zoneBadge indicator-page__zoneBadge--${bofaZone.tone}`}>
+                      {t(`${key}.${bofaZone.key}`)}
+                    </span>
+                  )}
+                  {isBreadthPage && (
+                    <div
+                      className="indicator-page__marketSwitch"
+                      role="group"
+                      aria-label={t('sentimentIndicatorPages.breadthMarketSwitchAria')}
+                    >
+                      <button
+                        type="button"
+                        className={`indicator-page__marketBtn${breadthMarket === 'us' ? ' is-active' : ''}`}
+                        aria-pressed={breadthMarket === 'us'}
+                        onClick={() => handleBreadthMarketChange('us')}
+                      >
+                        {t('sentimentIndicatorPages.breadthMarketUs')}
+                      </button>
+                      <button
+                        type="button"
+                        className={`indicator-page__marketBtn${breadthMarket === 'tw' ? ' is-active' : ''}`}
+                        aria-pressed={breadthMarket === 'tw'}
+                        onClick={() => handleBreadthMarketChange('tw')}
+                      >
+                        {t('sentimentIndicatorPages.breadthMarketTw')}
+                      </button>
+                    </div>
+                  )}
+                </div>
+                <p className="indicator-page__currentValue">
+                  {hasReading ? formatReading(
+                    Number(reading.value) * (Number.isFinite(page.displayMultiplier) ? page.displayMultiplier : 1),
+                    lang
+                  ) : '—'}
+                  {/* 多數指標是無單位的分數（AAII 價差、CNN 0-100），但廣度是百分比，
+                      少了 % 會看不懂 31.2 是什麼。單位由註冊表宣告，不猜。 */}
+                  {hasReading && page.unit ? <span className="indicator-page__currentUnit">{page.unit}</span> : null}
+                </p>
+                {meterPct !== null && (
+                  <div className="indicator-page__meter" aria-hidden="true">
+                    <div className="indicator-page__meterTrack">
+                      <span className="indicator-page__meterMarker" style={{ left: `${meterPct}%` }} />
+                    </div>
+                    <div className="indicator-page__meterScale">
+                      <span>{readingScale.min}</span>
+                      <span>{readingScale.max}</span>
+                    </div>
+                  </div>
+                )}
+                {(() => {
+                  const localizedPublisher = hasReading ? translatePublisher(reading.publisher, t) : '';
+                  const metaText = hasReading ? [reading.date, localizedPublisher].filter(Boolean).join(' · ') : '';
+                  return (
+                    <p className="indicator-page__currentMeta" title={metaText || undefined}>
+                      {loadingReading ? t('common.loading') : hasReading ? metaText : t('sentimentBoard.noData')}
+                    </p>
+                  );
+                })()}
+              </div>
+              {isDelayedReading && (
+                <div className="indicator-page__currentAction">
+                  <button
+                    type="button"
+                    className="indicator-page__unlockCta"
+                    onClick={() => handleTrialCta(`indicator_explainer_${page.slug}`)}
+                  >
+                    {showTrialCta
+                      ? t('sentimentIndicatorPages.unlockLatestTrialCta')
+                      : t('sentimentIndicatorPages.unlockLatestUpgradeCta')}
+                    {' '}
+                    <span aria-hidden="true">→</span>
+                  </button>
+                </div>
               )}
             </div>
-            <p className="indicator-page__currentValue">
-              {hasReading ? formatReading(
-                Number(reading.value) * (Number.isFinite(page.displayMultiplier) ? page.displayMultiplier : 1),
-                lang
-              ) : '—'}
-              {/* 多數指標是無單位的分數（AAII 價差、CNN 0-100），但廣度是百分比，
-                  少了 % 會看不懂 31.2 是什麼。單位由註冊表宣告，不猜。 */}
-              {hasReading && page.unit ? <span className="indicator-page__currentUnit">{page.unit}</span> : null}
-            </p>
-            {meterPct !== null && (
-              <div className="indicator-page__meter" aria-hidden="true">
-                <div className="indicator-page__meterTrack">
-                  <span className="indicator-page__meterMarker" style={{ left: `${meterPct}%` }} />
-                </div>
-                <div className="indicator-page__meterScale">
-                  <span>{readingScale.min}</span>
-                  <span>{readingScale.max}</span>
-                </div>
-              </div>
-            )}
-            <p className="indicator-page__currentMeta" title={hasReading ? [reading.date, reading.publisher].filter(Boolean).join(' · ') : undefined}>
-              {loadingReading ? t('common.loading') : hasReading ? (
-                <>
-                  {reading.delayed && <>{t('sentimentBoard.delayedTag')} · </>}
-                  {reading.date}{reading.publisher ? ` · ${reading.publisher}` : ''}
-                </>
-              ) : t('sentimentBoard.noData')}
-            </p>
           </section>
         )}
 
@@ -354,7 +442,7 @@ const SentimentIndicatorPage = () => {
                 // 有即時值就一起顯示。CNN 給的是標準化分數加級距，
                 // BofA 那份試算表給的是 0~1 的百分位，所以兩種都要能呈現。
                 const rawComponent = component.key ? reading?.components?.[component.key] : null;
-                const live = component.key ? formatComponent(rawComponent, lang) : null;
+                const live = component.key ? formatComponent(rawComponent, lang, t) : null;
                 const componentPct = component.key ? getComponentPercent(rawComponent) : null;
                 const barTone = componentPct !== null && componentPct >= 80
                   ? 'high'
@@ -473,11 +561,12 @@ const SentimentIndicatorPage = () => {
 };
 
 // 分項的即時值。CNN 給 score（0~100）加 rating，BofA 試算表給 0~1 的百分位。
-function formatComponent(live, lang) {
+function formatComponent(live, lang, t) {
   if (live === null || live === undefined) return null;
   if (Number.isFinite(Number(live?.score))) {
     const score = formatReading(live.score, lang);
-    return live.rating ? `${score} · ${live.rating}` : score;
+    const rating = live.rating ? translateSentimentRating(live.rating, t) : '';
+    return rating ? `${score} · ${rating}` : score;
   }
   // 0~1 的百分位照站內慣例四捨五入到整數再加 %。
   if (Number.isFinite(Number(live))) {
@@ -485,7 +574,8 @@ function formatComponent(live, lang) {
   }
   if (Number.isFinite(Number(live?.value))) {
     const value = formatReading(live.value, lang);
-    return live.rating ? `${value} · ${live.rating}` : value;
+    const rating = live.rating ? translateSentimentRating(live.rating, t) : '';
+    return rating ? `${value} · ${rating}` : value;
   }
   return null;
 }

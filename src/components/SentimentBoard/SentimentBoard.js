@@ -1,6 +1,7 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { FiLock } from 'react-icons/fi';
 import apiClient from '../../api/apiClient';
 import { fetchFreeTrialEligibility } from '../../services/freeTrialService';
 import { canSeeFreeTrial } from '../../utils/freeTrialRollout';
@@ -9,13 +10,25 @@ import PageContainer from '../PageContainer/PageContainer';
 import { useAuth } from '../Auth/useAuth';
 import { useDialog } from '../Common/Dialog/useDialog';
 import { getDecimalPlaces } from '../../utils/priceUtils';
+import { getSentiment, translateSentimentRating } from '../../utils/sentimentUtils';
 import { getIntlLocale } from '../../locales/localeConfig';
 import { PUBLISHED_INDICATOR_PAGES } from './indicatorPages';
+import {
+  formatCompositeScore,
+  getBreadthThreshold,
+  isBreadthItemId,
+  translatePublisher
+} from './sentimentBoardUtils';
 import './SentimentBoard.css';
 
-const EXPLAINER_BY_ITEM_ID = Object.fromEntries(
-  PUBLISHED_INDICATOR_PAGES.filter((page) => page.boardItemId).map((page) => [page.boardItemId, page.slug])
-);
+const EXPLAINER_PATH_BY_ITEM_ID = {
+  ...Object.fromEntries(
+    PUBLISHED_INDICATOR_PAGES
+      .filter((page) => page.boardItemId)
+      .map((page) => [page.boardItemId, `sentiment-indicators/${page.slug}/`])
+  ),
+  'market-fear-breadth-tw': 'sentiment-indicators/market-fear-breadth/?market=tw'
+};
 
 // Keep the first-paint skeleton aligned with the three groups returned by
 // sentimentBoard.service. The extra US/TW slots are the optional breadth rows.
@@ -32,7 +45,7 @@ const BOARD_LOADING_GROUPS = [
  * 深度（儀表、分項、歷史圖），這頁是全市場情緒指標的廣度（CNN、BofA、AAII…
  * 各家當前值並排）。廣度與深度混在一起會兩邊都做不好。
  *
- * 免費／付費界線由後端 sentimentBoard.service 決定，前端只負責把 locked 呈現好。
+ * 免費／付費界線由後端 sentimentBoard.service 決定，前端只負責把延遲與即時分層呈現清楚。
  */
 const SentimentBoard = () => {
   const { t } = useTranslation();
@@ -105,7 +118,8 @@ const SentimentBoard = () => {
       openDialog('auth', {
         customTitle: t('home.hero.trialLoginTitle'),
         customDescription: t('home.hero.trialLoginPrompt'),
-        source: 'sentiment_board_trial_cta'
+        source: 'sentiment_board_trial_cta',
+        variant: 'proTrial'
       });
       return;
     }
@@ -170,20 +184,6 @@ const SentimentBoard = () => {
             ))}
           </section>
 
-          <section className="sentiment-board__divergences sentiment-board__loadingDivergences" aria-hidden="true">
-            <span className="sentiment-board__loadingLine sentiment-board__loadingLine--sectionTitle" />
-            <span className="sentiment-board__loadingLine sentiment-board__loadingLine--note" />
-            <div className="sentiment-board__divergenceGrid">
-              {[0, 1, 2].map((index) => (
-                <div className="divergence-card sentiment-board__loadingDivergence" key={index}>
-                  <span className="sentiment-board__loadingLine sentiment-board__loadingLine--wide" />
-                  <span className="sentiment-board__loadingMeter" />
-                  <span className="sentiment-board__loadingLine sentiment-board__loadingLine--medium" />
-                </div>
-              ))}
-            </div>
-          </section>
-
           {BOARD_LOADING_GROUPS.map((group) => (
             <section className="sentiment-board__group sentiment-board__loadingGroup" key={group.key} aria-hidden="true">
               <span className="sentiment-board__loadingLine sentiment-board__loadingLine--sectionTitle" />
@@ -225,6 +225,14 @@ const SentimentBoard = () => {
 
   const isPro = board.userPlan === 'pro';
   const showTrialCta = !user || !trialEligibility.checked || (trialEligibility.accountKey === accountKey && trialEligibility.eligible);
+  const dailyCutoffFormatted = board.delayed?.until ? formatDate(board.delayed.until, intlLocale) : '';
+  const weeklyDelayedDate = board.delayed?.active ? getWeeklyDelayedDate(board.groups, board.delayed.until) : null;
+  const delayBannerBody = weeklyDelayedDate
+    ? t('sentimentBoard.delayBannerBodyWithWeekly', {
+      date: dailyCutoffFormatted,
+      weeklyDate: formatMonthDay(weeklyDelayedDate, intlLocale)
+    })
+    : t('sentimentBoard.delayBannerBody', { date: dailyCutoffFormatted });
 
   return (
     <PageContainer {...seo}>
@@ -240,9 +248,9 @@ const SentimentBoard = () => {
           <div className="board-delay-banner">
             <div className="board-delay-banner__copy">
               <h2 className="board-delay-banner__title">
-                {t('sentimentBoard.delayBannerTitle', { date: formatDate(board.delayed.until, intlLocale) })}
+                {t('sentimentBoard.delayBannerTitle', { date: dailyCutoffFormatted })}
               </h2>
-              <p className="board-delay-banner__body">{t('sentimentBoard.delayBannerBody')}</p>
+              <p className="board-delay-banner__body">{delayBannerBody}</p>
             </div>
             <button type="button" className="board-delay-banner__button" onClick={handleTrialCta}>
               {showTrialCta ? t('freeTrial.ctaShort') : t('sentimentBoard.delayNoticeCta')}
@@ -254,80 +262,77 @@ const SentimentBoard = () => {
           <CompositeCard
             label={t('sentimentBoard.compositeUs')}
             data={board.composite.us}
-            href={`/${lang}/market-sentiment`}
+            href={`/${language}/market-sentiment`}
             t={t}
             intlLocale={intlLocale}
+            onUpgradeClick={handleTrialCta}
           />
           <CompositeCard
             label={t('sentimentBoard.compositeTw')}
             data={board.composite.tw}
-            href={`/${lang}/tw-market-sentiment`}
+            href={`/${language}/tw-market-sentiment`}
             t={t}
             intlLocale={intlLocale}
+            onUpgradeClick={handleTrialCta}
           />
         </section>
 
-        {board.divergences && board.divergences.length > 0 && (
-          <section className="sentiment-board__divergences">
-            <div className="sentiment-board__sectionHeading">
-              <h2 className="sentiment-board__sectionTitle">{t('sentimentBoard.divergenceTitle')}</h2>
-              {!isPro && (
-                <span className="sentiment-board__upgradeBadge">{t('sentimentBoard.delayedTag')}</span>
+        {board.groups.map((group) => {
+          const liveItems = group.items.filter((item) => !item.delayed);
+          const delayedItems = group.items.filter((item) => item.delayed);
+          const delayedCutoffLabel = board.delayed?.until || delayedItems[0]?.date || '';
+
+          return (
+            <section key={group.key} className="sentiment-board__group">
+              <h2 className="sentiment-board__sectionTitle">{t(`sentimentBoard.groups.${group.key}.title`)}</h2>
+              {/* 說明用小字副標而非 i 圖示：副標是可被爬蟲讀到的正文，
+                  而且不需要 hover 或點擊，手機上尤其如此。 */}
+              <p className="sentiment-board__sectionNote">{t(`sentimentBoard.groups.${group.key}.note`)}</p>
+
+              {liveItems.length > 0 && (
+                <div className="sentiment-board__grid">
+                  {liveItems.map((item) => (
+                    <IndicatorCard
+                      key={item.id}
+                      item={item}
+                      lang={language}
+                      t={t}
+                      intlLocale={intlLocale}
+                      delayedUntil={board.delayed?.until}
+                      onUpgradeClick={handleTrialCta}
+                    />
+                  ))}
+                </div>
               )}
-            </div>
-            <p className="sentiment-board__sectionNote">{t('sentimentBoard.divergenceNote')}</p>
-            <div className="sentiment-board__divergenceGrid">
-              {board.divergences.map((item) => {
-                const points = [item.left, item.right].map((side) => {
-                  const value = side.value ?? side.percentile;
-                  return {
-                    key: side.key,
-                    value,
-                    label: sideLabel(t, side.key),
-                    pct: Math.min(100, Math.max(0, Number(value) || 0))
-                  };
-                });
 
-                return (
-                  <div key={item.key} className="divergence-card">
-                    <div className="divergence-card__head">
-                      <p className="divergence-card__label">
-                        {t(`sentimentBoard.divergences.${item.key}`, {
-                          defaultValue: points.map((p) => p.label).join(' / ')
-                        })}
-                      </p>
-                      <span className="divergence-card__gap">
-                        {t('sentimentBoard.gap')} <b>{formatNumber(item.gap, intlLocale)}</b>
-                      </span>
-                    </div>
-                    <DivergenceTrack points={points} intlLocale={intlLocale} />
-                    {/* 落差只有在兩側同一時點時才有意義。後端已經擋掉時點差太多的組合，
-                        這裡把時點寫出來，讓使用者知道這個比較是什麼時候的。 */}
-                    {item.asOf && (
-                      <p className="divergence-card__asOf">
-                        {t('sentimentBoard.asOf')} {item.asOf}
-                      </p>
-                    )}
+              {delayedItems.length > 0 && (
+                <>
+                  <div className="sentiment-board__tierDivider">
+                    <span className="sentiment-board__tierLabel">
+                      {t('sentimentBoard.delayedSectionHeading', { date: delayedCutoffLabel })}
+                    </span>
+                    <button type="button" className="sentiment-board__tierAction" onClick={handleTrialCta}>
+                      {t('sentimentBoard.delayedSectionCta')} <span aria-hidden="true">→</span>
+                    </button>
                   </div>
-                );
-              })}
-            </div>
-          </section>
-        )}
-
-        {board.groups.map((group) => (
-          <section key={group.key} className="sentiment-board__group">
-            <h2 className="sentiment-board__sectionTitle">{t(`sentimentBoard.groups.${group.key}.title`)}</h2>
-            {/* 說明用小字副標而非 i 圖示：副標是可被爬蟲讀到的正文，
-                而且不需要 hover 或點擊，手機上尤其如此。 */}
-            <p className="sentiment-board__sectionNote">{t(`sentimentBoard.groups.${group.key}.note`)}</p>
-            <div className="sentiment-board__grid">
-              {group.items.map((item) => (
-                <IndicatorCard key={item.id} item={item} lang={lang} t={t} />
-              ))}
-            </div>
-          </section>
-        ))}
+                  <div className="sentiment-board__grid sentiment-board__grid--delayed">
+                    {delayedItems.map((item) => (
+                      <IndicatorCard
+                        key={item.id}
+                        item={item}
+                        lang={language}
+                        t={t}
+                        intlLocale={intlLocale}
+                        delayedUntil={board.delayed?.until}
+                        onUpgradeClick={handleTrialCta}
+                      />
+                    ))}
+                  </div>
+                </>
+              )}
+            </section>
+          );
+        })}
 
         {!isPro && (
           <aside className="sentiment-board__upsell">
@@ -340,6 +345,9 @@ const SentimentBoard = () => {
 
         <p className="sentiment-board__generatedAt">
           {t('sentimentBoard.generatedAt')} {formatDateTime(board.generatedAt, intlLocale)}
+          {board.delayed?.active && dailyCutoffFormatted
+            ? ` ${t('sentimentBoard.generatedAtDelayedNote', { date: dailyCutoffFormatted })}`
+            : null}
         </p>
       </div>
     </PageContainer>
@@ -359,7 +367,7 @@ const SentimentBoard = () => {
  * tone='sentiment' 用於恐懼到貪婪這種本身帶方向的刻度，軌道以漸層表達兩端；
  * 其餘一律中性填色，避免把「高」暗示成「好」。
  */
-const Meter = ({ value, scale, tone = 'neutral', locked = false, caption }) => {
+const Meter = ({ value, scale, tone = 'neutral', locked = false, muted = false, caption }) => {
   if (!scale) return null;
 
   const span = scale.max - scale.min;
@@ -368,7 +376,7 @@ const Meter = ({ value, scale, tone = 'neutral', locked = false, caption }) => {
     : Math.min(100, Math.max(0, ((value - scale.min) / span) * 100));
 
   return (
-    <div className={`meter meter--${tone}${locked ? ' meter--locked' : ''}`}>
+    <div className={`meter meter--${tone}${locked ? ' meter--locked' : ''}${muted ? ' meter--muted' : ''}`}>
       <div className="meter__track">
         {pct !== null && <span className="meter__marker" style={{ left: `${pct}%` }} />}
       </div>
@@ -392,139 +400,238 @@ const Meter = ({ value, scale, tone = 'neutral', locked = false, caption }) => {
   );
 };
 
-/**
- * 兩個值畫在同一條軌道上，中間的色帶就是落差。
- *
- * 標籤與數值直接掛在各自的點上（值在上、名稱在下），不另外列在兩側 ——
- * 列在兩側時使用者得自己把「左邊那欄」對應到「軌道上某個點」，而軌道兩端
- * 又是 0 和 100，兩種左右關係打架。掛在點上就沒有這個對應成本。
- */
-const DivergenceTrack = ({ points, intlLocale }) => {
-  // 貼近兩端時把標籤往內收，否則會被卡片邊緣切掉。
-  const anchor = (pct) => ({
-    left: `${pct}%`,
-    transform: pct < 14 ? 'translateX(-14%)' : (pct > 86 ? 'translateX(-86%)' : 'translateX(-50%)')
-  });
-
-  const [a, b] = points;
+const BreadthMeter = ({ value, threshold, isAlert, t }) => {
+  const numericValue = value === null || value === undefined || Number.isNaN(Number(value))
+    ? null
+    : Math.min(100, Math.max(0, Number(value)));
+  const thresholdPct = Math.min(100, Math.max(0, Number(threshold) || 25));
 
   return (
-    <div className="divergence-track">
-      <div className="divergence-track__row divergence-track__row--values">
-        {points.map((p) => (
-          <span key={p.key} className="divergence-track__value" style={anchor(p.pct)}>
-            {formatNumber(p.value, intlLocale)}
-          </span>
-        ))}
-      </div>
-
-      <div className="divergence-track__rail">
-        <span
-          className="divergence-track__band"
-          style={{ left: `${Math.min(a.pct, b.pct)}%`, width: `${Math.abs(a.pct - b.pct)}%` }}
-        />
-        {points.map((p, i) => (
+    <div className="breadth-meter">
+      <div className="breadth-meter__track" aria-hidden="true">
+        {numericValue !== null && (
           <span
-            key={p.key}
-            className={`divergence-track__dot divergence-track__dot--${i === 0 ? 'a' : 'b'}`}
-            style={{ left: `${p.pct}%` }}
+            className={`breadth-meter__fill${isAlert ? ' breadth-meter__fill--alert' : ''}`}
+            style={{ width: `${numericValue}%` }}
           />
-        ))}
+        )}
+        <span className="breadth-meter__threshold" style={{ left: `${thresholdPct}%` }} />
       </div>
-
-      <div className="divergence-track__row divergence-track__row--labels">
-        {points.map((p) => (
-          <span key={p.key} className="divergence-track__label" style={anchor(p.pct)}>{p.label}</span>
-        ))}
-      </div>
+      <span className={`breadth-meter__status${isAlert ? ' breadth-meter__status--alert' : ' breadth-meter__status--normal'}`}>
+        {t(isAlert ? 'sentimentBoard.breadthAboveThreshold' : 'sentimentBoard.breadthNormal', {
+          threshold: thresholdPct
+        })}
+      </span>
     </div>
   );
 };
 
-const CompositeCard = ({ label, data, href, t, intlLocale }) => (
-  <article className={`composite-card${data.delayed ? ' composite-card--delayed' : ''}`}>
-    <p className="composite-card__label">{label}</p>
-    <p className="composite-card__value">
-      {data.locked ? <span className="composite-card__lock">{t('sentimentBoard.proOnly')}</span> : formatNumber(data.value, intlLocale)}
-    </p>
-    <Meter value={data.value} scale={data.scale} tone="sentiment" locked={data.locked} />
-    {data.date && (
-      <p className={`composite-card__date${data.delayed ? ' composite-card__date--delayed' : ''}`}>
-        {data.delayed && <b>{t('sentimentBoard.delayedTag')}</b>}
-        {data.date}
-      </p>
-    )}
-    <Link className="composite-card__link" to={href}>{t('sentimentBoard.viewDetail')}</Link>
-  </article>
-);
+const DelayBadge = ({ date, t, onUpgradeClick }) => {
+  const tooltipId = useId();
+  const [dismissed, setDismissed] = useState(false);
 
-const IndicatorCard = ({ item, lang, t }) => {
-  const explainerSlug = EXPLAINER_BY_ITEM_ID[item.id];
+  const handleKeyDown = (event) => {
+    if (event.key === 'Escape') {
+      setDismissed(true);
+    }
+  };
+
+  const resetDismissed = () => {
+    if (dismissed) setDismissed(false);
+  };
+
+  return (
+    <span
+      className={`indicator-card__delayWrap${dismissed ? ' is-dismissed' : ''}`}
+      onMouseEnter={resetDismissed}
+      onMouseLeave={resetDismissed}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) {
+          setDismissed(false);
+        }
+      }}
+    >
+      <button
+        type="button"
+        className="indicator-card__delayBadge"
+        aria-describedby={tooltipId}
+        onClick={onUpgradeClick}
+        onFocus={resetDismissed}
+        onKeyDown={handleKeyDown}
+      >
+        <FiLock aria-hidden="true" />
+        <span>{t('sentimentBoard.delayedBadgeShort')}</span>
+      </button>
+      <span id={tooltipId} role="tooltip" className="indicator-card__delayTooltip">
+        {t('sentimentBoard.delayedBadgeTooltip', { date })}
+      </span>
+    </span>
+  );
+};
+
+const CompositeCard = ({ label, data, href, t, intlLocale, onUpgradeClick }) => {
+  const hasValue = data.value !== null && data.value !== undefined && !Number.isNaN(Number(data.value));
+  const roundedScore = hasValue ? Math.round(Number(data.value)) : null;
+  const sentimentKey = roundedScore !== null ? getSentiment(roundedScore) : null;
+  const sentimentTone = sentimentKey ? sentimentKey.split('.').pop() : null;
+
+  return (
+    <article className={`composite-card${data.delayed ? ' composite-card--delayed' : ''}`}>
+      <div className="composite-card__head">
+        <p className="composite-card__label">{label}</p>
+        {data.delayed && data.date && (
+          <button
+            type="button"
+            className="composite-card__statusBadge"
+            onClick={onUpgradeClick}
+          >
+            <FiLock aria-hidden="true" />
+            <span>{t('sentimentBoard.snapshotBadge', { date: data.date })}</span>
+          </button>
+        )}
+      </div>
+
+      {data.delayed && data.date && (
+        <p className="composite-card__scoreEyebrow">
+          {t('sentimentBoard.historicalScoreLabel', { date: data.date })}
+        </p>
+      )}
+
+      <div className="composite-card__valueRow">
+        <p className="composite-card__value">
+          {data.locked
+            ? <span className="composite-card__lock">{t('sentimentBoard.proOnly')}</span>
+            : formatCompositeScore(data.value, intlLocale)}
+        </p>
+        {!data.locked && sentimentKey && (
+          <span className={`composite-card__sentiment composite-card__sentiment--${sentimentTone}`}>
+            {t(sentimentKey)}
+          </span>
+        )}
+      </div>
+
+      <Meter
+        value={data.value}
+        scale={data.scale}
+        tone="sentiment"
+        locked={data.locked}
+        muted={Boolean(data.delayed)}
+      />
+
+      {data.delayed ? (
+        <button type="button" className="composite-card__todayLock" onClick={onUpgradeClick}>
+          <span className="composite-card__todayLockLabel">{t('sentimentBoard.todayScoreLabel')}</span>
+          <span className="composite-card__todayLockValue">
+            <FiLock aria-hidden="true" />
+            <span>{t('sentimentBoard.todayScoreLocked')}</span>
+          </span>
+        </button>
+      ) : (
+        data.date && <p className="composite-card__date">{data.date}</p>
+      )}
+
+      <Link className="composite-card__link" to={href}>
+        {data.delayed ? t('sentimentBoard.viewHistoricalDetail') : t('sentimentBoard.viewDetail')}
+      </Link>
+    </article>
+  );
+};
+
+const IndicatorCard = ({ item, lang, t, intlLocale, delayedUntil, onUpgradeClick }) => {
+  const explainerPath = EXPLAINER_PATH_BY_ITEM_ID[item.id];
   // 後端的 label 只當保底：新增指標時翻譯還沒補上，也不會變成空白卡片。
   const name = t(`sentimentBoard.indicatorNames.${item.id}`, { defaultValue: item.label });
+  const publisherLabel = translatePublisher(item.publisher, t);
+  const ratingLabel = item.rating ? translateSentimentRating(item.rating, t) : '';
+  const isBreadth = isBreadthItemId(item.id);
+  const breadthThreshold = isBreadth ? getBreadthThreshold(item) : null;
+  const isBreadthAlert = isBreadth
+    && (item.derived?.extremeFear === true
+      || (item.derived?.extremeFear !== false && item.value !== null && Number(item.value) > breadthThreshold));
   const percentile = item.derived?.percentileRank;
-  const meter = item.scale
-    ? { value: item.value, scale: item.scale, tone: 'sentiment' }
-    : (percentile !== null && percentile !== undefined
-      ? {
-        value: percentile,
-        scale: { min: 0, max: 100 },
-        tone: 'neutral',
-        caption: t('sentimentBoard.percentileCaption')
-      }
-      : null);
+  const meter = isBreadth
+    ? null
+    : (item.scale
+      ? { value: item.value, scale: item.scale, tone: 'sentiment' }
+      : (percentile !== null && percentile !== undefined
+        ? {
+          value: percentile,
+          scale: { min: 0, max: 100 },
+          tone: 'neutral',
+          caption: t('sentimentBoard.percentileCaption')
+        }
+        : null));
 
   return (
-  <article className={`indicator-card${item.delayed ? ' indicator-card--delayed' : ''}`}>
-    <div className="indicator-card__head">
-      <h3 className="indicator-card__label">
-        {explainerSlug
-          ? <Link to={`/${lang}/sentiment-indicators/${explainerSlug}/`}>{name}</Link>
-          : name}
-      </h3>
-      {item.publisher && <span className="indicator-card__publisher">{item.publisher}</span>}
-    </div>
+    <article className={`indicator-card${item.delayed ? ' indicator-card--delayed' : ''}`}>
+      <div className="indicator-card__top">
+        <div className="indicator-card__head">
+          <h3 className="indicator-card__label">
+            {explainerPath
+              ? <Link to={`/${lang}/${explainerPath}`}>{name}</Link>
+              : name}
+          </h3>
+          {publisherLabel && <span className="indicator-card__publisher">{publisherLabel}</span>}
+        </div>
+        {item.delayed && (
+          <DelayBadge
+            date={item.date || delayedUntil || ''}
+            t={t}
+            onUpgradeClick={onUpgradeClick}
+          />
+        )}
+      </div>
 
-    <p className="indicator-card__value">
-      {item.locked
-        ? <span className="indicator-card__lock">{t('sentimentBoard.proOnly')}</span>
-        : (item.value === null ? <span className="indicator-card__empty">—</span> : formatNumber(item.value, getIntlLocale(lang)))}
-    </p>
+      <p className="indicator-card__value">
+        {item.locked
+          ? <span className="indicator-card__lock">{t('sentimentBoard.proOnly')}</span>
+          : (item.value === null
+            ? <span className="indicator-card__empty">—</span>
+            : (
+              <>
+                {formatNumber(item.value, intlLocale)}
+                {isBreadth && <span className="indicator-card__unit">%</span>}
+              </>
+            ))}
+      </p>
 
-    {item.rating && !item.locked && <p className="indicator-card__rating">{item.rating}</p>}
+      {ratingLabel && !item.locked && <p className="indicator-card__rating">{ratingLabel}</p>}
 
-    {/* 有原生刻度的（CNN 0~100、BofA 0~10）直接畫值；其餘指標沒有共同單位，
-        改用歷史百分位當共同尺度。百分位是 SIO 算的，所以只有 Pro 看得到值，
-        免費使用者看到的是空軌道加鎖 —— 讓「這裡有東西沒給你」是看得見的，
-        但不假造任何數字。 */}
-    {meter && <Meter {...meter} locked={item.locked} />}
-
-    <footer className="indicator-card__foot">
-      {/* 資料時間一律顯示 —— 讓過期是看得見的，而不是隱形的。
-          延遲的卡片再加一個標籤，使用者不必回頭對照上方 banner 才知道哪張是舊的。 */}
-      <span className={`indicator-card__date${item.delayed ? ' indicator-card__date--delayed' : ''}`}>
-        {item.delayed && <b>{t('sentimentBoard.delayedTag')}</b>}
-        {item.date || t('sentimentBoard.noData')}
-      </span>
-      {item.publisherUrl && (
-        <a className="indicator-card__source" href={item.publisherUrl} target="_blank" rel="noopener noreferrer">
-          {t('sentimentBoard.source')}
-        </a>
+      {isBreadth && !item.locked && item.value !== null && (
+        <BreadthMeter
+          value={item.value}
+          threshold={breadthThreshold}
+          isAlert={isBreadthAlert}
+          t={t}
+        />
       )}
-    </footer>
-  </article>
+
+      {/* 有原生刻度的（CNN 0~100、BofA 0~10）直接畫值；其餘指標沒有共同單位，
+          改用歷史百分位當共同尺度。 */}
+      {meter && <Meter {...meter} locked={item.locked} muted={Boolean(item.delayed)} />}
+
+      <footer className="indicator-card__foot">
+        <span className="indicator-card__date">{item.date || t('sentimentBoard.noData')}</span>
+        {item.publisherUrl && (
+          <a className="indicator-card__source" href={item.publisherUrl} target="_blank" rel="noopener noreferrer">
+            {t('sentimentBoard.source')}
+          </a>
+        )}
+      </footer>
+    </article>
   );
 };
 
-/**
- * 側別標籤。後端只給 key，翻譯若缺就退回把 key 轉成可讀字串
- * （`institutional` → `Institutional`），絕不讓 `sentimentBoard.sides.xxx`
- * 這種原始 key 出現在畫面上。後端改了 key 而翻譯還沒跟上時，這是最後一道防線。
- */
-function sideLabel(t, key) {
-  const fallback = String(key || '')
-    .split('_').map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join(' ');
-  return t(`sentimentBoard.sides.${key}`, { defaultValue: fallback });
+function getWeeklyDelayedDate(groups, dailyCutoff) {
+  if (!Array.isArray(groups) || !dailyCutoff) return null;
+  const delayedItems = groups
+    .flatMap((group) => group.items || [])
+    .filter((item) => item.delayed && item.date && /^\d{4}-\d{2}-\d{2}$/.test(item.date) && item.date < dailyCutoff);
+
+  if (delayedItems.length === 0) return null;
+  const cotItem = delayedItems.find((item) => item.id === 's-p-500-cot-index');
+  if (cotItem) return cotItem.date;
+  return delayedItems.map((item) => item.date).sort()[0];
 }
 
 /**
@@ -555,6 +662,15 @@ function formatDate(value, intlLocale) {
   return Number.isNaN(parsed.getTime())
     ? value
     : new Intl.DateTimeFormat(intlLocale, { year: 'numeric', month: 'short', day: 'numeric' }).format(parsed);
+}
+
+function formatMonthDay(value, intlLocale) {
+  if (!value) return '';
+  const dateValue = /^\d{4}-\d{2}-\d{2}$/.test(value) ? `${value}T00:00:00` : value;
+  const parsed = new Date(dateValue);
+  return Number.isNaN(parsed.getTime())
+    ? value
+    : new Intl.DateTimeFormat(intlLocale, { month: 'short', day: 'numeric' }).format(parsed);
 }
 
 export default SentimentBoard;

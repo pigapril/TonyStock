@@ -243,7 +243,9 @@ function IndicatorItem({
   isInsideModal,
   isRestrictedPreview = false,
   restrictionCutoffDate = null,
-  selectedSnapshotDate = null
+  selectedSnapshotDate = null,
+  lockedRanges = [],
+  onLockedRangeClick
 }) {
   const { t } = useTranslation();
   const { showToast, toast, hideToast } = useToastManager();
@@ -746,6 +748,8 @@ function IndicatorItem({
           <TimeRangeSelector
             selectedTimeRange={selectedTimeRange}
             handleTimeRangeChange={handleTimeRangeChange}
+            lockedRanges={lockedRanges}
+            onLockedRangeClick={onLockedRangeClick}
           />
           <div ref={chartContainerRef} className="indicator-chart">
             {filteredData.length > 0 ? (

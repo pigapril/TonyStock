@@ -74,3 +74,23 @@ test('closing a protected-route login dialog navigates to its public fallback', 
     jest.useRealTimers();
   }
 });
+
+test('shows Pro trial benefits instead of basic free-account copy for trial login dialogs', async () => {
+  mockDialog.props = {
+    customTitle: zhTW.home.hero.trialLoginTitle,
+    customDescription: zhTW.home.hero.trialLoginPrompt,
+    variant: 'proTrial'
+  };
+  const i18n = createInstance();
+  await i18n.init({
+    lng: 'zh-TW',
+    resources: { 'zh-TW': { translation: zhTW } },
+    interpolation: { escapeValue: false }
+  });
+
+  render(<I18nextProvider i18n={i18n}><AuthDialog /></I18nextProvider>);
+  expect(screen.getByText(zhTW.authDialog.proTrialBenefit1)).toBeInTheDocument();
+  expect(screen.getByText(zhTW.authDialog.proTrialBenefit2)).toBeInTheDocument();
+  expect(screen.getByText(zhTW.authDialog.proTrialBenefit3)).toBeInTheDocument();
+  expect(screen.queryByText(zhTW.authDialog.benefit3)).not.toBeInTheDocument();
+});

@@ -34,6 +34,32 @@ https://niku-stock.netlify.app/* https://sentimentinsideout.com/:splat 301!
 /market-sentiment  /zh-TW/market-sentiment/  301
 /sponsor-us  /zh-TW/sponsor-us/  301
 
+# Locale-less sentiment-indicators routes redirect by Accept-Language (default en)
+/sentiment-indicators         /zh-HK/sentiment-indicators/        302  Language=zh-HK
+/sentiment-indicators/        /zh-HK/sentiment-indicators/        302  Language=zh-HK
+/sentiment-indicators         /zh-CN/sentiment-indicators/        302  Language=zh-CN,zh-Hans
+/sentiment-indicators/        /zh-CN/sentiment-indicators/        302  Language=zh-CN,zh-Hans
+/sentiment-indicators         /zh-TW/sentiment-indicators/        302  Language=zh-TW,zh-Hant,zh
+/sentiment-indicators/        /zh-TW/sentiment-indicators/        302  Language=zh-TW,zh-Hant,zh
+/sentiment-indicators         /ja-JP/sentiment-indicators/        302  Language=ja
+/sentiment-indicators/        /ja-JP/sentiment-indicators/        302  Language=ja
+/sentiment-indicators         /ko-KR/sentiment-indicators/        302  Language=ko
+/sentiment-indicators/        /ko-KR/sentiment-indicators/        302  Language=ko
+/sentiment-indicators         /en/sentiment-indicators/           302
+/sentiment-indicators/        /en/sentiment-indicators/           302
+/sentiment-indicators/:slug   /zh-HK/sentiment-indicators/:slug/  302  Language=zh-HK
+/sentiment-indicators/:slug/  /zh-HK/sentiment-indicators/:slug/  302  Language=zh-HK
+/sentiment-indicators/:slug   /zh-CN/sentiment-indicators/:slug/  302  Language=zh-CN,zh-Hans
+/sentiment-indicators/:slug/  /zh-CN/sentiment-indicators/:slug/  302  Language=zh-CN,zh-Hans
+/sentiment-indicators/:slug   /zh-TW/sentiment-indicators/:slug/  302  Language=zh-TW,zh-Hant,zh
+/sentiment-indicators/:slug/  /zh-TW/sentiment-indicators/:slug/  302  Language=zh-TW,zh-Hant,zh
+/sentiment-indicators/:slug   /ja-JP/sentiment-indicators/:slug/  302  Language=ja
+/sentiment-indicators/:slug/  /ja-JP/sentiment-indicators/:slug/  302  Language=ja
+/sentiment-indicators/:slug   /ko-KR/sentiment-indicators/:slug/  302  Language=ko
+/sentiment-indicators/:slug/  /ko-KR/sentiment-indicators/:slug/  302  Language=ko
+/sentiment-indicators/:slug   /en/sentiment-indicators/:slug/     302
+/sentiment-indicators/:slug/  /en/sentiment-indicators/:slug/     302
+
 
 # --- 將舊文章 URL 永久重定向到 zh-TW 版本 ---
 /articles/:slug /zh-TW/articles/:slug/ 301

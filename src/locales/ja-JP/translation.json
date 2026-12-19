@@ -384,7 +384,11 @@
       "overlayCompactTitle": "アップグレードして最新の推移を見る",
       "overlayBody": "無料版のデータは{{date}}時点までです。アップグレードすると、現在の市場心理と最新の変化を確認できます。",
       "compositionEyebrow": "過去の記録の説明",
-      "compositionBody": "各市場心理スコアを比較し、総合値に影響しているシグナルを確認します。"
+      "compositionBody": "各市場心理スコアを比較し、総合値に影響しているシグナルを確認します。",
+      "locked1mDialogTitle": "直近1か月はProの最新データ区間です",
+      "locked1mDialogBody": "直近1か月（{{start}}〜{{end}}）はすべてProの最新データ区間です。アップグレードすると最新の推移を確認できます。",
+      "locked1mDialogDismiss": "過去推移を続けて見る",
+      "resetToSafeRangeCta": "直近6か月の履歴に戻る"
     },
     "restricted": {
       "gaugeTitle": "最新の市場心理ゲージ",
@@ -1222,6 +1226,12 @@
       "source": "台湾先物取引所の日次市場取引レポート：https://www.taifex.com.tw/cht/3/futDailyMarketReport。個人投資家の小型台湾株価指数先物ネットポジションは、SIOが公表レポートに基づいて推計しています。"
     },
     "currentReading": "最新値",
+    "historicalSnapshotReading": "過去スナップショット（無料プランは {{date}} 時点）",
+    "unlockLatestTrialCta": "無料で本日の最新値を見る",
+    "unlockLatestUpgradeCta": "アップグレードして最新値を見る",
+    "breadthMarketUs": "米国株",
+    "breadthMarketTw": "台湾株",
+    "breadthMarketSwitchAria": "対象市場を切り替え",
     "sourceTitle": "情報源",
     "disclaimer": "このページでは、第三者機関が公表する指標データをまとめています。参考情報であり、投資助言ではありません。各指標の定義と算出方法は公表元が定めるものであり、当サイトはその正確性や適時性を保証しません。",
     "disclaimerOwn": "この指数はSentiment Inside Outが公開市場データに基づいて算出しています。参考情報であり、投資助言ではありません。市場心理の状態を示すもので、将来の値動きを予測するものではありません。"
@@ -1447,7 +1457,10 @@
     "title": "市場心理を把握する第一歩を始めましょう",
     "benefit1": "市場指数に反映された市場心理を確認",
     "benefit2": "AIチャットサポートで疑問を解決",
-    "benefit3": "基本ツールの一部を利用可能"
+    "benefit3": "基本ツールの一部を利用可能",
+    "proTrialBenefit1": "本日の最新SIO米国株・台湾株総合市場心理スコアを即時解放",
+    "proTrialBenefit2": "直近60日間の推移とすべての派生指標の最新値を確認",
+    "proTrialBenefit3": "カード登録不要でPro機能をフル体験"
   },
   "userProfile": {
     "goToAccountAria": "アカウントページへ移動",
@@ -1520,7 +1533,9 @@
     "year3": "直近3年",
     "year5": "直近5年",
     "year10": "直近10年",
-    "year20": "直近20年"
+    "year20": "直近20年",
+    "ariaLabel": "履歴の期間を選択",
+    "lockedRangeAria": "{{range}}（Pro限定・クリックして無料体験を確認）"
   },
   "indicators": {
     "aaiiSpread": "AAII投資家センチメント調査",
@@ -1556,10 +1571,11 @@
     "proOnly": "Pro限定",
     "source": "出典",
     "noData": "データがありません",
-    "generatedAt": "このページのデータ更新日時",
+    "generatedAt": "公開指標の最終同期",
+    "generatedAtDelayedNote": "（無料プランの遅延指標は {{date}} 時点）",
     "loading": "指標を読み込んでいます…",
     "error": "指標を読み込めませんでした。しばらくしてからもう一度お試しください。",
-    "upsellCopy": "各機関が公表する元データは無料で確認できます。ProではSIO総合指数、各指標がスコアに与える影響、市場シグナルの一致・不一致を確認できます。",
+    "upsellCopy": "各機関が公表する指標は無料で最新値をご覧いただけます。Proにアップグレードすると、本日のSIO総合スコア、直近60日間の推移、すべての派生指標の最新値を解放できます。",
     "upsellCta": "料金プランを見る",
     "divergenceNote": "同じ時点でも、個人投資家調査、機関投資家のポジション、異なる市場の見方が一致しないことがあります。乖離の数値が大きいほど、両者の見解に差があることを示します。個人投資家のデータはAAII調査、機関投資家のデータはNAAIMエクスポージャー、COT、ハイイールド債スプレッドに基づきます。",
     "divergences": {
@@ -1597,12 +1613,30 @@
       "market-breadth-ma20": "市場の広がり MA20",
       "tw-market-momentum": "台湾株市場モメンタム",
       "eta-deviation-189d": "実際の取引口座数の189日トレンド乖離",
-      "retail-sentiment-small-futures": "個人投資家の小型台湾株先物ネットポジション"
+      "retail-sentiment-small-futures": "個人投資家の小型台湾株先物ネットポジション",
+      "market-fear-breadth-us": "市場の恐怖の広がり",
+      "market-fear-breadth-tw": "市場の恐怖の広がり"
+    },
+    "publishers": {
+      "taifex": "TAIFEX",
+      "twse": "TWSE"
     },
     "percentileCaption": "過去のパーセンタイル",
     "delayNoticeCta": "Proにアップグレードして最新データを見る",
     "delayBannerTitle": "無料版：一部の市場心理指標は{{date}}時点までです。Proで最新の市場心理を確認できます。",
-    "delayBannerBody": "CNN、BofA、AAIIなど第三者指標は最新の公表値を表示します。SIOが算出する総合指数と過去パーセンタイルは上記の日付までです。",
+    "delayBannerBody": "無料プランでは公開市場指標の最新値をご覧いただけます。🔒 マークの付いたSIO総合指数と派生指標は約60日遅延します（現在は {{date}} 時点）。",
+    "delayBannerBodyWithWeekly": "無料プランでは公開市場指標の最新値をご覧いただけます。🔒 マークの付いたSIO総合指数と派生指標は約60日遅延します（現在は {{date}} 時点、週次指標は {{weeklyDate}} 時点）。",
+    "viewHistoricalDetail": "過去データの詳細を見る",
+    "snapshotBadge": "過去スナップショット · {{date}}",
+    "historicalScoreLabel": "{{date}} の過去スコア",
+    "todayScoreLabel": "本日の最新スコア：",
+    "todayScoreLocked": "Pro会員限定",
+    "delayedBadgeShort": "60日遅延",
+    "delayedBadgeTooltip": "無料プランでは約60日遅延します（{{date}} 時点）。クリックしてPro無料体験で最新値を解除できます。",
+    "delayedSectionHeading": "派生指標 · 無料プランは約60日遅延（{{date}} 時点）",
+    "delayedSectionCta": "Proで最新値を解除",
+    "breadthAboveThreshold": "警戒ライン超過（{{threshold}}%）",
+    "breadthNormal": "通常レンジ（{{threshold}}%未満）",
     "delayedTag": "Proにアップグレードして最新データを見る",
     "asOf": "データ基準時刻",
     "cta": "SIO米国株の市場心理を見る",

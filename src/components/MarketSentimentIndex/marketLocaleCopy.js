@@ -90,6 +90,22 @@ const MARKET_SENTIMENT_UI_COPY = {
     'ja-JP': 'チャート上の日付をクリックすると、その日の各指標を確認して現在と比較できます。',
     'ko-KR': '차트에서 날짜를 클릭하면 해당 날짜의 모든 지표를 확인하고 오늘과 비교할 수 있습니다.'
   },
+  clickChartHintRestricted: {
+    en: 'Free plan: Click any date on the chart to inspect all indicators for that day and compare with the latest available date ({{date}}).',
+    'zh-TW': '免費版：點擊圖表上任一日期，即可查看當天所有指標並與最新可用日期（{{date}}）對照。',
+    'zh-HK': '免費計劃：點擊圖表上任一日期，即可查看當天所有指標並與最新可用日期（{{date}}）對照。',
+    'zh-CN': '免费版：点击图表上任一日期，即可查看当天所有指标并与最新可用日期（{{date}}）对照。',
+    'ja-JP': '無料プラン：チャート上の日付をクリックすると、その日の各指標を確認して最新の利用可能日（{{date}}）と比較できます。',
+    'ko-KR': '무료 플랜: 차트에서 날짜를 클릭하면 해당 날짜의 모든 지표를 확인하고 이용 가능한 최신 날짜({{date}})와 비교할 수 있습니다.'
+  },
+  backToLatestAvailable: {
+    en: 'Back to latest available',
+    'zh-TW': '回到最新可用日期',
+    'zh-HK': '回到最新可用日期',
+    'zh-CN': '回到最新可用日期',
+    'ja-JP': '最新の利用可能日に戻る',
+    'ko-KR': '최신 이용 가능일로 돌아가기'
+  },
   viewingHistoricalSnapshot: {
     en: 'Historical record',
     'zh-TW': '歷史紀錄',

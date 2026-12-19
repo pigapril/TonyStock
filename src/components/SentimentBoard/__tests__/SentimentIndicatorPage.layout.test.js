@@ -35,11 +35,17 @@ jest.mock('../../../utils/productAnalytics', () => ({
 }));
 jest.mock('react-i18next', () => ({
   useTranslation: () => ({
-    t: key => {
+    t: (key, options = {}) => {
       const strings = mockLanguage === 'en'
         ? require('../../../locales/en/translation.json')
         : require('../../../locales/zh-TW/translation.json');
-      return key.split('.').reduce((value, part) => value?.[part], strings) || key;
+      const value = key.split('.').reduce((acc, part) => acc?.[part], strings);
+      if (typeof value === 'string') {
+        return value.replace(/\{\{\s*(\w+)\s*\}\}/g, (_, token) => (
+          options[token] !== undefined ? String(options[token]) : `{{${token}}}`
+        ));
+      }
+      return value !== undefined ? value : (options.defaultValue || key);
     }
   })
 }));
@@ -188,17 +194,84 @@ it('keeps the BofA history anchor available but defers its chart until it approa
   }
 });
 
-it('uses only the plan-aware sentiment board endpoint for a newly added indicator', async () => {
+it('uses only the plan-aware sentiment board endpoint for a delayed indicator and offers a clickable Pro CTA', async () => {
   apiClient.get.mockResolvedValue(response({ id: 'vix-ma50', value: 18.2, date: '2026-09-19', publisher: 'CBOE', delayed: true }));
   const { container } = renderPage('vix-ma50');
 
   expect(await screen.findByText('18.2')).toBeInTheDocument();
-  expect(screen.getByText(new RegExp(require('../../../locales/en/translation.json').sentimentBoard.delayedTag))).toBeInTheDocument();
+  expect(screen.getByText('Historical snapshot (free plan through 2026-09-19)')).toBeInTheDocument();
+  expect(screen.getByText('60d delay')).toBeInTheDocument();
+  expect(container.querySelector('.indicator-page__current')).toHaveClass('indicator-page__current--delayed');
+  expect(container.querySelector('.indicator-page__currentMeta')).toHaveTextContent('2026-09-19 · CBOE');
+  expect(container.querySelector('.indicator-page__currentMeta')).not.toHaveTextContent(
+    require('../../../locales/en/translation.json').sentimentBoard.delayedTag
+  );
+
+  const ctaButton = screen.getByRole('button', { name: /Try Pro free for today’s latest/ });
+  fireEvent.click(ctaButton);
+  expect(mockOpenDialog).toHaveBeenCalledWith('auth', expect.objectContaining({
+    source: 'indicator_explainer_vix-ma50',
+    variant: 'proTrial'
+  }));
   expect(screen.getByText(require('../../../locales/en/translation.json').sentimentIndicatorPages.vixMa50.howToRead)).toBeInTheDocument();
   expect(screen.getByRole('heading', { name: 'How should you read it?' })).toBeInTheDocument();
   expect(container.querySelector('.indicator-page__bands')).not.toBeInTheDocument();
   expect(apiClient.get.mock.calls.map(([url]) => url)).toEqual(['/api/sentiment-board']);
   expect(apiClient.get.mock.calls.some(([url]) => /indicator-history|tw-indicator-history/.test(url))).toBe(false);
+});
+
+it('supports switching between US and Taiwan readings on market-fear-breadth via ?market=tw', async () => {
+  mockLanguage = 'zh-TW';
+  apiClient.get.mockResolvedValue({
+    data: {
+      data: {
+        userPlan: 'free',
+        groups: [{
+          items: [
+            { id: 'market-fear-breadth-us', value: 32.1, date: '2026-12-18', publisher: 'Sentiment Inside Out', delayed: false },
+            { id: 'market-fear-breadth-tw', value: 2.6, date: '2026-12-18', publisher: 'Sentiment Inside Out', delayed: false }
+          ]
+        }]
+      }
+    }
+  });
+
+  renderPage('market-fear-breadth', '?market=tw');
+  expect(await screen.findByText('2.6')).toBeInTheDocument();
+  expect(screen.getByRole('button', { name: '台股' })).toHaveAttribute('aria-pressed', 'true');
+
+  fireEvent.click(screen.getByRole('button', { name: '美股' }));
+  expect(mockNavigate).toHaveBeenCalledWith(
+    { pathname: '/zh-TW/sentiment-indicators/market-fear-breadth', search: '?market=us' },
+    { replace: true }
+  );
+});
+
+it('localizes CNN component ratings and Taiwan publisher names', async () => {
+  mockLanguage = 'zh-TW';
+  apiClient.get.mockResolvedValueOnce(response({
+    id: 'cnn-fear-greed',
+    value: 40.4,
+    date: '2026-12-18',
+    publisher: 'CNN',
+    components: {
+      market_momentum_sp125: { score: 30, rating: 'fear' }
+    }
+  }));
+  const view = renderPage('cnn-fear-greed');
+  expect(await screen.findByText('30 · 恐懼')).toBeInTheDocument();
+  view.unmount();
+
+  mockLanguage = 'en';
+  apiClient.get.mockResolvedValueOnce(response({
+    id: 'tw-vix',
+    value: 19.2,
+    date: '2026-12-18',
+    publisher: '臺灣期貨交易所',
+    delayed: false
+  }));
+  renderPage('tw-vix');
+  expect(await screen.findByText('2026-12-18 · TAIFEX')).toBeInTheDocument();
 });
 
 it('converts decimal return spreads into percentage display units without changing the API value', async () => {

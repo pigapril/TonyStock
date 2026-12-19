@@ -397,7 +397,10 @@
     "title": "追蹤市場情緒，從這裡開始",
     "benefit1": "查詢市場指數所隱含的情緒",
     "benefit2": "AI 客服協助回答疑問",
-    "benefit3": "部分基本工具使用"
+    "benefit3": "部分基本工具使用",
+    "proTrialBenefit1": "立即解鎖今日最新 SIO 美股／台股綜合情緒分數",
+    "proTrialBenefit2": "查看近 60 天即時走勢與所有進階指標最新讀數",
+    "proTrialBenefit3": "免綁卡完整體驗 Pro 功能"
   },
   "redemption": {
     "inputPlaceholder": "輸入兌換代碼",
@@ -683,7 +686,9 @@
     "year3": "最近3年",
     "year5": "最近5年",
     "year10": "最近10年",
-    "year20": "最近20年"
+    "year20": "最近20年",
+    "ariaLabel": "選擇歷史時間區間",
+    "lockedRangeAria": "{{range}}（Pro 專屬，點擊了解免費試用）"
   },
   "common": {
     "loading": "載入中...",
@@ -1043,7 +1048,11 @@
       "overlayCompactTitle": "升級查看最新走勢",
       "overlayBody": "免費版資料目前停在 {{date}}。升級後可看到現在的情緒位置與最新變化。",
       "compositionEyebrow": "歷史紀錄說明",
-      "compositionBody": "逐項比較情緒分數，找出影響綜合讀數的訊號。"
+      "compositionBody": "逐項比較情緒分數，找出影響綜合讀數的訊號。",
+      "locked1mDialogTitle": "近 1 個月屬於 Pro 最新資料區",
+      "locked1mDialogBody": "近 1 個月（{{start}}–{{end}}）全數屬於 Pro 最新資料區，升級後可查看即時趨勢。",
+      "locked1mDialogDismiss": "繼續看歷史走勢",
+      "resetToSafeRangeCta": "回到最近 6 個月歷史"
     },
     "descriptions": {
       "composite": {
@@ -2767,10 +2776,11 @@
     "proOnly": "Pro 專屬",
     "source": "出處",
     "noData": "暫無資料",
-    "generatedAt": "本頁資料更新於",
+    "generatedAt": "公開指標最後同步於",
+    "generatedAtDelayedNote": "（免費版延遲指標資料截至 {{date}}）",
     "loading": "載入指標中…",
     "error": "指標載入失敗,請稍後再試。",
-    "upsellCopy": "各機構的原始數值免費開放。升級 Pro 可看 SIO 綜合指標、各項指標如何影響分數，以及不同市場訊號是否一致。",
+    "upsellCopy": "各機構的公開讀數免費即時開放。升級 Pro 解鎖今日最新 SIO 綜合分數、近 60 天即時走勢，以及各項進階指標最新變化。",
     "upsellCta": "查看方案",
     "divergenceNote": "同一時間，散戶調查、機構部位與不同市場的判讀經常不一致。落差數字越大，代表兩邊的分歧越明顯。散戶取自 AAII 調查；機構取自 NAAIM 曝險、COT 與垃圾債利差。",
     "divergences": {
@@ -2822,17 +2832,41 @@
       "market-breadth-ma20": "市場廣度 MA20",
       "tw-market-momentum": "台股市場動能",
       "eta-deviation-189d": "有交易戶數偏離度",
-      "retail-sentiment-small-futures": "散戶小台淨部位"
+      "retail-sentiment-small-futures": "散戶小台淨部位",
+      "market-fear-breadth-us": "市場恐懼廣度",
+      "market-fear-breadth-tw": "市場恐懼廣度"
+    },
+    "publishers": {
+      "taifex": "臺灣期貨交易所",
+      "twse": "臺灣證券交易所"
     },
     "percentileCaption": "歷史百分位",
     "delayNoticeCta": "升級 Pro 查看最新資料",
     "delayBannerTitle": "免費版：部分情緒指標只更新至 {{date}}，升級 Pro 查看最新市場情緒。",
-    "delayBannerBody": "CNN、BofA、AAII 等第三方指標顯示最新公開讀數；SIO 計算的綜合指標與歷史百分位則只更新至上述日期。",
+    "delayBannerBody": "免費版可查看公開市場指標的最新讀數；標示 🔒 的 SIO 綜合指標與進階衍生指標則延遲約 60 天（目前截至 {{date}}）。",
+    "delayBannerBodyWithWeekly": "免費版可查看公開市場指標的最新讀數；標示 🔒 的 SIO 綜合指標與進階衍生指標則延遲約 60 天（目前截至 {{date}}，週頻指標為 {{weeklyDate}}）。",
+    "viewHistoricalDetail": "查看歷史深度分析",
+    "snapshotBadge": "歷史快照 · {{date}}",
+    "historicalScoreLabel": "{{date}} 歷史分數",
+    "todayScoreLabel": "今日最新分數：",
+    "todayScoreLocked": "僅限 Pro 會員查看",
+    "delayedBadgeShort": "延遲 60 天",
+    "delayedBadgeTooltip": "免費版延遲約 60 天（截至 {{date}}）。點擊試用 Pro 解鎖今日最新數據。",
+    "delayedSectionHeading": "進階衍生指標 · 免費版延遲 60 天（截至 {{date}}）",
+    "delayedSectionCta": "升級 Pro 解鎖最新",
+    "breadthAboveThreshold": "高於警戒線（{{threshold}}%）",
+    "breadthNormal": "正常區間（<{{threshold}}%）",
     "delayedTag": "升級 Pro 查看最新資料",
     "asOf": "資料時點"
   },
   "sentimentIndicatorPages": {
     "currentReading": "最新讀數",
+    "historicalSnapshotReading": "歷史快照讀數（免費版截至 {{date}}）",
+    "unlockLatestTrialCta": "免綁卡查看今日最新",
+    "unlockLatestUpgradeCta": "升級查看今日最新",
+    "breadthMarketUs": "美股",
+    "breadthMarketTw": "台股",
+    "breadthMarketSwitchAria": "切換市場恐懼廣度市場",
     "sourceTitle": "資料來源",
     "disclaimer": "本頁彙整第三方機構公開發布的指標讀數，僅供參考，不構成任何投資建議。指標的定義與計算方式由發布機構決定，本站不對其準確性或即時性負責。",
     "bofaBullBear": {

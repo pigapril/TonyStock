@@ -81,6 +81,12 @@ export function AuthDialog() {
 
     if (dialog.type !== 'auth') return null;
 
+    const isProTrialContext = dialog.props?.variant === 'proTrial'
+        || dialog.props?.customTitle === t('home.hero.trialLoginTitle');
+    const benefitKeys = isProTrialContext
+        ? ['authDialog.proTrialBenefit1', 'authDialog.proTrialBenefit2', 'authDialog.proTrialBenefit3']
+        : ['authDialog.benefit1', 'authDialog.benefit2', 'authDialog.benefit3'];
+
     return (
         <Dialog
             open={dialog.isOpen}
@@ -95,9 +101,9 @@ export function AuthDialog() {
                     <p className="auth-entry-dialog__intro">{dialog.props.customDescription}</p>
                 )}
                 <ul className="auth-entry-dialog__benefits">
-                    <li><span className="auth-entry-dialog__icon" aria-hidden="true"><FiActivity /></span><span>{t('authDialog.benefit1')}</span></li>
-                    <li><span className="auth-entry-dialog__icon" aria-hidden="true"><FiMessageCircle /></span><span>{t('authDialog.benefit2')}</span></li>
-                    <li><span className="auth-entry-dialog__icon" aria-hidden="true"><FiBarChart2 /></span><span>{t('authDialog.benefit3')}</span></li>
+                    <li><span className="auth-entry-dialog__icon" aria-hidden="true"><FiActivity /></span><span>{t(benefitKeys[0])}</span></li>
+                    <li><span className="auth-entry-dialog__icon" aria-hidden="true"><FiMessageCircle /></span><span>{t(benefitKeys[1])}</span></li>
+                    <li><span className="auth-entry-dialog__icon" aria-hidden="true"><FiBarChart2 /></span><span>{t(benefitKeys[2])}</span></li>
                 </ul>
                 {loading && (
                     <div className="signin-dialog__loading">

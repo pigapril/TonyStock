@@ -8,7 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { useSmartNavigation } from './hooks/useSmartNavigation';
 import { useDeferredFeature } from './hooks/useDeferredFeature';
 import { getInitialLanguage } from './locales/resourceGroups';
-import { DEFAULT_LOCALE, getCanonicalLocale } from './locales/localeConfig';
+import { DEFAULT_LOCALE, getBrowserLocale, getCanonicalLocale } from './locales/localeConfig';
 import { loadCommonLocales } from './locales/loadCommonLocales';
 import { isNonIndexableRoute } from './utils/seoRoutePolicy';
 
@@ -891,6 +891,22 @@ export function InitialRedirect() {
   return null;
 }
 
+export function LocalePathRedirect() {
+  const navigate = useNavigate();
+  const location = useLocation();
+
+  useEffect(() => {
+    const targetLang = getBrowserLocale(navigator.language || navigator.userLanguage || '');
+    navigate({
+      pathname: `/${targetLang}${location.pathname}`,
+      search: location.search,
+      hash: location.hash
+    }, { replace: true });
+  }, [navigate, location.pathname, location.search, location.hash]);
+
+  return null;
+}
+
 // App 元件：包裹 Context 和新的路由結構
 function App() {
   return (
@@ -901,6 +917,8 @@ function App() {
             <Routes>
               {/* --- 確保這裡使用正確定義的 InitialRedirect --- */}
               <Route path="/" element={<InitialRedirect />} />
+              <Route path="/sentiment-indicators" element={<LocalePathRedirect />} />
+              <Route path="/sentiment-indicators/*" element={<LocalePathRedirect />} />
               {/* --- 確保這裡使用正確定義的 LanguageWrapper --- */}
               <Route path="/:lang/*" element={<LanguageWrapper />} />
               <Route path="*" element={<NotFound />} />

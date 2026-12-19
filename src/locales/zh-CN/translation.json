@@ -397,7 +397,10 @@
     "title": "从这里开始了解市场情绪",
     "benefit1": "查看市场指数所反映的情绪",
     "benefit2": "通过 AI 客服解答疑问",
-    "benefit3": "使用部分基础工具"
+    "benefit3": "使用部分基础工具",
+    "proTrialBenefit1": "立即解锁今日最新 SIO 美股／台股综合情绪分数",
+    "proTrialBenefit2": "查看近 60 天实时走势与所有进阶指标最新读数",
+    "proTrialBenefit3": "免绑卡完整体验 Pro 功能"
   },
   "redemption": {
     "inputPlaceholder": "输入兑换代码",
@@ -683,7 +686,9 @@
     "year3": "最近3年",
     "year5": "最近5年",
     "year10": "最近10年",
-    "year20": "最近20年"
+    "year20": "最近20年",
+    "ariaLabel": "选择历史时间区间",
+    "lockedRangeAria": "{{range}}（Pro 专属，点击了解免费试用）"
   },
   "common": {
     "loading": "加载中……",
@@ -1043,7 +1048,11 @@
       "overlayCompactTitle": "升级查看最新走势",
       "overlayBody": "免费版数据目前停在 {{date}}。升级后可看到现在的情绪位置与最新变化。",
       "compositionEyebrow": "历史记录说明",
-      "compositionBody": "逐项比较情绪分数，找出影响综合读数的信号。"
+      "compositionBody": "逐项比较情绪分数，找出影响综合读数的信号。",
+      "locked1mDialogTitle": "近 1 个月属于 Pro 最新数据区",
+      "locked1mDialogBody": "近 1 个月（{{start}}–{{end}}）全数属于 Pro 最新数据区，升级后可查看实时趋势。",
+      "locked1mDialogDismiss": "继续看历史走势",
+      "resetToSafeRangeCta": "回到最近 6 个月历史"
     },
     "descriptions": {
       "composite": {
@@ -2767,10 +2776,11 @@
     "proOnly": "Pro 专属",
     "source": "出处",
     "noData": "暂无数据",
-    "generatedAt": "本页数据更新于",
+    "generatedAt": "公开指标最后同步于",
+    "generatedAtDelayedNote": "（免费版延迟指标数据截至 {{date}}）",
     "loading": "加载指标中…",
     "error": "指标加载失败，请稍后再试。",
-    "upsellCopy": "各机构的原始数值免费开放。升级 Pro 可看 SIO 综合指标、各项指标如何影响分数，以及不同市场信号是否一致。",
+    "upsellCopy": "各机构的公开读数免费实时开放。升级 Pro 解锁今日最新 SIO 综合分数、近 60 天实时走势，以及各项进阶指标最新变化。",
     "upsellCta": "查看套餐",
     "divergenceNote": "同一时间，散户调查、机构持仓与不同市场的判读经常不一致。落差数字越大，代表两边的分歧越明显。散户取自 AAII 调查；机构取自 NAAIM 风险敞口、COT 与高收益债利差。",
     "divergences": {
@@ -2822,17 +2832,41 @@
       "market-breadth-ma20": "市场广度 MA20",
       "tw-market-momentum": "台湾股市动能",
       "eta-deviation-189d": "有交易户数偏离度",
-      "retail-sentiment-small-futures": "散户小台净持仓"
+      "retail-sentiment-small-futures": "散户小台净持仓",
+      "market-fear-breadth-us": "市场恐惧广度",
+      "market-fear-breadth-tw": "市场恐惧广度"
+    },
+    "publishers": {
+      "taifex": "台湾期货交易所",
+      "twse": "台湾证券交易所"
     },
     "percentileCaption": "历史百分位",
     "delayNoticeCta": "升级 Pro 查看最新数据",
     "delayBannerTitle": "免费版：部分情绪指标仅更新至 {{date}}，升级 Pro 查看最新市场情绪。",
-    "delayBannerBody": "CNN、BofA、AAII 等第三方指标显示最新公开读数；SIO 计算的综合指标与历史百分位则仅更新至上述日期。",
+    "delayBannerBody": "免费版可查看公开市场指标的最新读数；标示 🔒 的 SIO 综合指标与进阶衍生指标则延迟约 60 天（目前截至 {{date}}）。",
+    "delayBannerBodyWithWeekly": "免费版可查看公开市场指标的最新读数；标示 🔒 的 SIO 综合指标与进阶衍生指标则延迟约 60 天（目前截至 {{date}}，周频指标为 {{weeklyDate}}）。",
+    "viewHistoricalDetail": "查看历史深度分析",
+    "snapshotBadge": "历史快照 · {{date}}",
+    "historicalScoreLabel": "{{date}} 历史分数",
+    "todayScoreLabel": "今日最新分数：",
+    "todayScoreLocked": "仅限 Pro 会员查看",
+    "delayedBadgeShort": "延迟 60 天",
+    "delayedBadgeTooltip": "免费版延迟约 60 天（截至 {{date}}）。点击试用 Pro 解锁今日最新数据。",
+    "delayedSectionHeading": "进阶衍生指标 · 免费版延迟 60 天（截至 {{date}}）",
+    "delayedSectionCta": "升级 Pro 解锁最新",
+    "breadthAboveThreshold": "高于警戒线（{{threshold}}%）",
+    "breadthNormal": "正常区间（<{{threshold}}%）",
     "delayedTag": "升级 Pro 查看最新数据",
     "asOf": "数据时点"
   },
   "sentimentIndicatorPages": {
     "currentReading": "最新读数",
+    "historicalSnapshotReading": "历史快照读数（免费版截至 {{date}}）",
+    "unlockLatestTrialCta": "免绑卡查看今日最新",
+    "unlockLatestUpgradeCta": "升级查看今日最新",
+    "breadthMarketUs": "美股",
+    "breadthMarketTw": "台股",
+    "breadthMarketSwitchAria": "切换市场恐惧广度市场",
     "sourceTitle": "数据来源",
     "disclaimer": "本页汇总第三方机构公开发布的指标读数，仅供参考，不构成任何投资建议。指标的定义与计算方式由发布机构决定，本站不对其准确性或即时性负责。",
     "bofaBullBear": {

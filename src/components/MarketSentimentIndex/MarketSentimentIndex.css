@@ -3659,3 +3659,132 @@
     animation: none;
   }
 }
+
+/* --- 鎖定區間空狀態與 1M 試用彈窗 --- */
+
+.market-sentiment-view .history-empty-locked-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 10px;
+  min-height: 360px;
+  padding: 32px 24px;
+  border-radius: 24px;
+  border: 1px dashed #cbd5e1;
+  background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+  box-sizing: border-box;
+}
+
+.market-sentiment-view .history-empty-locked-state__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(37, 99, 235, 0.1);
+  color: #2563eb;
+  font-size: 20px;
+}
+
+.market-sentiment-view .history-empty-locked-state__title {
+  font-size: 1.1rem;
+  color: #0f172a;
+}
+
+.market-sentiment-view .history-empty-locked-state__body {
+  margin: 0;
+  max-width: 440px;
+  font-size: 0.9rem;
+  line-height: 1.6;
+  color: #64748b;
+}
+
+.market-sentiment-view .history-empty-locked-state__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.market-sentiment-view .history-empty-locked-state__reset {
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  padding: 9px 16px;
+  background: #fff;
+  color: #334155;
+  font: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.market-sentiment-view .history-empty-locked-state__reset:hover {
+  border-color: #94a3b8;
+  background: #f8fafc;
+}
+
+.locked-range-dialog__body {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+}
+
+.locked-range-dialog__text {
+  margin: 0;
+  font-size: 0.95rem;
+  line-height: 1.65;
+  color: #475569;
+  text-align: left;
+}
+
+.locked-range-dialog__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: flex-end;
+}
+
+.locked-range-dialog__primary {
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 18px;
+  background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+  color: #fff;
+  font: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.locked-range-dialog__primary:hover {
+  filter: brightness(1.06);
+}
+
+.locked-range-dialog__secondary {
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  padding: 10px 16px;
+  background: #fff;
+  color: #475569;
+  font: inherit;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.locked-range-dialog__secondary:hover {
+  background: #f8fafc;
+}
+
+.market-sentiment-view .history-empty-locked-state__reset:focus-visible,
+.locked-range-dialog__primary:focus-visible,
+.locked-range-dialog__secondary:focus-visible {
+  outline: 3px solid rgba(79, 70, 229, 0.3);
+  outline-offset: 2px;
+}

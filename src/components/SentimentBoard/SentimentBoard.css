@@ -82,6 +82,8 @@
 }
 
 .composite-card {
+  display: flex;
+  flex-direction: column;
   background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 100%);
   border: 1px solid #e2e8f0;
   border-radius: 16px;
@@ -89,12 +91,65 @@
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
 }
 
+.composite-card__head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
 .composite-card__label {
-  margin: 0 0 8px;
+  margin: 0;
   color: #475569;
   font-size: 0.9rem;
   font-weight: 600;
   line-height: 1.45;
+}
+
+.composite-card__statusBadge {
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  gap: 5px;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  padding: 4px 10px;
+  background: #fff;
+  color: #475569;
+  font: inherit;
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+
+.composite-card__statusBadge:hover {
+  border-color: #6366f1;
+  color: #4338ca;
+  background: #eef2ff;
+}
+
+.composite-card__statusBadge:focus-visible {
+  outline: 3px solid rgba(79, 70, 229, 0.3);
+  outline-offset: 2px;
+}
+
+.composite-card__scoreEyebrow {
+  margin: 0 0 2px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
+}
+
+.composite-card__valueRow {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
 .composite-card__value {
@@ -104,6 +159,88 @@
   line-height: 1.1;
   color: #1e293b;
   font-variant-numeric: tabular-nums;
+}
+
+.composite-card--delayed .composite-card__value {
+  color: #334155;
+}
+
+.composite-card__sentiment {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.composite-card__sentiment--extremeFear {
+  background: rgba(37, 99, 235, 0.12);
+  color: #1d4ed8;
+}
+
+.composite-card__sentiment--fear {
+  background: rgba(91, 155, 213, 0.16);
+  color: #1e5f99;
+}
+
+.composite-card__sentiment--neutral {
+  background: rgba(100, 116, 139, 0.12);
+  color: #475569;
+}
+
+.composite-card__sentiment--greed {
+  background: rgba(210, 74, 147, 0.12);
+  color: #9d174d;
+}
+
+.composite-card__sentiment--extremeGreed {
+  background: rgba(210, 74, 147, 0.2);
+  color: #831843;
+}
+
+.composite-card__todayLock {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: 100%;
+  margin-top: 14px;
+  padding: 9px 12px;
+  border: 1px dashed #cbd5e1;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.85);
+  font: inherit;
+  font-size: 0.82rem;
+  line-height: 1.35;
+  color: #475569;
+  cursor: pointer;
+  transition: border-color 0.16s ease, background-color 0.16s ease;
+}
+
+.composite-card__todayLock:hover {
+  border-color: #6366f1;
+  background: #eef2ff;
+}
+
+.composite-card__todayLock:focus-visible {
+  outline: 3px solid rgba(79, 70, 229, 0.3);
+  outline-offset: 2px;
+}
+
+.composite-card__todayLockLabel {
+  font-weight: 500;
+  color: #475569;
+}
+
+.composite-card__todayLockValue {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-weight: 700;
+  color: #4338ca;
 }
 
 .composite-card__date {
@@ -151,7 +288,11 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .composite-card__link {
+  .composite-card__link,
+  .composite-card__statusBadge,
+  .composite-card__todayLock,
+  .indicator-card__delayBadge,
+  .indicator-card__delayTooltip {
     transition: none;
   }
 }
@@ -178,6 +319,48 @@
   gap: 14px;
 }
 
+.sentiment-board__tierDivider {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  margin: 22px 0 12px;
+  padding-top: 14px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.sentiment-board__tierLabel {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #64748b;
+  font-variant-numeric: tabular-nums;
+}
+
+.sentiment-board__tierAction {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: #4338ca;
+  font: inherit;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sentiment-board__tierAction:hover {
+  text-decoration: underline;
+}
+
+.sentiment-board__tierAction:focus-visible {
+  outline: 3px solid rgba(79, 70, 229, 0.3);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
 .indicator-card {
   background: #fff;
   border: 1px solid #e2e8f0;
@@ -193,11 +376,19 @@
   background: #fbfbfd;
 }
 
+.indicator-card__top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 40px;
+}
+
 .indicator-card__head {
   display: flex;
   flex-direction: column;
   gap: 2px;
-  min-height: 40px;
+  min-width: 0;
 }
 
 .indicator-card__label {
@@ -213,6 +404,78 @@
   color: #94a3b8;
 }
 
+.indicator-card__delayWrap {
+  position: relative;
+  flex: none;
+}
+
+.indicator-card__delayBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 999px;
+  background: #fff;
+  color: #475569;
+  font: inherit;
+  font-size: 0.66rem;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+
+.indicator-card__delayBadge:hover {
+  border-color: #6366f1;
+  color: #4338ca;
+  background: #eef2ff;
+}
+
+.indicator-card__delayBadge:focus-visible {
+  outline: 3px solid rgba(79, 70, 229, 0.3);
+  outline-offset: 2px;
+}
+
+.indicator-card__delayTooltip {
+  position: absolute;
+  right: 0;
+  bottom: calc(100% + 8px);
+  z-index: 20;
+  width: max-content;
+  max-width: 220px;
+  padding: 8px 10px;
+  border-radius: 8px;
+  background: #0f172a;
+  color: #f8fafc;
+  font-size: 0.72rem;
+  font-weight: 400;
+  line-height: 1.45;
+  box-shadow: 0 10px 24px rgba(15, 23, 42, 0.22);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(4px);
+  transition: opacity 0.14s ease, transform 0.14s ease, visibility 0.14s ease;
+}
+
+/* Hoverable bridge so the pointer can move onto the tooltip without closing it (WCAG 1.4.13) */
+.indicator-card__delayTooltip::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 100%;
+  height: 10px;
+}
+
+.indicator-card__delayWrap:not(.is-dismissed):hover .indicator-card__delayTooltip,
+.indicator-card__delayWrap:not(.is-dismissed):focus-within .indicator-card__delayTooltip {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+
 .indicator-card__value {
   margin: 0;
   font-size: 1.7rem;
@@ -220,6 +483,13 @@
   color: #0f172a;
   font-variant-numeric: tabular-nums;
   line-height: 1.2;
+}
+
+.indicator-card__unit {
+  margin-left: 2px;
+  font-size: 0.6em;
+  font-weight: 600;
+  color: #64748b;
 }
 
 .indicator-card__empty {
@@ -230,7 +500,6 @@
   margin: -4px 0 0;
   font-size: 0.78rem;
   color: #64748b;
-  text-transform: capitalize;
 }
 
 .indicator-card__foot {
@@ -242,6 +511,7 @@
   gap: 8px;
   font-size: 0.72rem;
   color: #94a3b8;
+  font-variant-numeric: tabular-nums;
 }
 
 .indicator-card__source {
@@ -254,53 +524,64 @@
   text-decoration: underline;
 }
 
-/* --- 分歧 --- */
+/* --- 市場恐懼廣度門檻條 --- */
 
-.sentiment-board__divergences {
-  margin-top: 40px;
-}
-
-.sentiment-board__divergenceGrid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 14px;
-}
-
-.divergence-card {
-  background: #fff;
-  border: 1px solid #e2e8f0;
-  border-radius: 14px;
-  padding: 16px 18px;
-}
-
-.divergence-card__head {
+.breadth-meter {
+  margin-top: 8px;
   display: flex;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 10px;
-  margin-bottom: 4px;
+  flex-direction: column;
+  gap: 7px;
 }
 
-.divergence-card__label {
-  margin: 0;
-  font-size: 0.875rem;
-  font-weight: 600;
-  color: #334155;
+.breadth-meter__track {
+  position: relative;
+  height: 6px;
+  border-radius: 999px;
+  background: #eef2f7;
 }
 
-.divergence-card__gap {
-  flex: none;
+.breadth-meter__fill {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  border-radius: 999px;
+  background: #64748b;
+}
+
+.breadth-meter__fill--alert {
+  background: #2563eb;
+}
+
+.breadth-meter__threshold {
+  position: absolute;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
+  margin-left: -1px;
+  border-radius: 999px;
+  background: #0f172a;
+}
+
+.breadth-meter__status {
+  display: inline-flex;
+  width: fit-content;
+  align-items: center;
+  padding: 2px 8px;
+  border-radius: 999px;
   font-size: 0.68rem;
-  color: #94a3b8;
-  white-space: nowrap;
+  font-weight: 600;
+  line-height: 1.35;
 }
 
-.divergence-card__gap b {
-  margin-left: 3px;
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: #4f46e5;
-  font-variant-numeric: tabular-nums;
+.breadth-meter__status--alert {
+  background: rgba(37, 99, 235, 0.1);
+  color: #1d4ed8;
+}
+
+.breadth-meter__status--normal {
+  background: #f1f5f9;
+  color: #475569;
 }
 
 /* --- 量尺 ---
@@ -324,6 +605,10 @@
 
 .meter--locked .meter__track {
   background: repeating-linear-gradient(90deg, #e9edf3 0 6px, transparent 6px 12px);
+}
+
+.meter--muted .meter__track {
+  opacity: 0.72;
 }
 
 .meter__marker {
@@ -370,74 +655,6 @@
   color: #475569;
   font-variant-numeric: tabular-nums;
 }
-
-/* --- 分歧軌道：兩個點畫在同一條軌道上，中間色帶就是落差 --- */
-
-.divergence-track {
-  margin-top: 2px;
-}
-
-/* 值在點上方、名稱在點下方，兩者都掛在同一個 left%，使用者不必自己做左右對應。 */
-.divergence-track__row {
-  position: relative;
-  height: 18px;
-}
-
-.divergence-track__row--labels {
-  height: 16px;
-  margin-top: 5px;
-}
-
-.divergence-track__value,
-.divergence-track__label {
-  position: absolute;
-  white-space: nowrap;
-  line-height: 1.2;
-}
-
-.divergence-track__value {
-  bottom: 0;
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: #0f172a;
-  font-variant-numeric: tabular-nums;
-}
-
-.divergence-track__label {
-  top: 0;
-  font-size: 0.72rem;
-  color: #64748b;
-}
-
-.divergence-track__rail {
-  position: relative;
-  height: 6px;
-  border-radius: 999px;
-  background: #eef2f7;
-}
-
-.divergence-track__band {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  background: rgba(79, 70, 229, 0.22);
-  border-radius: 999px;
-}
-
-.divergence-track__dot {
-  position: absolute;
-  top: 50%;
-  width: 11px;
-  height: 11px;
-  margin-left: -5.5px;
-  border-radius: 50%;
-  transform: translateY(-50%);
-  border: 2px solid #fff;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.2);
-}
-
-.divergence-track__dot--a { background: #5b9bd5; }
-.divergence-track__dot--b { background: #d24a93; }
 
 /* --- 其他 --- */
 
@@ -555,19 +772,6 @@
   margin-top: 10px;
 }
 
-.sentiment-board__loadingDivergences {
-  margin-top: 40px;
-}
-
-.sentiment-board__loadingDivergence {
-  min-height: 112px;
-  box-sizing: border-box;
-}
-
-.sentiment-board__loadingDivergence .sentiment-board__loadingLine--medium {
-  margin-top: 12px;
-}
-
 .sentiment-board__loadingGroup .sentiment-board__loadingLine--sectionTitle {
   display: block;
 }
@@ -601,6 +805,7 @@
 @media (max-width: 640px) {
   .sentiment-board { padding: 24px 16px 48px; }
   .sentiment-board__title { font-size: 1.6rem; }
+  .composite-card__head { flex-wrap: wrap; }
   .composite-card__value { font-size: 2.2rem; }
   .sentiment-board__grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
 
@@ -692,46 +897,19 @@
    淡底讓使用者掃一眼就看得出哪幾張是舊的，「延遲」標籤再說清楚是什麼。
    只用底色會太隱晦，只用標籤則要逐張讀，兩個一起才是一眼。 */
 
-.indicator-card--delayed,
-.composite-card--delayed {
-  /* #fbfbfd 幾乎看不出來，等於沒做。這個色差在純白卡片旁邊剛好辨識得出，
-     又不會讓整片格線變成棋盤格。真正的訊號是「延遲」標籤，底色只是輔助。 */
-  background: #f7f8fc;
+.indicator-card--delayed {
+  background: #f8fafc;
+  border: 1px dashed #cbd5e1;
+  box-shadow: none;
+}
+
+.indicator-card--delayed .indicator-card__value {
+  color: #475569;
 }
 
 .composite-card--delayed {
   background: linear-gradient(135deg, #f3f4f9 0%, #fafafc 100%);
-}
-
-/* 指標卡的日期在 flex footer 裡，要維持行內；composite 的日期是獨立段落，
-   用 inline-flex 會讓下方的連結跑到同一行。 */
-.indicator-card__date--delayed {
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 5px;
-}
-
-.composite-card__date--delayed {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 5px;
-}
-
-.indicator-card__date--delayed b,
-.composite-card__date--delayed b {
-  max-width: 100%;
-  font-size: 0.64rem;
-  font-weight: 700;
-  line-height: 1.3;
-  white-space: normal;
-  color: #2563eb;
-  background: rgba(37, 99, 235, 0.08);
-  border: 1px solid rgba(37, 99, 235, 0.14);
-  border-radius: 999px;
-  padding: 3px 8px;
-  letter-spacing: 0.02em;
+  border-color: #cbd5e1;
 }
 
 @media (max-width: 640px) {
@@ -741,11 +919,4 @@
     padding: 16px;
     border-radius: 20px;
   }
-}
-
-.divergence-card__asOf {
-  margin: 10px 0 0;
-  font-size: 0.68rem;
-  color: #b6c0cd;
-  font-variant-numeric: tabular-nums;
 }

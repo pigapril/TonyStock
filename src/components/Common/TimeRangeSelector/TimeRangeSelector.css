@@ -2,55 +2,102 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 16px;
+  max-width: 100%;
   margin: 20px 0;
 }
 
-.time-range-selector label {
-  font-size: 13px;
-  color: #666;
-  font-weight: 400;
-  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
+.time-range-selector__pills {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 6px;
+  max-width: 100%;
+  padding: 4px;
+  border-radius: 999px;
+  background: #f1f5f9;
+  border: 1px solid #e2e8f0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  scroll-snap-type: inline proximity;
+  -webkit-overflow-scrolling: touch;
 }
 
-.time-range-selector select {
-  appearance: none;
-  -webkit-appearance: none;
-  background-color: #f5f5f7;
-  border: none;
-  border-radius: 20px;
-  padding: 8px 28px 8px 16px;
+.time-range-selector__pills::-webkit-scrollbar {
+  display: none;
+}
+
+.time-range-selector__pill {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  gap: 4px;
+  min-width: 44px;
+  min-height: 32px;
+  padding: 6px 12px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  background: transparent;
+  color: #475569;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
   font-size: 13px;
-  color: #1d1d1f;
+  font-weight: 600;
+  line-height: 1.2;
+  white-space: nowrap;
   cursor: pointer;
-  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Helvetica Neue', sans-serif;
-  transition: background-color 0.2s ease;
-  background-image: url("data:image/svg+xml,%3Csvg width='10' height='6' viewBox='0 0 10 6' fill='none' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M1 1L5 5L9 1' stroke='%23666666' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%2F%3E%3C%2Fsvg%3E");
-  background-repeat: no-repeat;
-  background-position: right 12px center;
+  scroll-snap-align: start;
+  transition: background-color 0.16s ease, color 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
 }
 
-.time-range-selector select:hover {
-  background-color: #ebebeb;
+.time-range-selector__pill:hover {
+  background: #e2e8f0;
+  color: #0f172a;
 }
 
-.time-range-selector select:focus {
-  outline: none;
-  background-color: #ebebeb;
-  box-shadow: 0 0 0 2px rgba(0, 125, 250, 0.6);
+.time-range-selector__pill.is-selected {
+  background: #fff;
+  border-color: #4338ca;
+  color: #3730a3;
+  box-shadow: 0 1px 4px rgba(15, 23, 42, 0.1);
+}
+
+.time-range-selector__pill.is-locked {
+  border: 1px dashed #cbd5e1;
+  background: rgba(255, 255, 255, 0.72);
+  color: #64748b;
+}
+
+.time-range-selector__pill.is-locked:hover {
+  border-color: #6366f1;
+  background: #eef2ff;
+  color: #4338ca;
+}
+
+.time-range-selector__pill:focus-visible {
+  outline: 2px solid #4f46e5;
+  outline-offset: 2px;
+}
+
+.time-range-selector__lockIcon {
+  font-size: 11px;
+  flex: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .time-range-selector__pill {
+    transition: none;
+  }
 }
 
 @media (max-width: 768px) {
   .time-range-selector {
     margin: 16px 0;
   }
-  
-  .time-range-selector select {
-    padding: 6px 24px 6px 12px;
+
+  .time-range-selector__pill {
+    min-width: 40px;
+    padding: 6px 10px;
     font-size: 12px;
   }
-  
-  .time-range-selector label {
-    font-size: 12px;
-  }
-} 
+}

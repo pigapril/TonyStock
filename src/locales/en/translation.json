@@ -400,7 +400,10 @@
     "title": "Start tracking market sentiment here",
     "benefit1": "Explore the sentiment reflected in market indexes",
     "benefit2": "Get help from our AI assistant",
-    "benefit3": "Use selected basic tools"
+    "benefit3": "Use selected basic tools",
+    "proTrialBenefit1": "Unlock today’s latest SIO US & Taiwan composite sentiment scores",
+    "proTrialBenefit2": "View the latest 60-day trends and live readings for all derived indicators",
+    "proTrialBenefit3": "Explore full Pro features with no credit card required"
   },
   "redemption": {
     "inputPlaceholder": "Enter redemption code",
@@ -686,7 +689,9 @@
     "year3": "Last 3 Years",
     "year5": "Last 5 Years",
     "year10": "Last 10 Years",
-    "year20": "Last 20 Years"
+    "year20": "Last 20 Years",
+    "ariaLabel": "Select history time range",
+    "lockedRangeAria": "{{range}} (Pro only — click to explore free trial)"
   },
   "common": {
     "loading": "Loading...",
@@ -1046,7 +1051,11 @@
       "overlayCompactTitle": "Upgrade to view latest trend",
       "overlayBody": "Free plan data currently stops at {{date}}. Upgrade to see today's sentiment and the latest changes.",
       "compositionEyebrow": "Historical record note",
-      "compositionBody": "Compare individual scores to see which signals shape the composite."
+      "compositionBody": "Compare individual scores to see which signals shape the composite.",
+      "locked1mDialogTitle": "The last 1 month is Pro latest data",
+      "locked1mDialogBody": "The past 1 month ({{start}}–{{end}}) falls entirely within Pro’s latest-data window. Upgrade to follow live trends.",
+      "locked1mDialogDismiss": "Keep browsing history",
+      "resetToSafeRangeCta": "Back to last 6 months"
     },
     "descriptions": {
       "composite": {
@@ -2775,10 +2784,11 @@
     "proOnly": "Pro only",
     "source": "Source",
     "noData": "No data",
-    "generatedAt": "Data on this page updated",
+    "generatedAt": "Public indicators last synced",
+    "generatedAtDelayedNote": "(free plan delayed indicators through {{date}})",
     "loading": "Loading indicators…",
     "error": "Could not load indicators. Please try again shortly.",
-    "upsellCopy": "Each publisher's own reading is free. Upgrade to Pro for the SIO composite, how each indicator affects the score, and whether different market signals agree.",
+    "upsellCopy": "Public readings from each publisher are live and free. Upgrade to Pro to unlock today’s SIO composite scores, the latest 60-day trends, and live derived indicators.",
     "upsellCta": "See plans",
     "divergenceNote": "Retail surveys, institutional positioning and different markets often read the same moment differently. The larger the gap, the wider the disagreement. Retail comes from the AAII survey; institutional from NAAIM exposure, COT and the junk bond spread.",
     "divergences": {
@@ -2830,17 +2840,41 @@
       "market-breadth-ma20": "Market Breadth (MA20)",
       "tw-market-momentum": "Taiwan Market Momentum",
       "eta-deviation-189d": "Active Accounts Deviation (189d)",
-      "retail-sentiment-small-futures": "Retail Mini-Futures Net Position"
+      "retail-sentiment-small-futures": "Retail Mini-Futures Net Position",
+      "market-fear-breadth-us": "Market Fear Breadth",
+      "market-fear-breadth-tw": "Market Fear Breadth"
+    },
+    "publishers": {
+      "taifex": "TAIFEX",
+      "twse": "TWSE"
     },
     "percentileCaption": "historical percentile",
     "delayNoticeCta": "Upgrade to Pro for the latest data",
     "delayBannerTitle": "Free plan: Some sentiment indicators are updated only through {{date}}. Upgrade to Pro for the latest market sentiment.",
-    "delayBannerBody": "CNN, BofA, AAII and other third-party indicators show their latest published readings. SIO composites and historical percentiles are updated only through the date above.",
+    "delayBannerBody": "Free accounts see live public market indicators. SIO composite indices and derived indicators marked with 🔒 are delayed by about 60 days (currently through {{date}}).",
+    "delayBannerBodyWithWeekly": "Free accounts see live public market indicators. SIO composite indices and derived indicators marked with 🔒 are delayed by about 60 days (currently through {{date}}; weekly indicators through {{weeklyDate}}).",
+    "viewHistoricalDetail": "View historical analysis",
+    "snapshotBadge": "Historical snapshot · {{date}}",
+    "historicalScoreLabel": "{{date}} historical score",
+    "todayScoreLabel": "Today’s latest score:",
+    "todayScoreLocked": "Pro members only",
+    "delayedBadgeShort": "60d delay",
+    "delayedBadgeTooltip": "Delayed by about 60 days on the free plan (through {{date}}). Click to try Pro for today’s latest reading.",
+    "delayedSectionHeading": "Derived indicators · 60-day free delay (through {{date}})",
+    "delayedSectionCta": "Upgrade to Pro for live data",
+    "breadthAboveThreshold": "Above alert level ({{threshold}}%)",
+    "breadthNormal": "Normal range (<{{threshold}}%)",
     "delayedTag": "Upgrade to Pro for the latest data",
     "asOf": "As of"
   },
   "sentimentIndicatorPages": {
     "currentReading": "Latest reading",
+    "historicalSnapshotReading": "Historical snapshot (free plan through {{date}})",
+    "unlockLatestTrialCta": "Try Pro free for today’s latest",
+    "unlockLatestUpgradeCta": "Upgrade for today’s latest",
+    "breadthMarketUs": "US",
+    "breadthMarketTw": "Taiwan",
+    "breadthMarketSwitchAria": "Switch market for Market Fear Breadth",
     "sourceTitle": "Source",
     "disclaimer": "This page collects publicly reported readings from third-party providers. It is for reference only and is not investment advice. Each indicator is defined and calculated by its publisher; we make no warranty as to its accuracy or timeliness.",
     "bofaBullBear": {

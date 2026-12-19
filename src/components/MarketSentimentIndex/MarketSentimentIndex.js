@@ -11,6 +11,7 @@ import { buildTrialReturnPath, withTrialContext } from '../../utils/trialNavigat
 import './MarketSentimentIndex.css';
 
 import MarketSentimentGauge from './MarketSentimentGauge';
+import { Dialog } from '../Common/Dialog/Dialog';
 import { FeatureUpgradeDialog } from '../Common/Dialog/FeatureUpgradeDialog';
 import PageContainer from '../PageContainer/PageContainer';
 import { getSentiment } from '../../utils/sentimentUtils';
@@ -335,7 +336,10 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
   const [sentimentData, setSentimentData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [upgradeDialog, setUpgradeDialog] = useState({ isOpen: false, type: null, context: {} });
+  const [lockedRangePrompt, setLockedRangePrompt] = useState(null);
   const [selectedTimeRange, setSelectedTimeRange] = useState(() => getDefaultTimeRangeByViewport());
+  const userChangedTimeRangeRef = useRef(false);
+  const appliedRestrictedDefaultRef = useRef(false);
   const [indicatorsData, setIndicatorsData] = useState({});
   const [indicatorTrendData, setIndicatorTrendData] = useState({});
   const [directTrendSummaries, setDirectTrendSummaries] = useState(null);
@@ -436,7 +440,7 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
   const [isMobileSummaryExpanded, setIsMobileSummaryExpanded] = useState(false);
   const [showTour, setShowTour] = useState(false);
   const autoTourTriggeredRef = useRef(false);
-  const hasBlockingOverlay = showTour || upgradeDialog.isOpen || isMobileIndicatorSheetOpen;
+  const hasBlockingOverlay = showTour || upgradeDialog.isOpen || isMobileIndicatorSheetOpen || Boolean(lockedRangePrompt);
 
   useEffect(() => {
     historyPromotionRequestedRef.current = false;
@@ -694,28 +698,32 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
   }, [historicalData, isRestrictedPreview, latestAvailableHistoryTimestamp]);
 
   useEffect(() => {
+    if (!isRestrictedPreview) {
+      appliedRestrictedDefaultRef.current = false;
+      return;
+    }
+
+    if (!userChangedTimeRangeRef.current && !appliedRestrictedDefaultRef.current) {
+      appliedRestrictedDefaultRef.current = true;
+      setSelectedTimeRange('1Y');
+    }
+  }, [isRestrictedPreview]);
+
+  useEffect(() => {
     if (historicalData.length === 0 || latestHistoryDomainEnd === 0) {
       return;
     }
 
-    const minTs = Math.max(historicalData[0].date.getTime(), EARLIEST_HISTORY_DATE.getTime());
-    const maxTs = Math.max(latestHistoryDomainEnd, minTs);
+    const earliestAvailableTs = Math.max(historicalData[0].date.getTime(), EARLIEST_HISTORY_DATE.getTime());
+    const maxAvailableTs = Math.max(latestHistoryDomainEnd, earliestAvailableTs);
+    const { start, end } = getTimeRangeBounds(selectedTimeRange, new Date(maxAvailableTs));
+    const windowStartTs = Math.max(start.getTime(), earliestAvailableTs);
+    const windowEndTs = Math.min(end.getTime(), maxAvailableTs);
+    const safeStartTs = Math.min(windowStartTs, windowEndTs);
 
-    setSliderMinMax([minTs, maxTs]);
-  }, [historicalData, latestHistoryDomainEnd]);
-
-  // 當 selectedTimeRange 或歷史可視範圍變動時，更新滑桿範圍
-  useEffect(() => {
-    if (historicalData.length === 0 || sliderMinMax[1] === 0) {
-      return;
-    }
-
-    const { start, end } = getTimeRangeBounds(selectedTimeRange, new Date(sliderMinMax[1]));
-    const startTs = Math.max(start.getTime(), sliderMinMax[0]);
-    const endTs = Math.min(end.getTime(), sliderMinMax[1]);
-
-    setCurrentSliderRange([startTs, endTs]);
-  }, [selectedTimeRange, historicalData, sliderMinMax]);
+    setSliderMinMax([safeStartTs, windowEndTs]);
+    setCurrentSliderRange([safeStartTs, windowEndTs]);
+  }, [historicalData, latestHistoryDomainEnd, selectedTimeRange]);
 
   useEffect(() => {
     if (!sentimentData) {
@@ -835,12 +843,53 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
     };
   }, [directTrendSummaries, marketConfig.trendSummaryEndpoint, sentimentData]);
 
+  const handleLockedRangeClick = useCallback((rangeValue) => {
+    const end = new Date();
+    const start = new Date(end);
+    start.setMonth(end.getMonth() - 1);
+    const formatter = new Intl.DateTimeFormat(getIntlLocale(currentLang), {
+      month: 'short',
+      day: 'numeric'
+    });
+    Analytics.marketSentiment.restrictedFeatureClicked({
+      feature: `timeRange_${rangeValue}`,
+      userPlan: effectiveUserPlan
+    });
+    setLockedRangePrompt({
+      range: rangeValue,
+      startLabel: formatter.format(start),
+      endLabel: formatter.format(end)
+    });
+  }, [currentLang, effectiveUserPlan]);
+
+  const handleResetToSafeRange = useCallback(() => {
+    userChangedTimeRangeRef.current = true;
+    if (selectedTimeRange === '6M' && historicalData.length > 0 && latestHistoryDomainEnd > 0) {
+      const earliestAvailableTs = Math.max(historicalData[0].date.getTime(), EARLIEST_HISTORY_DATE.getTime());
+      const maxAvailableTs = Math.max(latestHistoryDomainEnd, earliestAvailableTs);
+      const { start, end } = getTimeRangeBounds('6M', new Date(maxAvailableTs));
+      const windowStartTs = Math.max(start.getTime(), earliestAvailableTs);
+      const windowEndTs = Math.min(end.getTime(), maxAvailableTs);
+      const safeStartTs = Math.min(windowStartTs, windowEndTs);
+      setSliderMinMax([safeStartTs, windowEndTs]);
+      setCurrentSliderRange([safeStartTs, windowEndTs]);
+      return;
+    }
+    setSelectedTimeRange('6M');
+  }, [historicalData, latestHistoryDomainEnd, selectedTimeRange]);
+
   const handleTimeRangeChange = (e) => {
+    const nextRange = e.target.value;
+    if (isRestrictedPreview && nextRange === '1M') {
+      handleLockedRangeClick('1M');
+      return;
+    }
+    userChangedTimeRangeRef.current = true;
     Analytics.marketSentiment.changeTimeRange({
-      timeRange: e.target.value,
+      timeRange: nextRange,
       currentIndicator: 'composite'
     });
-    setSelectedTimeRange(e.target.value);
+    setSelectedTimeRange(nextRange);
   };
 
   const filteredData = useMemo(() => {
@@ -1088,7 +1137,8 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
       pendingTrialAfterLoginRef.current = { feature, source };
       openDialog('auth', {
         customTitle: t('home.hero.trialLoginTitle'),
-        customDescription: t('home.hero.trialLoginPrompt')
+        customDescription: t('home.hero.trialLoginPrompt'),
+        variant: 'proTrial'
       });
       return;
     }
@@ -1327,6 +1377,8 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
       },
       'left-axis': {
         position: 'left',
+        min: 0,
+        max: 100,
         title: {
           display: true,
           text: t('marketSentiment.chart.compositeIndexAxisLabel'),
@@ -2165,7 +2217,9 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
                       handleTimeRangeChange={handleTimeRangeChange}
                       isRestrictedPreview={isRestrictedPreview}
                       formattedRestrictionCutoffDate={formattedRestrictionCutoffDate}
-                      snapshotHintText={getMarketSentimentUiCopy('clickChartHint', currentLang)}
+                      snapshotHintText={isRestrictedPreview && formattedRestrictionCutoffDate
+                        ? getMarketSentimentUiCopy('clickChartHintRestricted', currentLang).replace('{{date}}', formattedRestrictionCutoffDate)
+                        : getMarketSentimentUiCopy('clickChartHint', currentLang)}
                       historyChartContainerRef={historyChartContainerRef}
                       historyChartRef={historyChartRef}
                       chartData={chartData}
@@ -2180,6 +2234,10 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
                       sliderMinMax={sliderMinMax}
                       currentSliderRange={currentSliderRange}
                       handleSliderChange={handleSliderChange}
+                      filteredDataCount={filteredData.length}
+                      lockedRanges={isRestrictedPreview ? ['1M'] : []}
+                      onLockedRangeClick={handleLockedRangeClick}
+                      onResetToSafeRange={handleResetToSafeRange}
                     />
                   </Suspense>
                 )}
@@ -2259,7 +2317,7 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
                   className="market-snapshot-banner__reset"
                   onClick={handleClearHistoricalSnapshot}
                 >
-                  {getMarketSentimentUiCopy('backToToday', currentLang)}
+                  {getMarketSentimentUiCopy(isRestrictedPreview ? 'backToLatestAvailable' : 'backToToday', currentLang)}
                 </button>
               </div>
             )}
@@ -2406,6 +2464,8 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
                                 isRestrictedPreview={isRestrictedPreview}
                                 restrictionCutoffDate={sentimentData?.restrictionCutoffDate}
                                 selectedSnapshotDate={isHistoricalSnapshotActive ? (historicalSnapshot?.resolvedDate || selectedSnapshotDate) : null}
+                                lockedRanges={isRestrictedPreview ? ['1M'] : []}
+                                onLockedRangeClick={handleLockedRangeClick}
                               />
                             </Suspense>
                           ) : renderIndicatorDetailFallback()}
@@ -2479,6 +2539,8 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
                       isRestrictedPreview={isRestrictedPreview}
                       restrictionCutoffDate={sentimentData?.restrictionCutoffDate}
                       selectedSnapshotDate={isHistoricalSnapshotActive ? (historicalSnapshot?.resolvedDate || selectedSnapshotDate) : null}
+                      lockedRanges={isRestrictedPreview ? ['1M'] : []}
+                      onLockedRangeClick={handleLockedRangeClick}
                     />
                   </Suspense>
                 </div>
@@ -2507,6 +2569,46 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
         onClose={handleUpgradeDialogClose}
         onUpgrade={handleUpgradeDialogUpgrade}
       />
+
+      <Dialog
+        open={Boolean(lockedRangePrompt)}
+        onClose={() => setLockedRangePrompt(null)}
+        title={t('marketSentiment.dataLimitation.locked1mDialogTitle')}
+        maxWidth="sm"
+        className="locked-range-dialog"
+      >
+        {lockedRangePrompt && (
+          <div className="locked-range-dialog__body">
+            <p className="locked-range-dialog__text">
+              {t('marketSentiment.dataLimitation.locked1mDialogBody', {
+                start: lockedRangePrompt.startLabel,
+                end: lockedRangePrompt.endLabel
+              })}
+            </p>
+            <div className="locked-range-dialog__actions">
+              <button
+                type="button"
+                className="locked-range-dialog__primary"
+                onClick={() => {
+                  setLockedRangePrompt(null);
+                  handleRestrictedFeatureClick('currentData', 'marketSentimentLockedRange1M');
+                }}
+              >
+                {showFreeTrialCta
+                  ? t('marketSentiment.dataLimitation.freeTrialForLatest')
+                  : t('marketSentiment.dataLimitation.upgradeForLatest')}
+              </button>
+              <button
+                type="button"
+                className="locked-range-dialog__secondary"
+                onClick={() => setLockedRangePrompt(null)}
+              >
+                {t('marketSentiment.dataLimitation.locked1mDialogDismiss')}
+              </button>
+            </div>
+          </div>
+        )}
+      </Dialog>
 
       {/* Toast notifications */}
       {toast && (

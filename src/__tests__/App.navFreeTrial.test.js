@@ -88,7 +88,7 @@ jest.mock('../components/Home/loadHomePage', () => ({
   HomePage: () => <div data-testid="home-page" />
 }));
 
-import { AppContent, InitialRedirect } from '../App';
+import { AppContent, InitialRedirect, LocalePathRedirect } from '../App';
 
 function RedirectLocationProbe() {
   const location = useLocation();
@@ -196,5 +196,33 @@ describe('InitialRedirect', () => {
     expect(redirectedLocation.dataset.search).toBe('');
     expect(redirectedLocation.dataset.hash).toBe('');
     expect(redirectedLocation.dataset.navigationType).toBe('REPLACE');
+  });
+});
+
+describe('LocalePathRedirect', () => {
+  it('redirects locale-less /sentiment-indicators paths with the browser locale prefix', async () => {
+    const originalLanguage = Object.getOwnPropertyDescriptor(window.navigator, 'language');
+    Object.defineProperty(window.navigator, 'language', { configurable: true, value: 'zh-TW' });
+
+    try {
+      render(
+        <MemoryRouter initialEntries={['/sentiment-indicators/cboe-put-call-ratio?utm=1#top']}>
+          <Routes>
+            <Route path="/sentiment-indicators/*" element={<LocalePathRedirect />} />
+            <Route path="/:lang/*" element={<RedirectLocationProbe />} />
+          </Routes>
+        </MemoryRouter>
+      );
+
+      const redirectedLocation = await screen.findByTestId('redirect-location');
+      expect(redirectedLocation.dataset.pathname).toBe('/zh-TW/sentiment-indicators/cboe-put-call-ratio');
+      expect(redirectedLocation.dataset.search).toBe('?utm=1');
+      expect(redirectedLocation.dataset.hash).toBe('#top');
+      expect(redirectedLocation.dataset.navigationType).toBe('REPLACE');
+    } finally {
+      if (originalLanguage) {
+        Object.defineProperty(window.navigator, 'language', originalLanguage);
+      }
+    }
   });
 });

@@ -93,4 +93,10 @@ describe('SEO URL contracts', () => {
     expect(locs).not.toContain(`${origin}/zh-TW/articles/${encodeURIComponent('4.樂活五線譜1155萬筆台美股資料實測結果分析')}/`);
     expect(redirects).toContain(`/zh-TW/articles/${encodeURIComponent('4.樂活五線譜1155萬筆台美股資料實測結果分析')} ${new URL(expected).pathname} 301!`);
   });
+
+  it('redirects locale-less sentiment-indicators URLs by browser language with English fallback', () => {
+    expect(redirects).toContain('/sentiment-indicators         /zh-TW/sentiment-indicators/        302  Language=zh-TW,zh-Hant,zh');
+    expect(redirects).toContain('/sentiment-indicators         /en/sentiment-indicators/           302');
+    expect(redirects).toContain('/sentiment-indicators/:slug   /en/sentiment-indicators/:slug/     302');
+  });
 });

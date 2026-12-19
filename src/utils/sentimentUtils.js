@@ -6,4 +6,19 @@ export const getSentiment = (score) => {
   if (score <= 60) return 'sentiment.neutral';
   if (score <= 80) return 'sentiment.greed';
   return 'sentiment.extremeGreed';
-}; 
+};
+
+const SENTIMENT_RATING_KEYS = {
+  'extreme fear': 'sentiment.extremeFear',
+  fear: 'sentiment.fear',
+  neutral: 'sentiment.neutral',
+  greed: 'sentiment.greed',
+  'extreme greed': 'sentiment.extremeGreed'
+};
+
+export const translateSentimentRating = (rating, t) => {
+  if (!rating) return '';
+  const normalized = String(rating).trim().toLowerCase().replace(/[\s_-]+/g, ' ');
+  const key = SENTIMENT_RATING_KEYS[normalized];
+  return key ? t(key) : String(rating);
+};
