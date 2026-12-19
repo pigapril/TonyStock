@@ -23106,11 +23106,11 @@
     {
       "key": "marketSentiment.dataLimitation.historyRangeNote",
       "source": {
-        "zhTW": "可切換所有歷史區間；最近兩個月由 Pro 提供。",
-        "zhCN": "可切换所有历史区间；最近两个月由 Pro 提供。",
-        "en": "Browse all historical ranges. Pro includes the most recent two months."
+        "zhTW": "可自由切換各個歷史區間；近兩個月的最新走勢需升級 Pro 查看。",
+        "zhCN": "可自由切换各个历史区间；近两个月的最新走势需升级 Pro 查看。",
+        "en": "Switch freely between historical ranges. Upgrade to Pro to see the latest two months."
       },
-      "korean": "모든 과거 기간을 선택할 수 있으며, 최근 두 달 데이터는 Pro에서 제공됩니다.",
+      "korean": "과거 기간은 자유롭게 바꿔 볼 수 있으며, 최근 두 달의 최신 추이는 Pro에서 확인할 수 있습니다.",
       "candidateSource": "docs/i18n/ko-KR-review/ko-KR.translation-review.json",
       "alternatives": [],
       "englishFallback": {
@@ -23119,7 +23119,7 @@
         "values": [
           {
             "key": "marketSentiment.dataLimitation.historyRangeNote",
-            "value": "Browse all historical ranges. Pro includes the most recent two months."
+            "value": "Switch freely between historical ranges. Upgrade to Pro to see the latest two months."
           }
         ]
       },
@@ -60264,22 +60264,11 @@
     },
     {
       "key": "sentimentBoard.snapshotBadge",
-      "source": { "zhTW": "歷史快照 · {{date}}", "zhCN": "历史快照 · {{date}}", "en": "Historical snapshot · {{date}}" },
-      "korean": "과거 스냅샷 · {{date}}",
+      "source": { "zhTW": "延遲資料 · 截至 {{date}}", "zhCN": "延迟数据 · 截至 {{date}}", "en": "Delayed · as of {{date}}" },
+      "korean": "지연 데이터 · {{date}} 기준",
       "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
       "alternatives": [],
       "englishFallback": { "status": "direct", "key": "sentimentBoard.snapshotBadge", "values": [] },
-      "placeholders": { "source": ["date"], "proposed": ["date"], "match": true, "englishFallbackMatch": true },
-      "approvalStatus": "reviewed_by_delegated_editor_not_released",
-      "legacy171Reconciliation": "not_applicable"
-    },
-    {
-      "key": "sentimentBoard.historicalScoreLabel",
-      "source": { "zhTW": "{{date}} 歷史分數", "zhCN": "{{date}} 历史分数", "en": "{{date}} historical score" },
-      "korean": "{{date}} 과거 점수",
-      "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
-      "alternatives": [],
-      "englishFallback": { "status": "direct", "key": "sentimentBoard.historicalScoreLabel", "values": [] },
       "placeholders": { "source": ["date"], "proposed": ["date"], "match": true, "englishFallbackMatch": true },
       "approvalStatus": "reviewed_by_delegated_editor_not_released",
       "legacy171Reconciliation": "not_applicable"
@@ -60302,6 +60291,39 @@
       "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
       "alternatives": [],
       "englishFallback": { "status": "direct", "key": "sentimentBoard.todayScoreLocked", "values": [] },
+      "placeholders": { "source": [], "proposed": [], "match": true, "englishFallbackMatch": true },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "not_applicable"
+    },
+    {
+      "key": "sentimentBoard.bofaRatings.extremeBullish",
+      "source": { "zhTW": "極度偏多 · 賣出訊號", "zhCN": "极度偏多 · 卖出信号", "en": "Extreme bullish · Sell" },
+      "korean": "극단적 강세 · 매도 신호",
+      "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
+      "alternatives": [],
+      "englishFallback": { "status": "direct", "key": "sentimentBoard.bofaRatings.extremeBullish", "values": [] },
+      "placeholders": { "source": [], "proposed": [], "match": true, "englishFallbackMatch": true },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "not_applicable"
+    },
+    {
+      "key": "sentimentBoard.bofaRatings.neutral",
+      "source": { "zhTW": "中性區間", "zhCN": "中性区间", "en": "Neutral zone" },
+      "korean": "중립 구간",
+      "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
+      "alternatives": [],
+      "englishFallback": { "status": "direct", "key": "sentimentBoard.bofaRatings.neutral", "values": [] },
+      "placeholders": { "source": [], "proposed": [], "match": true, "englishFallbackMatch": true },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "not_applicable"
+    },
+    {
+      "key": "sentimentBoard.bofaRatings.extremeBearish",
+      "source": { "zhTW": "極度偏空 · 買進訊號", "zhCN": "极度偏空 · 买入信号", "en": "Extreme bearish · Buy" },
+      "korean": "극단적 약세 · 매수 신호",
+      "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
+      "alternatives": [],
+      "englishFallback": { "status": "direct", "key": "sentimentBoard.bofaRatings.extremeBearish", "values": [] },
       "placeholders": { "source": [], "proposed": [], "match": true, "englishFallbackMatch": true },
       "approvalStatus": "reviewed_by_delegated_editor_not_released",
       "legacy171Reconciliation": "not_applicable"
@@ -60462,8 +60484,8 @@
     },
     {
       "key": "sentimentIndicatorPages.historicalSnapshotReading",
-      "source": { "zhTW": "歷史快照讀數（免費版截至 {{date}}）", "zhCN": "历史快照读数（免费版截至 {{date}}）", "en": "Historical snapshot (free plan through {{date}})" },
-      "korean": "과거 스냅샷 수치(무료 플랜 {{date}} 기준)",
+      "source": { "zhTW": "歷史讀數（免費版截至 {{date}}）", "zhCN": "历史读数（免费版截至 {{date}}）", "en": "Historical reading (free plan through {{date}})" },
+      "korean": "과거 수치(무료 플랜 {{date}} 기준)",
       "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
       "alternatives": [],
       "englishFallback": { "status": "direct", "key": "sentimentIndicatorPages.historicalSnapshotReading", "values": [] },

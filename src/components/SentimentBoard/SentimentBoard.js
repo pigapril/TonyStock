@@ -15,6 +15,7 @@ import { getIntlLocale } from '../../locales/localeConfig';
 import { PUBLISHED_INDICATOR_PAGES } from './indicatorPages';
 import {
   formatCompositeScore,
+  getBofaRatingLabel,
   getBreadthThreshold,
   isBreadthItemId,
   translatePublisher
@@ -477,25 +478,17 @@ const CompositeCard = ({ label, data, href, t, intlLocale, onUpgradeClick }) => 
 
   return (
     <article className={`composite-card${data.delayed ? ' composite-card--delayed' : ''}`}>
+      {/* 三段式：標題列（市場名 + 資料時點）→ 分數與量尺 → 底部動作列。
+          日期只在右上角出現一次；可點的只有底部兩個動作，避免三顆按鈕互搶。 */}
       <div className="composite-card__head">
         <p className="composite-card__label">{label}</p>
         {data.delayed && data.date && (
-          <button
-            type="button"
-            className="composite-card__statusBadge"
-            onClick={onUpgradeClick}
-          >
+          <span className="composite-card__statusTag">
             <FiLock aria-hidden="true" />
             <span>{t('sentimentBoard.snapshotBadge', { date: data.date })}</span>
-          </button>
+          </span>
         )}
       </div>
-
-      {data.delayed && data.date && (
-        <p className="composite-card__scoreEyebrow">
-          {t('sentimentBoard.historicalScoreLabel', { date: data.date })}
-        </p>
-      )}
 
       <div className="composite-card__valueRow">
         <p className="composite-card__value">
@@ -518,21 +511,24 @@ const CompositeCard = ({ label, data, href, t, intlLocale, onUpgradeClick }) => 
         muted={Boolean(data.delayed)}
       />
 
-      {data.delayed ? (
-        <button type="button" className="composite-card__todayLock" onClick={onUpgradeClick}>
-          <span className="composite-card__todayLockLabel">{t('sentimentBoard.todayScoreLabel')}</span>
-          <span className="composite-card__todayLockValue">
-            <FiLock aria-hidden="true" />
-            <span>{t('sentimentBoard.todayScoreLocked')}</span>
-          </span>
-        </button>
-      ) : (
-        data.date && <p className="composite-card__date">{data.date}</p>
-      )}
+      <div className="composite-card__foot">
+        {data.delayed ? (
+          <button type="button" className="composite-card__todayLock" onClick={onUpgradeClick}>
+            <span className="composite-card__todayLockLabel">{t('sentimentBoard.todayScoreLabel')}</span>
+            <span className="composite-card__todayLockValue">
+              <FiLock aria-hidden="true" />
+              <span>{t('sentimentBoard.todayScoreLocked')}</span>
+            </span>
+          </button>
+        ) : (
+          data.date && <p className="composite-card__date">{data.date}</p>
+        )}
 
-      <Link className="composite-card__link" to={href}>
-        {data.delayed ? t('sentimentBoard.viewHistoricalDetail') : t('sentimentBoard.viewDetail')}
-      </Link>
+        <Link className="composite-card__link" to={href}>
+          {data.delayed ? t('sentimentBoard.viewHistoricalDetail') : t('sentimentBoard.viewDetail')}
+          <span aria-hidden="true" className="composite-card__linkArrow">→</span>
+        </Link>
+      </div>
     </article>
   );
 };
@@ -542,7 +538,9 @@ const IndicatorCard = ({ item, lang, t, intlLocale, delayedUntil, onUpgradeClick
   // 後端的 label 只當保底：新增指標時翻譯還沒補上，也不會變成空白卡片。
   const name = t(`sentimentBoard.indicatorNames.${item.id}`, { defaultValue: item.label });
   const publisherLabel = translatePublisher(item.publisher, t);
-  const ratingLabel = item.rating ? translateSentimentRating(item.rating, t) : '';
+  const ratingLabel = item.rating
+    ? translateSentimentRating(item.rating, t)
+    : (item.id === 'bofa-bull-bear' ? getBofaRatingLabel(item.value, t) : '');
   const isBreadth = isBreadthItemId(item.id);
   const breadthThreshold = isBreadth ? getBreadthThreshold(item) : null;
   const isBreadthAlert = isBreadth

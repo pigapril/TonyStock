@@ -199,7 +199,7 @@ it('uses only the plan-aware sentiment board endpoint for a delayed indicator an
   const { container } = renderPage('vix-ma50');
 
   expect(await screen.findByText('18.2')).toBeInTheDocument();
-  expect(screen.getByText('Historical snapshot (free plan through 2026-09-19)')).toBeInTheDocument();
+  expect(screen.getByText('Historical reading (free plan through 2026-09-19)')).toBeInTheDocument();
   expect(screen.getByText('60d delay')).toBeInTheDocument();
   expect(container.querySelector('.indicator-page__current')).toHaveClass('indicator-page__current--delayed');
   expect(container.querySelector('.indicator-page__currentMeta')).toHaveTextContent('2026-09-19 · CBOE');

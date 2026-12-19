@@ -71,6 +71,17 @@ const board = {
           rating: 'fear',
           scale: { min: 0, max: 100 },
           delayed: false
+        },
+        {
+          id: 'bofa-bull-bear',
+          label: 'BofA Bull & Bear',
+          publisher: 'BofA',
+          publisherUrl: null,
+          value: 5.1,
+          date: '2026-12-16',
+          rating: null,
+          scale: { min: 0, max: 10 },
+          delayed: false
         }
       ]
     },
@@ -179,7 +190,7 @@ describe('情緒指標總覽的試用 CTA 與免費版分層', () => {
     expect(container.querySelectorAll('.sentiment-board__loadingCard')).toHaveLength(24);
   });
 
-  it('總覽頁移除「指標之間的落差」區塊並將免費版綜合指標重構為歷史快照卡', async () => {
+  it('總覽頁移除「指標之間的落差」區塊，免費版綜合指標卡標示延遲資料並把動作收在底部', async () => {
     const { container } = renderBoard();
 
     const links = await screen.findAllByRole('link', { name: '查看歷史深度分析' });
@@ -193,9 +204,14 @@ describe('情緒指標總覽的試用 CTA 與免費版分層', () => {
     expect(compositeCards).toHaveLength(2);
     expect(within(compositeCards[0]).getByText('64')).toBeInTheDocument();
     expect(within(compositeCards[0]).getByText('貪婪')).toBeInTheDocument();
-    expect(within(compositeCards[0]).getByText('2026-10-19 歷史分數')).toBeInTheDocument();
-    expect(within(compositeCards[0]).getByRole('button', { name: /歷史快照 · 2026-10-19/ })).toBeInTheDocument();
-    expect(within(compositeCards[0]).getByRole('button', { name: /今日最新分數.*僅限 Pro 會員查看/ })).toBeInTheDocument();
+    expect(within(compositeCards[0]).getByText('延遲資料 · 截至 2026-10-19')).toBeInTheDocument();
+    // 日期只出現一次，狀態標籤不是按鈕；卡內只有底部兩個可點動作
+    expect(compositeCards[0].textContent.match(/2026-10-19/g)).toHaveLength(1);
+    expect(compositeCards[0].textContent).not.toContain('快照');
+    expect(within(compositeCards[0]).getAllByRole('button')).toHaveLength(1);
+    const foot = compositeCards[0].querySelector('.composite-card__foot');
+    expect(within(foot).getByRole('button', { name: /今日最新分數.*僅限 Pro 會員查看/ })).toBeInTheDocument();
+    expect(within(foot).getByRole('link', { name: '查看歷史深度分析' })).toBeInTheDocument();
     expect(within(compositeCards[1]).getByText('38')).toBeInTheDocument();
     expect(within(compositeCards[1]).getByText('恐懼')).toBeInTheDocument();
 
@@ -281,8 +297,10 @@ describe('情緒指標總覽的試用 CTA 與免費版分層', () => {
     expect(twBreadthCard).toHaveTextContent('2.6%');
     expect(within(twBreadthCard).getByText('正常區間（<16%）')).toBeInTheDocument();
 
-    // CNN 狀態繁中翻譯
+    // CNN 狀態繁中翻譯；BofA 沒有 rating 時依 0–10 分區補上狀態文字，兩張卡版面一致
     expect(screen.getByText('恐懼', { selector: '.indicator-card__rating' })).toBeInTheDocument();
+    const bofaCard = screen.getByText('BofA 牛熊指標').closest('article');
+    expect(within(bofaCard).getByText('中性區間', { selector: '.indicator-card__rating' })).toBeInTheDocument();
   });
 
   it('英文版將台股來源名稱翻譯為 TAIFEX 與 TWSE', async () => {
