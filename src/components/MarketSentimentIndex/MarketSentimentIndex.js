@@ -46,6 +46,8 @@ import {
   orderIndicatorEntries
 } from './indicatorOrdering';
 
+const getHeroViewFromSearch = (search) => (new URLSearchParams(search || '').get('view') === 'history' ? 'history' : 'current');
+
 const MarketSentimentDescriptionSection = lazy(() => import('./MarketSentimentDescriptionSection'));
 const DeferredHistoryWorkspace = lazy(() => import('./DeferredHistoryWorkspace'));
 const IndicatorItem = lazy(() => import('../IndicatorItem/IndicatorItem'));
@@ -405,7 +407,16 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
   const [sliderMinMax, setSliderMinMax] = useState([0, 0]); // [minTimestamp, maxTimestamp]
   const [currentSliderRange, setCurrentSliderRange] = useState([0, 0]); // [startTimestamp, endTimestamp]
 
-  const [heroView, setHeroView] = useState('current');
+  const [heroView, setHeroView] = useState(() => getHeroViewFromSearch(location.search));
+  const prevLocationSearchRef = useRef(location.search);
+
+  useEffect(() => {
+    if (location.search === prevLocationSearchRef.current) return;
+    prevLocationSearchRef.current = location.search;
+    if (getHeroViewFromSearch(location.search) === 'history') {
+      setHeroView('history');
+    }
+  }, [location.search]);
   const [selectedIndicatorKey, setSelectedIndicatorKey] = useState(null);
   const [isMobileIndicatorSheetOpen, setIsMobileIndicatorSheetOpen] = useState(false);
   const [isIndicatorWorkspaceActivated, setIsIndicatorWorkspaceActivated] = useState(false);
@@ -619,6 +630,7 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
       || dialog?.isOpen
       || showTour
       || autoTourTriggeredRef.current
+      || getHeroViewFromSearch(location.search) === 'history'
       || hasSeenMarketSentimentTour()
     ) {
       return undefined;
@@ -630,7 +642,7 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
     }, 600);
 
     return () => window.clearTimeout(timer);
-  }, [dialog?.isOpen, loading, sentimentData, showTour, upgradeDialog.isOpen]);
+  }, [dialog?.isOpen, loading, location.search, sentimentData, showTour, upgradeDialog.isOpen]);
 
   useEffect(() => {
     if (!shouldLoadHistoricalData || historicalFetchStartedRef.current) {

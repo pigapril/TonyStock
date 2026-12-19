@@ -402,4 +402,26 @@ describe('Market sentiment shared shell parity', () => {
     expect(mockAdContext.requestTrialPromotion).not.toHaveBeenCalled();
     window.localStorage.removeItem('sio.marketSentiment.tourSeen.v1');
   });
+
+  it('opens directly on the history tab without auto-opening the tour when ?view=history is present', async () => {
+    window.localStorage.removeItem('sio.marketSentiment.tourSeen.v1');
+    mockRestrictedPreview = true;
+    mockAuthState.user = null;
+
+    render(
+      <TestWrapper initialEntries={['/en/market-sentiment?view=history']}>
+        <MarketSentimentIndex />
+      </TestWrapper>
+    );
+
+    const historyTab = await screen.findByRole('tab', { name: /History|歷史數據/i });
+    expect(historyTab).toHaveAttribute('aria-selected', 'true');
+    await waitFor(() => {
+      expect(mockEnhancedApiClient.get).toHaveBeenCalledWith(
+        '/api/composite-historical-data',
+        expect.any(Object)
+      );
+    });
+    expect(screen.queryByTestId('market-sentiment-tour')).not.toBeInTheDocument();
+  });
 });

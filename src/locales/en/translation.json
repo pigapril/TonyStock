@@ -1,18 +1,17 @@
 {
   "sentimentHistoryExamples": {
-    "shortcut": "See SIO’s historical fear cases",
     "eyebrow": "SIO HISTORICAL CASES",
     "heading": "2020 and 2022: SIO showed extreme fear near market bottoms",
-    "intro": "During the 2020 pandemic crash and the 2022 bear market, SIO reached very low scores near market bottoms. Compare sentiment with SPY to see the long-term entry opportunities that emerged during deep fear.",
+    "intro": "During the 2020 pandemic crash and the 2022 bear market, SIO reached extreme fear near market bottoms. Compare sentiment with SPY to spot both panic bottoms and overheated tops as they turn.",
     "chooseCase": "Choose a historical case",
     "scoreLabel": "SIO US Fear & Greed score (0–100)",
     "priceLabel": "SPY historical price (USD)",
     "chartDescription": "SIO scores and SPY closing prices from {{start}} to {{end}}. Both panels share the date axis. Orange markers show {{count}} historical sentiment lows.",
     "markerLabel": "Orange marks: historical sentiment lows (marked in hindsight)",
     "scoreValue": "Score {{score}}",
-    "nextHeading": "From historical lows to the latest sentiment",
-    "nextBody": "Compare the full history and eight signals in SIO. Pro adds the latest sentiment and recent changes.",
-    "cta": "Explore SIO US market sentiment",
+    "nextHeading": "From historical turning points to today’s sentiment",
+    "nextBody": "Compare the full history and eight signals for free in SIO. Start a 14-day no-card Pro trial to unlock today’s score and recent shifts.",
+    "cta": "Explore SIO historical chart",
     "cases": {
       "pandemic": {
         "label": "2020 pandemic shock",
@@ -24,7 +23,8 @@
         "title": "2022: October’s low score came near the bear-market bottom",
         "reading": "SIO fell to about 4.2 on October 3, 2022; SPY bottomed on October 12. Low scores also appeared in July and at year-end. If you are looking to build a position in stages, these readings help identify periods of extreme market fear."
       }
-    }
+    },
+    "trialCta": "Start 14-day free trial"
   },
   "nav": {
     "home": "Home",
@@ -1887,7 +1887,7 @@
       "save": "Save",
       "perYear": "/year",
       "perMonth": "/month",
-      "currencyNote": "Billed in New Taiwan dollars (TWD)."
+      "currencyNote": "Billed in New Taiwan dollars (TWD). International credit cards are accepted."
     },
     "marketSentimentContext": {
       "notification": "Upgrade to unlock the latest market sentiment data"
@@ -2846,7 +2846,7 @@
     "bofaBullBear": {
       "shortName": "BofA Bull & Bear",
       "pageTitle": "What is the BofA Bull & Bear Indicator and how do you read it?",
-      "pageDescription": "A full guide to the BofA Bull & Bear Indicator: a 0-to-10 contrarian sentiment gauge where above 8 signals selling and below 2 signals buying, built from six flow and positioning inputs. Includes the latest reading, a historical chart and how to interpret it.",
+      "pageDescription": "Latest BofA Bull & Bear Indicator reading, six component percentiles and 0–10 contrarian buy (<2) and sell (>8) zones—plus daily US Fear & Greed historical charts to track shifts between weekly BofA reports.",
       "keywords": "bofa bull bear indicator,BofA Bull and Bear,BofA sentiment indicator,Hartnett,Flow Show,contrarian indicator,market sentiment indicator,stock sentiment tracker",
       "heading": "What is the BofA Bull & Bear Indicator and how do you read it?",
       "lede": "The BofA Bull & Bear Indicator is a weekly sentiment gauge from Bank of America, scoring investor positioning from 0 to 10. It is read contrarily: the higher the number, the more people are already betting the same way, which leaves less force behind any further move.",
@@ -2905,9 +2905,36 @@
       "historyTitle": "Historical range and extremes",
       "history": "The series goes back to 2002. We have tracked it continuously since November 2023, over which it has ranged from 1.4 to 9.7. Readings above 8.0 are historically uncommon; the 9.7 print in August 2026 was the highest since 2021. Note that the gauge can sit in extreme territory for weeks or longer, so reaching an extreme and the market turning are two different events.",
       "relationToSioTitle": "How it differs from the SIO Fear & Greed Index",
-      "relationToSio": "The BofA Bull & Bear Indicator updates weekly and tracks extremes in flows and positioning. SIO combines eight sentiment signals every trading day, so you can follow rising fear between BofA reports. Compare today’s score with readings around the 2020 and 2022 market bottoms to gauge whether pessimism is approaching historical fear extremes—a reference for building a position in stages.",
+      "relationToSio": "The BofA Bull & Bear Indicator updates weekly and spends most of the time inside its 2.0 to 8.0 neutral zone. SIO combines eight sentiment signals every trading day to bridge the gap between weekly reports, helping you track both rising fear and building greed against historical turning points like 2020 and 2022.",
       "relationToSioCta": "View the SIO US Fear & Greed Index",
-      "source": "BofA Global Investment Strategy. Readings are published with The Flow Show."
+      "source": "BofA Global Investment Strategy. Readings are published with The Flow Show.",
+      "zoneExtremeBullish": "Extreme bullish · Sell zone",
+      "zoneNeutral": "Neutral zone",
+      "zoneExtremeBearish": "Extreme bearish · Buy zone",
+      "bridgeEyebrow": "BETWEEN WEEKLY BOFA REPORTS",
+      "bridgeTitle": "BofA updates once a week. Track US sentiment every trading day.",
+      "bridgeBody": "The Sentiment Inside Out (SIO) US Fear & Greed Index combines 8 sentiment signals every trading day alongside SPY history, so you do not have to wait a week to see shifts.",
+      "bridgeRegimeHigh": "BofA is elevated right now: use SIO’s 8 daily signals to watch whether greed is starting to cool before next week’s report.",
+      "bridgeRegimeLow": "BofA is depressed right now: compare SIO daily against the 2020 and 2022 fear bottoms to see if stress is nearing historical extremes.",
+      "bridgeRegimeNeutral": "Inside BofA’s 2–8 neutral zone, weekly prints stay quiet: SIO’s 8 daily signals help you spot rising fear or building greed earlier.",
+      "bridgeHistoryCta": "Explore SIO historical chart",
+      "bridgeTrialCta": "Unlock today’s score · 14-day free trial",
+      "bridgeTrialNote": "Full historical chart is free. The 14-day Pro trial needs no credit card and will not auto-charge.",
+      "bridgeProCta": "Open today’s US market sentiment",
+      "relatedTitle": "Compare alongside other sentiment gauges",
+      "relatedIntro": "A single weekly indicator can lag fast shifts. Compare BofA, CNN, retail surveys and institutional positioning side by side on the indicator board.",
+      "relatedBoardCta": "Open Sentiment Indicator Board & divergences",
+      "relatedCnnNote": "Daily 0–100 US market sentiment reference",
+      "relatedAaiiNote": "Weekly bullish vs. bearish survey of US retail investors",
+      "relatedNaaimNote": "Actual equity exposure of active US investment managers",
+      "tocAria": "Page sections",
+      "tocReading": "Latest reading",
+      "tocHowToRead": "How to read",
+      "tocHistoryCases": "SIO history",
+      "tocComponents": "6 components",
+      "tocDiff": "vs. SIO",
+      "historySioNote": "To explore daily sentiment history across full bull and bear cycles—including the 2020 and 2022 turning points—open the free Sentiment Inside Out (SIO) US Fear & Greed historical chart.",
+      "historySioCta": "Open SIO US sentiment historical chart"
     },
     "cnnFearGreed": {
       "shortName": "CNN Fear & Greed",

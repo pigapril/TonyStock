@@ -1,18 +1,17 @@
 {
   "sentimentHistoryExamples": {
-    "shortcut": "看看 SIO 的歷史恐慌案例",
     "eyebrow": "SIO 歷史案例",
     "heading": "2020、2022：市場低點附近，SIO 已亮出極度恐懼",
-    "intro": "2020 疫情崩盤、2022 升息熊市，SIO 的極低分都出現在市場底部附近。把情緒分數與 SPY 走勢放在一起，就能看見恐慌最深時的長線布局機會。",
+    "intro": "2020 疫情崩盤、2022 升息熊市，SIO 的極低分都出現在市場底部附近。把情緒分數與 SPY 走勢放在一起，無論在低點辨認恐慌或高檔追蹤過熱轉弱，都能看見長線節奏。",
     "chooseCase": "選擇歷史案例",
     "scoreLabel": "SIO 美股恐懼貪婪分數（0–100）",
     "priceLabel": "SPY 歷史價格（美元）",
     "chartDescription": "{{start}} 至 {{end}} 的 SIO 分數與 SPY 收盤價，上下兩圖共用日期軸，橘色標記顯示 {{count}} 個歷史恐懼低點。",
     "markerLabel": "橘點：歷史情緒低點（事後標記）",
     "scoreValue": "{{score}} 分",
-    "nextHeading": "看懂歷史低點，接著追蹤最新情緒",
-    "nextBody": "到 SIO 對照完整歷史走勢與八項訊號；升級 Pro，掌握最新情緒與近期變化。",
-    "cta": "查看 SIO 美股市場情緒",
+    "nextHeading": "看懂歷史轉折，接著追蹤每日最新情緒",
+    "nextBody": "到 SIO 免費瀏覽完整歷史走勢與八項訊號；開啟 14 天免綁卡試用，即可查看今日分數與近期轉折變化。",
+    "cta": "免費看 SIO 歷史走勢圖",
     "cases": {
       "pandemic": {
         "label": "2020 疫情衝擊",
@@ -24,7 +23,8 @@
         "title": "2022：10 月低分，接近熊市價格低點",
         "reading": "2022 年 10 月 3 日，SIO 降至約 4.2 分，SPY 在 10 月 12 日落底。7 月與年底也曾出現低分；若你正在等待分批布局，這些讀數能幫你辨認市場已進入極度恐懼的階段。"
       }
-    }
+    },
+    "trialCta": "14 天免綁卡試用 Pro"
   },
   "nav": {
     "home": "首頁",
@@ -2838,7 +2838,7 @@
     "bofaBullBear": {
       "shortName": "美銀牛熊指標",
       "pageTitle": "美銀牛熊指標 BofA Bull & Bear Indicator 是什麼？怎麼解讀？",
-      "pageDescription": "美銀牛熊指標（BofA Bull & Bear Indicator）的完整解讀：0 到 10 的反向情緒指標，8 以上為賣出訊號、2 以下為買進訊號，由六項資金流與部位資料合成。附最新讀數、歷史走勢圖與判讀方式。",
+      "pageDescription": "美銀牛熊指標（BofA Bull & Bear Indicator）最新讀數、六大分項百分位與判讀方式：0 到 10 反向指標，8 以上賣出訊號、2 以下買進訊號。每週報告空窗期可對照每日更新的美股恐懼貪婪歷史走勢圖。",
       "keywords": "美銀牛熊指標,BofA Bull Bear Indicator,bofa bull bear indicator,美銀多空指標,Hartnett,Flow Show,反向指標,市場情緒指標,恐懼貪婪",
       "heading": "美銀牛熊指標（BofA Bull & Bear Indicator）是什麼？怎麼解讀？",
       "lede": "美銀牛熊指標是美國銀行（Bank of America）每週發布的情緒指標，用 0 到 10 衡量投資人站在多方還是空方。它的用法是反向的：讀數越高，代表押注同一個方向的人越多，後續能再推動行情的力量就越少。",
@@ -2897,9 +2897,36 @@
       "historyTitle": "美銀牛熊指標的歷史區間與極端值",
       "history": "這個指標的序列可回溯至 2002 年。本站自 2023 年 11 月起持續記錄，期間最低 1.4、最高 9.7。讀數突破 8.0 的次數並不多，2026 年 8 月的 9.7 是 2021 年以來最高。要留意的是，指標進入極端區之後可能停留數週甚至更久，到達極端與行情反轉是兩件事。",
       "relationToSioTitle": "美銀牛熊指標與 SIO 恐懼貪婪指標的差異",
-      "relationToSio": "美銀牛熊指標每週更新，適合觀察資金與部位是否走向極端。SIO 每個交易日整合八項情緒訊號，讓你在兩次美銀報告之間持續追蹤恐懼是否升溫。再對照 2020、2022 年市場低點附近的分數，就能判斷眼前的悲觀程度是否已接近歷史恐慌區，為分批布局找到參考。",
+      "relationToSio": "美銀牛熊指標每週更新，而且多數時間停在 2.0 至 8.0 的中性區間。SIO 每個交易日整合八項情緒訊號，填補兩次美銀報告之間的空白，無論市場正在升溫過熱或走向極端恐慌，都能即時對照 2020、2022 等歷史轉折位置。",
       "relationToSioCta": "查看 SIO 美股恐懼貪婪指標",
-      "source": "BofA Global Investment Strategy。讀數隨《The Flow Show》週報發布。"
+      "source": "BofA Global Investment Strategy。讀數隨《The Flow Show》週報發布。",
+      "zoneExtremeBullish": "極度偏多 · 賣出訊號區",
+      "zoneNeutral": "中性區間",
+      "zoneExtremeBearish": "極度偏空 · 買進訊號區",
+      "bridgeEyebrow": "每週報告之間的空白",
+      "bridgeTitle": "BofA 每週只更新一次，想每天追蹤美股情緒？",
+      "bridgeBody": "Sentiment Inside Out (SIO) 美股恐懼貪婪指標每個交易日整合 8 項情緒訊號，搭配 SPY 歷史走勢對照轉折位置，填補每週報告之間的資訊落差。",
+      "bridgeRegimeHigh": "目前 BofA 讀數偏高：用 SIO 每日監測 8 項指標是否開始從貪婪轉弱，不必等到下週報告才反應。",
+      "bridgeRegimeLow": "目前 BofA 讀數偏低：用 SIO 每日對照 2020 與 2022 恐慌低點，觀察市場恐懼是否接近歷史極端區。",
+      "bridgeRegimeNeutral": "BofA 位於 2–8 中性區間時本身沒有明確訊號：搭配 SIO 每日 8 項分項，能提早察覺恐懼升溫或貪婪過熱。",
+      "bridgeHistoryCta": "免費看 SIO 歷史走勢圖",
+      "bridgeTrialCta": "14 天免綁卡解鎖今日分數",
+      "bridgeTrialNote": "免費版可瀏覽完整歷史走勢；14 天 Pro 試用免綁信用卡、到期不自動扣款。",
+      "bridgeProCta": "前往今日美股市場情緒",
+      "relatedTitle": "同步對照其他市場情緒指標",
+      "relatedIntro": "單一週報指標難免有時間差。到情緒指標總覽同時追蹤美銀、CNN、散戶與機構部位的分歧。",
+      "relatedBoardCta": "查看全市場情緒總覽與分歧偵測",
+      "relatedCnnNote": "每日更新的 0–100 美股市場情緒參考",
+      "relatedAaiiNote": "追蹤美國個人投資人每週多空調查",
+      "relatedNaaimNote": "美國主動型投資經理人實際股票曝險",
+      "tocAria": "段落快速目錄",
+      "tocReading": "最新讀數",
+      "tocHowToRead": "怎麼解讀",
+      "tocHistoryCases": "SIO 歷史案例",
+      "tocComponents": "六大分項",
+      "tocDiff": "與 SIO 差異",
+      "historySioNote": "若想觀察跨越多頭與熊市週期的每日情緒歷史走勢（包含 2020 與 2022 轉折），可直接免費查看 Sentiment Inside Out (SIO) 美股恐懼貪婪歷史圖表。",
+      "historySioCta": "查看 SIO 美股情緒歷史圖表"
     },
     "cnnFearGreed": {
       "shortName": "CNN 恐懼貪婪指數",

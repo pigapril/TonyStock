@@ -1,7 +1,8 @@
-import React, { useId, useState } from 'react';
+import React, { useEffect, useId, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { getIntlLocale } from '../../locales/localeConfig';
+import { trackProductEvent } from '../../utils/productAnalytics';
 import snapshot from './data/usSentimentHistoryExamples.json';
 import './SentimentHistoryExamples.css';
 
@@ -63,13 +64,25 @@ function HistoryFigure({ example, t, language }) {
   );
 }
 
-export default function SentimentHistoryExamples({ lang }) {
+export default function SentimentHistoryExamples({
+  lang,
+  isPro = false,
+  showTrialCta = false,
+  onTrialCta
+}) {
   const { t } = useTranslation();
   const [caseId, setCaseId] = useState(snapshot.cases[0].id);
   const example = snapshot.cases.find(item => item.id === caseId);
   const language = getIntlLocale(lang);
   const panelId = useId();
   const headingId = useId();
+  const trackedImpressionRef = useRef(false);
+
+  useEffect(() => {
+    if (trackedImpressionRef.current) return;
+    trackedImpressionRef.current = true;
+    trackProductEvent('bofa_history_examples_viewed', { source: 'bofa_explainer_examples' });
+  }, []);
 
   return (
     <section className="sentiment-examples" aria-labelledby={headingId}>
@@ -77,7 +90,19 @@ export default function SentimentHistoryExamples({ lang }) {
       <h2 id={headingId}>{t('sentimentHistoryExamples.heading')}</h2>
       <p className="sentiment-examples__intro">{t('sentimentHistoryExamples.intro')}</p>
       <div className="sentiment-examples__choices" aria-label={t('sentimentHistoryExamples.chooseCase')}>
-        {snapshot.cases.map(item => <button key={item.id} type="button" aria-pressed={item.id === caseId} aria-controls={panelId} onClick={() => setCaseId(item.id)}>
+        {snapshot.cases.map(item => <button
+          key={item.id}
+          type="button"
+          aria-pressed={item.id === caseId}
+          aria-controls={panelId}
+          onClick={() => {
+            setCaseId(item.id);
+            trackProductEvent('bofa_case_switched', {
+              action: item.id,
+              source: 'bofa_explainer_examples'
+            });
+          }}
+        >
           {t(`sentimentHistoryExamples.cases.${item.id}.label`)}
         </button>)}
       </div>
@@ -88,7 +113,28 @@ export default function SentimentHistoryExamples({ lang }) {
       </div>
       <div className="sentiment-examples__next">
         <div><h3>{t('sentimentHistoryExamples.nextHeading')}</h3><p>{t('sentimentHistoryExamples.nextBody')}</p></div>
-        <Link className="sentiment-examples__cta" to={`/${lang}/market-sentiment`}>{t('sentimentHistoryExamples.cta')}<span aria-hidden="true"> →</span></Link>
+        <div className="sentiment-examples__actions">
+          <Link
+            className="sentiment-examples__cta"
+            to={`/${lang}/market-sentiment?view=history`}
+            onClick={() => trackProductEvent('bofa_cta_clicked', {
+              action: 'open_history_chart',
+              placement: 'history_examples',
+              source: 'bofa_explainer_examples'
+            })}
+          >
+            {t('sentimentHistoryExamples.cta')}<span aria-hidden="true"> →</span>
+          </Link>
+          {!isPro && typeof onTrialCta === 'function' && (
+            <button
+              type="button"
+              className="sentiment-examples__trialCta"
+              onClick={onTrialCta}
+            >
+              {showTrialCta ? t('sentimentHistoryExamples.trialCta') : t('sentimentBoard.delayNoticeCta')}
+            </button>
+          )}
+        </div>
       </div>
     </section>
   );

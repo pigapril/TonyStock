@@ -1,13 +1,38 @@
 /* eslint-disable testing-library/no-node-access, testing-library/no-container -- 比對載入前後的 DOM 節點與欄位預留，需要直接檢查版面容器。 */
 import React from 'react';
-import { act, render, screen, waitFor } from '@testing-library/react';
+import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { Link, MemoryRouter, Route, Routes } from 'react-router-dom';
 import SentimentIndicatorPage from '../SentimentIndicatorPage';
 import apiClient from '../../../api/apiClient';
 
 let mockLanguage = 'en';
+let mockAuthUser = null;
+const mockNavigate = jest.fn();
+const mockOpenDialog = jest.fn();
+const mockFetchFreeTrialEligibility = jest.fn();
+const mockTrackProductEvent = jest.fn();
+
+jest.mock('react-router-dom', () => ({
+  ...jest.requireActual('react-router-dom'),
+  useNavigate: () => mockNavigate
+}));
 jest.mock('../../../api/apiClient', () => ({ get: jest.fn() }));
 jest.mock('../../PageContainer/PageContainer', () => ({ children }) => <div>{children}</div>);
+jest.mock('../../Auth/useAuth', () => ({
+  useAuth: () => ({ user: mockAuthUser })
+}));
+jest.mock('../../Common/Dialog/useDialog', () => ({
+  useDialog: () => ({ dialog: { isOpen: false, type: null }, openDialog: mockOpenDialog })
+}));
+jest.mock('../../../services/freeTrialService', () => ({
+  fetchFreeTrialEligibility: (...args) => mockFetchFreeTrialEligibility(...args)
+}));
+jest.mock('../../../utils/freeTrialRollout', () => ({
+  canSeeFreeTrial: (email) => Boolean(email)
+}));
+jest.mock('../../../utils/productAnalytics', () => ({
+  trackProductEvent: (...args) => mockTrackProductEvent(...args)
+}));
 jest.mock('react-i18next', () => ({
   useTranslation: () => ({
     t: key => {
@@ -29,9 +54,10 @@ function deferred() {
   return { promise, resolve, reject };
 }
 
-const response = item => ({ data: { data: { groups: [{ items: item ? [item] : [] }] } } });
+const response = (item, userPlan = 'free') => ({ data: { data: { userPlan, groups: [{ items: item ? [item] : [] }] } } });
 const bofaReading = {
   id: 'bofa-bull-bear', value: 8.8, date: '2026-10-02', publisher: 'Synthetic Research',
+  scale: { min: 0, max: 10 },
   components: { hf_positioning: 0, equity_flows: 0.82 }
 };
 const renderPage = (slug = 'bofa-bull-bear', suffix = '') => render(
@@ -44,7 +70,12 @@ const renderPage = (slug = 'bofa-bull-bear', suffix = '') => render(
 
 beforeEach(() => {
   mockLanguage = 'en';
+  mockAuthUser = null;
   apiClient.get.mockReset();
+  mockNavigate.mockReset();
+  mockOpenDialog.mockReset();
+  mockFetchFreeTrialEligibility.mockReset();
+  mockTrackProductEvent.mockReset();
 });
 
 it.each(['en', 'zh-TW'])('keeps the reading card and component slots mounted while loading (%s)', async language => {
@@ -117,16 +148,17 @@ it('does not reserve a current-reading card on a page with no live reading', () 
   expect(apiClient.get).not.toHaveBeenCalled();
 });
 
-it.each(['bofa-bull-bear', 'cnn-fear-greed'])('only adds the SIO history entry to the BofA article (%s)', async slug => {
+it.each(['bofa-bull-bear', 'cnn-fear-greed'])('only adds the SIO history entry and bridge card to the BofA article (%s)', async slug => {
   apiClient.get.mockReturnValue(new Promise(() => {}));
   renderPage(slug);
-  const shortcut = screen.queryByRole('link', { name: 'See SIO’s historical fear cases' });
+  const bridge = screen.queryByRole('heading', { name: 'BofA updates once a week. Track US sentiment every trading day.' });
   if (slug === 'bofa-bull-bear') {
     await screen.findByRole('region', { name: '2020 and 2022: SIO showed extreme fear near market bottoms' });
+    expect(bridge).toBeInTheDocument();
   } else {
     expect(screen.queryByRole('region', { name: '2020 and 2022: SIO showed extreme fear near market bottoms' })).not.toBeInTheDocument();
+    expect(bridge).not.toBeInTheDocument();
   }
-  expect(Boolean(shortcut)).toBe(slug === 'bofa-bull-bear');
 });
 
 it('keeps the BofA history anchor available but defers its chart until it approaches the viewport', async () => {
@@ -178,23 +210,118 @@ it('converts decimal return spreads into percentage display units without changi
   expect(apiClient.get.mock.calls.map(([url]) => url)).toEqual(['/api/sentiment-board']);
 });
 
-it.each(['en', 'zh-TW'].flatMap(language => ['', '/', '?source=history', '/?source=history'].map(suffix => [language, suffix])))('keeps the history shortcut on the exact current article URL (%s, %s)', (language, suffix) => {
-  mockLanguage = language;
-  apiClient.get.mockReturnValue(new Promise(() => {}));
+it.each([
+  [8.8, 'Extreme bullish · Sell zone', /BofA is elevated right now/],
+  [1.5, 'Extreme bearish · Buy zone', /BofA is depressed right now/],
+  [5.0, 'Neutral zone', /Inside BofA’s 2–8 neutral zone/]
+])('renders BofA zone badge, sentiment meter, and regime copy for value %s', async (value, zoneLabel, regimePattern) => {
+  apiClient.get.mockResolvedValue(response({ ...bofaReading, value }));
+  const { container } = renderPage();
+
+  expect(await screen.findByText(zoneLabel)).toBeInTheDocument();
+  expect(screen.getByText(regimePattern)).toBeInTheDocument();
+  expect(container.querySelector('.indicator-page__meter')).toBeInTheDocument();
+  expect(container.querySelectorAll('.indicator-page__componentBar')).toHaveLength(2);
+});
+
+it('routes guest and signed-in eligible users from BofA bridge trial CTA and hides trial CTA for Pro', async () => {
+  apiClient.get.mockResolvedValue(response(bofaReading, 'free'));
+  const view = renderPage();
+
+  const historyLinks = await screen.findAllByRole('link', { name: /Explore SIO historical chart/ });
+  expect(historyLinks.length).toBeGreaterThanOrEqual(1);
+  historyLinks.forEach((link) => {
+    expect(link).toHaveAttribute('href', '/en/market-sentiment?view=history');
+  });
+
+  const trialButton = screen.getByRole('button', { name: 'Unlock today’s score · 14-day free trial' });
+  fireEvent.click(trialButton);
+  expect(mockTrackProductEvent).toHaveBeenCalledWith('bofa_cta_clicked', {
+    action: 'start_free_trial',
+    placement: 'bofa_explainer_hero',
+    source: 'bofa_explainer_hero'
+  });
+  expect(mockOpenDialog).toHaveBeenCalledWith('auth', expect.objectContaining({
+    source: 'bofa_explainer_hero'
+  }));
+
+  view.unmount();
+
+  mockAuthUser = { id: 'u1', email: 'user@example.com', plan: 'free' };
+  mockFetchFreeTrialEligibility.mockResolvedValue({ eligible: true });
+  apiClient.get.mockResolvedValue(response(bofaReading, 'free'));
+  const signedInView = renderPage();
+  await screen.findByText('8.8');
+  await waitFor(() => expect(mockFetchFreeTrialEligibility).toHaveBeenCalledTimes(1));
+  await act(async () => {
+    await Promise.resolve();
+  });
+  fireEvent.click(screen.getByRole('button', { name: 'Unlock today’s score · 14-day free trial' }));
+  expect(mockNavigate).toHaveBeenCalledWith(
+    '/en/payment/free-trial?returnTo=%2Fen%2Fmarket-sentiment&source=bofa_explainer_hero'
+  );
+  signedInView.unmount();
+
+  mockAuthUser = { id: 'u2', email: 'pro@example.com', plan: 'pro' };
+  apiClient.get.mockResolvedValue(response(bofaReading, 'pro'));
+  renderPage();
+  expect(await screen.findByRole('link', { name: /Open today’s US market sentiment/ })).toHaveAttribute(
+    'href',
+    '/en/market-sentiment'
+  );
+  expect(screen.queryByRole('button', { name: /free trial/i })).not.toBeInTheDocument();
+});
+
+it('renders related sentiment indicators and does not fetch trial eligibility on non-BofA pages', async () => {
+  apiClient.get.mockResolvedValue(response(bofaReading));
+  renderPage('bofa-bull-bear');
+  expect(await screen.findByRole('link', { name: /Open Sentiment Indicator Board & divergences/ })).toHaveAttribute(
+    'href',
+    '/en/sentiment-indicators'
+  );
+  fireEvent.click(screen.getByRole('link', { name: /CNN Fear & Greed/ }));
+  expect(mockTrackProductEvent).toHaveBeenCalledWith('bofa_cta_clicked', {
+    action: 'open_related_indicator',
+    placement: 'related_section',
+    source: 'cnn-fear-greed'
+  });
+
+  mockAuthUser = { id: 'u1', email: 'user@example.com', plan: 'free' };
+  apiClient.get.mockResolvedValue(response({ id: 'vix-ma50', value: 18.2, date: '2026-09-19' }));
+  renderPage('vix-ma50');
+  await screen.findByText('18.2');
+  expect(mockFetchFreeTrialEligibility).not.toHaveBeenCalled();
+});
+
+it('renders BofA section TOC with valid targets, full brand name, and history-section bridge link', async () => {
+  apiClient.get.mockResolvedValue(response(bofaReading));
   const base = document.createElement('base');
   base.href = '/';
   document.head.appendChild(base);
+
   try {
-    renderPage('bofa-bull-bear', suffix);
-    const shortcut = screen.getByRole('link', {
-      name: language === 'en' ? 'See SIO’s historical fear cases' : '看看 SIO 的歷史恐慌案例'
+    renderPage('bofa-bull-bear', '?source=search');
+    expect(await screen.findByText(/The Sentiment Inside Out \(SIO\) US Fear & Greed Index/)).toBeInTheDocument();
+
+    const toc = screen.getByRole('navigation', { name: 'Page sections' });
+    const links = [...toc.querySelectorAll('a')];
+    expect(links).toHaveLength(5);
+    links.forEach((link) => {
+      const url = new URL(link.href);
+      expect(url.pathname).toBe('/en/sentiment-indicators/bofa-bull-bear');
+      expect(url.search).toBe('?source=search');
+      expect(document.getElementById(url.hash.slice(1))).toBeInTheDocument();
     });
-    const destination = new URL(shortcut.href);
-    const currentUrl = new URL(`/${language}/sentiment-indicators/bofa-bull-bear${suffix}`, document.baseURI);
-    expect(destination.pathname).toBe(currentUrl.pathname);
-    expect(destination.search).toBe(currentUrl.search);
-    expect(destination.hash).toBe('#sio-history-examples');
-    expect(document.getElementById(destination.hash.slice(1))).toBeInTheDocument();
+
+    fireEvent.click(links[0]);
+    expect(mockTrackProductEvent).toHaveBeenCalledWith('bofa_cta_clicked', {
+      action: 'toc_jump',
+      placement: 'toc',
+      source: 'bofa-reading'
+    });
+
+    const historyBridgeLink = screen.getByRole('link', { name: /Open SIO US sentiment historical chart/ });
+    expect(historyBridgeLink).toHaveAttribute('href', '/en/market-sentiment?view=history');
   } finally {
     base.remove();
   }
