@@ -44,7 +44,7 @@ CNN 공포·탐욕 지수나 Bank of America Bull & Bear 지수 같은 시장 �
 
 > **CNN 공포·탐욕 지수는 널리 알려져 있지만 민감하게 움직이는 편이어서 단기 매매에 더 적합하다고 볼 수 있습니다.**
 
-더 읽어보기: [CNN 공포·탐욕 지수 해석 방법](/ko-KR/sentiment-indicators/cnn-fear-greed) · [BofA Bull & Bear 지수 해석 방법](/ko-KR/sentiment-indicators/bofa-bull-bear)
+더 읽어보기: [CNN 공포·탐욕 지수 해석 방법](/ko-KR/sentiment-indicators/cnn-fear-greed/) · [BofA Bull & Bear 지수 해석 방법](/ko-KR/sentiment-indicators/bofa-bull-bear/)
 
 ## SIO 공포·탐욕 지수: 장기 시장 심리 지표
 

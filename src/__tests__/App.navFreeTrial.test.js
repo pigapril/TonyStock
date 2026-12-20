@@ -1,6 +1,6 @@
 import React from 'react';
-import { render, screen } from '@testing-library/react';
-import { MemoryRouter, Route, Routes, useLocation, useNavigationType } from 'react-router-dom';
+import { fireEvent, render, screen } from '@testing-library/react';
+import { MemoryRouter, Route, Routes, useLocation, useNavigate, useNavigationType } from 'react-router-dom';
 
 const mockAuthState = {
   user: null,
@@ -224,5 +224,57 @@ describe('LocalePathRedirect', () => {
         Object.defineProperty(window.navigator, 'language', originalLanguage);
       }
     }
+  });
+});
+
+function ScrollNavigationHarness() {
+  const navigate = useNavigate();
+  return (
+    <>
+      <button type="button" onClick={() => navigate('/en/sentiment-indicators/cnn-fear-greed/#cnn-faq')}>
+        go-hash
+      </button>
+      <button type="button" onClick={() => navigate('/en/sentiment-indicators/cnn-fear-greed/')}>
+        clear-hash
+      </button>
+      <button type="button" onClick={() => navigate('/en/priceanalysis/')}>
+        go-other-page
+      </button>
+      <button type="button" onClick={() => navigate('/en/about/#team')}>
+        go-other-with-hash
+      </button>
+      <AppContent />
+    </>
+  );
+}
+
+describe('AppContent scroll reset on route change', () => {
+  beforeEach(() => {
+    jest.clearAllMocks();
+    window.scrollTo = jest.fn();
+  });
+
+  it('does not scroll to top on same-page hash changes or back-navigation clearing hash, but scrolls on new routes without hash', () => {
+    render(
+      <MemoryRouter initialEntries={['/en/sentiment-indicators/cnn-fear-greed/']}>
+        <Routes>
+          <Route path="/:lang/*" element={<ScrollNavigationHarness />} />
+        </Routes>
+      </MemoryRouter>
+    );
+
+    window.scrollTo.mockClear();
+
+    fireEvent.click(screen.getByRole('button', { name: 'go-hash' }));
+    expect(window.scrollTo).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole('button', { name: 'clear-hash' }));
+    expect(window.scrollTo).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole('button', { name: 'go-other-with-hash' }));
+    expect(window.scrollTo).not.toHaveBeenCalled();
+
+    fireEvent.click(screen.getByRole('button', { name: 'go-other-page' }));
+    expect(window.scrollTo).toHaveBeenCalledWith(0, 0);
   });
 });

@@ -639,3 +639,61 @@
   font-weight: 500;
   color: var(--text-secondary, #6b7280);
 }
+
+.indicator-page__componentLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #0f172a;
+  text-decoration: none;
+}
+
+.indicator-page__componentLink:hover {
+  color: #4338ca;
+  text-decoration: underline;
+}
+
+.indicator-page__componentLink:focus-visible {
+  outline: 2px solid #6366f1;
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.indicator-page__milestoneRange {
+  flex: 0 0 auto;
+  min-width: 150px;
+}
+
+.indicator-page__faqList {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.indicator-page__faqItem {
+  padding: 16px 18px;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  background: #fff;
+}
+
+.indicator-page__faqQuestion {
+  margin: 0 0 8px;
+  font-size: 0.96rem;
+  font-weight: 600;
+  line-height: 1.5;
+  color: #0f172a;
+}
+
+.indicator-page__faqAnswer {
+  margin: 0 !important;
+  font-size: 0.92rem;
+  line-height: 1.75;
+  color: #475569;
+}
+
+@media (max-width: 640px) {
+  .indicator-page__milestoneRange {
+    min-width: 0;
+  }
+}

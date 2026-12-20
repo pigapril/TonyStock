@@ -7,7 +7,7 @@
 }
 
 .sentiment-board__header {
-  margin-bottom: 32px;
+  margin-bottom: 28px;
 }
 
 .sentiment-board__title {
@@ -28,10 +28,76 @@
   max-width: 880px;
 }
 
-.sentiment-board__sectionTitle {
-  font-size: 1.05rem;
+.sentiment-board__jumpNav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.sentiment-board__jumpLink {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 12px;
+  border: 1px solid #e2e8f0;
+  border-radius: 999px;
+  background: #f8fafc;
+  color: #475569;
+  font-size: 0.82rem;
   font-weight: 600;
-  color: #334155;
+  line-height: 1.3;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: border-color 0.16s ease, color 0.16s ease, background-color 0.16s ease;
+}
+
+.sentiment-board__jumpLink:hover {
+  border-color: #c7d2fe;
+  background: #eef2ff;
+  color: #4338ca;
+}
+
+.sentiment-board__jumpLink:focus-visible {
+  outline: 3px solid rgba(79, 70, 229, 0.3);
+  outline-offset: 2px;
+}
+
+.sentiment-board__sectionHeader {
+  margin-bottom: 18px;
+}
+
+.sentiment-board__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 6px;
+  font-size: 0.74rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: #64748b;
+  text-transform: uppercase;
+}
+
+.sentiment-board__eyebrow--live {
+  color: #047857;
+}
+
+.sentiment-board__liveDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10b981;
+}
+
+.sentiment-board__eyebrow--sio {
+  color: #4338ca;
+}
+
+.sentiment-board__sectionTitle {
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  color: #0f172a;
   margin: 0 0 6px;
 }
 
@@ -62,18 +128,34 @@
 }
 
 .sentiment-board__sectionNote {
-  margin: 0 0 14px;
+  margin: 0;
   color: #64748b;
-  font-size: 0.875rem;
+  font-size: 0.9rem;
   line-height: 1.65;
-  max-width: 880px;
+  max-width: 780px;
 }
 
 .sentiment-board__group {
-  margin-top: 40px;
+  scroll-margin-top: 84px;
 }
 
-/* --- SIO 自家指標 --- */
+.sentiment-board__group + .sentiment-board__group {
+  margin-top: 48px;
+}
+
+.sentiment-board__marketGroup {
+  padding-top: 32px;
+  border-top: 1px solid #eef2f7;
+}
+
+/* --- SIO 綜合模型面板與主卡 --- */
+
+.sentiment-board__compositeSection {
+  padding: 24px;
+  border-radius: 20px;
+  border: 1px solid #e2e8f0;
+  background: linear-gradient(180deg, rgba(238, 242, 255, 0.52) 0%, rgba(248, 250, 252, 0.8) 100%);
+}
 
 .sentiment-board__composite {
   display: grid;
@@ -84,10 +166,10 @@
 .composite-card {
   display: flex;
   flex-direction: column;
-  background: linear-gradient(135deg, #eef2ff 0%, #f8fafc 100%);
+  background: #fff;
   border: 1px solid #e2e8f0;
   border-radius: 16px;
-  padding: 22px 24px;
+  padding: 20px 22px;
   box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04);
 }
 
@@ -108,7 +190,7 @@
   line-height: 1.45;
 }
 
-/* 資料時點標籤：只說明狀態，不是按鈕（卡片底部已有解鎖入口） */
+/* Pro 標籤：只說明權限狀態，主位置按鈕負責解鎖 */
 .composite-card__statusTag {
   display: inline-flex;
   align-items: center;
@@ -124,6 +206,161 @@
   line-height: 1.3;
   white-space: nowrap;
   font-variant-numeric: tabular-nums;
+}
+
+.composite-card__statusTag--pro {
+  background: rgba(99, 102, 241, 0.08);
+  border-color: rgba(99, 102, 241, 0.2);
+  color: #4338ca;
+}
+
+.composite-card__todayHero {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 10px;
+  margin-bottom: 16px;
+}
+
+.composite-card__todayEyebrow {
+  margin: 0;
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+.composite-card__todayMain {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px 14px;
+}
+
+.composite-card__lockedScore {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 14px;
+  border-radius: 12px;
+  background: #f1f5f9;
+  border: 1px dashed #cbd5e1;
+  color: #64748b;
+  font-size: 1.35rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.1;
+}
+
+.composite-card__lockedDots {
+  line-height: 1;
+}
+
+.composite-card__unlockBtn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 9px 15px;
+  border: 1px solid rgba(49, 94, 232, 0.18);
+  border-radius: 10px;
+  background: linear-gradient(110deg, #315ee8 0%, #5143c6 100%);
+  color: #fff;
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  line-height: 1.3;
+  cursor: pointer;
+  box-shadow: 0 6px 14px rgba(49, 94, 232, 0.18);
+  transition: transform 0.16s ease, box-shadow 0.16s ease, filter 0.16s ease;
+}
+
+.composite-card__unlockBtn:hover {
+  filter: brightness(1.06);
+  box-shadow: 0 10px 20px rgba(49, 94, 232, 0.24);
+  transform: translateY(-1px);
+}
+
+.composite-card__unlockBtn:focus-visible {
+  outline: 3px solid rgba(49, 94, 232, 0.35);
+  outline-offset: 3px;
+}
+
+.composite-card__unlockBtn:active {
+  transform: translateY(0);
+}
+
+.composite-card__history {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 14px;
+}
+
+.composite-card__historyInfo {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: #64748b;
+  font-size: 0.8rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.composite-card__historyDate {
+  color: #64748b;
+}
+
+.composite-card__historyScore {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #334155;
+}
+
+.composite-card__miniMeter {
+  position: relative;
+  display: inline-block;
+  width: 56px;
+  height: 5px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #5b9bd5 0%, #a6aad2 50%, #d24a93 100%);
+  opacity: 0.65;
+}
+
+.composite-card__miniMeterMarker {
+  position: absolute;
+  top: 50%;
+  width: 9px;
+  height: 9px;
+  margin-left: -4.5px;
+  border-radius: 50%;
+  background: #fff;
+  border: 2px solid #334155;
+  transform: translateY(-50%);
+}
+
+.composite-card__historyLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  color: #4338ca;
+  font-size: 0.82rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.composite-card__historyLink:hover {
+  text-decoration: underline;
+}
+
+.composite-card__historyLink:focus-visible {
+  outline: 3px solid rgba(79, 70, 229, 0.3);
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
 .composite-card__valueRow {
@@ -156,6 +393,11 @@
   line-height: 1.3;
 }
 
+.composite-card__sentiment--sm {
+  padding: 2px 8px;
+  font-size: 0.72rem;
+}
+
 .composite-card__sentiment--extremeFear {
   background: rgba(37, 99, 235, 0.12);
   color: #1d4ed8;
@@ -181,12 +423,11 @@
   color: #831843;
 }
 
-/* 底部動作列：左側今日分數鎖定提示（標題與鎖頭緊鄰），右側深度分析。
-   margin-top: auto 讓美股、台股兩張卡的動作列對齊在同一高度。 */
+/* 底部動作列：Pro 卡放深度分析按鈕，margin-top: auto 讓兩卡等高對齊。 */
 .composite-card__foot {
   display: flex;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
   flex-wrap: wrap;
   gap: 10px 16px;
   margin-top: auto;
@@ -199,48 +440,9 @@
   margin-bottom: 16px;
 }
 
-.composite-card__todayLock {
-  display: inline-flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 4px 8px;
-  max-width: 100%;
-  padding: 0;
-  border: 0;
-  background: transparent;
-  font: inherit;
-  font-size: 0.85rem;
-  line-height: 1.35;
-  color: #475569;
-  text-align: left;
-  cursor: pointer;
-}
-
-.composite-card__todayLock:focus-visible {
-  outline: 3px solid rgba(79, 70, 229, 0.3);
-  outline-offset: 3px;
-  border-radius: 8px;
-}
-
-.composite-card__todayLockLabel {
-  font-weight: 500;
-  color: #475569;
-}
-
-.composite-card__todayLockValue {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  padding: 3px 10px;
-  border-radius: 999px;
-  background: rgba(99, 102, 241, 0.1);
-  font-weight: 700;
-  color: #4338ca;
-  transition: background-color 0.16s ease;
-}
-
-.composite-card__todayLock:hover .composite-card__todayLockValue {
-  background: rgba(99, 102, 241, 0.18);
+.composite-card__todayHero .meter {
+  margin-top: 4px;
+  margin-bottom: 0;
 }
 
 .composite-card__date {
@@ -290,8 +492,8 @@
 
 @media (prefers-reduced-motion: reduce) {
   .composite-card__link,
-  .composite-card__todayLockValue,
-  .composite-card__todayLock,
+  .composite-card__unlockBtn,
+  .sentiment-board__jumpLink,
   .indicator-card__delayBadge,
   .indicator-card__delayTooltip {
     transition: none;
@@ -318,6 +520,10 @@
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(212px, 1fr));
   gap: 14px;
+}
+
+.sentiment-board__grid--pulse {
+  grid-template-columns: repeat(auto-fit, minmax(235px, 1fr));
 }
 
 .sentiment-board__tierDivider {
@@ -499,6 +705,8 @@
 
 .indicator-card__rating {
   margin: -4px 0 0;
+  min-height: 1.25em;
+  line-height: 1.35;
   font-size: 0.78rem;
   color: #64748b;
 }
@@ -528,17 +736,34 @@
 /* --- 市場恐懼廣度門檻條 --- */
 
 .breadth-meter {
-  margin-top: 8px;
+  margin-top: 0;
   display: flex;
   flex-direction: column;
-  gap: 7px;
+  gap: 8px;
+}
+
+.breadth-meter__barWrap {
+  display: flex;
+  flex-direction: column;
 }
 
 .breadth-meter__track {
   position: relative;
   height: 6px;
+  margin-top: 2px;
   border-radius: 999px;
   background: #eef2f7;
+}
+
+.breadth-meter__scale {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 6px;
+  margin-top: 5px;
+  font-size: 0.65rem;
+  color: #b6c0cd;
+  font-variant-numeric: tabular-nums;
 }
 
 .breadth-meter__fill {
@@ -730,32 +955,10 @@
 .sentiment-board__loadingLine--cardTitle { width: 82%; height: 13px; margin-bottom: 8px; }
 .sentiment-board__loadingLine--date { width: 54%; height: 9px; margin-top: auto; }
 
-.sentiment-board__loadingBanner {
-  position: relative;
-  display: flex;
-  min-height: 86px;
-  flex-direction: column;
-  justify-content: center;
-  gap: 10px;
-  padding: 18px 20px;
-  margin-bottom: 24px;
-  border: 1px solid #e7edf5;
-  border-radius: 20px;
-  background: #f8fafc;
-  box-sizing: border-box;
-}
-
 .sentiment-board__loadingButton {
   width: 116px;
   height: 36px;
   background: #e1e8f2;
-}
-
-.sentiment-board__loadingBanner > .sentiment-board__loadingButton {
-  position: absolute;
-  top: 50%;
-  right: 20px;
-  transform: translateY(-50%);
 }
 
 .sentiment-board__loadingComposite {
@@ -806,17 +1009,13 @@
 @media (max-width: 640px) {
   .sentiment-board { padding: 24px 16px 48px; }
   .sentiment-board__title { font-size: 1.6rem; }
+  .sentiment-board__jumpNav { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
+  .sentiment-board__compositeSection { padding: 16px; border-radius: 16px; }
   .composite-card__head { flex-wrap: wrap; }
   .composite-card__value { font-size: 2.2rem; }
   .sentiment-board__grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .sentiment-board__grid--pulse { grid-template-columns: 1fr; }
 
-  .sentiment-board__loadingBanner { padding: 16px; }
-  .sentiment-board__loadingBanner > .sentiment-board__loadingButton {
-    position: static;
-    transform: none;
-    width: 104px;
-    height: 32px;
-  }
   .sentiment-board__loadingUpsell { align-items: flex-start; flex-direction: column; }
 }
 
@@ -830,68 +1029,6 @@
 .indicator-card__label a:hover {
   color: #4f46e5;
   border-bottom-color: #4f46e5;
-}
-
-/* --- 延遲 banner ---
-   視覺沿用 MarketSentimentIndex.css:2198 的 .market-sentiment-delay-banner。
-   同一件事（免費方案的資料延遲）在站內只該有一種長相。 */
-
-.board-delay-banner {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 16px;
-  padding: 18px 20px;
-  margin: 0 0 24px;
-  border-radius: 24px;
-  background:
-    radial-gradient(circle at top right, rgba(96, 165, 250, 0.18) 0%, rgba(96, 165, 250, 0) 36%),
-    linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(246, 248, 252, 0.98) 100%);
-  border: 1px solid rgba(148, 163, 184, 0.14);
-  box-shadow: 0 16px 34px rgba(15, 23, 42, 0.06);
-}
-
-.board-delay-banner__copy {
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-
-.board-delay-banner__title {
-  margin: 0;
-  font-size: 1.08rem;
-  line-height: 1.35;
-  color: #2563eb;
-}
-
-.board-delay-banner__body {
-  margin: 0;
-  font-size: 0.88rem;
-  line-height: 1.65;
-  color: #64748b;
-  max-width: 880px;
-}
-
-.board-delay-banner__button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  flex: none;
-  border: 0;
-  border-radius: 999px;
-  padding: 11px 16px;
-  background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
-  color: #fff;
-  font-family: inherit;
-  font-size: 0.86rem;
-  font-weight: 700;
-  line-height: 1.35;
-  text-decoration: none;
-  box-shadow: 0 14px 28px rgba(37, 99, 235, 0.24);
-  text-align: center;
-  text-wrap: balance;
-  max-width: 100%;
-  cursor: pointer;
 }
 
 /* --- 逐卡的延遲標示 ---
@@ -909,15 +1046,6 @@
 }
 
 .composite-card--delayed {
-  background: linear-gradient(135deg, #f3f4f9 0%, #fafafc 100%);
+  background: #fff;
   border-color: #cbd5e1;
-}
-
-@media (max-width: 640px) {
-  .board-delay-banner {
-    flex-direction: column;
-    align-items: flex-start;
-    padding: 16px;
-    border-radius: 20px;
-  }
 }

@@ -14,7 +14,19 @@ import { trackProductEvent } from '../../utils/productAnalytics';
 import { getDecimalPlaces } from '../../utils/priceUtils';
 import { translateSentimentRating } from '../../utils/sentimentUtils';
 import { getIntlLocale } from '../../locales/localeConfig';
+import {
+  SITE_ORIGIN,
+  SITE_NAME,
+  socialImagePath,
+  canonicalUrl,
+} from '../../utils/socialMetadata';
 import { findIndicatorPage } from './indicatorPages';
+import {
+  COMPONENT_SLUGS,
+  CNN_TOC_ITEMS,
+  CNN_RELATED_ITEMS,
+  buildIndicatorJsonLd,
+} from './indicatorSeo';
 import { translatePublisher } from './sentimentBoardUtils';
 import './SentimentIndicatorPage.css';
 
@@ -47,6 +59,7 @@ const SentimentIndicatorPage = () => {
   const language = lang || 'zh-TW';
   const accountKey = user?.id || user?.userId || user?.email || null;
   const isBofa = page?.slug === 'bofa-bull-bear';
+  const isCnn = page?.slug === 'cnn-fear-greed';
   const isBreadthPage = page?.slug === 'market-fear-breadth';
   const marketParam = new URLSearchParams(search).get('market');
   const breadthMarket = marketParam === 'tw' ? 'tw' : 'us';
@@ -191,10 +204,18 @@ const SentimentIndicatorPage = () => {
   }
 
   const key = `sentimentIndicatorPages.${page.i18nKey}`;
+  const meta = t(key, { returnObjects: true });
+  const metaObj = meta && typeof meta === 'object' ? meta : {};
   const bands = t(`${key}.bands`, { returnObjects: true });
   const components = t(`${key}.components`, { returnObjects: true });
+  const historyMilestones = t(`${key}.historyMilestones`, { returnObjects: true });
+  const faq = t(`${key}.faq`, { returnObjects: true });
   const showTrialCta = !isPro && (!user || !trialEligibility.checked || (trialEligibility.accountKey === accountKey && trialEligibility.eligible));
   const bofaZone = isBofa && Number.isFinite(numericValue) ? getBofaZone(numericValue) : null;
+  const cnnZone = isCnn && Number.isFinite(numericValue) ? getCnnZone(numericValue, reading?.rating, t) : null;
+  const activeZone = bofaZone
+    ? { label: t(`${key}.${bofaZone.key}`), tone: bofaZone.tone }
+    : cnnZone;
   const bofaRegimeKey = isBofa && Number.isFinite(numericValue) ? getBofaRegimeKey(numericValue) : null;
   const readingScale = hasReading && reading?.scale && Number.isFinite(Number(reading.scale.min)) && Number.isFinite(Number(reading.scale.max))
     ? { min: Number(reading.scale.min), max: Number(reading.scale.max) }
@@ -203,11 +224,29 @@ const SentimentIndicatorPage = () => {
     ? Math.min(100, Math.max(0, ((numericValue - readingScale.min) / (readingScale.max - readingScale.min)) * 100))
     : null;
 
+  const pageTitle = t(`${key}.pageTitle`);
+  const pageDescription = t(`${key}.pageDescription`);
+  const selfHref = canonicalUrl(`/${language}/sentiment-indicators/${page.slug}/`, SITE_ORIGIN);
+  const boardHref = canonicalUrl(`/${language}/sentiment-indicators/`, SITE_ORIGIN);
+  const imageUrl = new URL(socialImagePath(`/${language}/sentiment-indicators/${page.slug}`, language), SITE_ORIGIN).href;
+  const jsonLd = buildIndicatorJsonLd({
+    lang: language,
+    selfHref,
+    title: pageTitle,
+    description: pageDescription,
+    imageUrl,
+    boardHeading: t('sentimentBoard.heading'),
+    boardHref,
+    meta: metaObj,
+    siteName: SITE_NAME,
+  });
+
   return (
     <PageContainer
-      title={t(`${key}.pageTitle`)}
-      description={t(`${key}.pageDescription`)}
+      title={pageTitle}
+      description={pageDescription}
       keywords={t(`${key}.keywords`)}
+      jsonLd={jsonLd}
     >
       <article className="indicator-page">
         <nav className="indicator-page__breadcrumb">
@@ -219,20 +258,20 @@ const SentimentIndicatorPage = () => {
         <header className="indicator-page__header">
           <h1 className="indicator-page__title">{t(`${key}.heading`)}</h1>
           <p className="indicator-page__lede">{t(`${key}.lede`)}</p>
-          {isBofa && (
+          {(isBofa || isCnn) && (
             <nav className="indicator-page__toc" aria-label={t(`${key}.tocAria`)}>
-              {[
+              {(isBofa ? [
                 { id: 'bofa-reading', labelKey: 'tocReading' },
                 { id: 'bofa-how-to-read', labelKey: 'tocHowToRead' },
                 { id: 'sio-history-examples', labelKey: 'tocHistoryCases' },
                 { id: 'bofa-components', labelKey: 'tocComponents' },
                 { id: 'bofa-sio-diff', labelKey: 'tocDiff' }
-              ].map((item) => (
+              ] : CNN_TOC_ITEMS).map((item) => (
                 <a
                   key={item.id}
                   className="indicator-page__tocLink"
                   href={`${pathname}${search}#${item.id}`}
-                  onClick={() => trackProductEvent('bofa_cta_clicked', {
+                  onClick={() => trackProductEvent(isBofa ? 'bofa_cta_clicked' : 'indicator_page_cta_clicked', {
                     action: 'toc_jump',
                     placement: 'toc',
                     source: item.id
@@ -247,7 +286,7 @@ const SentimentIndicatorPage = () => {
 
         {page.boardItemId && (
           <section
-            id={isBofa ? 'bofa-reading' : undefined}
+            id={isBofa ? 'bofa-reading' : (isCnn ? 'cnn-reading' : undefined)}
             className={`indicator-page__current${isDelayedReading ? ' indicator-page__current--delayed' : ''}`}
             aria-busy={loadingReading}
           >
@@ -267,9 +306,9 @@ const SentimentIndicatorPage = () => {
                       <span>{t('sentimentBoard.delayedBadgeShort')}</span>
                     </span>
                   )}
-                  {bofaZone && (
-                    <span className={`indicator-page__zoneBadge indicator-page__zoneBadge--${bofaZone.tone}`}>
-                      {t(`${key}.${bofaZone.key}`)}
+                  {activeZone && (
+                    <span className={`indicator-page__zoneBadge indicator-page__zoneBadge--${activeZone.tone}`}>
+                      {activeZone.label}
                     </span>
                   )}
                   {isBreadthPage && (
@@ -400,7 +439,7 @@ const SentimentIndicatorPage = () => {
           <p>{t(`${key}.whatItIs`)}</p>
         </Section>
 
-        <Section id={isBofa ? 'bofa-how-to-read' : undefined} title={t(`${key}.howToReadTitle`)}>
+        <Section id={isBofa ? 'bofa-how-to-read' : (isCnn ? 'cnn-how-to-read' : undefined)} title={t(`${key}.howToReadTitle`)}>
           <p>{t(`${key}.howToRead`)}</p>
           {Array.isArray(bands) && bands.length > 0 && (
             <ul className="indicator-page__bands">
@@ -435,7 +474,7 @@ const SentimentIndicatorPage = () => {
         )}
 
         {Array.isArray(components) && components.length > 0 && (
-          <Section id={isBofa ? 'bofa-components' : undefined} title={t(`${key}.componentsTitle`)}>
+          <Section id={isBofa ? 'bofa-components' : (isCnn ? 'cnn-components' : undefined)} title={t(`${key}.componentsTitle`)}>
             <p>{t(`${key}.componentsIntro`)}</p>
             <ul className="indicator-page__components">
               {components.map((component) => {
@@ -444,12 +483,29 @@ const SentimentIndicatorPage = () => {
                 const rawComponent = component.key ? reading?.components?.[component.key] : null;
                 const live = component.key ? formatComponent(rawComponent, lang, t) : null;
                 const componentPct = component.key ? getComponentPercent(rawComponent) : null;
+                const componentSlug = component.key ? COMPONENT_SLUGS[component.key] : null;
                 const barTone = componentPct !== null && componentPct >= 80
                   ? 'high'
                   : (componentPct !== null && componentPct <= 20 ? 'low' : 'neutral');
                 return (
                   <li key={component.key || component.name}>
-                    <b>{component.name}</b>
+                    {componentSlug ? (
+                      <b>
+                        <Link
+                          className="indicator-page__componentLink"
+                          to={`/${language}/sentiment-indicators/${componentSlug}/`}
+                          onClick={() => trackProductEvent('indicator_page_cta_clicked', {
+                            action: 'open_component_indicator',
+                            placement: 'components_section',
+                            source: componentSlug
+                          })}
+                        >
+                          {component.name} <span aria-hidden="true">→</span>
+                        </Link>
+                      </b>
+                    ) : (
+                      <b>{component.name}</b>
+                    )}
                     <span>{component.note}</span>
                     {component.key && (
                       <div className="indicator-page__componentMeta">
@@ -471,8 +527,18 @@ const SentimentIndicatorPage = () => {
           </Section>
         )}
 
-        <Section title={t(`${key}.historyTitle`)}>
+        <Section id={isCnn ? 'cnn-history' : undefined} title={t(`${key}.historyTitle`)}>
           <p>{t(`${key}.history`)}</p>
+          {Array.isArray(historyMilestones) && historyMilestones.length > 0 && (
+            <ul className="indicator-page__bands indicator-page__milestones">
+              {historyMilestones.map((milestone) => (
+                <li key={milestone.range} className="indicator-page__band">
+                  <span className="indicator-page__bandRange indicator-page__milestoneRange">{milestone.range}</span>
+                  <span className="indicator-page__bandMeaning">{milestone.meaning}</span>
+                </li>
+              ))}
+            </ul>
+          )}
           {isBofa && (
             <>
               <p className="indicator-page__historyBridge">{t(`${key}.historySioNote`)}</p>
@@ -492,7 +558,7 @@ const SentimentIndicatorPage = () => {
           )}
         </Section>
 
-        <Section id={isBofa ? 'bofa-sio-diff' : undefined} title={t(`${key}.relationToSioTitle`)}>
+        <Section id={isBofa ? 'bofa-sio-diff' : (isCnn ? 'cnn-sio-diff' : undefined)} title={t(`${key}.relationToSioTitle`)}>
           <p>{t(`${key}.relationToSio`)}</p>
           <p className="indicator-page__links">
             <Link
@@ -507,6 +573,19 @@ const SentimentIndicatorPage = () => {
             </Link>
           </p>
         </Section>
+
+        {Array.isArray(faq) && faq.length > 0 && (
+          <Section id={isCnn ? 'cnn-faq' : undefined} title={t(`${key}.faqTitle`)}>
+            <div className="indicator-page__faqList">
+              {faq.map((item) => (
+                <div key={item.question} className="indicator-page__faqItem">
+                  <h3 className="indicator-page__faqQuestion">{item.question}</h3>
+                  <p className="indicator-page__faqAnswer">{item.answer}</p>
+                </div>
+              ))}
+            </div>
+          </Section>
+        )}
 
         {isBofa && (
           <Section title={t(`${key}.relatedTitle`)}>
@@ -540,6 +619,42 @@ const SentimentIndicatorPage = () => {
                     })}
                   >
                     <b>{t(`sentimentBoard.indicatorNames.${item.id}`)}</b>
+                    <span>{t(`${key}.${item.noteKey}`)}</span>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          </Section>
+        )}
+
+        {isCnn && (
+          <Section title={t(`${key}.relatedTitle`)}>
+            <p>{t(`${key}.relatedIntro`)}</p>
+            <div className="indicator-page__related">
+              <Link
+                className="indicator-page__relatedFeatured"
+                to={`/${language}/sentiment-indicators/`}
+                onClick={() => trackProductEvent('indicator_page_cta_clicked', {
+                  action: 'open_related_indicator',
+                  placement: 'related_section',
+                  source: 'sentiment-indicators'
+                })}
+              >
+                {t(`${key}.relatedBoardCta`)} <span aria-hidden="true">→</span>
+              </Link>
+              <div className="indicator-page__relatedGrid">
+                {CNN_RELATED_ITEMS.map((item) => (
+                  <Link
+                    key={item.slug}
+                    className="indicator-page__relatedCard"
+                    to={`/${language}/sentiment-indicators/${item.slug}/`}
+                    onClick={() => trackProductEvent('indicator_page_cta_clicked', {
+                      action: 'open_related_indicator',
+                      placement: 'related_section',
+                      source: item.slug
+                    })}
+                  >
+                    <b>{t(`sentimentIndicatorPages.${item.i18nKey}.shortName`)}</b>
                     <span>{t(`${key}.${item.noteKey}`)}</span>
                   </Link>
                 ))}
@@ -595,6 +710,18 @@ function getBofaZone(value) {
   if (value >= 8) return { key: 'zoneExtremeBullish', tone: 'bullish' };
   if (value <= 2) return { key: 'zoneExtremeBearish', tone: 'bearish' };
   return { key: 'zoneNeutral', tone: 'neutral' };
+}
+
+function getCnnZone(value, rating, t) {
+  if (!Number.isFinite(value)) return null;
+  const tone = value < 45 ? 'bearish' : (value <= 55 ? 'neutral' : 'bullish');
+  const translated = rating ? translateSentimentRating(rating, t) : '';
+  if (translated) return { label: translated, tone };
+  if (value < 25) return { label: t('sentiment.extremeFear'), tone };
+  if (value < 45) return { label: t('sentiment.fear'), tone };
+  if (value <= 55) return { label: t('sentiment.neutral'), tone };
+  if (value <= 75) return { label: t('sentiment.greed'), tone };
+  return { label: t('sentiment.extremeGreed'), tone };
 }
 
 function getBofaRegimeKey(value) {

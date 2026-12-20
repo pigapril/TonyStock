@@ -41,6 +41,11 @@ const STRINGS = Object.fromEntries(LOCALE_CODES.map(locale => [
 // JSON is the shared source of truth for client routes, locale chunk routing
 // and static SEO shells. Avoid parsing ESM source with brittle regular expressions.
 const INDICATOR_PAGES = require('../src/components/SentimentBoard/indicatorPages.json');
+const {
+  CNN_RELATED_ITEMS,
+  buildIndicatorJsonLd,
+  renderStaticIndicatorMarkup,
+} = require('../src/components/SentimentBoard/indicatorSeo');
 
 const LANGS = LOCALE_CODES;
 
@@ -59,6 +64,7 @@ const ROUTES = [
   ...INDICATOR_PAGES.filter((page) => page.published).map((page) => ({
     basePath: `/sentiment-indicators/${page.slug}`,
     metaKey: `sentimentIndicatorPages.${page.i18nKey}`,
+    indicatorPage: page,
   })),
   { basePath: '/market-sentiment', metaKey: 'marketSentiment' },
   { basePath: '/tw-market-sentiment', metaKey: 'marketSentiment.tw' },
@@ -133,7 +139,8 @@ function defaultTitle(lang) {
 function stripPreviousInjection(html) {
   return html
     .replace(/<title data-rh="true">[^<]*<\/title>/, '<title></title>')
-    .replace(/\s*<(?:meta|link)\b[^>]*\bdata-rh="true"[^>]*\/>/g, '');
+    .replace(/\s*<(?:meta|link)\b[^>]*\bdata-rh="true"[^>]*\/>/g, '')
+    .replace(/\s*<script\b[^>]*\bdata-rh="true"[^>]*type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/g, '');
 }
 
 // Renders a full shell document from the pristine build/index.html template.
@@ -245,7 +252,7 @@ async function main() {
   written.push(spaPath);
 
   // Per-language x per-route shells, respecting route-specific SEO availability.
-  for (const { basePath, metaKey, seoLocales = LANGS } of ROUTES) {
+  for (const { basePath, metaKey, seoLocales = LANGS, indicatorPage } of ROUTES) {
     const xDefaultLocale = seoLocales.includes(DEFAULT_LOCALE) ? DEFAULT_LOCALE : seoLocales[0];
     for (const lang of seoLocales) {
       const meta = readLocaleValue(lang, metaKey);
@@ -260,7 +267,67 @@ async function main() {
         { hreflang: 'x-default', href: xDefaultHref },
       ];
 
-      const html = renderShell(template, { lang, title, ogTitle, description, selfHref, hreflangLinks, image: socialImagePath(basePath, lang), preloadHomeHero: basePath === '' });
+      let indicatorMarkup;
+      let indicatorJsonLd;
+      if (indicatorPage) {
+        const boardHeading = readLocaleValue(lang, 'sentimentBoard.heading');
+        const sourceTitle = readLocaleValue(lang, 'sentimentIndicatorPages.sourceTitle');
+        const disclaimer = readLocaleValue(
+          lang,
+          indicatorPage.ownIndicator ? 'sentimentIndicatorPages.disclaimerOwn' : 'sentimentIndicatorPages.disclaimer'
+        );
+        let relatedItems = [];
+        if (indicatorPage.slug === 'bofa-bull-bear') {
+          relatedItems = [
+            { slug: 'cnn-fear-greed', id: 'cnn-fear-greed', noteKey: 'relatedCnnNote' },
+            { slug: 'aaii-sentiment-survey', id: 'aaii-bull-bear-spread', noteKey: 'relatedAaiiNote' },
+            { slug: 'naaim-exposure-index', id: 'naaim-exposure-index', noteKey: 'relatedNaaimNote' },
+          ].map((item) => ({
+            slug: item.slug,
+            name: readLocaleValue(lang, `sentimentBoard.indicatorNames.${item.id}`),
+            note: meta[item.noteKey],
+          }));
+        } else if (indicatorPage.slug === 'cnn-fear-greed') {
+          relatedItems = CNN_RELATED_ITEMS.map((item) => ({
+            slug: item.slug,
+            name: readLocaleValue(lang, `sentimentIndicatorPages.${item.i18nKey}.shortName`),
+            note: meta[item.noteKey],
+          }));
+        }
+        indicatorJsonLd = buildIndicatorJsonLd({
+          lang,
+          selfHref,
+          title: ogTitle,
+          description,
+          imageUrl: `${SITE_ORIGIN}${socialImagePath(basePath, lang)}`,
+          boardHeading,
+          boardHref: selfUrl(lang, '/sentiment-indicators'),
+          meta,
+          siteName: SITE_NAME,
+        });
+        indicatorMarkup = renderStaticIndicatorMarkup({
+          page: indicatorPage,
+          lang,
+          meta,
+          boardHeading,
+          sourceTitle,
+          disclaimer,
+          relatedItems,
+        });
+      }
+
+      const html = renderShell(template, {
+        lang,
+        title,
+        ogTitle,
+        description,
+        selfHref,
+        hreflangLinks,
+        image: socialImagePath(basePath, lang),
+        preloadHomeHero: basePath === '',
+        articleMarkup: indicatorMarkup,
+        articleJsonLd: indicatorJsonLd,
+      });
       const outPath =
         basePath === ''
           ? path.join(BUILD_DIR, lang, 'index.html')

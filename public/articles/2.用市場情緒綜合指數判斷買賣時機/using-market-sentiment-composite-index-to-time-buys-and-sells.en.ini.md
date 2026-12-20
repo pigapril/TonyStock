@@ -43,7 +43,7 @@ However, the CNN index has a drawback: it fluctuates frequently and sharply. If 
 
 > **While common, the CNN Fear & Greed Index is quite sensitive and arguably better suited for short-term trading.**
 
-Further reading: [How to read the CNN Fear & Greed Index](/en/sentiment-indicators/cnn-fear-greed) · [How to read the BofA Bull & Bear Indicator](/en/sentiment-indicators/bofa-bull-bear)
+Further reading: [How to read the CNN Fear & Greed Index](/en/sentiment-indicators/cnn-fear-greed/) · [How to read the BofA Bull & Bear Indicator](/en/sentiment-indicators/bofa-bull-bear/)
 
 ## SIO Fear & Greed Index: A Long-Term Fear & Greed Indicator
 

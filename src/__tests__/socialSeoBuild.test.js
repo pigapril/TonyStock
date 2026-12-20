@@ -160,11 +160,28 @@ test('articles contain readable text, crawlable links and translated metadata wi
 
 test('repeated generation does not duplicate social metadata or article schemas', () => {
   generate();
-  for (const file of ['index.html', 'en/articles/market-momentum-dashboard-guide/index.html']) {
+  for (const file of ['index.html', 'en/articles/market-momentum-dashboard-guide/index.html', 'en/sentiment-indicators/cnn-fear-greed/index.html']) {
     const html = fs.readFileSync(path.join(output, file), 'utf8');
     expect(html.match(/property="og:image"/g)).toHaveLength(1);
     expect(html.match(/name="twitter:image"/g)).toHaveLength(1);
     if (file.includes('articles')) expect(html.match(/"@type":"Article"/g)).toHaveLength(1);
+    if (file.includes('cnn-fear-greed')) expect(html.match(/"@type":"FAQPage"/g)).toHaveLength(1);
+  }
+});
+
+test('indicator pages ship static evergreen content, topic-cluster links, dedicated CNN OG image, and structured JSON-LD', () => {
+  for (const [lang, expectedComponentHref] of [
+    ['en', '/en/sentiment-indicators/vix-ma50/'],
+    ['zh-TW', '/zh-TW/sentiment-indicators/vix-ma50/'],
+  ]) {
+    const html = fs.readFileSync(path.join(output, lang, 'sentiment-indicators/cnn-fear-greed/index.html'), 'utf8');
+    expect(html).toContain('data-seo-indicator="true"');
+    expect(html).toMatch(/<h1>/);
+    expect(html).toContain(`href="${expectedComponentHref}"`);
+    expect(meta(html, 'og:image')).toBe(`${origin}/images/social/${lang}/cnn-fear-greed.png`);
+    expect(html).toContain('"@type":"BreadcrumbList"');
+    expect(html).toContain('"@type":"Article"');
+    expect(html).toContain('"@type":"FAQPage"');
   }
 });
 
@@ -200,7 +217,7 @@ test('sharing cards use the official logo, site palette, and source-linked artic
   const css = fs.readFileSync(path.join(root, manifest.colorSource), 'utf8');
   expect(css).toContain(manifest.palette.primary);
   expect(css).toContain(manifest.palette.secondary);
-  expect(manifest.cards.filter(card => card.lang === 'ja-JP')).toHaveLength(13);
+  expect(manifest.cards.filter(card => card.lang === 'ja-JP')).toHaveLength(14);
   expect(manifest.cards.filter(card => String(card.name).startsWith('article-'))).toHaveLength(articleCatalog.length * LOCALES.length);
   for (const card of manifest.cards) {
     if (card.source) {

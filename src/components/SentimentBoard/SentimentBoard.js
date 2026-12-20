@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useId, useRef, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import { Link, useLocation, useNavigate, useParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { FiLock } from 'react-icons/fi';
 import apiClient from '../../api/apiClient';
@@ -31,12 +31,12 @@ const EXPLAINER_PATH_BY_ITEM_ID = {
   'market-fear-breadth-tw': 'sentiment-indicators/market-fear-breadth/?market=tw'
 };
 
-// Keep the first-paint skeleton aligned with the three groups returned by
-// sentimentBoard.service. The extra US/TW slots are the optional breadth rows.
+// Keep the first-paint skeleton aligned with Route 2 (free/guest default):
+// live pulse (external + US/TW breadth), SIO composite, then US/TW underlying items.
 const BOARD_LOADING_GROUPS = [
-  { key: 'external', count: PUBLISHED_INDICATOR_PAGES.filter((page) => page.group === 'external').length },
-  { key: 'us', count: PUBLISHED_INDICATOR_PAGES.filter((page) => page.group === 'us').length + 1 },
-  { key: 'tw', count: PUBLISHED_INDICATOR_PAGES.filter((page) => page.group === 'tw').length + 1 }
+  { key: 'livePulse', count: PUBLISHED_INDICATOR_PAGES.filter((page) => page.group === 'external').length + 2 },
+  { key: 'us', count: PUBLISHED_INDICATOR_PAGES.filter((page) => page.group === 'us').length },
+  { key: 'tw', count: PUBLISHED_INDICATOR_PAGES.filter((page) => page.group === 'tw').length }
 ];
 
 /**
@@ -51,6 +51,7 @@ const BOARD_LOADING_GROUPS = [
 const SentimentBoard = () => {
   const { t } = useTranslation();
   const { lang } = useParams();
+  const { pathname, search } = useLocation();
   const navigate = useNavigate();
   const { user } = useAuth();
   const { dialog, openDialog } = useDialog();
@@ -160,6 +161,8 @@ const SentimentBoard = () => {
   };
 
   if (status === 'loading') {
+    const [livePulseSkeleton, ...marketSkeletons] = BOARD_LOADING_GROUPS;
+
     return (
       <PageContainer {...seo}>
         <div className="sentiment-board sentiment-board--loading" aria-busy="true">
@@ -168,24 +171,39 @@ const SentimentBoard = () => {
             <p className="sentiment-board__subtitle">{t('sentimentBoard.subheading')}</p>
           </header>
 
-          <div className="sentiment-board__loadingBanner" aria-hidden="true">
-            <span className="sentiment-board__loadingLine sentiment-board__loadingLine--wide" />
-            <span className="sentiment-board__loadingLine sentiment-board__loadingLine--medium" />
-            <span className="sentiment-board__loadingButton" />
-          </div>
+          {livePulseSkeleton && (
+            <section className="sentiment-board__group sentiment-board__loadingGroup" aria-hidden="true">
+              <span className="sentiment-board__loadingLine sentiment-board__loadingLine--sectionTitle" />
+              <span className="sentiment-board__loadingLine sentiment-board__loadingLine--note" />
+              <div className="sentiment-board__grid sentiment-board__grid--pulse">
+                {Array.from({ length: livePulseSkeleton.count }, (_, index) => (
+                  <article className="indicator-card sentiment-board__loadingCard" key={`livePulse-${index}`}>
+                    <span className="sentiment-board__loadingLine sentiment-board__loadingLine--cardTitle" />
+                    <span className="sentiment-board__loadingLine sentiment-board__loadingLine--value" />
+                    <span className="sentiment-board__loadingMeter" />
+                    <span className="sentiment-board__loadingLine sentiment-board__loadingLine--date" />
+                  </article>
+                ))}
+              </div>
+            </section>
+          )}
 
-          <section className="sentiment-board__composite" aria-hidden="true">
-            {[0, 1].map((index) => (
-              <article className="composite-card sentiment-board__loadingComposite" key={index}>
-                <span className="sentiment-board__loadingLine sentiment-board__loadingLine--label" />
-                <span className="sentiment-board__loadingLine sentiment-board__loadingLine--value" />
-                <span className="sentiment-board__loadingMeter" />
-                <span className="sentiment-board__loadingButton" />
-              </article>
-            ))}
+          <section className="sentiment-board__group sentiment-board__compositeSection" aria-hidden="true">
+            <span className="sentiment-board__loadingLine sentiment-board__loadingLine--sectionTitle" />
+            <span className="sentiment-board__loadingLine sentiment-board__loadingLine--note" />
+            <div className="sentiment-board__composite">
+              {[0, 1].map((index) => (
+                <article className="composite-card sentiment-board__loadingComposite" key={index}>
+                  <span className="sentiment-board__loadingLine sentiment-board__loadingLine--label" />
+                  <span className="sentiment-board__loadingLine sentiment-board__loadingLine--value" />
+                  <span className="sentiment-board__loadingMeter" />
+                  <span className="sentiment-board__loadingButton" />
+                </article>
+              ))}
+            </div>
           </section>
 
-          {BOARD_LOADING_GROUPS.map((group) => (
+          {marketSkeletons.map((group) => (
             <section className="sentiment-board__group sentiment-board__loadingGroup" key={group.key} aria-hidden="true">
               <span className="sentiment-board__loadingLine sentiment-board__loadingLine--sectionTitle" />
               <span className="sentiment-board__loadingLine sentiment-board__loadingLine--note" />
@@ -226,14 +244,116 @@ const SentimentBoard = () => {
 
   const isPro = board.userPlan === 'pro';
   const showTrialCta = !user || !trialEligibility.checked || (trialEligibility.accountKey === accountKey && trialEligibility.eligible);
+  const groups = Array.isArray(board.groups) ? board.groups : [];
+  const externalItems = groups.find((group) => group.key === 'external')?.items || [];
+  const usGroup = groups.find((group) => group.key === 'us');
+  const twGroup = groups.find((group) => group.key === 'tw');
+  const breadthItems = [...(usGroup?.items || []), ...(twGroup?.items || [])]
+    .filter((item) => isBreadthItemId(item.id));
+  const livePulseItems = [...externalItems, ...breadthItems];
+  const underlyingGroups = [
+    usGroup,
+    twGroup,
+    ...groups.filter((group) => !['external', 'us', 'tw'].includes(group.key))
+  ]
+    .filter(Boolean)
+    .map((group) => ({
+      ...group,
+      items: (group.items || []).filter((item) => !isBreadthItemId(item.id))
+    }));
+
   const dailyCutoffFormatted = board.delayed?.until ? formatDate(board.delayed.until, intlLocale) : '';
-  const weeklyDelayedDate = board.delayed?.active ? getWeeklyDelayedDate(board.groups, board.delayed.until) : null;
-  const delayBannerBody = weeklyDelayedDate
-    ? t('sentimentBoard.delayBannerBodyWithWeekly', {
-      date: dailyCutoffFormatted,
-      weeklyDate: formatMonthDay(weeklyDelayedDate, intlLocale)
-    })
-    : t('sentimentBoard.delayBannerBody', { date: dailyCutoffFormatted });
+  const weeklyDelayedDate = board.delayed?.active ? getWeeklyDelayedDate(groups, board.delayed.until) : null;
+  const compositeNote = !board.delayed?.active
+    ? t('sentimentBoard.compositeNotePro')
+    : (weeklyDelayedDate
+      ? t('sentimentBoard.compositeNoteFreeWithWeekly', {
+        date: dailyCutoffFormatted,
+        weeklyDate: formatMonthDay(weeklyDelayedDate, intlLocale)
+      })
+      : t('sentimentBoard.compositeNoteFree', { date: dailyCutoffFormatted }));
+
+  const jumpLinks = [
+    ...(isPro
+      ? [
+        board.composite && { id: 'board-sio-composite', label: t('sentimentBoard.compositeHeading') },
+        livePulseItems.length > 0 && { id: 'board-live-pulse', label: t('sentimentBoard.groups.external.title') }
+      ]
+      : [
+        livePulseItems.length > 0 && { id: 'board-live-pulse', label: t('sentimentBoard.groups.external.title') },
+        board.composite && { id: 'board-sio-composite', label: t('sentimentBoard.compositeHeading') }
+      ]),
+    ...underlyingGroups.map((group) => ({
+      id: `board-${group.key}`,
+      label: t(`sentimentBoard.groups.${group.key}.title`)
+    }))
+  ].filter(Boolean);
+
+  const livePulseSection = livePulseItems.length > 0 ? (
+    <section id="board-live-pulse" className="sentiment-board__group sentiment-board__livePulse">
+      <div className="sentiment-board__sectionHeader">
+        <p className="sentiment-board__eyebrow sentiment-board__eyebrow--live">
+          <span className="sentiment-board__liveDot" aria-hidden="true" />
+          {t('sentimentBoard.livePulseEyebrow')}
+        </p>
+        <h2 className="sentiment-board__sectionTitle">{t('sentimentBoard.groups.external.title')}</h2>
+        {/* 說明用小字副標而非 i 圖示：副標是可被爬蟲讀到的正文，
+            而且不需要 hover 或點擊，手機上尤其如此。 */}
+        <p className="sentiment-board__sectionNote">{t('sentimentBoard.groups.external.note')}</p>
+      </div>
+      <div className="sentiment-board__grid sentiment-board__grid--pulse">
+        {livePulseItems.map((item) => (
+          <IndicatorCard
+            key={item.id}
+            item={item}
+            lang={language}
+            t={t}
+            intlLocale={intlLocale}
+            delayedUntil={board.delayed?.until}
+            onUpgradeClick={handleTrialCta}
+          />
+        ))}
+      </div>
+    </section>
+  ) : null;
+
+  const compositeSection = board.composite ? (
+    <section
+      id="board-sio-composite"
+      className="sentiment-board__group sentiment-board__compositeSection"
+      aria-labelledby="board-sio-composite-title"
+    >
+      <div className="sentiment-board__sectionHeader">
+        <p className="sentiment-board__eyebrow sentiment-board__eyebrow--sio">
+          {t('sentimentBoard.compositeEyebrow')}
+        </p>
+        <h2 id="board-sio-composite-title" className="sentiment-board__sectionTitle">
+          {t('sentimentBoard.compositeHeading')}
+        </h2>
+        <p className="sentiment-board__sectionNote">{compositeNote}</p>
+      </div>
+      <div className="sentiment-board__composite">
+        <CompositeCard
+          label={t('sentimentBoard.compositeUs')}
+          data={board.composite.us}
+          href={`/${language}/market-sentiment`}
+          t={t}
+          intlLocale={intlLocale}
+          showTrialCta={showTrialCta}
+          onUpgradeClick={handleTrialCta}
+        />
+        <CompositeCard
+          label={t('sentimentBoard.compositeTw')}
+          data={board.composite.tw}
+          href={`/${language}/tw-market-sentiment`}
+          t={t}
+          intlLocale={intlLocale}
+          showTrialCta={showTrialCta}
+          onUpgradeClick={handleTrialCta}
+        />
+      </div>
+    </section>
+  ) : null;
 
   return (
     <PageContainer {...seo}>
@@ -241,54 +361,54 @@ const SentimentBoard = () => {
         <header className="sentiment-board__header">
           <h1 className="sentiment-board__title">{t('sentimentBoard.heading')}</h1>
           <p className="sentiment-board__subtitle">{t('sentimentBoard.subheading')}</p>
+          {jumpLinks.length > 0 && (
+            <nav className="sentiment-board__jumpNav" aria-label={t('sentimentBoard.jumpNavAria')}>
+              {jumpLinks.map((link) => (
+                <a
+                  key={link.id}
+                  className="sentiment-board__jumpLink"
+                  href={`${pathname}${search}#${link.id}`}
+                >
+                  {link.label}
+                </a>
+              ))}
+            </nav>
+          )}
         </header>
 
-        {/* 免費方案看得到整個 dashboard，只是 SIO 自己算的部分停在兩個月前。
-            視覺沿用 /market-sentiment 既有的 delay banner，同一件事在站內只有一種長相。 */}
-        {board.delayed?.active && (
-          <div className="board-delay-banner">
-            <div className="board-delay-banner__copy">
-              <h2 className="board-delay-banner__title">
-                {t('sentimentBoard.delayBannerTitle', { date: dailyCutoffFormatted })}
-              </h2>
-              <p className="board-delay-banner__body">{delayBannerBody}</p>
-            </div>
-            <button type="button" className="board-delay-banner__button" onClick={handleTrialCta}>
-              {showTrialCta ? t('freeTrial.ctaShort') : t('sentimentBoard.delayNoticeCta')}
-            </button>
-          </div>
+        {isPro ? (
+          <>
+            {compositeSection}
+            {livePulseSection}
+          </>
+        ) : (
+          <>
+            {livePulseSection}
+            {compositeSection}
+          </>
         )}
 
-        <section className="sentiment-board__composite" aria-label={t('sentimentBoard.compositeLabel')}>
-          <CompositeCard
-            label={t('sentimentBoard.compositeUs')}
-            data={board.composite.us}
-            href={`/${language}/market-sentiment`}
-            t={t}
-            intlLocale={intlLocale}
-            onUpgradeClick={handleTrialCta}
-          />
-          <CompositeCard
-            label={t('sentimentBoard.compositeTw')}
-            data={board.composite.tw}
-            href={`/${language}/tw-market-sentiment`}
-            t={t}
-            intlLocale={intlLocale}
-            onUpgradeClick={handleTrialCta}
-          />
-        </section>
-
-        {board.groups.map((group) => {
+        {underlyingGroups.map((group) => {
           const liveItems = group.items.filter((item) => !item.delayed);
           const delayedItems = group.items.filter((item) => item.delayed);
           const delayedCutoffLabel = board.delayed?.until || delayedItems[0]?.date || '';
+          const eyebrow = group.key === 'us'
+            ? t('sentimentBoard.usMarketEyebrow', { count: group.items.length })
+            : (group.key === 'tw'
+              ? t('sentimentBoard.twMarketEyebrow', { count: group.items.length })
+              : null);
 
           return (
-            <section key={group.key} className="sentiment-board__group">
-              <h2 className="sentiment-board__sectionTitle">{t(`sentimentBoard.groups.${group.key}.title`)}</h2>
-              {/* 說明用小字副標而非 i 圖示：副標是可被爬蟲讀到的正文，
-                  而且不需要 hover 或點擊，手機上尤其如此。 */}
-              <p className="sentiment-board__sectionNote">{t(`sentimentBoard.groups.${group.key}.note`)}</p>
+            <section
+              key={group.key}
+              id={`board-${group.key}`}
+              className="sentiment-board__group sentiment-board__marketGroup"
+            >
+              <div className="sentiment-board__sectionHeader">
+                {eyebrow && <p className="sentiment-board__eyebrow">{eyebrow}</p>}
+                <h2 className="sentiment-board__sectionTitle">{t(`sentimentBoard.groups.${group.key}.title`)}</h2>
+                <p className="sentiment-board__sectionNote">{t(`sentimentBoard.groups.${group.key}.note`)}</p>
+              </div>
 
               {liveItems.length > 0 && (
                 <div className="sentiment-board__grid">
@@ -409,20 +529,24 @@ const BreadthMeter = ({ value, threshold, isAlert, t }) => {
 
   return (
     <div className="breadth-meter">
-      <div className="breadth-meter__track" aria-hidden="true">
-        {numericValue !== null && (
-          <span
-            className={`breadth-meter__fill${isAlert ? ' breadth-meter__fill--alert' : ''}`}
-            style={{ width: `${numericValue}%` }}
-          />
-        )}
-        <span className="breadth-meter__threshold" style={{ left: `${thresholdPct}%` }} />
-      </div>
       <span className={`breadth-meter__status${isAlert ? ' breadth-meter__status--alert' : ' breadth-meter__status--normal'}`}>
-        {t(isAlert ? 'sentimentBoard.breadthAboveThreshold' : 'sentimentBoard.breadthNormal', {
-          threshold: thresholdPct
-        })}
+        {t(isAlert ? 'sentimentBoard.breadthAboveThreshold' : 'sentimentBoard.breadthNormal')}
       </span>
+      <div className="breadth-meter__barWrap">
+        <div className="breadth-meter__track" aria-hidden="true">
+          {numericValue !== null && (
+            <span
+              className={`breadth-meter__fill${isAlert ? ' breadth-meter__fill--alert' : ''}`}
+              style={{ width: `${numericValue}%` }}
+            />
+          )}
+          <span className="breadth-meter__threshold" style={{ left: `${thresholdPct}%` }} />
+        </div>
+        <div className="breadth-meter__scale" aria-hidden="true">
+          <span>0%</span>
+          <span>100%</span>
+        </div>
+      </div>
     </div>
   );
 };
@@ -470,62 +594,104 @@ const DelayBadge = ({ date, t, onUpgradeClick }) => {
   );
 };
 
-const CompositeCard = ({ label, data, href, t, intlLocale, onUpgradeClick }) => {
-  const hasValue = data.value !== null && data.value !== undefined && !Number.isNaN(Number(data.value));
+const CompositeCard = ({ label, data, href, t, intlLocale, showTrialCta, onUpgradeClick }) => {
+  const hasValue = data?.value !== null && data?.value !== undefined && !Number.isNaN(Number(data?.value));
   const roundedScore = hasValue ? Math.round(Number(data.value)) : null;
   const sentimentKey = roundedScore !== null ? getSentiment(roundedScore) : null;
   const sentimentTone = sentimentKey ? sentimentKey.split('.').pop() : null;
+  const isLockedToday = Boolean(data?.delayed || data?.locked);
+  const scaleMin = data?.scale?.min ?? 0;
+  const scaleSpan = (data?.scale?.max ?? 100) - scaleMin;
+  const miniPct = hasValue && scaleSpan > 0
+    ? Math.min(100, Math.max(0, ((Number(data.value) - scaleMin) / scaleSpan) * 100))
+    : null;
+
+  if (isLockedToday) {
+    return (
+      <article className="composite-card composite-card--delayed">
+        <div className="composite-card__head">
+          <p className="composite-card__label">{label}</p>
+          <span className="composite-card__statusTag composite-card__statusTag--pro">
+            <FiLock aria-hidden="true" />
+            <span>{t('sentimentBoard.proLiveBadge')}</span>
+          </span>
+        </div>
+
+        {/* 主位置留給「今日最新分數」的明確鎖定空位（不放假數字或模糊效果） */}
+        <div className="composite-card__todayHero">
+          <p className="composite-card__todayEyebrow">{t('sentimentBoard.todayScoreLabel')}</p>
+          <div className="composite-card__todayMain">
+            <div className="composite-card__lockedScore" aria-label={t('sentimentBoard.todayScoreLocked')}>
+              <FiLock aria-hidden="true" />
+              <span className="composite-card__lockedDots" aria-hidden="true">••</span>
+            </div>
+            <button type="button" className="composite-card__unlockBtn" onClick={onUpgradeClick}>
+              {showTrialCta ? t('sentimentBoard.unlockTodayTrialCta') : t('sentimentBoard.unlockTodayUpgradeCta')}
+              {' '}
+              <span aria-hidden="true">→</span>
+            </button>
+          </div>
+          <Meter value={null} scale={data?.scale} tone="sentiment" locked />
+        </div>
+
+        {/* 次要底列保留延遲歷史分數，與主位的今日分數形成清楚時間對照 */}
+        <div className="composite-card__history">
+          <div className="composite-card__historyInfo">
+            {data?.date && (
+              <span className="composite-card__historyDate">
+                {t('sentimentBoard.historicalScoreLabel', { date: data.date })}
+              </span>
+            )}
+            {!data?.locked && hasValue && (
+              <>
+                <span className="composite-card__historyScore">
+                  {formatCompositeScore(data.value, intlLocale)}
+                </span>
+                {sentimentKey && (
+                  <span className={`composite-card__sentiment composite-card__sentiment--sm composite-card__sentiment--${sentimentTone}`}>
+                    {t(sentimentKey)}
+                  </span>
+                )}
+                {miniPct !== null && (
+                  <span className="composite-card__miniMeter" aria-hidden="true">
+                    <span className="composite-card__miniMeterMarker" style={{ left: `${miniPct}%` }} />
+                  </span>
+                )}
+              </>
+            )}
+          </div>
+          <Link className="composite-card__historyLink" to={href}>
+            {t('sentimentBoard.viewHistoricalDetail')}
+            <span aria-hidden="true">→</span>
+          </Link>
+        </div>
+      </article>
+    );
+  }
 
   return (
-    <article className={`composite-card${data.delayed ? ' composite-card--delayed' : ''}`}>
-      {/* 三段式：標題列（市場名 + 資料時點）→ 分數與量尺 → 底部動作列。
-          日期只在右上角出現一次；可點的只有底部兩個動作，避免三顆按鈕互搶。 */}
+    <article className="composite-card">
       <div className="composite-card__head">
         <p className="composite-card__label">{label}</p>
-        {data.delayed && data.date && (
-          <span className="composite-card__statusTag">
-            <FiLock aria-hidden="true" />
-            <span>{t('sentimentBoard.snapshotBadge', { date: data.date })}</span>
-          </span>
-        )}
+        {data?.date && <span className="composite-card__date">{data.date}</span>}
       </div>
 
       <div className="composite-card__valueRow">
         <p className="composite-card__value">
-          {data.locked
-            ? <span className="composite-card__lock">{t('sentimentBoard.proOnly')}</span>
-            : formatCompositeScore(data.value, intlLocale)}
+          {formatCompositeScore(data?.value, intlLocale)}
         </p>
-        {!data.locked && sentimentKey && (
+        {sentimentKey && (
           <span className={`composite-card__sentiment composite-card__sentiment--${sentimentTone}`}>
             {t(sentimentKey)}
           </span>
         )}
       </div>
 
-      <Meter
-        value={data.value}
-        scale={data.scale}
-        tone="sentiment"
-        locked={data.locked}
-        muted={Boolean(data.delayed)}
-      />
+      <Meter value={data?.value} scale={data?.scale} tone="sentiment" />
 
       <div className="composite-card__foot">
-        {data.delayed ? (
-          <button type="button" className="composite-card__todayLock" onClick={onUpgradeClick}>
-            <span className="composite-card__todayLockLabel">{t('sentimentBoard.todayScoreLabel')}</span>
-            <span className="composite-card__todayLockValue">
-              <FiLock aria-hidden="true" />
-              <span>{t('sentimentBoard.todayScoreLocked')}</span>
-            </span>
-          </button>
-        ) : (
-          data.date && <p className="composite-card__date">{data.date}</p>
-        )}
-
         <Link className="composite-card__link" to={href}>
-          {data.delayed ? t('sentimentBoard.viewHistoricalDetail') : t('sentimentBoard.viewDetail')}
+          {t('sentimentBoard.viewDetail')}
           <span aria-hidden="true" className="composite-card__linkArrow">→</span>
         </Link>
       </div>

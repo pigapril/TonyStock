@@ -44,7 +44,7 @@ keywords: 市場心理,市場心理指数,恐怖と強欲,投資指標,売買タ
 
 > **CNN恐怖・強欲指数は広く知られていますが、反応が敏感なため、短期売買に向いています。**
 
-関連記事：[CNN恐怖・強欲指数の読み方](/ja-JP/sentiment-indicators/cnn-fear-greed)｜[BofA Bull & Bear指標の読み方](/ja-JP/sentiment-indicators/bofa-bull-bear)
+関連記事：[CNN恐怖・強欲指数の読み方](/ja-JP/sentiment-indicators/cnn-fear-greed/)｜[BofA Bull & Bear指標の読み方](/ja-JP/sentiment-indicators/bofa-bull-bear/)
 
 ## SIO恐怖・強欲指数：長期的な市場心理を測る指標
 

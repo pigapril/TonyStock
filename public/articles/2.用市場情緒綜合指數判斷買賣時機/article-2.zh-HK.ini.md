@@ -43,7 +43,7 @@ CNN 指數波動較頻繁，有時即使讀數已進入極度恐懼區間，股�
 
 > **CNN 恐懼與貪婪指數較為敏感，較適合作為短線市場情緒的參考。**
 
-延伸閱讀：[CNN 恐懼貪婪指數怎麼解讀](/zh-HK/sentiment-indicators/cnn-fear-greed)｜[美銀牛熊指標怎麼解讀](/zh-HK/sentiment-indicators/bofa-bull-bear)
+延伸閱讀：[CNN 恐懼貪婪指數怎麼解讀](/zh-HK/sentiment-indicators/cnn-fear-greed/)｜[美銀牛熊指標怎麼解讀](/zh-HK/sentiment-indicators/bofa-bull-bear/)
 
 ## SIO 恐懼與貪婪指標：觀察長期市場情緒
 

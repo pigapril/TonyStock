@@ -2,6 +2,7 @@
   "": "home",
   "/priceanalysis": "priceanalysis",
   "/sentiment-indicators": "sentiment-indicators",
+  "/sentiment-indicators/cnn-fear-greed": "cnn-fear-greed",
   "/market-sentiment": "market-sentiment",
   "/tw-market-sentiment": "tw-market-sentiment",
   "/momentum": "momentum",

@@ -155,7 +155,7 @@ test('Japanese product copy, articles, and social metadata use the approved LOHA
 
   const manifest = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../../public/images/social/manifest.json'), 'utf8'));
   const japaneseCards = manifest.cards.filter(card => card.lang === 'ja-JP');
-  expect(japaneseCards).toHaveLength(13);
+  expect(japaneseCards).toHaveLength(14);
   japaneseCards.forEach(card => {
     expect(stripApprovedDescriptor(`${card.title || ''} ${card.description || ''}`)).not.toMatch(oldBrandPattern);
   });

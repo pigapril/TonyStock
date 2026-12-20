@@ -80,6 +80,7 @@ const PageContainer = ({
     'zh-HK': 'zh_HK',
     'zh-CN': 'zh_CN',
     'ko-KR': 'ko_KR',
+    'ja-JP': 'ja_JP',
   })[localeTag] || 'zh_TW';
 
   const pathWithoutLang = location.pathname.startsWith(`/${lang}`)

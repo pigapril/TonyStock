@@ -43,7 +43,7 @@ keywords: 市场情绪, 情绪指数, 恐惧贪婪, 投资指标, 买卖时机, 
 
 > **CNN 恐惧贪婪指数虽然广为人知，但对市场变化较为敏感，可能更适合短线观察。**
 
-延伸阅读：[CNN 恐惧贪婪指数怎么解读](/zh-CN/sentiment-indicators/cnn-fear-greed)｜[美银牛熊指标怎么解读](/zh-CN/sentiment-indicators/bofa-bull-bear)
+延伸阅读：[CNN 恐惧贪婪指数怎么解读](/zh-CN/sentiment-indicators/cnn-fear-greed/)｜[美银牛熊指标怎么解读](/zh-CN/sentiment-indicators/bofa-bull-bear/)
 
 ## SIO 恐惧贪婪指数：观察长期市场情绪
 

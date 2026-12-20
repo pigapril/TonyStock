@@ -177,52 +177,100 @@ describe('情緒指標總覽的試用 CTA 與免費版分層', () => {
     mockFetchEligibility.mockResolvedValue({ eligible: true });
   });
 
-  it('資料載入期間保留三組指標與綜合指標骨架，並移除分歧區塊骨架', () => {
+  it('資料載入期間以路線 2 順序保留骨架，並移除延遲橫幅與分歧區塊骨架', () => {
     mockGet.mockReturnValue(new Promise(() => {}));
     const { container } = renderBoard();
 
     const boardRoot = container.querySelector('.sentiment-board--loading');
     expect(boardRoot).toHaveAttribute('aria-busy', 'true');
+    expect(container.querySelectorAll('.sentiment-board__loadingBanner')).toHaveLength(0);
     expect(container.querySelectorAll('.sentiment-board__loadingComposite')).toHaveLength(2);
     expect(container.querySelectorAll('.sentiment-board__loadingDivergence')).toHaveLength(0);
     expect(container.querySelectorAll('.sentiment-board__loadingGroup')).toHaveLength(3);
-    // 2 external + 8 US + 12 Taiwan + one optional breadth row per local market.
+    // 4 live pulse (2 external + US/TW breadth) + 8 US + 12 Taiwan.
     expect(container.querySelectorAll('.sentiment-board__loadingCard')).toHaveLength(24);
   });
 
-  it('總覽頁移除「指標之間的落差」區塊，免費版綜合指標卡標示延遲資料並把動作收在底部', async () => {
+  it('免費版採路線 2：即時市場溫度置頂、SIO 綜合卡以今日鎖定為主位並保留歷史對照', async () => {
     const { container } = renderBoard();
 
-    const links = await screen.findAllByRole('link', { name: '查看歷史深度分析' });
+    const links = await screen.findAllByRole('link', { name: /查看歷史深度分析/ });
     expect(links).toHaveLength(2);
     expect(links[0]).toHaveAttribute('href', '/zh-TW/market-sentiment');
     expect(links[1]).toHaveAttribute('href', '/zh-TW/tw-market-sentiment');
+    expect(container.querySelector('.board-delay-banner')).not.toBeInTheDocument();
     expect(screen.queryByRole('heading', { name: '指標之間的落差' })).not.toBeInTheDocument();
     expect(container.querySelector('.sentiment-board__divergences')).not.toBeInTheDocument();
 
-    const compositeCards = container.querySelectorAll('.composite-card');
-    expect(compositeCards).toHaveLength(2);
-    expect(within(compositeCards[0]).getByText('64')).toBeInTheDocument();
-    expect(within(compositeCards[0]).getByText('貪婪')).toBeInTheDocument();
-    expect(within(compositeCards[0]).getByText('延遲資料 · 截至 2026-10-19')).toBeInTheDocument();
-    // 日期只出現一次，狀態標籤不是按鈕；卡內只有底部兩個可點動作
-    expect(compositeCards[0].textContent.match(/2026-10-19/g)).toHaveLength(1);
-    expect(compositeCards[0].textContent).not.toContain('快照');
-    expect(within(compositeCards[0]).getAllByRole('button')).toHaveLength(1);
-    const foot = compositeCards[0].querySelector('.composite-card__foot');
-    expect(within(foot).getByRole('button', { name: /今日最新分數.*僅限 Pro 會員查看/ })).toBeInTheDocument();
-    expect(within(foot).getByRole('link', { name: '查看歷史深度分析' })).toBeInTheDocument();
-    expect(within(compositeCards[1]).getByText('38')).toBeInTheDocument();
-    expect(within(compositeCards[1]).getByText('恐懼')).toBeInTheDocument();
+    const livePulseSection = container.querySelector('#board-live-pulse');
+    const compositeSection = container.querySelector('#board-sio-composite');
+    const usSection = container.querySelector('#board-us');
+    const twSection = container.querySelector('#board-tw');
+    expect(livePulseSection).toBeInTheDocument();
+    expect(compositeSection).toBeInTheDocument();
+    expect(livePulseSection.compareDocumentPosition(compositeSection) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(compositeSection.compareDocumentPosition(usSection) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(usSection.compareDocumentPosition(twSection) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
 
-    fireEvent.click(within(compositeCards[0]).getByRole('button', { name: /今日最新分數/ }));
+    const jumpLinks = within(screen.getByRole('navigation', { name: '情緒指標區塊導覽' })).getAllByRole('link');
+    expect(jumpLinks.map((link) => link.getAttribute('href'))).toEqual([
+      '/zh-TW/sentiment-indicators#board-live-pulse',
+      '/zh-TW/sentiment-indicators#board-sio-composite',
+      '/zh-TW/sentiment-indicators#board-us',
+      '/zh-TW/sentiment-indicators#board-tw'
+    ]);
+
+    // 即時市場溫度：外部基準 + 美台市場恐懼廣度（不在底層指標重複出現）
+    expect(within(livePulseSection).getByRole('heading', { name: '即時市場溫度' })).toBeInTheDocument();
+    expect(within(livePulseSection).getByText('CNN 恐懼貪婪指數')).toBeInTheDocument();
+    expect(within(livePulseSection).getByText('恐懼', { selector: '.indicator-card__rating' })).toBeInTheDocument();
+    const bofaCard = within(livePulseSection).getByText('BofA 牛熊指標').closest('article');
+    expect(within(bofaCard).getByText('中性區間', { selector: '.indicator-card__rating' })).toBeInTheDocument();
+
+    const usBreadthCard = within(livePulseSection).getByText('美股市場恐懼廣度').closest('article');
+    expect(usBreadthCard).toHaveTextContent('32.1%');
+    expect(within(usBreadthCard).getByText('已達歷史前 10% 恐慌')).toBeInTheDocument();
+
+    const twBreadthLink = within(livePulseSection).getByRole('link', { name: '台股市場恐懼廣度' });
+    expect(twBreadthLink).toHaveAttribute('href', '/zh-TW/sentiment-indicators/market-fear-breadth/?market=tw');
+    const twBreadthCard = twBreadthLink.closest('article');
+    expect(twBreadthCard).toHaveTextContent('2.6%');
+    expect(within(twBreadthCard).getByText('正常區間')).toBeInTheDocument();
+
+    expect(within(usSection).queryByText('美股市場恐懼廣度')).not.toBeInTheDocument();
+    expect(within(twSection).queryByText('台股市場恐懼廣度')).not.toBeInTheDocument();
+
+    // SIO 綜合區塊說明包含日頻與週頻截止日期
+    expect(within(compositeSection).getByRole('heading', { name: 'SIO 市場情緒綜合指標' })).toBeInTheDocument();
+    expect(compositeSection.textContent).toContain('週頻指標為');
+    expect(container.textContent).not.toContain('快照');
+    expect(container.textContent).not.toContain('免費版可看');
+
+    const compositeCards = compositeSection.querySelectorAll('.composite-card');
+    expect(compositeCards).toHaveLength(2);
+    const usTodayHero = compositeCards[0].querySelector('.composite-card__todayHero');
+    expect(within(usTodayHero).getByText('今日最新分數')).toBeInTheDocument();
+    expect(within(usTodayHero).getByRole('button', { name: /免綁卡解鎖今日分數/ })).toBeInTheDocument();
+    expect(within(compositeCards[0]).getAllByRole('button')).toHaveLength(1);
+
+    const usHistory = compositeCards[0].querySelector('.composite-card__history');
+    expect(within(usHistory).getByText('2026-10-19 歷史分數')).toBeInTheDocument();
+    expect(within(usHistory).getByText('64')).toBeInTheDocument();
+    expect(within(usHistory).getByText('貪婪')).toBeInTheDocument();
+    expect(within(usHistory).getByRole('link', { name: /查看歷史深度分析/ })).toBeInTheDocument();
+
+    const twHistory = compositeCards[1].querySelector('.composite-card__history');
+    expect(within(twHistory).getByText('38')).toBeInTheDocument();
+    expect(within(twHistory).getByText('恐懼')).toBeInTheDocument();
+
+    fireEvent.click(within(usTodayHero).getByRole('button', { name: /免綁卡解鎖今日分數/ }));
     expect(mockOpenDialog).toHaveBeenCalledWith('auth', expect.objectContaining({
       source: 'sentiment_board_trial_cta',
       variant: 'proTrial'
     }));
   });
 
-  it('Pro 使用者看到一般深度分析按鈕文案與非延遲綜合卡', async () => {
+  it('Pro 使用者將 SIO 綜合指標置頂，並顯示即時分數與一般深度分析按鈕', async () => {
     mockGet.mockResolvedValueOnce({
       data: {
         data: {
@@ -237,30 +285,43 @@ describe('情緒指標總覽的試用 CTA 與免費版分層', () => {
       }
     });
 
-    renderBoard();
-    const links = await screen.findAllByRole('link', { name: '查看深度分析' });
+    const { container } = renderBoard();
+    const links = await screen.findAllByRole('link', { name: /查看深度分析/ });
     expect(links).toHaveLength(2);
-    expect(screen.queryByRole('button', { name: /今日最新分數/ })).not.toBeInTheDocument();
+    expect(screen.queryByText('今日最新分數')).not.toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: /免綁卡解鎖今日分數/ })).not.toBeInTheDocument();
+
+    const compositeSection = container.querySelector('#board-sio-composite');
+    const livePulseSection = container.querySelector('#board-live-pulse');
+    expect(compositeSection.compareDocumentPosition(livePulseSection) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+
+    const jumpLinks = within(screen.getByRole('navigation', { name: '情緒指標區塊導覽' })).getAllByRole('link');
+    expect(jumpLinks.map((link) => link.getAttribute('href'))).toEqual([
+      '/zh-TW/sentiment-indicators#board-sio-composite',
+      '/zh-TW/sentiment-indicators#board-live-pulse',
+      '/zh-TW/sentiment-indicators#board-us',
+      '/zh-TW/sentiment-indicators#board-tw'
+    ]);
+
+    const usCard = compositeSection.querySelectorAll('.composite-card')[0];
+    expect(within(usCard).getByText('64')).toBeInTheDocument();
+    expect(within(usCard).getByText('貪婪')).toBeInTheDocument();
+    expect(within(usCard).getByText('2026-12-18')).toBeInTheDocument();
   });
 
-  it('美股與台股區塊分層排列即時與延遲指標，延遲卡具可點擊徽章與統一 footer', async () => {
+  it('美股與台股底層指標分層排列即時與延遲指標，延遲卡具可點擊徽章與統一 footer', async () => {
     const { container } = renderBoard();
     await screen.findByText('CNN 恐懼貪婪指數');
-
-    const banner = container.querySelector('.board-delay-banner');
-    expect(banner.textContent).toContain('標示 🔒 的 SIO 綜合指標與進階衍生指標則延遲約 60 天');
-    expect(banner.textContent).toContain('週頻指標為');
 
     const footerTs = container.querySelector('.sentiment-board__generatedAt');
     expect(footerTs.textContent).toContain('公開指標最後同步於');
     expect(footerTs.textContent).toContain('免費版延遲指標資料截至');
 
-    // 美股區塊上半部即時、下半部延遲
-    const usSection = screen.getByRole('heading', { name: '美股情緒指標' }).closest('section');
+    // 美股底層指標上半部即時、下半部延遲
+    const usSection = screen.getByRole('heading', { name: '美股底層指標' }).closest('section');
     const usGrids = usSection.querySelectorAll('.sentiment-board__grid');
     expect(usGrids).toHaveLength(2);
     expect(within(usGrids[0]).getByText('AAII 散戶多空差')).toBeInTheDocument();
-    expect(within(usGrids[0]).getByText('市場恐懼廣度')).toBeInTheDocument();
     expect(usGrids[1]).toHaveClass('sentiment-board__grid--delayed');
     expect(within(usGrids[1]).getByText('S&P 500 COT 指數')).toBeInTheDocument();
 
@@ -285,22 +346,7 @@ describe('情緒指標總覽的試用 CTA 與免費版分層', () => {
       variant: 'proTrial'
     }));
 
-    // 市場恐懼廣度補齊中文名、%、門檻狀態與台股 ?market=tw 連結
-    const usBreadthCard = within(usGrids[0]).getByText('市場恐懼廣度').closest('article');
-    expect(usBreadthCard).toHaveTextContent('32.1%');
-    expect(within(usBreadthCard).getByText('高於警戒線（25%）')).toBeInTheDocument();
-
-    const twSection = screen.getByRole('heading', { name: '台股情緒指標' }).closest('section');
-    const twBreadthLink = within(twSection).getByRole('link', { name: '市場恐懼廣度' });
-    expect(twBreadthLink).toHaveAttribute('href', '/zh-TW/sentiment-indicators/market-fear-breadth/?market=tw');
-    const twBreadthCard = twBreadthLink.closest('article');
-    expect(twBreadthCard).toHaveTextContent('2.6%');
-    expect(within(twBreadthCard).getByText('正常區間（<16%）')).toBeInTheDocument();
-
-    // CNN 狀態繁中翻譯；BofA 沒有 rating 時依 0–10 分區補上狀態文字，兩張卡版面一致
-    expect(screen.getByText('恐懼', { selector: '.indicator-card__rating' })).toBeInTheDocument();
-    const bofaCard = screen.getByText('BofA 牛熊指標').closest('article');
-    expect(within(bofaCard).getByText('中性區間', { selector: '.indicator-card__rating' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: '台股底層指標' })).toBeInTheDocument();
   });
 
   it('英文版將台股來源名稱翻譯為 TAIFEX 與 TWSE', async () => {
@@ -315,8 +361,9 @@ describe('情緒指標總覽的試用 CTA 與免費版分層', () => {
   it('訪客看到試用入口，點擊後先登入', async () => {
     renderBoard();
 
-    await screen.findAllByRole('button', { name: '免綁卡試用 Pro' });
-    fireEvent.click(screen.getAllByRole('button', { name: '免綁卡試用 Pro' })[0]);
+    const unlockButtons = await screen.findAllByRole('button', { name: /免綁卡解鎖今日分數/ });
+    expect(screen.getByRole('button', { name: '免綁卡試用 Pro' })).toBeInTheDocument();
+    fireEvent.click(unlockButtons[0]);
 
     expect(mockOpenDialog).toHaveBeenCalledWith('auth', expect.objectContaining({
       source: 'sentiment_board_trial_cta',
@@ -327,9 +374,9 @@ describe('情緒指標總覽的試用 CTA 與免費版分層', () => {
   it('合資格登入者進入試用，不合資格者前往正確的方案頁', async () => {
     mockAuth.user = { id: 'eligible', email: 'eligible@example.com' };
     const { rerender } = renderBoard('/en/sentiment-indicators');
-    await screen.findAllByRole('button', { name: 'Try Pro free' });
-    const trialButton = screen.getAllByRole('button', { name: 'Try Pro free' })[0];
-    fireEvent.click(trialButton);
+    const trialButtons = await screen.findAllByRole('button', { name: /Unlock today’s score free/ });
+    expect(screen.getByRole('button', { name: 'Try Pro free' })).toBeInTheDocument();
+    fireEvent.click(trialButtons[0]);
     expect(mockNavigate).toHaveBeenCalledWith(
       '/en/payment/free-trial?returnTo=%2Fen%2Fsentiment-indicators&source=sentiment_board_cta'
     );
@@ -343,15 +390,16 @@ describe('情緒指標總覽的試用 CTA 與免費版分層', () => {
       </MemoryRouter>
     );
 
-    const plansButton = await screen.findByRole('button', { name: 'Upgrade to Pro for the latest data' });
-    fireEvent.click(plansButton);
+    const plansButtons = await screen.findAllByRole('button', { name: /Upgrade to unlock today’s score/ });
+    expect(screen.getByRole('button', { name: 'See plans' })).toBeInTheDocument();
+    fireEvent.click(plansButtons[0]);
     expect(mockNavigate).toHaveBeenCalledWith('/en/subscription-plans');
   });
 
   it('訪客登入後會依首次訂閱資格導向試用或方案頁', async () => {
     const view = renderBoard('/en/sentiment-indicators');
-    await screen.findAllByRole('button', { name: 'Try Pro free' });
-    fireEvent.click(screen.getAllByRole('button', { name: 'Try Pro free' })[0]);
+    const unlockButtons = await screen.findAllByRole('button', { name: /Unlock today’s score free/ });
+    fireEvent.click(unlockButtons[0]);
 
     mockAuth.user = { id: 'new-user', email: 'new@example.com' };
     view.rerender(

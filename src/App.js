@@ -270,10 +270,18 @@ export function AppContent() {
     }
   };
 
-  // 每次路由改變時滾動到頂部
+  const prevRouteRef = React.useRef(`${location.pathname}${location.search}`);
+
+  // 僅在路由路徑或查詢參數改變且無 hash 錨點時滾動到頂部，避免干擾頁內目錄跳轉
   React.useEffect(() => {
-    window.scrollTo(0, 0);
-  }, [location]);
+    const nextRoute = `${location.pathname}${location.search}`;
+    if (prevRouteRef.current !== nextRoute) {
+      prevRouteRef.current = nextRoute;
+      if (!location.hash) {
+        window.scrollTo(0, 0);
+      }
+    }
+  }, [location.pathname, location.search, location.hash]);
 
   React.useEffect(() => {
     const syncTopNavState = () => {

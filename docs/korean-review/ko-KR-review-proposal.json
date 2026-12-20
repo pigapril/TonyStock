@@ -58572,11 +58572,11 @@
     {
       "key": "sentimentBoard.subheading",
       "source": {
-        "zhTW": "現在市場是貪婪還是恐懼？這裡收錄美股與台股的主要情緒指標。",
-        "zhCN": "现在市场是贪婪还是恐惧？这里收录美股与台湾股市的主要情绪指标。",
-        "en": "Is the market greedy or fearful right now? Every major sentiment indicator for US and Taiwan stocks."
+        "zhTW": "一頁追蹤外部基準，以及 Sentiment Inside Out（SIO）的美股與台股情緒指標，並深入查看各指標判讀方式。",
+        "zhCN": "一页追踪外部基准，以及 Sentiment Inside Out（SIO）的美股与台股情绪指标，并深入查看各指标判读方式。",
+        "en": "Track live benchmark indicators alongside Sentiment Inside Out (SIO) US and Taiwan sentiment readings on one page, with full guides for every indicator."
       },
-      "korean": "현재 시장은 탐욕에 가까울까요, 공포에 가까울까요? 미국과 대만의 주요 시장 심리 지표를 한곳에 모았습니다.",
+      "korean": "외부 기준 지표와 Sentiment Inside Out(SIO)의 미국·대만 시장 심리 수치를 한눈에 확인하고, 각 지표의 해석 방법까지 살펴보세요.",
       "candidateSource": "docs/i18n/ko-KR-review/07-watchlist-sentiment-board.draft.json",
       "alternatives": [],
       "englishFallback": {
@@ -58585,7 +58585,7 @@
         "values": [
           {
             "key": "sentimentBoard.subheading",
-            "value": "Is the market greedy or fearful right now? Every major sentiment indicator for US and Taiwan stocks."
+            "value": "Track live benchmark, US, and Taiwan sentiment readings on one page, with full guides for every indicator."
           }
         ]
       },
@@ -59307,11 +59307,11 @@
     {
       "key": "sentimentBoard.groups.external.title",
       "source": {
-        "zhTW": "市場常見情緒指標",
-        "zhCN": "市场常见情绪指标",
-        "en": "Widely watched sentiment indicators"
+        "zhTW": "即時市場溫度",
+        "zhCN": "实时市场温度",
+        "en": "Live Market Pulse"
       },
-      "korean": "널리 사용되는 시장 심리 지표",
+      "korean": "실시간 시장 온도",
       "candidateSource": "docs/i18n/ko-KR-review/07-watchlist-sentiment-board.draft.json",
       "alternatives": [],
       "englishFallback": {
@@ -59320,7 +59320,7 @@
         "values": [
           {
             "key": "sentimentBoard.groups.external.title",
-            "value": "Widely watched sentiment indicators"
+            "value": "Live Market Pulse"
           }
         ]
       },
@@ -59336,11 +59336,11 @@
     {
       "key": "sentimentBoard.groups.external.note",
       "source": {
-        "zhTW": "其他機構公開發布的指標。CNN 恐懼貪婪反應快但偏短期，常在股價落底前就已進入極端恐懼；BofA 牛熊指標每週更新一次，原始報告不對外公開。",
-        "zhCN": "其他机构公开发布的指标。CNN 恐惧贪婪反应快但偏短期，常在股价触底前就已进入极端恐惧；BofA 牛熊指标每周更新一次，原始报告不对外公开。",
-        "en": "Sentiment gauges published by other institutions. CNN Fear & Greed reacts quickly but runs short-term, often reaching extreme fear well before prices bottom. The BofA Bull & Bear Indicator updates weekly, and the underlying report is not public."
+        "zhTW": "外部機構主流基準（CNN、BofA）與 SIO 即時市場恐懼廣度，皆為免費即時更新，快速掌握今日市場冷熱。",
+        "zhCN": "外部机构主流基准（CNN、BofA）与 SIO 实时市场恐惧广度，皆为免费实时更新，快速掌握今日市场冷热。",
+        "en": "Public benchmark indices (CNN, BofA) alongside SIO’s live Market Fear Breadth — free and updated live to gauge today’s market temperature."
       },
-      "korean": "다른 기관이 공개하는 지표입니다. CNN 공포·탐욕 지수는 반응이 빠르지만 단기 성향이 강해 주가 저점이 형성되기 전에 이미 극도의 공포 구간에 진입하는 경우가 많습니다. BofA Bull & Bear 지표는 매주 갱신되며 원본 보고서는 공개되지 않습니다.",
+      "korean": "외부 주요 기준 지표(CNN, BofA)와 SIO 실시간 극단적 공포 종목 비율을 무료로 최신 제공해 오늘 시장 온도를 빠르게 파악할 수 있습니다.",
       "candidateSource": "docs/i18n/ko-KR-review/07-watchlist-sentiment-board.draft.json",
       "alternatives": [],
       "englishFallback": {
@@ -59349,7 +59349,7 @@
         "values": [
           {
             "key": "sentimentBoard.groups.external.note",
-            "value": "Sentiment gauges published by other institutions. CNN Fear & Greed reacts quickly but runs short-term, often reaching extreme fear well before prices bottom. The BofA Bull & Bear Indicator updates weekly, and the underlying report is not public."
+            "value": "Public benchmark indices (CNN, BofA) alongside SIO’s live Market Fear Breadth — free and updated live to gauge today’s market temperature."
           }
         ]
       },
@@ -59365,11 +59365,11 @@
     {
       "key": "sentimentBoard.groups.us.title",
       "source": {
-        "zhTW": "美股情緒指標",
-        "zhCN": "美股情绪指标",
-        "en": "US sentiment indicators"
+        "zhTW": "美股底層指標",
+        "zhCN": "美股底层指标",
+        "en": "US Underlying Indicators"
       },
-      "korean": "미국 시장 심리 지표",
+      "korean": "미국 시장 세부 지표",
       "candidateSource": "docs/i18n/ko-KR-review/07-watchlist-sentiment-board.draft.json",
       "alternatives": [],
       "englishFallback": {
@@ -59378,7 +59378,7 @@
         "values": [
           {
             "key": "sentimentBoard.groups.us.title",
-            "value": "US sentiment indicators"
+            "value": "US Underlying Indicators"
           }
         ]
       },
@@ -59423,11 +59423,11 @@
     {
       "key": "sentimentBoard.groups.tw.title",
       "source": {
-        "zhTW": "台股情緒指標",
-        "zhCN": "台湾股市情绪指标",
-        "en": "Taiwan sentiment indicators"
+        "zhTW": "台股底層指標",
+        "zhCN": "台股底层指标",
+        "en": "Taiwan Underlying Indicators"
       },
-      "korean": "대만 시장 심리 지표",
+      "korean": "대만 시장 세부 지표",
       "candidateSource": "docs/i18n/ko-KR-review/07-watchlist-sentiment-board.draft.json",
       "alternatives": [],
       "englishFallback": {
@@ -59436,7 +59436,7 @@
         "values": [
           {
             "key": "sentimentBoard.groups.tw.title",
-            "value": "Taiwan sentiment indicators"
+            "value": "Taiwan Underlying Indicators"
           }
         ]
       },
@@ -60228,8 +60228,12 @@
         ]
       },
       "placeholders": {
-        "source": ["date"],
-        "proposed": ["date"],
+        "source": [
+          "date"
+        ],
+        "proposed": [
+          "date"
+        ],
         "match": true,
         "englishFallbackMatch": true
       },
@@ -60246,371 +60250,1187 @@
       "korean": "무료 플랜에서도 공개 시장 지표는 최신 수치를 바로 확인할 수 있습니다. 🔒 표시가 있는 SIO 종합 지수와 파생 지표는 약 60일 지연됩니다(현재 {{date}} 기준, 주간 지표는 {{weeklyDate}} 기준).",
       "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
       "alternatives": [],
-      "englishFallback": { "status": "direct", "key": "sentimentBoard.delayBannerBodyWithWeekly", "values": [] },
-      "placeholders": { "source": ["date", "weeklyDate"], "proposed": ["date", "weeklyDate"], "match": true, "englishFallbackMatch": true },
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentBoard.delayBannerBodyWithWeekly",
+        "values": []
+      },
+      "placeholders": {
+        "source": [
+          "date",
+          "weeklyDate"
+        ],
+        "proposed": [
+          "date",
+          "weeklyDate"
+        ],
+        "match": true,
+        "englishFallbackMatch": true
+      },
       "approvalStatus": "reviewed_by_delegated_editor_not_released",
       "legacy171Reconciliation": "not_applicable"
     },
     {
       "key": "sentimentBoard.viewHistoricalDetail",
-      "source": { "zhTW": "查看歷史深度分析", "zhCN": "查看历史深度分析", "en": "View historical analysis" },
+      "source": {
+        "zhTW": "查看歷史深度分析",
+        "zhCN": "查看历史深度分析",
+        "en": "View historical analysis"
+      },
       "korean": "과거 심층 분석 보기",
       "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
       "alternatives": [],
-      "englishFallback": { "status": "direct", "key": "sentimentBoard.viewHistoricalDetail", "values": [] },
-      "placeholders": { "source": [], "proposed": [], "match": true, "englishFallbackMatch": true },
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentBoard.viewHistoricalDetail",
+        "values": []
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
       "approvalStatus": "reviewed_by_delegated_editor_not_released",
       "legacy171Reconciliation": "not_applicable"
     },
     {
       "key": "sentimentBoard.snapshotBadge",
-      "source": { "zhTW": "延遲資料 · 截至 {{date}}", "zhCN": "延迟数据 · 截至 {{date}}", "en": "Delayed · as of {{date}}" },
+      "source": {
+        "zhTW": "延遲資料 · 截至 {{date}}",
+        "zhCN": "延迟数据 · 截至 {{date}}",
+        "en": "Delayed · as of {{date}}"
+      },
       "korean": "지연 데이터 · {{date}} 기준",
       "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
       "alternatives": [],
-      "englishFallback": { "status": "direct", "key": "sentimentBoard.snapshotBadge", "values": [] },
-      "placeholders": { "source": ["date"], "proposed": ["date"], "match": true, "englishFallbackMatch": true },
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentBoard.snapshotBadge",
+        "values": []
+      },
+      "placeholders": {
+        "source": [
+          "date"
+        ],
+        "proposed": [
+          "date"
+        ],
+        "match": true,
+        "englishFallbackMatch": true
+      },
       "approvalStatus": "reviewed_by_delegated_editor_not_released",
       "legacy171Reconciliation": "not_applicable"
     },
     {
       "key": "sentimentBoard.todayScoreLabel",
-      "source": { "zhTW": "今日最新分數：", "zhCN": "今日最新分数：", "en": "Today’s latest score:" },
-      "korean": "오늘 최신 점수:",
+      "source": {
+        "zhTW": "今日最新分數",
+        "zhCN": "今日最新分数",
+        "en": "Today’s latest score"
+      },
+      "korean": "오늘 최신 점수",
       "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
       "alternatives": [],
-      "englishFallback": { "status": "direct", "key": "sentimentBoard.todayScoreLabel", "values": [] },
-      "placeholders": { "source": [], "proposed": [], "match": true, "englishFallbackMatch": true },
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentBoard.todayScoreLabel",
+        "values": []
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "not_applicable"
+    },
+    {
+      "key": "sentimentBoard.jumpNavAria",
+      "source": {
+        "zhTW": "情緒指標區塊導覽",
+        "zhCN": "情绪指标区块导航",
+        "en": "Sentiment indicator sections"
+      },
+      "korean": "시장 심리 지표 섹션 바로가기",
+      "candidateSource": "sentiment-indicators-free-ux-review-2026-12-20",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentBoard.jumpNavAria",
+        "values": []
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "not_applicable"
+    },
+    {
+      "key": "sentimentBoard.livePulseEyebrow",
+      "source": {
+        "zhTW": "即時公開 · 免費更新",
+        "zhCN": "实时公开 · 免费更新",
+        "en": "Live public data · Free"
+      },
+      "korean": "무료 공개 · 실시간 업데이트",
+      "candidateSource": "sentiment-indicators-free-ux-review-2026-12-20",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentBoard.livePulseEyebrow",
+        "values": []
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "not_applicable"
+    },
+    {
+      "key": "sentimentBoard.compositeEyebrow",
+      "source": {
+        "zhTW": "SIO 綜合模型 · 0–100 長線分數",
+        "zhCN": "SIO 综合模型 · 0–100 长线分数",
+        "en": "SIO Composite Model · 0–100 Long-Term Score"
+      },
+      "korean": "SIO 종합 모델 · 0–100 장기 점수",
+      "candidateSource": "sentiment-indicators-free-ux-review-2026-12-20",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentBoard.compositeEyebrow",
+        "values": []
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "not_applicable"
+    },
+    {
+      "key": "sentimentBoard.compositeHeading",
+      "source": {
+        "zhTW": "SIO 市場情緒綜合指標",
+        "zhCN": "SIO 市场情绪综合指标",
+        "en": "SIO Composite Sentiment Indices"
+      },
+      "korean": "SIO 시장 심리 종합 지수",
+      "candidateSource": "sentiment-indicators-free-ux-review-2026-12-20",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentBoard.compositeHeading",
+        "values": []
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "not_applicable"
+    },
+    {
+      "key": "sentimentBoard.compositeNoteFree",
+      "source": {
+        "zhTW": "單一指標常彼此分歧。SIO 整合下方美股與台股底層指標計算長線情緒總分；免費版可回顧完整歷史與 60 天前分數（截至 {{date}}），升級 Pro 解鎖今日最新分數。",
+        "zhCN": "单一指标常彼此分歧。SIO 整合下方美股与台股底层指标计算长线情绪总分；免费版可回顾完整历史与 60 天前分数（截至 {{date}}），升级 Pro 解锁今日最新分数。",
+        "en": "Individual signals often disagree. SIO synthesizes the US and Taiwan indicators below into a 0–100 long-term score. Free accounts include full history through {{date}}; upgrade to Pro for today’s score."
+      },
+      "korean": "개별 지표는 서로 엇갈릴 때가 많습니다. SIO는 아래 미국·대만 세부 지표를 통합해 장기 심리 점수를 산출합니다. 무료 플랜에서는 {{date}} 기준 과거 기록까지 확인할 수 있으며, Pro로 오늘 점수를 열 수 있습니다.",
+      "candidateSource": "sentiment-indicators-free-ux-review-2026-12-20",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentBoard.compositeNoteFree",
+        "values": []
+      },
+      "placeholders": {
+        "source": [
+          "date"
+        ],
+        "proposed": [
+          "date"
+        ],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "not_applicable"
+    },
+    {
+      "key": "sentimentBoard.compositeNoteFreeWithWeekly",
+      "source": {
+        "zhTW": "單一指標常彼此分歧。SIO 整合下方美股與台股底層指標計算長線情緒總分；免費版可回顧完整歷史與 60 天前分數（截至 {{date}}，週頻指標為 {{weeklyDate}}），升級 Pro 解鎖今日最新分數。",
+        "zhCN": "单一指标常彼此分歧。SIO 整合下方美股与台股底层指标计算长线情绪总分；免费版可回顾完整历史与 60 天前分数（截至 {{date}}，周频指标为 {{weeklyDate}}），升级 Pro 解锁今日最新分数。",
+        "en": "Individual signals often disagree. SIO synthesizes the US and Taiwan indicators below into a 0–100 long-term score. Free accounts include history through {{date}} (weekly through {{weeklyDate}}); upgrade to Pro for today’s score."
+      },
+      "korean": "개별 지표는 서로 엇갈릴 때가 많습니다. SIO는 아래 미국·대만 세부 지표를 통합해 장기 심리 점수를 산출합니다. 무료 플랜에서는 {{date}} 기준(주간 지표 {{weeklyDate}})까지 확인할 수 있으며, Pro로 오늘 점수를 열 수 있습니다.",
+      "candidateSource": "sentiment-indicators-free-ux-review-2026-12-20",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentBoard.compositeNoteFreeWithWeekly",
+        "values": []
+      },
+      "placeholders": {
+        "source": [
+          "date",
+          "weeklyDate"
+        ],
+        "proposed": [
+          "date",
+          "weeklyDate"
+        ],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "not_applicable"
+    },
+    {
+      "key": "sentimentBoard.compositeNotePro",
+      "source": {
+        "zhTW": "整合下方美股與台股底層指標的即時長線情緒總分，點擊進入深度分析查看歷史走勢與分項權重。",
+        "zhCN": "整合下方美股与台股底层指标的实时长线情绪总分，点击进入深度分析查看历史走势与分项权重。",
+        "en": "Live long-term sentiment scores synthesized from the US and Taiwan indicators below. Open full analysis for historical charts and component weights."
+      },
+      "korean": "아래 미국·대만 세부 지표를 통합한 최신 장기 심리 점수입니다. 심층 분석에서 과거 추이와 항목별 기여도를 확인하세요.",
+      "candidateSource": "sentiment-indicators-free-ux-review-2026-12-20",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentBoard.compositeNotePro",
+        "values": []
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "not_applicable"
+    },
+    {
+      "key": "sentimentBoard.proLiveBadge",
+      "source": {
+        "zhTW": "Pro 即時",
+        "zhCN": "Pro 实时",
+        "en": "Pro live"
+      },
+      "korean": "Pro 실시간",
+      "candidateSource": "sentiment-indicators-free-ux-review-2026-12-20",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentBoard.proLiveBadge",
+        "values": []
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "not_applicable"
+    },
+    {
+      "key": "sentimentBoard.unlockTodayTrialCta",
+      "source": {
+        "zhTW": "免綁卡解鎖今日分數",
+        "zhCN": "免绑卡解锁今日分数",
+        "en": "Unlock today’s score free"
+      },
+      "korean": "무료 체험으로 오늘 점수 열기",
+      "candidateSource": "sentiment-indicators-free-ux-review-2026-12-20",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentBoard.unlockTodayTrialCta",
+        "values": []
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "not_applicable"
+    },
+    {
+      "key": "sentimentBoard.unlockTodayUpgradeCta",
+      "source": {
+        "zhTW": "升級 Pro 解鎖今日分數",
+        "zhCN": "升级 Pro 解锁今日分数",
+        "en": "Upgrade to unlock today’s score"
+      },
+      "korean": "Pro로 오늘 점수 열기",
+      "candidateSource": "sentiment-indicators-free-ux-review-2026-12-20",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentBoard.unlockTodayUpgradeCta",
+        "values": []
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "not_applicable"
+    },
+    {
+      "key": "sentimentBoard.historicalScoreLabel",
+      "source": {
+        "zhTW": "{{date}} 歷史分數",
+        "zhCN": "{{date}} 历史分数",
+        "en": "Historical score · {{date}}"
+      },
+      "korean": "{{date}} 과거 점수",
+      "candidateSource": "sentiment-indicators-free-ux-review-2026-12-20",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentBoard.historicalScoreLabel",
+        "values": []
+      },
+      "placeholders": {
+        "source": [
+          "date"
+        ],
+        "proposed": [
+          "date"
+        ],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "not_applicable"
+    },
+    {
+      "key": "sentimentBoard.usMarketEyebrow",
+      "source": {
+        "zhTW": "US MARKET · {{count}} 項指標",
+        "zhCN": "US MARKET · {{count}} 项指标",
+        "en": "US MARKET · {{count}} INDICATORS"
+      },
+      "korean": "US MARKET · {{count}}개 지표",
+      "candidateSource": "sentiment-indicators-free-ux-review-2026-12-20",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentBoard.usMarketEyebrow",
+        "values": []
+      },
+      "placeholders": {
+        "source": [
+          "count"
+        ],
+        "proposed": [
+          "count"
+        ],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "not_applicable"
+    },
+    {
+      "key": "sentimentBoard.twMarketEyebrow",
+      "source": {
+        "zhTW": "TW MARKET · {{count}} 項指標",
+        "zhCN": "TW MARKET · {{count}} 项指标",
+        "en": "TW MARKET · {{count}} INDICATORS"
+      },
+      "korean": "TW MARKET · {{count}}개 지표",
+      "candidateSource": "sentiment-indicators-free-ux-review-2026-12-20",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentBoard.twMarketEyebrow",
+        "values": []
+      },
+      "placeholders": {
+        "source": [
+          "count"
+        ],
+        "proposed": [
+          "count"
+        ],
+        "match": true,
+        "englishFallbackMatch": true
+      },
       "approvalStatus": "reviewed_by_delegated_editor_not_released",
       "legacy171Reconciliation": "not_applicable"
     },
     {
       "key": "sentimentBoard.todayScoreLocked",
-      "source": { "zhTW": "僅限 Pro 會員查看", "zhCN": "仅限 Pro 会员查看", "en": "Pro members only" },
+      "source": {
+        "zhTW": "僅限 Pro 會員查看",
+        "zhCN": "仅限 Pro 会员查看",
+        "en": "Pro members only"
+      },
       "korean": "Pro 회원 전용",
       "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
       "alternatives": [],
-      "englishFallback": { "status": "direct", "key": "sentimentBoard.todayScoreLocked", "values": [] },
-      "placeholders": { "source": [], "proposed": [], "match": true, "englishFallbackMatch": true },
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentBoard.todayScoreLocked",
+        "values": []
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
       "approvalStatus": "reviewed_by_delegated_editor_not_released",
       "legacy171Reconciliation": "not_applicable"
     },
     {
       "key": "sentimentBoard.bofaRatings.extremeBullish",
-      "source": { "zhTW": "極度偏多 · 賣出訊號", "zhCN": "极度偏多 · 卖出信号", "en": "Extreme bullish · Sell" },
+      "source": {
+        "zhTW": "極度偏多 · 賣出訊號",
+        "zhCN": "极度偏多 · 卖出信号",
+        "en": "Extreme bullish · Sell"
+      },
       "korean": "극단적 강세 · 매도 신호",
       "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
       "alternatives": [],
-      "englishFallback": { "status": "direct", "key": "sentimentBoard.bofaRatings.extremeBullish", "values": [] },
-      "placeholders": { "source": [], "proposed": [], "match": true, "englishFallbackMatch": true },
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentBoard.bofaRatings.extremeBullish",
+        "values": []
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
       "approvalStatus": "reviewed_by_delegated_editor_not_released",
       "legacy171Reconciliation": "not_applicable"
     },
     {
       "key": "sentimentBoard.bofaRatings.neutral",
-      "source": { "zhTW": "中性區間", "zhCN": "中性区间", "en": "Neutral zone" },
+      "source": {
+        "zhTW": "中性區間",
+        "zhCN": "中性区间",
+        "en": "Neutral zone"
+      },
       "korean": "중립 구간",
       "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
       "alternatives": [],
-      "englishFallback": { "status": "direct", "key": "sentimentBoard.bofaRatings.neutral", "values": [] },
-      "placeholders": { "source": [], "proposed": [], "match": true, "englishFallbackMatch": true },
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentBoard.bofaRatings.neutral",
+        "values": []
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
       "approvalStatus": "reviewed_by_delegated_editor_not_released",
       "legacy171Reconciliation": "not_applicable"
     },
     {
       "key": "sentimentBoard.bofaRatings.extremeBearish",
-      "source": { "zhTW": "極度偏空 · 買進訊號", "zhCN": "极度偏空 · 买入信号", "en": "Extreme bearish · Buy" },
+      "source": {
+        "zhTW": "極度偏空 · 買進訊號",
+        "zhCN": "极度偏空 · 买入信号",
+        "en": "Extreme bearish · Buy"
+      },
       "korean": "극단적 약세 · 매수 신호",
       "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
       "alternatives": [],
-      "englishFallback": { "status": "direct", "key": "sentimentBoard.bofaRatings.extremeBearish", "values": [] },
-      "placeholders": { "source": [], "proposed": [], "match": true, "englishFallbackMatch": true },
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentBoard.bofaRatings.extremeBearish",
+        "values": []
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
       "approvalStatus": "reviewed_by_delegated_editor_not_released",
       "legacy171Reconciliation": "not_applicable"
     },
     {
       "key": "sentimentBoard.delayedBadgeShort",
-      "source": { "zhTW": "延遲 60 天", "zhCN": "延迟 60 天", "en": "60d delay" },
+      "source": {
+        "zhTW": "延遲 60 天",
+        "zhCN": "延迟 60 天",
+        "en": "60d delay"
+      },
       "korean": "60일 지연",
       "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
       "alternatives": [],
-      "englishFallback": { "status": "direct", "key": "sentimentBoard.delayedBadgeShort", "values": [] },
-      "placeholders": { "source": [], "proposed": [], "match": true, "englishFallbackMatch": true },
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentBoard.delayedBadgeShort",
+        "values": []
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
       "approvalStatus": "reviewed_by_delegated_editor_not_released",
       "legacy171Reconciliation": "not_applicable"
     },
     {
       "key": "sentimentBoard.delayedBadgeTooltip",
-      "source": { "zhTW": "免費版延遲約 60 天（截至 {{date}}）。點擊試用 Pro 解鎖今日最新數據。", "zhCN": "免费版延迟约 60 天（截至 {{date}}）。点击试用 Pro 解锁今日最新数据。", "en": "Delayed by about 60 days on the free plan (through {{date}}). Click to try Pro for today’s latest reading." },
+      "source": {
+        "zhTW": "免費版延遲約 60 天（截至 {{date}}）。點擊試用 Pro 解鎖今日最新數據。",
+        "zhCN": "免费版延迟约 60 天（截至 {{date}}）。点击试用 Pro 解锁今日最新数据。",
+        "en": "Delayed by about 60 days on the free plan (through {{date}}). Click to try Pro for today’s latest reading."
+      },
       "korean": "무료 플랜에서는 약 60일 지연됩니다({{date}} 기준). 클릭하여 Pro 체험으로 최신 수치를 확인하세요.",
       "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
       "alternatives": [],
-      "englishFallback": { "status": "direct", "key": "sentimentBoard.delayedBadgeTooltip", "values": [] },
-      "placeholders": { "source": ["date"], "proposed": ["date"], "match": true, "englishFallbackMatch": true },
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentBoard.delayedBadgeTooltip",
+        "values": []
+      },
+      "placeholders": {
+        "source": [
+          "date"
+        ],
+        "proposed": [
+          "date"
+        ],
+        "match": true,
+        "englishFallbackMatch": true
+      },
       "approvalStatus": "reviewed_by_delegated_editor_not_released",
       "legacy171Reconciliation": "not_applicable"
     },
     {
       "key": "sentimentBoard.delayedSectionHeading",
-      "source": { "zhTW": "進階衍生指標 · 免費版延遲 60 天（截至 {{date}}）", "zhCN": "进阶衍生指标 · 免费版延迟 60 天（截至 {{date}}）", "en": "Derived indicators · 60-day free delay (through {{date}})" },
+      "source": {
+        "zhTW": "進階衍生指標 · 免費版延遲 60 天（截至 {{date}}）",
+        "zhCN": "进阶衍生指标 · 免费版延迟 60 天（截至 {{date}}）",
+        "en": "Derived indicators · 60-day free delay (through {{date}})"
+      },
       "korean": "파생 지표 · 무료 플랜 60일 지연({{date}} 기준)",
       "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
       "alternatives": [],
-      "englishFallback": { "status": "direct", "key": "sentimentBoard.delayedSectionHeading", "values": [] },
-      "placeholders": { "source": ["date"], "proposed": ["date"], "match": true, "englishFallbackMatch": true },
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentBoard.delayedSectionHeading",
+        "values": []
+      },
+      "placeholders": {
+        "source": [
+          "date"
+        ],
+        "proposed": [
+          "date"
+        ],
+        "match": true,
+        "englishFallbackMatch": true
+      },
       "approvalStatus": "reviewed_by_delegated_editor_not_released",
       "legacy171Reconciliation": "not_applicable"
     },
     {
       "key": "sentimentBoard.delayedSectionCta",
-      "source": { "zhTW": "升級 Pro 解鎖最新", "zhCN": "升级 Pro 解锁最新", "en": "Upgrade to Pro for live data" },
+      "source": {
+        "zhTW": "升級 Pro 解鎖最新",
+        "zhCN": "升级 Pro 解锁最新",
+        "en": "Upgrade to Pro for live data"
+      },
       "korean": "Pro로 최신 수치 열기",
       "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
       "alternatives": [],
-      "englishFallback": { "status": "direct", "key": "sentimentBoard.delayedSectionCta", "values": [] },
-      "placeholders": { "source": [], "proposed": [], "match": true, "englishFallbackMatch": true },
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentBoard.delayedSectionCta",
+        "values": []
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
       "approvalStatus": "reviewed_by_delegated_editor_not_released",
       "legacy171Reconciliation": "not_applicable"
     },
     {
       "key": "sentimentBoard.generatedAtDelayedNote",
-      "source": { "zhTW": "（免費版延遲指標資料截至 {{date}}）", "zhCN": "（免费版延迟指标数据截至 {{date}}）", "en": "(free plan delayed indicators through {{date}})" },
+      "source": {
+        "zhTW": "（免費版延遲指標資料截至 {{date}}）",
+        "zhCN": "（免费版延迟指标数据截至 {{date}}）",
+        "en": "(free plan delayed indicators through {{date}})"
+      },
       "korean": "(무료 플랜 지연 지표는 {{date}} 기준)",
       "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
       "alternatives": [],
-      "englishFallback": { "status": "direct", "key": "sentimentBoard.generatedAtDelayedNote", "values": [] },
-      "placeholders": { "source": ["date"], "proposed": ["date"], "match": true, "englishFallbackMatch": true },
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentBoard.generatedAtDelayedNote",
+        "values": []
+      },
+      "placeholders": {
+        "source": [
+          "date"
+        ],
+        "proposed": [
+          "date"
+        ],
+        "match": true,
+        "englishFallbackMatch": true
+      },
       "approvalStatus": "reviewed_by_delegated_editor_not_released",
       "legacy171Reconciliation": "not_applicable"
     },
     {
       "key": "sentimentBoard.breadthAboveThreshold",
-      "source": { "zhTW": "高於警戒線（{{threshold}}%）", "zhCN": "高于警戒线（{{threshold}}%）", "en": "Above alert level ({{threshold}}%)" },
-      "korean": "경계선 초과({{threshold}}%)",
+      "source": {
+        "zhTW": "已達歷史前 10% 恐慌",
+        "zhCN": "已达历史前 10% 恐慌",
+        "en": "In top 10% historical fear"
+      },
+      "korean": "역사적 상위 10% 공포 도달",
       "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
       "alternatives": [],
-      "englishFallback": { "status": "direct", "key": "sentimentBoard.breadthAboveThreshold", "values": [] },
-      "placeholders": { "source": ["threshold"], "proposed": ["threshold"], "match": true, "englishFallbackMatch": true },
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentBoard.breadthAboveThreshold",
+        "values": []
+      },
+      "placeholders": {
+        "source": [
+          "threshold"
+        ],
+        "proposed": [
+          "threshold"
+        ],
+        "match": true,
+        "englishFallbackMatch": true
+      },
       "approvalStatus": "reviewed_by_delegated_editor_not_released",
       "legacy171Reconciliation": "not_applicable"
     },
     {
       "key": "sentimentBoard.breadthNormal",
-      "source": { "zhTW": "正常區間（<{{threshold}}%）", "zhCN": "正常区间（<{{threshold}}%）", "en": "Normal range (<{{threshold}}%)" },
-      "korean": "정상 구간({{threshold}}% 미만)",
+      "source": {
+        "zhTW": "正常區間",
+        "zhCN": "正常区间",
+        "en": "Normal range"
+      },
+      "korean": "정상 구간",
       "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
       "alternatives": [],
-      "englishFallback": { "status": "direct", "key": "sentimentBoard.breadthNormal", "values": [] },
-      "placeholders": { "source": ["threshold"], "proposed": ["threshold"], "match": true, "englishFallbackMatch": true },
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentBoard.breadthNormal",
+        "values": []
+      },
+      "placeholders": {
+        "source": [
+          "threshold"
+        ],
+        "proposed": [
+          "threshold"
+        ],
+        "match": true,
+        "englishFallbackMatch": true
+      },
       "approvalStatus": "reviewed_by_delegated_editor_not_released",
       "legacy171Reconciliation": "not_applicable"
     },
     {
       "key": "sentimentBoard.indicatorNames.market-fear-breadth-us",
-      "source": { "zhTW": "市場恐懼廣度", "zhCN": "市场恐惧广度", "en": "Market Fear Breadth" },
-      "korean": "극단적 공포 종목 비율",
+      "source": {
+        "zhTW": "美股市場恐懼廣度",
+        "zhCN": "美股市场恐惧广度",
+        "en": "US Market Fear Breadth"
+      },
+      "korean": "미국 극단적 공포 종목 비율",
       "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
       "alternatives": [],
-      "englishFallback": { "status": "direct", "key": "sentimentBoard.indicatorNames.market-fear-breadth-us", "values": [] },
-      "placeholders": { "source": [], "proposed": [], "match": true, "englishFallbackMatch": true },
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentBoard.indicatorNames.market-fear-breadth-us",
+        "values": []
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
       "approvalStatus": "reviewed_by_delegated_editor_not_released",
       "legacy171Reconciliation": "not_applicable"
     },
     {
       "key": "sentimentBoard.indicatorNames.market-fear-breadth-tw",
-      "source": { "zhTW": "市場恐懼廣度", "zhCN": "市场恐惧广度", "en": "Market Fear Breadth" },
-      "korean": "극단적 공포 종목 비율",
+      "source": {
+        "zhTW": "台股市場恐懼廣度",
+        "zhCN": "台股市场恐惧广度",
+        "en": "Taiwan Market Fear Breadth"
+      },
+      "korean": "대만 극단적 공포 종목 비율",
       "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
       "alternatives": [],
-      "englishFallback": { "status": "direct", "key": "sentimentBoard.indicatorNames.market-fear-breadth-tw", "values": [] },
-      "placeholders": { "source": [], "proposed": [], "match": true, "englishFallbackMatch": true },
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentBoard.indicatorNames.market-fear-breadth-tw",
+        "values": []
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
       "approvalStatus": "reviewed_by_delegated_editor_not_released",
       "legacy171Reconciliation": "not_applicable"
     },
     {
       "key": "sentimentBoard.publishers.taifex",
-      "source": { "zhTW": "臺灣期貨交易所", "zhCN": "台湾期货交易所", "en": "TAIFEX" },
+      "source": {
+        "zhTW": "臺灣期貨交易所",
+        "zhCN": "台湾期货交易所",
+        "en": "TAIFEX"
+      },
       "korean": "TAIFEX",
       "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
       "alternatives": [],
-      "englishFallback": { "status": "direct", "key": "sentimentBoard.publishers.taifex", "values": [] },
-      "placeholders": { "source": [], "proposed": [], "match": true, "englishFallbackMatch": true },
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentBoard.publishers.taifex",
+        "values": []
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
       "approvalStatus": "reviewed_by_delegated_editor_not_released",
       "legacy171Reconciliation": "not_applicable"
     },
     {
       "key": "sentimentBoard.publishers.twse",
-      "source": { "zhTW": "臺灣證券交易所", "zhCN": "台湾证券交易所", "en": "TWSE" },
+      "source": {
+        "zhTW": "臺灣證券交易所",
+        "zhCN": "台湾证券交易所",
+        "en": "TWSE"
+      },
       "korean": "TWSE",
       "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
       "alternatives": [],
-      "englishFallback": { "status": "direct", "key": "sentimentBoard.publishers.twse", "values": [] },
-      "placeholders": { "source": [], "proposed": [], "match": true, "englishFallbackMatch": true },
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentBoard.publishers.twse",
+        "values": []
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
       "approvalStatus": "reviewed_by_delegated_editor_not_released",
       "legacy171Reconciliation": "not_applicable"
     },
     {
       "key": "authDialog.proTrialBenefit1",
-      "source": { "zhTW": "立即解鎖今日最新 SIO 美股／台股綜合情緒分數", "zhCN": "立即解锁今日最新 SIO 美股／台股综合情绪分数", "en": "Unlock today’s latest SIO US & Taiwan composite sentiment scores" },
+      "source": {
+        "zhTW": "立即解鎖今日最新 SIO 美股／台股綜合情緒分數",
+        "zhCN": "立即解锁今日最新 SIO 美股／台股综合情绪分数",
+        "en": "Unlock today’s latest SIO US & Taiwan composite sentiment scores"
+      },
       "korean": "오늘 최신 SIO 미국·대만 종합 시장 심리 점수 즉시 열기",
       "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
       "alternatives": [],
-      "englishFallback": { "status": "direct", "key": "authDialog.proTrialBenefit1", "values": [] },
-      "placeholders": { "source": [], "proposed": [], "match": true, "englishFallbackMatch": true },
+      "englishFallback": {
+        "status": "direct",
+        "key": "authDialog.proTrialBenefit1",
+        "values": []
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
       "approvalStatus": "reviewed_by_delegated_editor_not_released",
       "legacy171Reconciliation": "not_applicable"
     },
     {
       "key": "authDialog.proTrialBenefit2",
-      "source": { "zhTW": "查看近 60 天即時走勢與所有進階指標最新讀數", "zhCN": "查看近 60 天实时走势与所有进阶指标最新读数", "en": "View the latest 60-day trends and live readings for all derived indicators" },
+      "source": {
+        "zhTW": "查看近 60 天即時走勢與所有進階指標最新讀數",
+        "zhCN": "查看近 60 天实时走势与所有进阶指标最新读数",
+        "en": "View the latest 60-day trends and live readings for all derived indicators"
+      },
       "korean": "최근 60일 추이와 모든 파생 지표 최신 수치 확인",
       "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
       "alternatives": [],
-      "englishFallback": { "status": "direct", "key": "authDialog.proTrialBenefit2", "values": [] },
-      "placeholders": { "source": [], "proposed": [], "match": true, "englishFallbackMatch": true },
+      "englishFallback": {
+        "status": "direct",
+        "key": "authDialog.proTrialBenefit2",
+        "values": []
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
       "approvalStatus": "reviewed_by_delegated_editor_not_released",
       "legacy171Reconciliation": "not_applicable"
     },
     {
       "key": "authDialog.proTrialBenefit3",
-      "source": { "zhTW": "免綁卡完整體驗 Pro 功能", "zhCN": "免绑卡完整体验 Pro 功能", "en": "Explore full Pro features with no credit card required" },
+      "source": {
+        "zhTW": "免綁卡完整體驗 Pro 功能",
+        "zhCN": "免绑卡完整体验 Pro 功能",
+        "en": "Explore full Pro features with no credit card required"
+      },
       "korean": "카드 등록 없이 Pro 기능 전체 체험",
       "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
       "alternatives": [],
-      "englishFallback": { "status": "direct", "key": "authDialog.proTrialBenefit3", "values": [] },
-      "placeholders": { "source": [], "proposed": [], "match": true, "englishFallbackMatch": true },
+      "englishFallback": {
+        "status": "direct",
+        "key": "authDialog.proTrialBenefit3",
+        "values": []
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
       "approvalStatus": "reviewed_by_delegated_editor_not_released",
       "legacy171Reconciliation": "not_applicable"
     },
     {
       "key": "sentimentIndicatorPages.historicalSnapshotReading",
-      "source": { "zhTW": "歷史讀數（免費版截至 {{date}}）", "zhCN": "历史读数（免费版截至 {{date}}）", "en": "Historical reading (free plan through {{date}})" },
+      "source": {
+        "zhTW": "歷史讀數（免費版截至 {{date}}）",
+        "zhCN": "历史读数（免费版截至 {{date}}）",
+        "en": "Historical reading (free plan through {{date}})"
+      },
       "korean": "과거 수치(무료 플랜 {{date}} 기준)",
       "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
       "alternatives": [],
-      "englishFallback": { "status": "direct", "key": "sentimentIndicatorPages.historicalSnapshotReading", "values": [] },
-      "placeholders": { "source": ["date"], "proposed": ["date"], "match": true, "englishFallbackMatch": true },
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentIndicatorPages.historicalSnapshotReading",
+        "values": []
+      },
+      "placeholders": {
+        "source": [
+          "date"
+        ],
+        "proposed": [
+          "date"
+        ],
+        "match": true,
+        "englishFallbackMatch": true
+      },
       "approvalStatus": "reviewed_by_delegated_editor_not_released",
       "legacy171Reconciliation": "not_applicable"
     },
     {
       "key": "sentimentIndicatorPages.unlockLatestTrialCta",
-      "source": { "zhTW": "免綁卡查看今日最新", "zhCN": "免绑卡查看今日最新", "en": "Try Pro free for today’s latest" },
+      "source": {
+        "zhTW": "免綁卡查看今日最新",
+        "zhCN": "免绑卡查看今日最新",
+        "en": "Try Pro free for today’s latest"
+      },
       "korean": "무료 체험으로 오늘 수치 보기",
       "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
       "alternatives": [],
-      "englishFallback": { "status": "direct", "key": "sentimentIndicatorPages.unlockLatestTrialCta", "values": [] },
-      "placeholders": { "source": [], "proposed": [], "match": true, "englishFallbackMatch": true },
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentIndicatorPages.unlockLatestTrialCta",
+        "values": []
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
       "approvalStatus": "reviewed_by_delegated_editor_not_released",
       "legacy171Reconciliation": "not_applicable"
     },
     {
       "key": "sentimentIndicatorPages.unlockLatestUpgradeCta",
-      "source": { "zhTW": "升級查看今日最新", "zhCN": "升级查看今日最新", "en": "Upgrade for today’s latest" },
+      "source": {
+        "zhTW": "升級查看今日最新",
+        "zhCN": "升级查看今日最新",
+        "en": "Upgrade for today’s latest"
+      },
       "korean": "업그레이드하고 최신 수치 보기",
       "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
       "alternatives": [],
-      "englishFallback": { "status": "direct", "key": "sentimentIndicatorPages.unlockLatestUpgradeCta", "values": [] },
-      "placeholders": { "source": [], "proposed": [], "match": true, "englishFallbackMatch": true },
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentIndicatorPages.unlockLatestUpgradeCta",
+        "values": []
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
       "approvalStatus": "reviewed_by_delegated_editor_not_released",
       "legacy171Reconciliation": "not_applicable"
     },
     {
       "key": "sentimentIndicatorPages.breadthMarketUs",
-      "source": { "zhTW": "美股", "zhCN": "美股", "en": "US" },
+      "source": {
+        "zhTW": "美股",
+        "zhCN": "美股",
+        "en": "US"
+      },
       "korean": "미국",
       "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
       "alternatives": [],
-      "englishFallback": { "status": "direct", "key": "sentimentIndicatorPages.breadthMarketUs", "values": [] },
-      "placeholders": { "source": [], "proposed": [], "match": true, "englishFallbackMatch": true },
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentIndicatorPages.breadthMarketUs",
+        "values": []
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
       "approvalStatus": "reviewed_by_delegated_editor_not_released",
       "legacy171Reconciliation": "not_applicable"
     },
     {
       "key": "sentimentIndicatorPages.breadthMarketTw",
-      "source": { "zhTW": "台股", "zhCN": "台股", "en": "Taiwan" },
+      "source": {
+        "zhTW": "台股",
+        "zhCN": "台股",
+        "en": "Taiwan"
+      },
       "korean": "대만",
       "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
       "alternatives": [],
-      "englishFallback": { "status": "direct", "key": "sentimentIndicatorPages.breadthMarketTw", "values": [] },
-      "placeholders": { "source": [], "proposed": [], "match": true, "englishFallbackMatch": true },
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentIndicatorPages.breadthMarketTw",
+        "values": []
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
       "approvalStatus": "reviewed_by_delegated_editor_not_released",
       "legacy171Reconciliation": "not_applicable"
     },
     {
       "key": "sentimentIndicatorPages.breadthMarketSwitchAria",
-      "source": { "zhTW": "切換市場恐懼廣度市場", "zhCN": "切换市场恐惧广度市场", "en": "Switch market for Market Fear Breadth" },
+      "source": {
+        "zhTW": "切換市場恐懼廣度市場",
+        "zhCN": "切换市场恐惧广度市场",
+        "en": "Switch market for Market Fear Breadth"
+      },
       "korean": "시장 전환",
       "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
       "alternatives": [],
-      "englishFallback": { "status": "direct", "key": "sentimentIndicatorPages.breadthMarketSwitchAria", "values": [] },
-      "placeholders": { "source": [], "proposed": [], "match": true, "englishFallbackMatch": true },
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentIndicatorPages.breadthMarketSwitchAria",
+        "values": []
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
       "approvalStatus": "reviewed_by_delegated_editor_not_released",
       "legacy171Reconciliation": "not_applicable"
     },
     {
       "key": "timeRangeSelector.ariaLabel",
-      "source": { "zhTW": "選擇歷史時間區間", "zhCN": "选择历史时间区间", "en": "Select history time range" },
+      "source": {
+        "zhTW": "選擇歷史時間區間",
+        "zhCN": "选择历史时间区间",
+        "en": "Select history time range"
+      },
       "korean": "과거 기간 선택",
       "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
       "alternatives": [],
-      "englishFallback": { "status": "direct", "key": "timeRangeSelector.ariaLabel", "values": [] },
-      "placeholders": { "source": [], "proposed": [], "match": true, "englishFallbackMatch": true },
+      "englishFallback": {
+        "status": "direct",
+        "key": "timeRangeSelector.ariaLabel",
+        "values": []
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
       "approvalStatus": "reviewed_by_delegated_editor_not_released",
       "legacy171Reconciliation": "not_applicable"
     },
     {
       "key": "timeRangeSelector.lockedRangeAria",
-      "source": { "zhTW": "{{range}}（Pro 專屬，點擊了解免費試用）", "zhCN": "{{range}}（Pro 专属，点击了解免费试用）", "en": "{{range}} (Pro only — click to explore free trial)" },
+      "source": {
+        "zhTW": "{{range}}（Pro 專屬，點擊了解免費試用）",
+        "zhCN": "{{range}}（Pro 专属，点击了解免费试用）",
+        "en": "{{range}} (Pro only — click to explore free trial)"
+      },
       "korean": "{{range}}(Pro 전용, 클릭하여 무료 체험 확인)",
       "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
       "alternatives": [],
-      "englishFallback": { "status": "direct", "key": "timeRangeSelector.lockedRangeAria", "values": [] },
-      "placeholders": { "source": ["range"], "proposed": ["range"], "match": true, "englishFallbackMatch": true },
+      "englishFallback": {
+        "status": "direct",
+        "key": "timeRangeSelector.lockedRangeAria",
+        "values": []
+      },
+      "placeholders": {
+        "source": [
+          "range"
+        ],
+        "proposed": [
+          "range"
+        ],
+        "match": true,
+        "englishFallbackMatch": true
+      },
       "approvalStatus": "reviewed_by_delegated_editor_not_released",
       "legacy171Reconciliation": "not_applicable"
     },
     {
       "key": "marketSentiment.dataLimitation.locked1mDialogTitle",
-      "source": { "zhTW": "近 1 個月屬於 Pro 最新資料區", "zhCN": "近 1 个月属于 Pro 最新数据区", "en": "The last 1 month is Pro latest data" },
+      "source": {
+        "zhTW": "近 1 個月屬於 Pro 最新資料區",
+        "zhCN": "近 1 个月属于 Pro 最新数据区",
+        "en": "The last 1 month is Pro latest data"
+      },
       "korean": "최근 1개월은 Pro 최신 데이터 구간입니다",
       "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
       "alternatives": [],
-      "englishFallback": { "status": "direct", "key": "marketSentiment.dataLimitation.locked1mDialogTitle", "values": [] },
-      "placeholders": { "source": [], "proposed": [], "match": true, "englishFallbackMatch": true },
+      "englishFallback": {
+        "status": "direct",
+        "key": "marketSentiment.dataLimitation.locked1mDialogTitle",
+        "values": []
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
       "approvalStatus": "reviewed_by_delegated_editor_not_released",
       "legacy171Reconciliation": "not_applicable"
     },
     {
       "key": "marketSentiment.dataLimitation.locked1mDialogBody",
-      "source": { "zhTW": "近 1 個月（{{start}}–{{end}}）全數屬於 Pro 最新資料區，升級後可查看即時趨勢。", "zhCN": "近 1 个月（{{start}}–{{end}}）全数属于 Pro 最新数据区，升级后可查看实时趋势。", "en": "The past 1 month ({{start}}–{{end}}) falls entirely within Pro’s latest-data window. Upgrade to follow live trends." },
+      "source": {
+        "zhTW": "近 1 個月（{{start}}–{{end}}）全數屬於 Pro 最新資料區，升級後可查看即時趨勢。",
+        "zhCN": "近 1 个月（{{start}}–{{end}}）全数属于 Pro 最新数据区，升级后可查看实时趋势。",
+        "en": "The past 1 month ({{start}}–{{end}}) falls entirely within Pro’s latest-data window. Upgrade to follow live trends."
+      },
       "korean": "최근 1개월({{start}}~{{end}})은 모두 Pro 최신 데이터 구간입니다. 업그레이드하면 최신 추이를 바로 확인할 수 있습니다.",
       "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
       "alternatives": [],
-      "englishFallback": { "status": "direct", "key": "marketSentiment.dataLimitation.locked1mDialogBody", "values": [] },
-      "placeholders": { "source": ["start", "end"], "proposed": ["start", "end"], "match": true, "englishFallbackMatch": true },
+      "englishFallback": {
+        "status": "direct",
+        "key": "marketSentiment.dataLimitation.locked1mDialogBody",
+        "values": []
+      },
+      "placeholders": {
+        "source": [
+          "start",
+          "end"
+        ],
+        "proposed": [
+          "start",
+          "end"
+        ],
+        "match": true,
+        "englishFallbackMatch": true
+      },
       "approvalStatus": "reviewed_by_delegated_editor_not_released",
       "legacy171Reconciliation": "not_applicable"
     },
     {
       "key": "marketSentiment.dataLimitation.locked1mDialogDismiss",
-      "source": { "zhTW": "繼續看歷史走勢", "zhCN": "继续看历史走势", "en": "Keep browsing history" },
+      "source": {
+        "zhTW": "繼續看歷史走勢",
+        "zhCN": "继续看历史走势",
+        "en": "Keep browsing history"
+      },
       "korean": "과거 추이 계속 보기",
       "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
       "alternatives": [],
-      "englishFallback": { "status": "direct", "key": "marketSentiment.dataLimitation.locked1mDialogDismiss", "values": [] },
-      "placeholders": { "source": [], "proposed": [], "match": true, "englishFallbackMatch": true },
+      "englishFallback": {
+        "status": "direct",
+        "key": "marketSentiment.dataLimitation.locked1mDialogDismiss",
+        "values": []
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
       "approvalStatus": "reviewed_by_delegated_editor_not_released",
       "legacy171Reconciliation": "not_applicable"
     },
     {
       "key": "marketSentiment.dataLimitation.resetToSafeRangeCta",
-      "source": { "zhTW": "回到最近 6 個月歷史", "zhCN": "回到最近 6 个月历史", "en": "Back to last 6 months" },
+      "source": {
+        "zhTW": "回到最近 6 個月歷史",
+        "zhCN": "回到最近 6 个月历史",
+        "en": "Back to last 6 months"
+      },
       "korean": "최근 6개월 기록으로 돌아가기",
       "candidateSource": "sentiment-indicators-free-ux-review-2026-12-19",
       "alternatives": [],
-      "englishFallback": { "status": "direct", "key": "marketSentiment.dataLimitation.resetToSafeRangeCta", "values": [] },
-      "placeholders": { "source": [], "proposed": [], "match": true, "englishFallbackMatch": true },
+      "englishFallback": {
+        "status": "direct",
+        "key": "marketSentiment.dataLimitation.resetToSafeRangeCta",
+        "values": []
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
       "approvalStatus": "reviewed_by_delegated_editor_not_released",
       "legacy171Reconciliation": "not_applicable"
     },
@@ -62155,11 +62975,11 @@
     {
       "key": "sentimentIndicatorPages.cnnFearGreed.pageTitle",
       "source": {
-        "zhTW": "CNN 恐懼貪婪指數（Fear & Greed Index）是什麼？怎麼解讀？",
-        "zhCN": "CNN 恐惧贪婪指数（Fear & Greed Index）是什么？怎么解读？",
-        "en": "What is the CNN Fear & Greed Index and how do you read it?"
+        "zhTW": "CNN 恐懼貪婪指數即時查詢｜7 大指標組成與解讀指南",
+        "zhCN": "CNN 恐惧贪婪指数实时查询｜7 大指标组成与解读指南",
+        "en": "CNN Fear & Greed Index Today: Live Reading, 7 Indicators & Guide"
       },
-      "korean": "CNN 공포·탐욕 지수(Fear & Greed Index)란? 어떻게 해석할까?",
+      "korean": "CNN 공포·탐욕 지수 실시간 조회 | 7대 지표 구성과 해석 가이드",
       "candidateSource": "docs/korean-review/drafts/08-indicator-pages.revised.ko-KR.json",
       "alternatives": [
         {
@@ -62193,11 +63013,11 @@
     {
       "key": "sentimentIndicatorPages.cnnFearGreed.pageDescription",
       "source": {
-        "zhTW": "CNN 恐懼貪婪指數的完整解讀：0 到 100 的市場情緒指標，25 以下為極度恐懼、75 以上為極度貪婪，由七項市場資料合成。附最新讀數、判讀方式與它的已知限制。",
-        "zhCN": "CNN 恐惧贪婪指数的完整解读：0 到 100 的市场情绪指标，25 以下为极度恐惧、75 以上为极度贪婪，由七项市场数据合成。附最新读数、判读方式与它的已知限制。",
-        "en": "A full guide to the CNN Fear & Greed Index: a 0-to-100 sentiment gauge where below 25 is extreme fear and above 75 is extreme greed, built from seven market inputs. Includes the latest reading, how to interpret it and its known limits."
+        "zhTW": "CNN 恐懼貪婪指數（Fear & Greed Index）最新讀數與 7 大分項即時追蹤：0 到 100 分成極度恐懼（25 以下）到極度貪婪（75 以上）五個區間，附歷史極端回顧、常見問題與 SIO 差異比較。",
+        "zhCN": "CNN 恐惧贪婪指数（Fear & Greed Index）最新读数与 7 大分项实时追踪：0 到 100 分成极度恐惧（25 以下）到极度贪婪（75 以上）五个区间，附历史极端回顾、常见问题与 SIO 差异比较。",
+        "en": "Track the latest CNN Fear & Greed Index reading and all 7 market inputs: 0 to 100 from Extreme Fear (below 25) to Extreme Greed (above 75), with historical extremes, FAQs and how it compares to SIO."
       },
-      "korean": "CNN 공포·탐욕 지수의 최신 수치와 25 이하·75 이상 구간의 의미를 확인하세요.",
+      "korean": "CNN 공포·탐욕 지수 최신 수치와 7대 지표, 25 이하·75 이상 구간 해석과 SIO 비교를 확인하세요.",
       "candidateSource": "docs/korean-review/drafts/08-indicator-pages.revised.ko-KR.json",
       "alternatives": [
         {
@@ -62235,11 +63055,11 @@
     {
       "key": "sentimentIndicatorPages.cnnFearGreed.keywords",
       "source": {
-        "zhTW": "CNN 恐懼貪婪指數,Fear and Greed Index,CNN Fear Greed,恐懼貪婪指標,市場情緒指標,極度恐懼,極度貪婪",
-        "zhCN": "CNN 恐惧贪婪指数,Fear and Greed Index,CNN Fear Greed,恐惧贪婪指标,市场情绪指标,极度恐惧,极度贪婪",
-        "en": "cnn fear and greed index,fear greed index,CNN Fear Greed,market sentiment index,extreme fear,extreme greed,stock sentiment tracker"
+        "zhTW": "CNN 恐懼貪婪指數,CNN 恐懼貪婪指數即時查詢,Fear and Greed Index,CNN Fear Greed,恐懼貪婪指標,7大指標,市場情緒指標,極度恐懼,極度貪婪",
+        "zhCN": "CNN 恐惧贪婪指数,CNN 恐惧贪婪指数实时查询,Fear and Greed Index,CNN Fear Greed,恐惧贪婪指标,7大指标,市场情绪指标,极度恐惧,极度贪婪",
+        "en": "cnn fear and greed index,cnn fear and greed index today,fear greed index,CNN Fear Greed,7 indicators,market sentiment index,extreme fear,extreme greed,stock sentiment tracker"
       },
-      "korean": "CNN 공포·탐욕 지수,Fear and Greed Index,CNN Fear Greed,공포·탐욕 지수,시장 심리 지표,극단적 공포,극단적 탐욕",
+      "korean": "CNN 공포·탐욕 지수,CNN 공포 탐욕 지수 실시간,Fear and Greed Index,CNN Fear Greed,7대 지표,시장 심리 지표,극단적 공포,극단적 탐욕",
       "candidateSource": "docs/korean-review/drafts/08-indicator-pages.revised.ko-KR.json",
       "alternatives": [
         {
@@ -62277,11 +63097,11 @@
     {
       "key": "sentimentIndicatorPages.cnnFearGreed.heading",
       "source": {
-        "zhTW": "CNN 恐懼貪婪指數（Fear & Greed Index）是什麼？怎麼解讀？",
-        "zhCN": "CNN 恐惧贪婪指数（Fear & Greed Index）是什么？怎么解读？",
-        "en": "What is the CNN Fear & Greed Index and how do you read it?"
+        "zhTW": "CNN 恐懼貪婪指數（Fear & Greed Index）即時查詢與解讀指南",
+        "zhCN": "CNN 恐惧贪婪指数（Fear & Greed Index）实时查询与解读指南",
+        "en": "CNN Fear & Greed Index Today: Live Reading & How to Read It"
       },
-      "korean": "CNN 공포·탐욕 지수(Fear & Greed Index)란? 어떻게 해석할까?",
+      "korean": "CNN 공포·탐욕 지수(Fear & Greed Index) 실시간 조회 및 해석 가이드",
       "candidateSource": "docs/korean-review/drafts/08-indicator-pages.revised.ko-KR.json",
       "alternatives": [
         {
@@ -63677,6 +64497,702 @@
       "legacy171Reconciliation": "unverified_historical_membership_and_status"
     },
     {
+      "key": "sentimentIndicatorPages.cnnFearGreed.tocAria",
+      "source": {
+        "zhTW": "頁面章節",
+        "zhCN": "页面章节",
+        "en": "Page sections"
+      },
+      "korean": "페이지 섹션",
+      "candidateSource": "docs/korean-review/drafts/08-indicator-pages.revised.ko-KR.json",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentIndicatorPages.cnnFearGreed.tocAria",
+        "values": [
+          {
+            "key": "sentimentIndicatorPages.cnnFearGreed.tocAria",
+            "value": "Page sections"
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "unverified_historical_membership_and_status"
+    },
+    {
+      "key": "sentimentIndicatorPages.cnnFearGreed.tocReading",
+      "source": {
+        "zhTW": "最新讀數",
+        "zhCN": "最新读数",
+        "en": "Latest reading"
+      },
+      "korean": "최신 수치",
+      "candidateSource": "docs/korean-review/drafts/08-indicator-pages.revised.ko-KR.json",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentIndicatorPages.cnnFearGreed.tocReading",
+        "values": [
+          {
+            "key": "sentimentIndicatorPages.cnnFearGreed.tocReading",
+            "value": "Latest reading"
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "unverified_historical_membership_and_status"
+    },
+    {
+      "key": "sentimentIndicatorPages.cnnFearGreed.tocHowToRead",
+      "source": {
+        "zhTW": "五區間判讀",
+        "zhCN": "五区间判读",
+        "en": "5 sentiment bands"
+      },
+      "korean": "5개 구간 해석",
+      "candidateSource": "docs/korean-review/drafts/08-indicator-pages.revised.ko-KR.json",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentIndicatorPages.cnnFearGreed.tocHowToRead",
+        "values": [
+          {
+            "key": "sentimentIndicatorPages.cnnFearGreed.tocHowToRead",
+            "value": "5 sentiment bands"
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "unverified_historical_membership_and_status"
+    },
+    {
+      "key": "sentimentIndicatorPages.cnnFearGreed.tocComponents",
+      "source": {
+        "zhTW": "7 大分項",
+        "zhCN": "7 大分项",
+        "en": "7 components"
+      },
+      "korean": "7대 세부 지표",
+      "candidateSource": "docs/korean-review/drafts/08-indicator-pages.revised.ko-KR.json",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentIndicatorPages.cnnFearGreed.tocComponents",
+        "values": [
+          {
+            "key": "sentimentIndicatorPages.cnnFearGreed.tocComponents",
+            "value": "7 components"
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "unverified_historical_membership_and_status"
+    },
+    {
+      "key": "sentimentIndicatorPages.cnnFearGreed.tocHistory",
+      "source": {
+        "zhTW": "歷史極端",
+        "zhCN": "历史极端",
+        "en": "Historical extremes"
+      },
+      "korean": "과거 극단치",
+      "candidateSource": "docs/korean-review/drafts/08-indicator-pages.revised.ko-KR.json",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentIndicatorPages.cnnFearGreed.tocHistory",
+        "values": [
+          {
+            "key": "sentimentIndicatorPages.cnnFearGreed.tocHistory",
+            "value": "Historical extremes"
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "unverified_historical_membership_and_status"
+    },
+    {
+      "key": "sentimentIndicatorPages.cnnFearGreed.tocDiff",
+      "source": {
+        "zhTW": "與 SIO 差異",
+        "zhCN": "与 SIO 差异",
+        "en": "CNN vs SIO"
+      },
+      "korean": "SIO와 차이",
+      "candidateSource": "docs/korean-review/drafts/08-indicator-pages.revised.ko-KR.json",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentIndicatorPages.cnnFearGreed.tocDiff",
+        "values": [
+          {
+            "key": "sentimentIndicatorPages.cnnFearGreed.tocDiff",
+            "value": "CNN vs SIO"
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "unverified_historical_membership_and_status"
+    },
+    {
+      "key": "sentimentIndicatorPages.cnnFearGreed.tocFaq",
+      "source": {
+        "zhTW": "常見問題",
+        "zhCN": "常见问题",
+        "en": "FAQ"
+      },
+      "korean": "자주 묻는 질문",
+      "candidateSource": "docs/korean-review/drafts/08-indicator-pages.revised.ko-KR.json",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentIndicatorPages.cnnFearGreed.tocFaq",
+        "values": [
+          {
+            "key": "sentimentIndicatorPages.cnnFearGreed.tocFaq",
+            "value": "FAQ"
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "unverified_historical_membership_and_status"
+    },
+    {
+      "key": "sentimentIndicatorPages.cnnFearGreed.historyMilestones[0].range",
+      "source": {
+        "zhTW": "2025-04-08 · 2.9",
+        "zhCN": "2025-04-08 · 2.9",
+        "en": "2025-04-08 · 2.9"
+      },
+      "korean": "2025-04-08 · 2.9",
+      "candidateSource": "docs/korean-review/drafts/08-indicator-pages.revised.ko-KR.json",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentIndicatorPages.cnnFearGreed.historyMilestones[0].range",
+        "values": [
+          {
+            "key": "sentimentIndicatorPages.cnnFearGreed.historyMilestones[0].range",
+            "value": "2025-04-08 · 2.9"
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "unverified_historical_membership_and_status"
+    },
+    {
+      "key": "sentimentIndicatorPages.cnnFearGreed.historyMilestones[0].meaning",
+      "source": {
+        "zhTW": "極度恐懼（2021 年以來最低紀錄）。市場在急跌期間快速壓低多項短期動能與波動率分項。",
+        "zhCN": "极度恐惧（2021 年以来最低纪录）。市场在急跌期间快速压低多项短期动能与波动率分项。",
+        "en": "Extreme Fear (lowest reading since 2021). Sharp sell-offs rapidly compressed short-term momentum and volatility inputs."
+      },
+      "korean": "극단적 공포(2021년 이후 최저치). 급락 국면에서 단기 모멘텀과 변동성 항목이 빠르게 낮아졌습니다.",
+      "candidateSource": "docs/korean-review/drafts/08-indicator-pages.revised.ko-KR.json",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentIndicatorPages.cnnFearGreed.historyMilestones[0].meaning",
+        "values": [
+          {
+            "key": "sentimentIndicatorPages.cnnFearGreed.historyMilestones[0].meaning",
+            "value": "Extreme Fear (lowest reading since 2021). Sharp sell-offs rapidly compressed short-term momentum and volatility inputs."
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "unverified_historical_membership_and_status"
+    },
+    {
+      "key": "sentimentIndicatorPages.cnnFearGreed.historyMilestones[1].range",
+      "source": {
+        "zhTW": "2023-12-19 · 83.0",
+        "zhCN": "2023-12-19 · 83.0",
+        "en": "2023-12-19 · 83.0"
+      },
+      "korean": "2023-12-19 · 83.0",
+      "candidateSource": "docs/korean-review/drafts/08-indicator-pages.revised.ko-KR.json",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentIndicatorPages.cnnFearGreed.historyMilestones[1].range",
+        "values": [
+          {
+            "key": "sentimentIndicatorPages.cnnFearGreed.historyMilestones[1].range",
+            "value": "2023-12-19 · 83.0"
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "unverified_historical_membership_and_status"
+    },
+    {
+      "key": "sentimentIndicatorPages.cnnFearGreed.historyMilestones[1].meaning",
+      "source": {
+        "zhTW": "極度貪婪（2021 年以來最高紀錄）。連續上漲推升市場動能、廣度與風險偏好分項至高檔。",
+        "zhCN": "极度贪婪（2021 年以来最高纪录）。连续上涨推升市场动能、广度与风险偏好分项至高位。",
+        "en": "Extreme Greed (highest reading since 2021). Sustained rallies pushed momentum, breadth and risk appetite inputs near highs."
+      },
+      "korean": "극단적 탐욕(2021년 이후 최고치). 연속 상승이 모멘텀, 시장 폭, 위험 선호 항목을 높은 수준으로 끌어올렸습니다.",
+      "candidateSource": "docs/korean-review/drafts/08-indicator-pages.revised.ko-KR.json",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentIndicatorPages.cnnFearGreed.historyMilestones[1].meaning",
+        "values": [
+          {
+            "key": "sentimentIndicatorPages.cnnFearGreed.historyMilestones[1].meaning",
+            "value": "Extreme Greed (highest reading since 2021). Sustained rallies pushed momentum, breadth and risk appetite inputs near highs."
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "unverified_historical_membership_and_status"
+    },
+    {
+      "key": "sentimentIndicatorPages.cnnFearGreed.faqTitle",
+      "source": {
+        "zhTW": "CNN 恐懼貪婪指數常見問題",
+        "zhCN": "CNN 恐惧贪婪指数常见问题",
+        "en": "CNN Fear & Greed Index FAQ"
+      },
+      "korean": "CNN 공포·탐욕 지수 자주 묻는 질문",
+      "candidateSource": "docs/korean-review/drafts/08-indicator-pages.revised.ko-KR.json",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentIndicatorPages.cnnFearGreed.faqTitle",
+        "values": [
+          {
+            "key": "sentimentIndicatorPages.cnnFearGreed.faqTitle",
+            "value": "CNN Fear & Greed Index FAQ"
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "unverified_historical_membership_and_status"
+    },
+    {
+      "key": "sentimentIndicatorPages.cnnFearGreed.faq[0].question",
+      "source": {
+        "zhTW": "CNN 恐懼貪婪指數落到極度恐懼（25 以下）就能直接買進嗎？",
+        "zhCN": "CNN 恐惧贪婪指数落到极度恐惧（25 以下）就能直接买进吗？",
+        "en": "Is Extreme Fear (below 25) on the CNN Fear & Greed Index an automatic buy signal?"
+      },
+      "korean": "CNN 공포·탐욕 지수가 극단적 공포(25 이하)에 들어가면 바로 매수해도 되나요?",
+      "candidateSource": "docs/korean-review/drafts/08-indicator-pages.revised.ko-KR.json",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentIndicatorPages.cnnFearGreed.faq[0].question",
+        "values": [
+          {
+            "key": "sentimentIndicatorPages.cnnFearGreed.faq[0].question",
+            "value": "Is Extreme Fear (below 25) on the CNN Fear & Greed Index an automatic buy signal?"
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "unverified_historical_membership_and_status"
+    },
+    {
+      "key": "sentimentIndicatorPages.cnnFearGreed.faq[0].answer",
+      "source": {
+        "zhTW": "不能單憑跌破 25 就直接抄底。CNN 的七項成分多數看短期變化，下跌初期就可能落入極度恐懼並長期貼近底部，即使行情續跌也難以再往下區分恐慌程度。實務上建議搭配長期歷史分布的 SIO 美股恐懼貪婪指標與價格趨勢一起評估，分批控制部位。",
+        "zhCN": "不能单凭跌破 25 就直接抄底。CNN 的七项成分多数看短期变化，下跌初期就可能落入极度恐惧并长期贴近底部，即使行情续跌也难以再往下区分恐慌程度。实务上建议搭配长期历史分布的 SIO 美股恐惧贪婪指标与价格趋势一起评估，分批控制仓位。",
+        "en": "No. Because most of CNN’s seven inputs measure short-term changes, the index often drops into Extreme Fear early in a sell-off and stays pinned near the floor even as stocks keep falling. Pair it with the long-horizon SIO US Fear & Greed Index and price trend context before scaling into positions."
+      },
+      "korean": "25 아래로 내려갔다는 이유만으로 바로 바닥 매수에 나서기에는 이릅니다. CNN의 7개 항목은 대부분 단기 변화를 반영해 하락 초기에 극단적 공포 구간으로 내려간 뒤 바닥권에 머무르는 경향이 있습니다. 장기 분포를 반영하는 SIO 미국 주식 공포·탐욕 지수와 가격 추세를 함께 확인하며 분할 접근하는 편이 안전합니다.",
+      "candidateSource": "docs/korean-review/drafts/08-indicator-pages.revised.ko-KR.json",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentIndicatorPages.cnnFearGreed.faq[0].answer",
+        "values": [
+          {
+            "key": "sentimentIndicatorPages.cnnFearGreed.faq[0].answer",
+            "value": "No. Because most of CNN’s seven inputs measure short-term changes, the index often drops into Extreme Fear early in a sell-off and stays pinned near the floor even as stocks keep falling. Pair it with the long-horizon SIO US Fear & Greed Index and price trend context before scaling into positions."
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "unverified_historical_membership_and_status"
+    },
+    {
+      "key": "sentimentIndicatorPages.cnnFearGreed.faq[1].question",
+      "source": {
+        "zhTW": "CNN 恐懼貪婪指數和 VIX 恐慌指數差在哪？",
+        "zhCN": "CNN 恐惧贪婪指数和 VIX 恐慌指数差在哪？",
+        "en": "How does the CNN Fear & Greed Index differ from the VIX?"
+      },
+      "korean": "CNN 공포·탐욕 지수와 VIX 지수는 어떻게 다른가요?",
+      "candidateSource": "docs/korean-review/drafts/08-indicator-pages.revised.ko-KR.json",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentIndicatorPages.cnnFearGreed.faq[1].question",
+        "values": [
+          {
+            "key": "sentimentIndicatorPages.cnnFearGreed.faq[1].question",
+            "value": "How does the CNN Fear & Greed Index differ from the VIX?"
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "unverified_historical_membership_and_status"
+    },
+    {
+      "key": "sentimentIndicatorPages.cnnFearGreed.faq[1].answer",
+      "source": {
+        "zhTW": "VIX 只反映 S&P 500 選擇權市場對未來 30 天波動率的預期，屬於單一面向的波動指標；CNN 恐懼貪婪指數則是把 VIX 相對 50 日均線的位置，與市場動能、股價強度、股價廣度、選擇權買賣權比、垃圾債需求及避險需求共七項資料等權合成，能呈現更全面的短期市場情緒。",
+        "zhCN": "VIX 只反映 S&P 500 期权市场对未来 30 天波动率的预期，属于单一维度的波动指标；CNN 恐惧贪婪指数则是把 VIX 相对 50 日均线的位置，与市场动能、股价强度、股价广度、期权买卖权比、垃圾债需求及避险需求共七项数据等权合成，能呈现更全面的短期市场情绪。",
+        "en": "The VIX measures only 30-day implied volatility priced into S&P 500 options. The CNN Fear & Greed Index combines VIX relative to its 50-day moving average with six other inputs—market momentum, stock price strength, stock price breadth, put/call options, junk bond demand and safe haven demand—into an equal-weighted 0-to-100 gauge."
+      },
+      "korean": "VIX는 S&P 500 옵션 시장에 반영된 향후 30일 예상 변동성만 보여줍니다. 반면 CNN 공포·탐욕 지수는 VIX와 50일 이동평균 대비 위치에 시장 모멘텀, 주가 강도, 시장 폭, 풋/콜 비율, 정크본드 수요, 안전자산 수요까지 7개 지표를 동일 가중으로 합산해 단기 시장 심리를 입체적으로 나타냅니다.",
+      "candidateSource": "docs/korean-review/drafts/08-indicator-pages.revised.ko-KR.json",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentIndicatorPages.cnnFearGreed.faq[1].answer",
+        "values": [
+          {
+            "key": "sentimentIndicatorPages.cnnFearGreed.faq[1].answer",
+            "value": "The VIX measures only 30-day implied volatility priced into S&P 500 options. The CNN Fear & Greed Index combines VIX relative to its 50-day moving average with six other inputs—market momentum, stock price strength, stock price breadth, put/call options, junk bond demand and safe haven demand—into an equal-weighted 0-to-100 gauge."
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "unverified_historical_membership_and_status"
+    },
+    {
+      "key": "sentimentIndicatorPages.cnnFearGreed.faq[2].question",
+      "source": {
+        "zhTW": "CNN 恐懼貪婪指數多久更新一次？台股投資人怎麼參考？",
+        "zhCN": "CNN 恐惧贪婪指数多久更新一次？其他市场投资者如何参考？",
+        "en": "How often does the CNN Fear & Greed Index update?"
+      },
+      "korean": "CNN 공포·탐욕 지수는 얼마나 자주 업데이트되나요?",
+      "candidateSource": "docs/korean-review/drafts/08-indicator-pages.revised.ko-KR.json",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentIndicatorPages.cnnFearGreed.faq[2].question",
+        "values": [
+          {
+            "key": "sentimentIndicatorPages.cnnFearGreed.faq[2].question",
+            "value": "How often does the CNN Fear & Greed Index update?"
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "unverified_historical_membership_and_status"
+    },
+    {
+      "key": "sentimentIndicatorPages.cnnFearGreed.faq[2].answer",
+      "source": {
+        "zhTW": "CNN 恐懼貪婪指數在每個美股交易日更新。台股與美股科技股連動度高，投資人可用它觀察全球風險偏好是否轉弱；但要掌握台股本身的籌碼與波動狀態，建議同時對照 SIO 台股恐懼貪婪指標。",
+        "zhCN": "CNN 恐惧贪婪指数在每个美股交易日更新。亚洲市场与美股科技股联动度高，投资者可用它观察全球风险偏好是否转弱；但要掌握本地市场的筹码与波动状态，建议同时对照 SIO 台股恐惧贪婪指标。",
+        "en": "CNN updates the index every US trading day as market inputs refresh. Investors tracking global or Taiwan equities can use it to gauge US risk appetite alongside local gauges such as the SIO Taiwan Fear & Greed Index."
+      },
+      "korean": "미국 증시 거래일마다 업데이트됩니다. 글로벌 위험 선호 변화를 살피는 참고 지표로 활용하면서, 대만 증시 고유의 수급과 변동성은 SIO 대만 주식 공포·탐욕 지수로 함께 비교할 수 있습니다.",
+      "candidateSource": "docs/korean-review/drafts/08-indicator-pages.revised.ko-KR.json",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentIndicatorPages.cnnFearGreed.faq[2].answer",
+        "values": [
+          {
+            "key": "sentimentIndicatorPages.cnnFearGreed.faq[2].answer",
+            "value": "CNN updates the index every US trading day as market inputs refresh. Investors tracking global or Taiwan equities can use it to gauge US risk appetite alongside local gauges such as the SIO Taiwan Fear & Greed Index."
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "unverified_historical_membership_and_status"
+    },
+    {
+      "key": "sentimentIndicatorPages.cnnFearGreed.relatedTitle",
+      "source": {
+        "zhTW": "同步對照其他市場情緒指標",
+        "zhCN": "同步对照其他市场情绪指标",
+        "en": "Compare other market sentiment indicators"
+      },
+      "korean": "함께 비교할 다른 시장 심리 지표",
+      "candidateSource": "docs/korean-review/drafts/08-indicator-pages.revised.ko-KR.json",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentIndicatorPages.cnnFearGreed.relatedTitle",
+        "values": [
+          {
+            "key": "sentimentIndicatorPages.cnnFearGreed.relatedTitle",
+            "value": "Compare other market sentiment indicators"
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "unverified_historical_membership_and_status"
+    },
+    {
+      "key": "sentimentIndicatorPages.cnnFearGreed.relatedIntro",
+      "source": {
+        "zhTW": "CNN 偏向短期情緒波動，搭配機構調查、波動率與台股情緒指標交叉確認，能減少單一訊號誤判。",
+        "zhCN": "CNN 偏向短期情绪波动，搭配机构调查、波动率与区域市场情绪指标交叉确认，能减少单一信号误判。",
+        "en": "CNN reflects short-term swings. Cross-checking institutional positioning, volatility and regional sentiment helps filter false extremes."
+      },
+      "korean": "CNN은 단기 심리 변동에 민감하므로 기관 포지션, 변동성, 지역별 심리 지표를 함께 보면 오판을 줄일 수 있습니다.",
+      "candidateSource": "docs/korean-review/drafts/08-indicator-pages.revised.ko-KR.json",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentIndicatorPages.cnnFearGreed.relatedIntro",
+        "values": [
+          {
+            "key": "sentimentIndicatorPages.cnnFearGreed.relatedIntro",
+            "value": "CNN reflects short-term swings. Cross-checking institutional positioning, volatility and regional sentiment helps filter false extremes."
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "unverified_historical_membership_and_status"
+    },
+    {
+      "key": "sentimentIndicatorPages.cnnFearGreed.relatedBoardCta",
+      "source": {
+        "zhTW": "開啟市場情緒指標總覽與背離對照",
+        "zhCN": "打开市场情绪指标总览与背离对照",
+        "en": "Open Sentiment Indicator Board & divergences"
+      },
+      "korean": "시장 심리 지표 보드 및 괴리 비교 열기",
+      "candidateSource": "docs/korean-review/drafts/08-indicator-pages.revised.ko-KR.json",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentIndicatorPages.cnnFearGreed.relatedBoardCta",
+        "values": [
+          {
+            "key": "sentimentIndicatorPages.cnnFearGreed.relatedBoardCta",
+            "value": "Open Sentiment Indicator Board & divergences"
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "unverified_historical_membership_and_status"
+    },
+    {
+      "key": "sentimentIndicatorPages.cnnFearGreed.relatedBofaNote",
+      "source": {
+        "zhTW": "每週更新的華爾街機構資金與部位指標，用來對照 CNN 的短期情緒。",
+        "zhCN": "每周更新的华尔街机构资金与仓位指标，用来对照 CNN 的短期情绪。",
+        "en": "Weekly Wall Street fund-flow and positioning gauge to contrast with CNN’s short-term swings."
+      },
+      "korean": "매주 업데이트되는 월가 기관 자금 흐름과 포지션 지표로 CNN 단기 심리와 대조할 수 있습니다.",
+      "candidateSource": "docs/korean-review/drafts/08-indicator-pages.revised.ko-KR.json",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentIndicatorPages.cnnFearGreed.relatedBofaNote",
+        "values": [
+          {
+            "key": "sentimentIndicatorPages.cnnFearGreed.relatedBofaNote",
+            "value": "Weekly Wall Street fund-flow and positioning gauge to contrast with CNN’s short-term swings."
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "unverified_historical_membership_and_status"
+    },
+    {
+      "key": "sentimentIndicatorPages.cnnFearGreed.relatedVixNote",
+      "source": {
+        "zhTW": "單看 S&P 500 選擇權波動率與 50 日均線偏離，檢視避險恐慌強度。",
+        "zhCN": "单看 S&P 500 期权波动率与 50 日均线偏离，检视避险恐慌强度。",
+        "en": "S&P 500 option volatility relative to its 50-day moving average for a pure hedging-fear check."
+      },
+      "korean": "S&P 500 옵션 변동성과 50일 이동평균 괴리를 통해 헤지 공포 강도를 단독 점검합니다.",
+      "candidateSource": "docs/korean-review/drafts/08-indicator-pages.revised.ko-KR.json",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentIndicatorPages.cnnFearGreed.relatedVixNote",
+        "values": [
+          {
+            "key": "sentimentIndicatorPages.cnnFearGreed.relatedVixNote",
+            "value": "S&P 500 option volatility relative to its 50-day moving average for a pure hedging-fear check."
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "unverified_historical_membership_and_status"
+    },
+    {
+      "key": "sentimentIndicatorPages.cnnFearGreed.relatedTwNote",
+      "source": {
+        "zhTW": "整合台股籌碼、波動與融資指標，直接追蹤台股自身的恐懼與貪婪。",
+        "zhCN": "整合台股筹码、波动与融资指标，直接追踪台股自身的恐惧与贪婪。",
+        "en": "Combines Taiwan market breadth, volatility and margin data to track local fear and greed directly."
+      },
+      "korean": "대만 시장 수급, 변동성, 신용 데이터를 결합해 현지 공포·탐욕 흐름을 직접 추적합니다.",
+      "candidateSource": "docs/korean-review/drafts/08-indicator-pages.revised.ko-KR.json",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "sentimentIndicatorPages.cnnFearGreed.relatedTwNote",
+        "values": [
+          {
+            "key": "sentimentIndicatorPages.cnnFearGreed.relatedTwNote",
+            "value": "Combines Taiwan market breadth, volatility and margin data to track local fear and greed directly."
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "reviewed_by_delegated_editor_not_released",
+      "legacy171Reconciliation": "unverified_historical_membership_and_status"
+    },
+    {
       "key": "sentimentIndicatorPages.aaiiSurvey.shortName",
       "source": {
         "zhTW": "AAII 散戶調查",
@@ -64269,7 +65785,7 @@
         "zhCN": "这份调查从 1987 年 7 月开始，是本站收录的指标中序列最长的一项，累积超过两千笔周数据。多空差在多数时间落在正负 20 个百分点之间，史上最低为负 54.0（1990 年 10 月 19 日），最高为正 62.8（2003 年 6 月 26 日）。超过正负 30 的情况相对少见，通常伴随行情的剧烈波动。",
         "en": "The survey has run since July 1987, making it the longest series we track with more than two thousand weekly readings. The spread spends most of its time between minus 20 and plus 20 points, with an all-time low of -54.0 (19 October 1990) and a high of +62.8 (26 June 2003). Readings beyond plus or minus 30 are comparatively rare and usually coincide with violent moves in the market."
       },
-      "korean": "이 조사는 1987년 7월에 시작됐으며, SIO가 수집하는 지표 가운데 가장 긴 시계열을 보유하고 있습니다. 누적 주간 데이터는 2,000건을 넘습니다. 강세·약세 스프레드는 대부분의 기간에 -20~+20%포인트 범위에 머물렀습니다. 역대 최저치는 -54.0%포인트(1990년 10월 19일), 최고치는 +62.8%포인트(2003년 6월 26일)입니다. +30%포인트를 넘거나 -30%포인트를 밑도는 경우는 드물며, 대체로 시장 변동성이 크게 확대된 시기와 맞물립니다.",
+      "korean": "이 조사는 1987년 7월에 시작됐으며, Sentiment Inside Out(SIO)가 수집하는 지표 가운데 가장 긴 시계열을 보유하고 있습니다. 누적 주간 데이터는 2,000건을 넘습니다. 강세·약세 스프레드는 대부분의 기간에 -20~+20%포인트 범위에 머물렀습니다. 역대 최저치는 -54.0%포인트(1990년 10월 19일), 최고치는 +62.8%포인트(2003년 6월 26일)입니다. +30%포인트를 넘거나 -30%포인트를 밑도는 경우는 드물며, 대체로 시장 변동성이 크게 확대된 시기와 맞물립니다.",
       "candidateSource": "docs/korean-review/drafts/08-indicator-pages.revised.ko-KR.json",
       "alternatives": [
         {
@@ -64307,11 +65823,11 @@
     {
       "key": "sentimentIndicatorPages.aaiiSurvey.relationToSioTitle",
       "source": {
-        "zhTW": "AAII 散戶調查與 SIO 恐懼貪婪指標的差異",
-        "zhCN": "AAII 散户调查与 SIO 恐惧贪婪指标的差异",
-        "en": "How it differs from the SIO Fear & Greed Index"
+        "zhTW": "AAII 散戶調查與 Sentiment Inside Out（SIO） 恐懼貪婪指標的差異",
+        "zhCN": "AAII 散户调查与 Sentiment Inside Out（SIO） 恐惧贪婪指标的差异",
+        "en": "How it differs from the Sentiment Inside Out (SIO) Fear & Greed Index"
       },
-      "korean": "AAII 투자심리 조사와 SIO 공포·탐욕 지수의 차이",
+      "korean": "AAII 투자심리 조사와 Sentiment Inside Out(SIO) 공포·탐욕 지수의 차이",
       "candidateSource": "docs/korean-review/drafts/08-indicator-pages.revised.ko-KR.json",
       "alternatives": [
         {
@@ -65062,7 +66578,7 @@
         "zhCN": "本站收录的数据自 2006 年 7 月起。指数大部分时间落在 40 到 90 之间，期间最低到过负 3.6（2011 年 10 月 5 日，代表整体净空），最高到过 120.6（2017 年 12 月 13 日，代表使用杠杆做多）。要留意它每周只有一个数字，行情在周中大幅波动时，这个指标会慢一拍。",
         "en": "Our record starts in July 2006. The index spends most of its time between 40 and 90, with a low of -3.6 (5 October 2011, meaning net short overall) and a high of 120.6 (13 December 2017, meaning leveraged long). Keep in mind it produces one number per week, so it lags when the market moves sharply mid-week."
       },
-      "korean": "SIO가 수집하는 데이터는 2006년 7월부터 시작됩니다. 지수는 대부분 40~90 사이에 분포했습니다. 최저치는 -3.6(2011년 10월 5일)으로, 전체적으로 순매도 포지션이었음을 뜻합니다. 최고치는 120.6(2017년 12월 13일)으로, 주식 투자 비중을 레버리지를 활용해 100% 넘게 확대한 상태를 의미합니다. 매주 한 번만 수치가 발표되므로 주중 시장이 크게 움직이면 지표 반영이 늦어질 수 있습니다.",
+      "korean": "Sentiment Inside Out(SIO)가 수집하는 데이터는 2006년 7월부터 시작됩니다. 지수는 대부분 40~90 사이에 분포했습니다. 최저치는 -3.6(2011년 10월 5일)으로, 전체적으로 순매도 포지션이었음을 뜻합니다. 최고치는 120.6(2017년 12월 13일)으로, 주식 투자 비중을 레버리지를 활용해 100% 넘게 확대한 상태를 의미합니다. 매주 한 번만 수치가 발표되므로 주중 시장이 크게 움직이면 지표 반영이 늦어질 수 있습니다.",
       "candidateSource": "docs/korean-review/drafts/08-indicator-pages.revised.ko-KR.json",
       "alternatives": [
         {
@@ -65100,11 +66616,11 @@
     {
       "key": "sentimentIndicatorPages.naaimExposure.relationToSioTitle",
       "source": {
-        "zhTW": "NAAIM 曝險指數與 SIO 恐懼貪婪指標的差異",
-        "zhCN": "NAAIM 风险敞口指数与 SIO 恐惧贪婪指标的差异",
-        "en": "How it differs from the SIO Fear & Greed Index"
+        "zhTW": "NAAIM 曝險指數與 Sentiment Inside Out（SIO） 恐懼貪婪指標的差異",
+        "zhCN": "NAAIM 风险敞口指数与 Sentiment Inside Out（SIO） 恐惧贪婪指标的差异",
+        "en": "How it differs from the Sentiment Inside Out (SIO) Fear & Greed Index"
       },
-      "korean": "NAAIM 익스포저 지수와 SIO 공포·탐욕 지수의 차이",
+      "korean": "NAAIM 익스포저 지수와 Sentiment Inside Out(SIO) 공포·탐욕 지수의 차이",
       "candidateSource": "docs/korean-review/drafts/08-indicator-pages.revised.ko-KR.json",
       "alternatives": [
         {
@@ -65824,7 +67340,7 @@
         "zhCN": "本站收录的五日均数据自 2006 年 11 月起，期间最低 0.37（2021 年 1 月 19 日），最高 1.47（2022 年 12 月 28 日）。要留意的是，期权市场的结构这些年变化很大，短天期合约的兴起让成交量组成与十年前不同，直接拿今天的数字对比很久以前的水准要小心。",
         "en": "Our five-day average record starts in November 2006, ranging from a low of 0.37 (19 January 2021) to a high of 1.47 (28 December 2022). Note that the options market has changed substantially: the rise of very short-dated contracts has altered the composition of volume, so comparing today directly against readings from long ago deserves caution."
       },
-      "korean": "SIO가 수집하는 5일 평균 데이터는 2006년 11월부터 시작됩니다. 이 기간 최저치는 0.37(2021년 1월 19일), 최고치는 1.47(2022년 12월 28일)입니다. 옵션시장의 구조는 지난 몇 년간 크게 바뀌었습니다. 단기 만기 계약이 늘면서 거래량 구성도 10년 전과 달라졌으므로, 현재 수치를 과거의 장기간 데이터와 직접 비교할 때는 주의가 필요합니다.",
+      "korean": "Sentiment Inside Out(SIO)가 수집하는 5일 평균 데이터는 2006년 11월부터 시작됩니다. 이 기간 최저치는 0.37(2021년 1월 19일), 최고치는 1.47(2022년 12월 28일)입니다. 옵션시장의 구조는 지난 몇 년간 크게 바뀌었습니다. 단기 만기 계약이 늘면서 거래량 구성도 10년 전과 달라졌으므로, 현재 수치를 과거의 장기간 데이터와 직접 비교할 때는 주의가 필요합니다.",
       "candidateSource": "docs/korean-review/drafts/08-indicator-pages.revised.ko-KR.json",
       "alternatives": [
         {
@@ -65858,11 +67374,11 @@
     {
       "key": "sentimentIndicatorPages.cboePutCall.relationToSioTitle",
       "source": {
-        "zhTW": "CBOE Put/Call Ratio 與 SIO 恐懼貪婪指標的差異",
-        "zhCN": "CBOE Put/Call Ratio 与 SIO 恐惧贪婪指标的差异",
-        "en": "How it differs from the SIO Fear & Greed Index"
+        "zhTW": "CBOE Put/Call Ratio 與 Sentiment Inside Out（SIO） 恐懼貪婪指標的差異",
+        "zhCN": "CBOE Put/Call Ratio 与 Sentiment Inside Out（SIO） 恐惧贪婪指标的差异",
+        "en": "How it differs from the Sentiment Inside Out (SIO) Fear & Greed Index"
       },
-      "korean": "CBOE Put/Call Ratio와 SIO 공포·탐욕 지수의 차이",
+      "korean": "CBOE Put/Call Ratio와 Sentiment Inside Out(SIO) 공포·탐욕 지수의 차이",
       "candidateSource": "docs/korean-review/drafts/08-indicator-pages.revised.ko-KR.json",
       "alternatives": [
         {
@@ -66256,7 +67772,7 @@
         "zhCN": "COT 由 CFTC 发布，CFTC 是美国商品期货交易委员会，负责监理期货市场。报告每周五公布，统计截至前一个周二的持仓，把参与者分成商业避险、投机性资金与小额交易者等类别。本站采用的算法是把投机性账户（杠杆资金与资产管理机构）的净持仓、以及避险账户的净持仓，各自换算成占总未平仓量的比例后相减，得到一个可以跨时间比较的读数。",
         "en": "The report is published by the CFTC, the US Commodity Futures Trading Commission, which regulates futures markets. It comes out every Friday covering positions as of the preceding Tuesday, splitting participants into commercial hedgers, speculative money and small traders. The reading used here expresses speculative net positioning (leveraged funds plus asset managers) and hedger net positioning each as a share of total open interest, then takes the difference, producing a figure comparable across time."
       },
-      "korean": "COT는 미국 상품선물거래위원회(CFTC)가 발표합니다. CFTC는 선물시장을 감독하는 미국 기관입니다. 보고서는 매주 금요일 발표되며, 직전 화요일 기준 포지션을 집계합니다. 참여자를 상업적 헤지거래자, 투기 자금, 소규모 거래자 등의 유형으로 구분합니다. SIO가 사용하는 산식은 투기 계정(레버리지 자금 및 자산운용사)의 순포지션과 헤지 계정의 순포지션을 각각 전체 미결제약정 대비 비율로 환산한 뒤 서로 차감해, 시점 간 비교가 가능한 수치를 산출합니다.",
+      "korean": "COT는 미국 상품선물거래위원회(CFTC)가 발표합니다. CFTC는 선물시장을 감독하는 미국 기관입니다. 보고서는 매주 금요일 발표되며, 직전 화요일 기준 포지션을 집계합니다. 참여자를 상업적 헤지거래자, 투기 자금, 소규모 거래자 등의 유형으로 구분합니다. Sentiment Inside Out(SIO)가 사용하는 산식은 투기 계정(레버리지 자금 및 자산운용사)의 순포지션과 헤지 계정의 순포지션을 각각 전체 미결제약정 대비 비율로 환산한 뒤 서로 차감해, 시점 간 비교가 가능한 수치를 산출합니다.",
       "candidateSource": "docs/korean-review/drafts/08-indicator-pages.revised.ko-KR.json",
       "alternatives": [
         {
@@ -66602,11 +68118,11 @@
     {
       "key": "sentimentIndicatorPages.cotSp500.relationToSioTitle",
       "source": {
-        "zhTW": "S&P 500 COT 與 SIO 恐懼貪婪指標的差異",
-        "zhCN": "S&P 500 COT 与 SIO 恐惧贪婪指标的差异",
-        "en": "How it differs from the SIO Fear & Greed Index"
+        "zhTW": "S&P 500 COT 與 Sentiment Inside Out（SIO） 恐懼貪婪指標的差異",
+        "zhCN": "S&P 500 COT 与 Sentiment Inside Out（SIO） 恐惧贪婪指标的差异",
+        "en": "How it differs from the Sentiment Inside Out (SIO) Fear & Greed Index"
       },
-      "korean": "S&P 500 COT와 SIO 공포·탐욕 지수의 차이",
+      "korean": "S&P 500 COT와 Sentiment Inside Out(SIO) 공포·탐욕 지수의 차이",
       "candidateSource": "docs/korean-review/drafts/08-indicator-pages.revised.ko-KR.json",
       "alternatives": [
         {
@@ -68863,11 +70379,11 @@
     {
       "key": "sentimentIndicatorPages.vixMa50.history",
       "source": {
-        "zhTW": "上方讀值來自既有情緒總覽 API，並會顯示資料日期。本解說頁不另行提供完整歷史資料 API。各來源的更新頻率與歷史資料可用性不同；SIO 衍生資料對 Free 方案的兩個月延遲，仍由伺服器依方案權限執行。",
-        "zhCN": "上方读数来自现有情绪总览 API，并显示数据日期。本解说页不会另行开放完整历史数据接口。不同来源的更新频率和历史数据可用性各不相同；SIO 衍生数据对 Free 方案的两个月延迟，仍由服务器按方案权限执行。",
-        "en": "The value shown above comes from the existing sentiment-board endpoint and includes its observation date. This explainer does not add a separate historical-data feed. Source frequency and historical availability vary; any Free-plan delay on SIO-derived data continues to be enforced by the server-side plan rules."
+        "zhTW": "上方讀值來自既有情緒總覽 API，並會顯示資料日期。本解說頁不另行提供完整歷史資料 API。各來源的更新頻率與歷史資料可用性不同；Sentiment Inside Out（SIO） 衍生資料對 Free 方案的兩個月延遲，仍由伺服器依方案權限執行。",
+        "zhCN": "上方读数来自现有情绪总览 API，并显示数据日期。本解说页不会另行开放完整历史数据接口。不同来源的更新频率和历史数据可用性各不相同；Sentiment Inside Out（SIO） 衍生数据对 Free 方案的两个月延迟，仍由服务器按方案权限执行。",
+        "en": "The value shown above comes from the existing sentiment-board endpoint and includes its observation date. This explainer does not add a separate historical-data feed. Source frequency and historical availability vary; any Free-plan delay on Sentiment Inside Out (SIO)-derived data continues to be enforced by the server-side plan rules."
       },
-      "korean": "상단 수치는 기존 시장 심리 대시보드 API에서 제공하며 데이터 기준일도 함께 표시합니다. 이 설명 페이지에는 전체 과거 데이터를 제공하는 별도 API가 없습니다. 데이터 출처마다 업데이트 주기와 과거 데이터 제공 범위가 다릅니다. SIO 파생 데이터에 적용되는 Free 플랜의 2개월 지연은 기존 서버 측 플랜 권한에 따라 그대로 적용됩니다.",
+      "korean": "상단 수치는 기존 시장 심리 대시보드 API에서 제공하며 데이터 기준일도 함께 표시합니다. 이 설명 페이지에는 전체 과거 데이터를 제공하는 별도 API가 없습니다. 데이터 출처마다 업데이트 주기와 과거 데이터 제공 범위가 다릅니다. Sentiment Inside Out(SIO) 파생 데이터에 적용되는 Free 플랜의 2개월 지연은 기존 서버 측 플랜 권한에 따라 그대로 적용됩니다.",
       "candidateSource": "docs/korean-review/drafts/15-indicator-explainers.ko-KR.json",
       "alternatives": [],
       "englishFallback": {
@@ -69153,11 +70669,11 @@
     {
       "key": "sentimentIndicatorPages.marketMomentum.lede",
       "source": {
-        "zhTW": "SIO 將 S&P 500 指數與其 125 個交易日移動平均比較，並以相對偏離幅度呈現兩者距離。這項指標用來觀察美股大盤相對中期趨勢的位置。 數值為正代表指數高於 125 日均線，為負代表低於均線；絕對值越大，代表與趨勢線的距離越遠。它描述趨勢位置，不代表趨勢一定延續或反轉，也不是估值指標。",
-        "zhCN": "SIO 将 S&P 500 指数与其 125 个交易日移动平均进行比较，并以相对偏离幅度表示两者距离，用来观察美股大盘相对中期趋势的位置。 数值为正表示指数高于 125 日均线，为负表示低于均线；绝对值越大，说明指数与趋势线的距离越远。它描述趋势位置，不代表趋势必然延续或反转，也不是估值指标。",
-        "en": "SIO compares the S&P 500 with its 125-trading-day moving average and expresses the distance as a relative deviation. This turns the broad index's position against its medium-term trend into a directional momentum reading. A positive value means the index is above its 125-day average; a negative value means it is below. A larger absolute deviation means a wider gap from the trend, not a guaranteed continuation or reversal. It is a trend measure, not a valuation measure."
+        "zhTW": "Sentiment Inside Out（SIO） 將 S&P 500 指數與其 125 個交易日移動平均比較，並以相對偏離幅度呈現兩者距離。這項指標用來觀察美股大盤相對中期趨勢的位置。 數值為正代表指數高於 125 日均線，為負代表低於均線；絕對值越大，代表與趨勢線的距離越遠。它描述趨勢位置，不代表趨勢一定延續或反轉，也不是估值指標。",
+        "zhCN": "Sentiment Inside Out（SIO） 将 S&P 500 指数与其 125 个交易日移动平均进行比较，并以相对偏离幅度表示两者距离，用来观察美股大盘相对中期趋势的位置。 数值为正表示指数高于 125 日均线，为负表示低于均线；绝对值越大，说明指数与趋势线的距离越远。它描述趋势位置，不代表趋势必然延续或反转，也不是估值指标。",
+        "en": "Sentiment Inside Out (SIO) compares the S&P 500 with its 125-trading-day moving average and expresses the distance as a relative deviation. This turns the broad index's position against its medium-term trend into a directional momentum reading. A positive value means the index is above its 125-day average; a negative value means it is below. A larger absolute deviation means a wider gap from the trend, not a guaranteed continuation or reversal. It is a trend measure, not a valuation measure."
       },
-      "korean": "SIO는 S&P 500 지수와 해당 지수의 125거래일 이동평균을 비교하고, 두 값 사이의 상대적 괴리율을 계산합니다. 이를 통해 미국 주식시장이 중기 추세선의 어느 위치에 있는지 살펴봅니다. 값이 양수이면 지수가 125일 이동평균 위에 있고, 음수이면 아래에 있다는 뜻입니다. 절댓값이 클수록 지수와 추세선 사이의 거리가 멉니다. 이 지표는 추세상의 위치를 보여 줄 뿐 추세의 지속이나 반전을 보장하지 않으며, 적정가치를 나타내는 지표도 아닙니다.",
+      "korean": "Sentiment Inside Out(SIO)는 S&P 500 지수와 해당 지수의 125거래일 이동평균을 비교하고, 두 값 사이의 상대적 괴리율을 계산합니다. 이를 통해 미국 주식시장이 중기 추세선의 어느 위치에 있는지 살펴봅니다. 값이 양수이면 지수가 125일 이동평균 위에 있고, 음수이면 아래에 있다는 뜻입니다. 절댓값이 클수록 지수와 추세선 사이의 거리가 멉니다. 이 지표는 추세상의 위치를 보여 줄 뿐 추세의 지속이나 반전을 보장하지 않으며, 적정가치를 나타내는 지표도 아닙니다.",
       "candidateSource": "docs/korean-review/drafts/15-indicator-explainers.ko-KR.json",
       "alternatives": [],
       "englishFallback": {
@@ -69791,11 +71307,11 @@
     {
       "key": "sentimentIndicatorPages.safeHavenDemand.history",
       "source": {
-        "zhTW": "上方讀值來自既有情緒總覽 API，並會顯示資料日期。本解說頁不另行提供完整歷史資料 API。各來源的更新頻率與歷史資料可用性不同；SIO 衍生資料對 Free 方案的兩個月延遲，仍由伺服器依方案權限執行。",
-        "zhCN": "上方读数来自现有情绪总览 API，并显示数据日期。本解说页不会另行开放完整历史数据接口。不同来源的更新频率和历史数据可用性各不相同；SIO 衍生数据对 Free 方案的两个月延迟，仍由服务器按方案权限执行。",
-        "en": "The value shown above comes from the existing sentiment-board endpoint and includes its observation date. This explainer does not add a separate historical-data feed. Source frequency and historical availability vary; any Free-plan delay on SIO-derived data continues to be enforced by the server-side plan rules."
+        "zhTW": "上方讀值來自既有情緒總覽 API，並會顯示資料日期。本解說頁不另行提供完整歷史資料 API。各來源的更新頻率與歷史資料可用性不同；Sentiment Inside Out（SIO） 衍生資料對 Free 方案的兩個月延遲，仍由伺服器依方案權限執行。",
+        "zhCN": "上方读数来自现有情绪总览 API，并显示数据日期。本解说页不会另行开放完整历史数据接口。不同来源的更新频率和历史数据可用性各不相同；Sentiment Inside Out（SIO） 衍生数据对 Free 方案的两个月延迟，仍由服务器按方案权限执行。",
+        "en": "The value shown above comes from the existing sentiment-board endpoint and includes its observation date. This explainer does not add a separate historical-data feed. Source frequency and historical availability vary; any Free-plan delay on Sentiment Inside Out (SIO)-derived data continues to be enforced by the server-side plan rules."
       },
-      "korean": "상단 수치는 기존 시장 심리 대시보드 API에서 제공하며 데이터 기준일도 함께 표시합니다. 이 설명 페이지에는 전체 과거 데이터를 제공하는 별도 API가 없습니다. 데이터 출처마다 업데이트 주기와 과거 데이터 제공 범위가 다릅니다. SIO 파생 데이터에 적용되는 Free 플랜의 2개월 지연은 기존 서버 측 플랜 권한에 따라 그대로 적용됩니다.",
+      "korean": "상단 수치는 기존 시장 심리 대시보드 API에서 제공하며 데이터 기준일도 함께 표시합니다. 이 설명 페이지에는 전체 과거 데이터를 제공하는 별도 API가 없습니다. 데이터 출처마다 업데이트 주기와 과거 데이터 제공 범위가 다릅니다. Sentiment Inside Out(SIO) 파생 데이터에 적용되는 Free 플랜의 2개월 지연은 기존 서버 측 플랜 권한에 따라 그대로 적용됩니다.",
       "candidateSource": "docs/korean-review/drafts/15-indicator-explainers.ko-KR.json",
       "alternatives": [],
       "englishFallback": {
@@ -70255,11 +71771,11 @@
     {
       "key": "sentimentIndicatorPages.junkBondSpread.history",
       "source": {
-        "zhTW": "上方讀值來自既有情緒總覽 API，並會顯示資料日期。本解說頁不另行提供完整歷史資料 API。各來源的更新頻率與歷史資料可用性不同；SIO 衍生資料對 Free 方案的兩個月延遲，仍由伺服器依方案權限執行。",
-        "zhCN": "上方读数来自现有情绪总览 API，并显示数据日期。本解说页不会另行开放完整历史数据接口。不同来源的更新频率和历史数据可用性各不相同；SIO 衍生数据对 Free 方案的两个月延迟，仍由服务器按方案权限执行。",
-        "en": "The value shown above comes from the existing sentiment-board endpoint and includes its observation date. This explainer does not add a separate historical-data feed. Source frequency and historical availability vary; any Free-plan delay on SIO-derived data continues to be enforced by the server-side plan rules."
+        "zhTW": "上方讀值來自既有情緒總覽 API，並會顯示資料日期。本解說頁不另行提供完整歷史資料 API。各來源的更新頻率與歷史資料可用性不同；Sentiment Inside Out（SIO） 衍生資料對 Free 方案的兩個月延遲，仍由伺服器依方案權限執行。",
+        "zhCN": "上方读数来自现有情绪总览 API，并显示数据日期。本解说页不会另行开放完整历史数据接口。不同来源的更新频率和历史数据可用性各不相同；Sentiment Inside Out（SIO） 衍生数据对 Free 方案的两个月延迟，仍由服务器按方案权限执行。",
+        "en": "The value shown above comes from the existing sentiment-board endpoint and includes its observation date. This explainer does not add a separate historical-data feed. Source frequency and historical availability vary; any Free-plan delay on Sentiment Inside Out (SIO)-derived data continues to be enforced by the server-side plan rules."
       },
-      "korean": "상단 수치는 기존 시장 심리 대시보드 API에서 제공하며 데이터 기준일도 함께 표시합니다. 이 설명 페이지에는 전체 과거 데이터를 제공하는 별도 API가 없습니다. 데이터 출처마다 업데이트 주기와 과거 데이터 제공 범위가 다릅니다. SIO 파생 데이터에 적용되는 Free 플랜의 2개월 지연은 기존 서버 측 플랜 권한에 따라 그대로 적용됩니다.",
+      "korean": "상단 수치는 기존 시장 심리 대시보드 API에서 제공하며 데이터 기준일도 함께 표시합니다. 이 설명 페이지에는 전체 과거 데이터를 제공하는 별도 API가 없습니다. 데이터 출처마다 업데이트 주기와 과거 데이터 제공 범위가 다릅니다. Sentiment Inside Out(SIO) 파생 데이터에 적용되는 Free 플랜의 2개월 지연은 기존 서버 측 플랜 권한에 따라 그대로 적용됩니다.",
       "candidateSource": "docs/korean-review/drafts/15-indicator-explainers.ko-KR.json",
       "alternatives": [],
       "englishFallback": {
@@ -70719,11 +72235,11 @@
     {
       "key": "sentimentIndicatorPages.twVix.history",
       "source": {
-        "zhTW": "上方讀值來自既有情緒總覽 API，並會顯示資料日期。本解說頁不另行提供完整歷史資料 API。各來源的更新頻率與歷史資料可用性不同；SIO 衍生資料對 Free 方案的兩個月延遲，仍由伺服器依方案權限執行。",
-        "zhCN": "上方读数来自现有情绪总览 API，并显示数据日期。本解说页不会另行开放完整历史数据接口。不同来源的更新频率和历史数据可用性各不相同；SIO 衍生数据对 Free 方案的两个月延迟，仍由服务器按方案权限执行。",
-        "en": "The value shown above comes from the existing sentiment-board endpoint and includes its observation date. This explainer does not add a separate historical-data feed. Source frequency and historical availability vary; any Free-plan delay on SIO-derived data continues to be enforced by the server-side plan rules."
+        "zhTW": "上方讀值來自既有情緒總覽 API，並會顯示資料日期。本解說頁不另行提供完整歷史資料 API。各來源的更新頻率與歷史資料可用性不同；Sentiment Inside Out（SIO） 衍生資料對 Free 方案的兩個月延遲，仍由伺服器依方案權限執行。",
+        "zhCN": "上方读数来自现有情绪总览 API，并显示数据日期。本解说页不会另行开放完整历史数据接口。不同来源的更新频率和历史数据可用性各不相同；Sentiment Inside Out（SIO） 衍生数据对 Free 方案的两个月延迟，仍由服务器按方案权限执行。",
+        "en": "The value shown above comes from the existing sentiment-board endpoint and includes its observation date. This explainer does not add a separate historical-data feed. Source frequency and historical availability vary; any Free-plan delay on Sentiment Inside Out (SIO)-derived data continues to be enforced by the server-side plan rules."
       },
-      "korean": "상단 수치는 기존 시장 심리 대시보드 API에서 제공하며 데이터 기준일도 함께 표시합니다. 이 설명 페이지에는 전체 과거 데이터를 제공하는 별도 API가 없습니다. 데이터 출처마다 업데이트 주기와 과거 데이터 제공 범위가 다릅니다. SIO 파생 데이터에 적용되는 Free 플랜의 2개월 지연은 기존 서버 측 플랜 권한에 따라 그대로 적용됩니다.",
+      "korean": "상단 수치는 기존 시장 심리 대시보드 API에서 제공하며 데이터 기준일도 함께 표시합니다. 이 설명 페이지에는 전체 과거 데이터를 제공하는 별도 API가 없습니다. 데이터 출처마다 업데이트 주기와 과거 데이터 제공 범위가 다릅니다. Sentiment Inside Out(SIO) 파생 데이터에 적용되는 Free 플랜의 2개월 지연은 기존 서버 측 플랜 권한에 따라 그대로 적용됩니다.",
       "candidateSource": "docs/korean-review/drafts/15-indicator-explainers.ko-KR.json",
       "alternatives": [],
       "englishFallback": {
@@ -71183,11 +72699,11 @@
     {
       "key": "sentimentIndicatorPages.pcrRatio.history",
       "source": {
-        "zhTW": "上方讀值來自既有情緒總覽 API，並會顯示資料日期。本解說頁不另行提供完整歷史資料 API。各來源的更新頻率與歷史資料可用性不同；SIO 衍生資料對 Free 方案的兩個月延遲，仍由伺服器依方案權限執行。",
-        "zhCN": "上方读数来自现有情绪总览 API，并显示数据日期。本解说页不会另行开放完整历史数据接口。不同来源的更新频率和历史数据可用性各不相同；SIO 衍生数据对 Free 方案的两个月延迟，仍由服务器按方案权限执行。",
-        "en": "The value shown above comes from the existing sentiment-board endpoint and includes its observation date. This explainer does not add a separate historical-data feed. Source frequency and historical availability vary; any Free-plan delay on SIO-derived data continues to be enforced by the server-side plan rules."
+        "zhTW": "上方讀值來自既有情緒總覽 API，並會顯示資料日期。本解說頁不另行提供完整歷史資料 API。各來源的更新頻率與歷史資料可用性不同；Sentiment Inside Out（SIO） 衍生資料對 Free 方案的兩個月延遲，仍由伺服器依方案權限執行。",
+        "zhCN": "上方读数来自现有情绪总览 API，并显示数据日期。本解说页不会另行开放完整历史数据接口。不同来源的更新频率和历史数据可用性各不相同；Sentiment Inside Out（SIO） 衍生数据对 Free 方案的两个月延迟，仍由服务器按方案权限执行。",
+        "en": "The value shown above comes from the existing sentiment-board endpoint and includes its observation date. This explainer does not add a separate historical-data feed. Source frequency and historical availability vary; any Free-plan delay on Sentiment Inside Out (SIO)-derived data continues to be enforced by the server-side plan rules."
       },
-      "korean": "상단 수치는 기존 시장 심리 대시보드 API에서 제공하며 데이터 기준일도 함께 표시합니다. 이 설명 페이지에는 전체 과거 데이터를 제공하는 별도 API가 없습니다. 데이터 출처마다 업데이트 주기와 과거 데이터 제공 범위가 다릅니다. SIO 파생 데이터에 적용되는 Free 플랜의 2개월 지연은 기존 서버 측 플랜 권한에 따라 그대로 적용됩니다.",
+      "korean": "상단 수치는 기존 시장 심리 대시보드 API에서 제공하며 데이터 기준일도 함께 표시합니다. 이 설명 페이지에는 전체 과거 데이터를 제공하는 별도 API가 없습니다. 데이터 출처마다 업데이트 주기와 과거 데이터 제공 범위가 다릅니다. Sentiment Inside Out(SIO) 파생 데이터에 적용되는 Free 플랜의 2개월 지연은 기존 서버 측 플랜 권한에 따라 그대로 적용됩니다.",
       "candidateSource": "docs/korean-review/drafts/15-indicator-explainers.ko-KR.json",
       "alternatives": [],
       "englishFallback": {
@@ -71647,11 +73163,11 @@
     {
       "key": "sentimentIndicatorPages.usdTwd.history",
       "source": {
-        "zhTW": "上方讀值來自既有情緒總覽 API，並會顯示資料日期。本解說頁不另行提供完整歷史資料 API。各來源的更新頻率與歷史資料可用性不同；SIO 衍生資料對 Free 方案的兩個月延遲，仍由伺服器依方案權限執行。",
-        "zhCN": "上方读数来自现有情绪总览 API，并显示数据日期。本解说页不会另行开放完整历史数据接口。不同来源的更新频率和历史数据可用性各不相同；SIO 衍生数据对 Free 方案的两个月延迟，仍由服务器按方案权限执行。",
-        "en": "The value shown above comes from the existing sentiment-board endpoint and includes its observation date. This explainer does not add a separate historical-data feed. Source frequency and historical availability vary; any Free-plan delay on SIO-derived data continues to be enforced by the server-side plan rules."
+        "zhTW": "上方讀值來自既有情緒總覽 API，並會顯示資料日期。本解說頁不另行提供完整歷史資料 API。各來源的更新頻率與歷史資料可用性不同；Sentiment Inside Out（SIO） 衍生資料對 Free 方案的兩個月延遲，仍由伺服器依方案權限執行。",
+        "zhCN": "上方读数来自现有情绪总览 API，并显示数据日期。本解说页不会另行开放完整历史数据接口。不同来源的更新频率和历史数据可用性各不相同；Sentiment Inside Out（SIO） 衍生数据对 Free 方案的两个月延迟，仍由服务器按方案权限执行。",
+        "en": "The value shown above comes from the existing sentiment-board endpoint and includes its observation date. This explainer does not add a separate historical-data feed. Source frequency and historical availability vary; any Free-plan delay on Sentiment Inside Out (SIO)-derived data continues to be enforced by the server-side plan rules."
       },
-      "korean": "상단 수치는 기존 시장 심리 대시보드 API에서 제공하며 데이터 기준일도 함께 표시합니다. 이 설명 페이지에는 전체 과거 데이터를 제공하는 별도 API가 없습니다. 데이터 출처마다 업데이트 주기와 과거 데이터 제공 범위가 다릅니다. SIO 파생 데이터에 적용되는 Free 플랜의 2개월 지연은 기존 서버 측 플랜 권한에 따라 그대로 적용됩니다.",
+      "korean": "상단 수치는 기존 시장 심리 대시보드 API에서 제공하며 데이터 기준일도 함께 표시합니다. 이 설명 페이지에는 전체 과거 데이터를 제공하는 별도 API가 없습니다. 데이터 출처마다 업데이트 주기와 과거 데이터 제공 범위가 다릅니다. Sentiment Inside Out(SIO) 파생 데이터에 적용되는 Free 플랜의 2개월 지연은 기존 서버 측 플랜 권한에 따라 그대로 적용됩니다.",
       "candidateSource": "docs/korean-review/drafts/15-indicator-explainers.ko-KR.json",
       "alternatives": [],
       "englishFallback": {
@@ -72111,11 +73627,11 @@
     {
       "key": "sentimentIndicatorPages.finiFuturesNetOi.history",
       "source": {
-        "zhTW": "上方讀值來自既有情緒總覽 API，並會顯示資料日期。本解說頁不另行提供完整歷史資料 API。各來源的更新頻率與歷史資料可用性不同；SIO 衍生資料對 Free 方案的兩個月延遲，仍由伺服器依方案權限執行。",
-        "zhCN": "上方读数来自现有情绪总览 API，并显示数据日期。本解说页不会另行开放完整历史数据接口。不同来源的更新频率和历史数据可用性各不相同；SIO 衍生数据对 Free 方案的两个月延迟，仍由服务器按方案权限执行。",
-        "en": "The value shown above comes from the existing sentiment-board endpoint and includes its observation date. This explainer does not add a separate historical-data feed. Source frequency and historical availability vary; any Free-plan delay on SIO-derived data continues to be enforced by the server-side plan rules."
+        "zhTW": "上方讀值來自既有情緒總覽 API，並會顯示資料日期。本解說頁不另行提供完整歷史資料 API。各來源的更新頻率與歷史資料可用性不同；Sentiment Inside Out（SIO） 衍生資料對 Free 方案的兩個月延遲，仍由伺服器依方案權限執行。",
+        "zhCN": "上方读数来自现有情绪总览 API，并显示数据日期。本解说页不会另行开放完整历史数据接口。不同来源的更新频率和历史数据可用性各不相同；Sentiment Inside Out（SIO） 衍生数据对 Free 方案的两个月延迟，仍由服务器按方案权限执行。",
+        "en": "The value shown above comes from the existing sentiment-board endpoint and includes its observation date. This explainer does not add a separate historical-data feed. Source frequency and historical availability vary; any Free-plan delay on Sentiment Inside Out (SIO)-derived data continues to be enforced by the server-side plan rules."
       },
-      "korean": "상단 수치는 기존 시장 심리 대시보드 API에서 제공하며 데이터 기준일도 함께 표시합니다. 이 설명 페이지에는 전체 과거 데이터를 제공하는 별도 API가 없습니다. 데이터 출처마다 업데이트 주기와 과거 데이터 제공 범위가 다릅니다. SIO 파생 데이터에 적용되는 Free 플랜의 2개월 지연은 기존 서버 측 플랜 권한에 따라 그대로 적용됩니다.",
+      "korean": "상단 수치는 기존 시장 심리 대시보드 API에서 제공하며 데이터 기준일도 함께 표시합니다. 이 설명 페이지에는 전체 과거 데이터를 제공하는 별도 API가 없습니다. 데이터 출처마다 업데이트 주기와 과거 데이터 제공 범위가 다릅니다. Sentiment Inside Out(SIO) 파생 데이터에 적용되는 Free 플랜의 2개월 지연은 기존 서버 측 플랜 권한에 따라 그대로 적용됩니다.",
       "candidateSource": "docs/korean-review/drafts/15-indicator-explainers.ko-KR.json",
       "alternatives": [],
       "englishFallback": {
@@ -72575,11 +74091,11 @@
     {
       "key": "sentimentIndicatorPages.us10yYield.history",
       "source": {
-        "zhTW": "上方讀值來自既有情緒總覽 API，並會顯示資料日期。本解說頁不另行提供完整歷史資料 API。各來源的更新頻率與歷史資料可用性不同；SIO 衍生資料對 Free 方案的兩個月延遲，仍由伺服器依方案權限執行。",
-        "zhCN": "上方读数来自现有情绪总览 API，并显示数据日期。本解说页不会另行开放完整历史数据接口。不同来源的更新频率和历史数据可用性各不相同；SIO 衍生数据对 Free 方案的两个月延迟，仍由服务器按方案权限执行。",
-        "en": "The value shown above comes from the existing sentiment-board endpoint and includes its observation date. This explainer does not add a separate historical-data feed. Source frequency and historical availability vary; any Free-plan delay on SIO-derived data continues to be enforced by the server-side plan rules."
+        "zhTW": "上方讀值來自既有情緒總覽 API，並會顯示資料日期。本解說頁不另行提供完整歷史資料 API。各來源的更新頻率與歷史資料可用性不同；Sentiment Inside Out（SIO） 衍生資料對 Free 方案的兩個月延遲，仍由伺服器依方案權限執行。",
+        "zhCN": "上方读数来自现有情绪总览 API，并显示数据日期。本解说页不会另行开放完整历史数据接口。不同来源的更新频率和历史数据可用性各不相同；Sentiment Inside Out（SIO） 衍生数据对 Free 方案的两个月延迟，仍由服务器按方案权限执行。",
+        "en": "The value shown above comes from the existing sentiment-board endpoint and includes its observation date. This explainer does not add a separate historical-data feed. Source frequency and historical availability vary; any Free-plan delay on Sentiment Inside Out (SIO)-derived data continues to be enforced by the server-side plan rules."
       },
-      "korean": "상단 수치는 기존 시장 심리 대시보드 API에서 제공하며 데이터 기준일도 함께 표시합니다. 이 설명 페이지에는 전체 과거 데이터를 제공하는 별도 API가 없습니다. 데이터 출처마다 업데이트 주기와 과거 데이터 제공 범위가 다릅니다. SIO 파생 데이터에 적용되는 Free 플랜의 2개월 지연은 기존 서버 측 플랜 권한에 따라 그대로 적용됩니다.",
+      "korean": "상단 수치는 기존 시장 심리 대시보드 API에서 제공하며 데이터 기준일도 함께 표시합니다. 이 설명 페이지에는 전체 과거 데이터를 제공하는 별도 API가 없습니다. 데이터 출처마다 업데이트 주기와 과거 데이터 제공 범위가 다릅니다. Sentiment Inside Out(SIO) 파생 데이터에 적용되는 Free 플랜의 2개월 지연은 기존 서버 측 플랜 권한에 따라 그대로 적용됩니다.",
       "candidateSource": "docs/korean-review/drafts/15-indicator-explainers.ko-KR.json",
       "alternatives": [],
       "englishFallback": {
@@ -73039,11 +74555,11 @@
     {
       "key": "sentimentIndicatorPages.effectiveTradingAccounts.history",
       "source": {
-        "zhTW": "上方讀值來自既有情緒總覽 API，並會顯示資料日期。本解說頁不另行提供完整歷史資料 API。各來源的更新頻率與歷史資料可用性不同；SIO 衍生資料對 Free 方案的兩個月延遲，仍由伺服器依方案權限執行。",
-        "zhCN": "上方读数来自现有情绪总览 API，并显示数据日期。本解说页不会另行开放完整历史数据接口。不同来源的更新频率和历史数据可用性各不相同；SIO 衍生数据对 Free 方案的两个月延迟，仍由服务器按方案权限执行。",
-        "en": "The value shown above comes from the existing sentiment-board endpoint and includes its observation date. This explainer does not add a separate historical-data feed. Source frequency and historical availability vary; any Free-plan delay on SIO-derived data continues to be enforced by the server-side plan rules."
+        "zhTW": "上方讀值來自既有情緒總覽 API，並會顯示資料日期。本解說頁不另行提供完整歷史資料 API。各來源的更新頻率與歷史資料可用性不同；Sentiment Inside Out（SIO） 衍生資料對 Free 方案的兩個月延遲，仍由伺服器依方案權限執行。",
+        "zhCN": "上方读数来自现有情绪总览 API，并显示数据日期。本解说页不会另行开放完整历史数据接口。不同来源的更新频率和历史数据可用性各不相同；Sentiment Inside Out（SIO） 衍生数据对 Free 方案的两个月延迟，仍由服务器按方案权限执行。",
+        "en": "The value shown above comes from the existing sentiment-board endpoint and includes its observation date. This explainer does not add a separate historical-data feed. Source frequency and historical availability vary; any Free-plan delay on Sentiment Inside Out (SIO)-derived data continues to be enforced by the server-side plan rules."
       },
-      "korean": "상단 수치는 기존 시장 심리 대시보드 API에서 제공하며 데이터 기준일도 함께 표시합니다. 이 설명 페이지에는 전체 과거 데이터를 제공하는 별도 API가 없습니다. 데이터 출처마다 업데이트 주기와 과거 데이터 제공 범위가 다릅니다. SIO 파생 데이터에 적용되는 Free 플랜의 2개월 지연은 기존 서버 측 플랜 권한에 따라 그대로 적용됩니다.",
+      "korean": "상단 수치는 기존 시장 심리 대시보드 API에서 제공하며 데이터 기준일도 함께 표시합니다. 이 설명 페이지에는 전체 과거 데이터를 제공하는 별도 API가 없습니다. 데이터 출처마다 업데이트 주기와 과거 데이터 제공 범위가 다릅니다. Sentiment Inside Out(SIO) 파생 데이터에 적용되는 Free 플랜의 2개월 지연은 기존 서버 측 플랜 권한에 따라 그대로 적용됩니다.",
       "candidateSource": "docs/korean-review/drafts/15-indicator-explainers.ko-KR.json",
       "alternatives": [],
       "englishFallback": {
@@ -73329,11 +74845,11 @@
     {
       "key": "sentimentIndicatorPages.marginMaintenanceRatio.lede",
       "source": {
-        "zhTW": "融資維持率反映台股融資部位的擔保品市值相對於融資金額的覆蓋程度。SIO 會依市場市值與融資餘額資料計算此序列，並非單純引用股價指數。 維持率越高，通常代表擔保緩衝越充足；維持率下滑則表示緩衝縮小，融資部位面臨追繳或處分的風險可能提高。這項總體數字無法指出個別帳戶的風險。",
-        "zhCN": "融资维持率反映台湾股票融资持仓的担保品市值相对于融资金额的覆盖程度。SIO 根据市场市值和融资余额数据计算该序列，并非直接引用股价指数。 维持率越高，通常表示担保缓冲越充足；维持率下降则说明缓冲缩小，融资持仓面临追缴或处置的风险可能提高。该汇总数据无法指出个别账户的风险。",
-        "en": "The margin maintenance ratio describes the collateral coverage of margin-financed positions in Taiwan equities. The SIO series is calculated from market-value and margin-balance data; it is not simply a raw market-price index. A higher ratio generally means a larger collateral buffer relative to outstanding margin financing. A falling ratio means that buffer is shrinking and leveraged positions may be more vulnerable to maintenance calls or forced liquidation. It does not identify which individual accounts are at risk."
+        "zhTW": "融資維持率反映台股融資部位的擔保品市值相對於融資金額的覆蓋程度。Sentiment Inside Out（SIO） 會依市場市值與融資餘額資料計算此序列，並非單純引用股價指數。 維持率越高，通常代表擔保緩衝越充足；維持率下滑則表示緩衝縮小，融資部位面臨追繳或處分的風險可能提高。這項總體數字無法指出個別帳戶的風險。",
+        "zhCN": "融资维持率反映台湾股票融资持仓的担保品市值相对于融资金额的覆盖程度。Sentiment Inside Out（SIO） 根据市场市值和融资余额数据计算该序列，并非直接引用股价指数。 维持率越高，通常表示担保缓冲越充足；维持率下降则说明缓冲缩小，融资持仓面临追缴或处置的风险可能提高。该汇总数据无法指出个别账户的风险。",
+        "en": "The margin maintenance ratio describes the collateral coverage of margin-financed positions in Taiwan equities. The Sentiment Inside Out (SIO) series is calculated from market-value and margin-balance data; it is not simply a raw market-price index. A higher ratio generally means a larger collateral buffer relative to outstanding margin financing. A falling ratio means that buffer is shrinking and leveraged positions may be more vulnerable to maintenance calls or forced liquidation. It does not identify which individual accounts are at risk."
       },
-      "korean": "신용융자 담보유지비율은 대만 주식시장의 신용융자 포지션에서 담보로 제공된 자산의 시가가 신용융자 잔액을 얼마나 충당하는지 보여 줍니다. SIO는 시장 전체 시가총액과 신용융자 잔액 데이터를 바탕으로 이 시계열을 계산하며, 단순히 주가지수 값을 인용한 것은 아닙니다. 비율이 높을수록 일반적으로 담보 여력이 충분하다는 뜻입니다. 비율이 하락하면 담보 여력이 줄어 추가 담보 납부 요구나 담보 처분 위험이 커질 수 있습니다. 이 집계 수치만으로 개별 계좌의 위험을 판단할 수는 없습니다.",
+      "korean": "신용융자 담보유지비율은 대만 주식시장의 신용융자 포지션에서 담보로 제공된 자산의 시가가 신용융자 잔액을 얼마나 충당하는지 보여 줍니다. Sentiment Inside Out(SIO)는 시장 전체 시가총액과 신용융자 잔액 데이터를 바탕으로 이 시계열을 계산하며, 단순히 주가지수 값을 인용한 것은 아닙니다. 비율이 높을수록 일반적으로 담보 여력이 충분하다는 뜻입니다. 비율이 하락하면 담보 여력이 줄어 추가 담보 납부 요구나 담보 처분 위험이 커질 수 있습니다. 이 집계 수치만으로 개별 계좌의 위험을 판단할 수는 없습니다.",
       "candidateSource": "docs/korean-review/drafts/15-indicator-explainers.ko-KR.json",
       "alternatives": [],
       "englishFallback": {
@@ -73793,11 +75309,11 @@
     {
       "key": "sentimentIndicatorPages.marginShortRatio.lede",
       "source": {
-        "zhTW": "券資比比較台股融券餘額與融資餘額，呈現放空部位相對於融資部位的規模。這是 SIO 依交易所公開資料計算的衍生指標。 比率上升代表融券餘額相對融資餘額增加；下降則代表相對規模縮小。比率變動可能來自分子或分母改變，不代表所有投資人的整體部位，也不保證後續價格走勢。",
-        "zhCN": "券资比比较台湾股票融券余额与融资余额，呈现卖空持仓相对于融资持仓的规模。这是 SIO 根据交易所公开数据计算的衍生指标。 比率上升表示融券余额相对融资余额增加；下降则表示相对规模缩小。比率变化可能来自分子或分母变化，不代表所有投资者的整体持仓，也不能保证后续价格走势。",
-        "en": "The margin short ratio compares short-selling balances with margin-financing balances in Taiwan equities. It is an SIO-derived measure of the relative size of short exposure and margin-financed long exposure. A higher ratio means short balances are larger relative to margin-financing balances; a lower ratio means they are smaller. The ratio describes positioning, not the net position of every investor, and may change because either side of the ratio changes."
+        "zhTW": "券資比比較台股融券餘額與融資餘額，呈現放空部位相對於融資部位的規模。這是 Sentiment Inside Out（SIO） 依交易所公開資料計算的衍生指標。 比率上升代表融券餘額相對融資餘額增加；下降則代表相對規模縮小。比率變動可能來自分子或分母改變，不代表所有投資人的整體部位，也不保證後續價格走勢。",
+        "zhCN": "券资比比较台湾股票融券余额与融资余额，呈现卖空持仓相对于融资持仓的规模。这是 Sentiment Inside Out（SIO） 根据交易所公开数据计算的衍生指标。 比率上升表示融券余额相对融资余额增加；下降则表示相对规模缩小。比率变化可能来自分子或分母变化，不代表所有投资者的整体持仓，也不能保证后续价格走势。",
+        "en": "The margin short ratio compares short-selling balances with margin-financing balances in Taiwan equities. It is an Sentiment Inside Out (SIO)-derived measure of the relative size of short exposure and margin-financed long exposure. A higher ratio means short balances are larger relative to margin-financing balances; a lower ratio means they are smaller. The ratio describes positioning, not the net position of every investor, and may change because either side of the ratio changes."
       },
-      "korean": "이 비율은 대만 주식시장의 신용대주 잔액을 신용융자 잔액과 비교해, 공매도 성격의 대주 포지션이 신용융자 매수 포지션에 비해 어느 정도 규모인지 보여 주는 SIO 파생 지표입니다. 비율이 상승하면 신용대주 잔액이 신용융자 잔액에 비해 늘어난 것이고, 하락하면 상대 규모가 줄어든 것입니다. 비율 변화는 분자나 분모 중 어느 쪽이 변해도 발생할 수 있습니다. 따라서 이 값이 모든 투자자의 전체 포지션을 나타내거나 이후 주가 방향을 보장하는 것은 아닙니다.",
+      "korean": "이 비율은 대만 주식시장의 신용대주 잔액을 신용융자 잔액과 비교해, 공매도 성격의 대주 포지션이 신용융자 매수 포지션에 비해 어느 정도 규모인지 보여 주는 Sentiment Inside Out(SIO) 파생 지표입니다. 비율이 상승하면 신용대주 잔액이 신용융자 잔액에 비해 늘어난 것이고, 하락하면 상대 규모가 줄어든 것입니다. 비율 변화는 분자나 분모 중 어느 쪽이 변해도 발생할 수 있습니다. 따라서 이 값이 모든 투자자의 전체 포지션을 나타내거나 이후 주가 방향을 보장하는 것은 아닙니다.",
       "candidateSource": "docs/korean-review/drafts/15-indicator-explainers.ko-KR.json",
       "alternatives": [],
       "englishFallback": {
@@ -74431,11 +75947,11 @@
     {
       "key": "sentimentIndicatorPages.marketBreadthMa20.history",
       "source": {
-        "zhTW": "上方讀值來自既有情緒總覽 API，並會顯示資料日期。本解說頁不另行提供完整歷史資料 API。各來源的更新頻率與歷史資料可用性不同；SIO 衍生資料對 Free 方案的兩個月延遲，仍由伺服器依方案權限執行。",
-        "zhCN": "上方读数来自现有情绪总览 API，并显示数据日期。本解说页不会另行开放完整历史数据接口。不同来源的更新频率和历史数据可用性各不相同；SIO 衍生数据对 Free 方案的两个月延迟，仍由服务器按方案权限执行。",
-        "en": "The value shown above comes from the existing sentiment-board endpoint and includes its observation date. This explainer does not add a separate historical-data feed. Source frequency and historical availability vary; any Free-plan delay on SIO-derived data continues to be enforced by the server-side plan rules."
+        "zhTW": "上方讀值來自既有情緒總覽 API，並會顯示資料日期。本解說頁不另行提供完整歷史資料 API。各來源的更新頻率與歷史資料可用性不同；Sentiment Inside Out（SIO） 衍生資料對 Free 方案的兩個月延遲，仍由伺服器依方案權限執行。",
+        "zhCN": "上方读数来自现有情绪总览 API，并显示数据日期。本解说页不会另行开放完整历史数据接口。不同来源的更新频率和历史数据可用性各不相同；Sentiment Inside Out（SIO） 衍生数据对 Free 方案的两个月延迟，仍由服务器按方案权限执行。",
+        "en": "The value shown above comes from the existing sentiment-board endpoint and includes its observation date. This explainer does not add a separate historical-data feed. Source frequency and historical availability vary; any Free-plan delay on Sentiment Inside Out (SIO)-derived data continues to be enforced by the server-side plan rules."
       },
-      "korean": "상단 수치는 기존 시장 심리 대시보드 API에서 제공하며 데이터 기준일도 함께 표시합니다. 이 설명 페이지에는 전체 과거 데이터를 제공하는 별도 API가 없습니다. 데이터 출처마다 업데이트 주기와 과거 데이터 제공 범위가 다릅니다. SIO 파생 데이터에 적용되는 Free 플랜의 2개월 지연은 기존 서버 측 플랜 권한에 따라 그대로 적용됩니다.",
+      "korean": "상단 수치는 기존 시장 심리 대시보드 API에서 제공하며 데이터 기준일도 함께 표시합니다. 이 설명 페이지에는 전체 과거 데이터를 제공하는 별도 API가 없습니다. 데이터 출처마다 업데이트 주기와 과거 데이터 제공 범위가 다릅니다. Sentiment Inside Out(SIO) 파생 데이터에 적용되는 Free 플랜의 2개월 지연은 기존 서버 측 플랜 권한에 따라 그대로 적용됩니다.",
       "candidateSource": "docs/korean-review/drafts/15-indicator-explainers.ko-KR.json",
       "alternatives": [],
       "englishFallback": {
@@ -74895,11 +76411,11 @@
     {
       "key": "sentimentIndicatorPages.twMarketMomentum.history",
       "source": {
-        "zhTW": "上方讀值來自既有情緒總覽 API，並會顯示資料日期。本解說頁不另行提供完整歷史資料 API。各來源的更新頻率與歷史資料可用性不同；SIO 衍生資料對 Free 方案的兩個月延遲，仍由伺服器依方案權限執行。",
-        "zhCN": "上方读数来自现有情绪总览 API，并显示数据日期。本解说页不会另行开放完整历史数据接口。不同来源的更新频率和历史数据可用性各不相同；SIO 衍生数据对 Free 方案的两个月延迟，仍由服务器按方案权限执行。",
-        "en": "The value shown above comes from the existing sentiment-board endpoint and includes its observation date. This explainer does not add a separate historical-data feed. Source frequency and historical availability vary; any Free-plan delay on SIO-derived data continues to be enforced by the server-side plan rules."
+        "zhTW": "上方讀值來自既有情緒總覽 API，並會顯示資料日期。本解說頁不另行提供完整歷史資料 API。各來源的更新頻率與歷史資料可用性不同；Sentiment Inside Out（SIO） 衍生資料對 Free 方案的兩個月延遲，仍由伺服器依方案權限執行。",
+        "zhCN": "上方读数来自现有情绪总览 API，并显示数据日期。本解说页不会另行开放完整历史数据接口。不同来源的更新频率和历史数据可用性各不相同；Sentiment Inside Out（SIO） 衍生数据对 Free 方案的两个月延迟，仍由服务器按方案权限执行。",
+        "en": "The value shown above comes from the existing sentiment-board endpoint and includes its observation date. This explainer does not add a separate historical-data feed. Source frequency and historical availability vary; any Free-plan delay on Sentiment Inside Out (SIO)-derived data continues to be enforced by the server-side plan rules."
       },
-      "korean": "상단 수치는 기존 시장 심리 대시보드 API에서 제공하며 데이터 기준일도 함께 표시합니다. 이 설명 페이지에는 전체 과거 데이터를 제공하는 별도 API가 없습니다. 데이터 출처마다 업데이트 주기와 과거 데이터 제공 범위가 다릅니다. SIO 파생 데이터에 적용되는 Free 플랜의 2개월 지연은 기존 서버 측 플랜 권한에 따라 그대로 적용됩니다.",
+      "korean": "상단 수치는 기존 시장 심리 대시보드 API에서 제공하며 데이터 기준일도 함께 표시합니다. 이 설명 페이지에는 전체 과거 데이터를 제공하는 별도 API가 없습니다. 데이터 출처마다 업데이트 주기와 과거 데이터 제공 범위가 다릅니다. Sentiment Inside Out(SIO) 파생 데이터에 적용되는 Free 플랜의 2개월 지연은 기존 서버 측 플랜 권한에 따라 그대로 적용됩니다.",
       "candidateSource": "docs/korean-review/drafts/15-indicator-explainers.ko-KR.json",
       "alternatives": [],
       "englishFallback": {
@@ -75359,11 +76875,11 @@
     {
       "key": "sentimentIndicatorPages.etaDeviation189d.history",
       "source": {
-        "zhTW": "上方讀值來自既有情緒總覽 API，並會顯示資料日期。本解說頁不另行提供完整歷史資料 API。各來源的更新頻率與歷史資料可用性不同；SIO 衍生資料對 Free 方案的兩個月延遲，仍由伺服器依方案權限執行。",
-        "zhCN": "上方读数来自现有情绪总览 API，并显示数据日期。本解说页不会另行开放完整历史数据接口。不同来源的更新频率和历史数据可用性各不相同；SIO 衍生数据对 Free 方案的两个月延迟，仍由服务器按方案权限执行。",
-        "en": "The value shown above comes from the existing sentiment-board endpoint and includes its observation date. This explainer does not add a separate historical-data feed. Source frequency and historical availability vary; any Free-plan delay on SIO-derived data continues to be enforced by the server-side plan rules."
+        "zhTW": "上方讀值來自既有情緒總覽 API，並會顯示資料日期。本解說頁不另行提供完整歷史資料 API。各來源的更新頻率與歷史資料可用性不同；Sentiment Inside Out（SIO） 衍生資料對 Free 方案的兩個月延遲，仍由伺服器依方案權限執行。",
+        "zhCN": "上方读数来自现有情绪总览 API，并显示数据日期。本解说页不会另行开放完整历史数据接口。不同来源的更新频率和历史数据可用性各不相同；Sentiment Inside Out（SIO） 衍生数据对 Free 方案的两个月延迟，仍由服务器按方案权限执行。",
+        "en": "The value shown above comes from the existing sentiment-board endpoint and includes its observation date. This explainer does not add a separate historical-data feed. Source frequency and historical availability vary; any Free-plan delay on Sentiment Inside Out (SIO)-derived data continues to be enforced by the server-side plan rules."
       },
-      "korean": "상단 수치는 기존 시장 심리 대시보드 API에서 제공하며 데이터 기준일도 함께 표시합니다. 이 설명 페이지에는 전체 과거 데이터를 제공하는 별도 API가 없습니다. 데이터 출처마다 업데이트 주기와 과거 데이터 제공 범위가 다릅니다. SIO 파생 데이터에 적용되는 Free 플랜의 2개월 지연은 기존 서버 측 플랜 권한에 따라 그대로 적용됩니다.",
+      "korean": "상단 수치는 기존 시장 심리 대시보드 API에서 제공하며 데이터 기준일도 함께 표시합니다. 이 설명 페이지에는 전체 과거 데이터를 제공하는 별도 API가 없습니다. 데이터 출처마다 업데이트 주기와 과거 데이터 제공 범위가 다릅니다. Sentiment Inside Out(SIO) 파생 데이터에 적용되는 Free 플랜의 2개월 지연은 기존 서버 측 플랜 권한에 따라 그대로 적용됩니다.",
       "candidateSource": "docs/korean-review/drafts/15-indicator-explainers.ko-KR.json",
       "alternatives": [],
       "englishFallback": {
@@ -75649,11 +77165,11 @@
     {
       "key": "sentimentIndicatorPages.retailSentimentSmallFutures.lede",
       "source": {
-        "zhTW": "散戶小台淨部位整合期交所相關報表，估算個人投資人在小型臺指期貨的淨持倉，是 SIO 對散戶期貨部位的衍生觀察值。 正負號表示淨部位方向，數值大小表示淨曝險規模。淨多或淨空不一定直接等於看多或看空，因為期貨也可能用於避險，部位偏向某一側也可能維持一段時間。",
-        "zhCN": "散户小台净持仓整合期交所相关报告，估算个人投资者在小型台指期货中的净持仓，是 SIO 对散户期货持仓的衍生观察值。 正负号表示净持仓方向，数值大小表示净敞口规模。净多或净空不一定直接等于看多或看空，因为期货也可用于对冲，持仓偏向一侧也可能持续一段时间。",
-        "en": "This indicator estimates the net futures position of individual investors in Taiwan mini-TAIEX futures by combining the relevant exchange reports. It is an SIO-derived view of retail positioning in a smaller index-futures contract. The sign indicates the net-position direction and the size indicates the reported net exposure. A net long or net short position is not automatically bullish or bearish: futures can be used for hedging, and positioning can remain crowded longer than expected."
+        "zhTW": "散戶小台淨部位整合期交所相關報表，估算個人投資人在小型臺指期貨的淨持倉，是 Sentiment Inside Out（SIO） 對散戶期貨部位的衍生觀察值。 正負號表示淨部位方向，數值大小表示淨曝險規模。淨多或淨空不一定直接等於看多或看空，因為期貨也可能用於避險，部位偏向某一側也可能維持一段時間。",
+        "zhCN": "散户小台净持仓整合期交所相关报告，估算个人投资者在小型台指期货中的净持仓，是 Sentiment Inside Out（SIO） 对散户期货持仓的衍生观察值。 正负号表示净持仓方向，数值大小表示净敞口规模。净多或净空不一定直接等于看多或看空，因为期货也可用于对冲，持仓偏向一侧也可能持续一段时间。",
+        "en": "This indicator estimates the net futures position of individual investors in Taiwan mini-TAIEX futures by combining the relevant exchange reports. It is an Sentiment Inside Out (SIO)-derived view of retail positioning in a smaller index-futures contract. The sign indicates the net-position direction and the size indicates the reported net exposure. A net long or net short position is not automatically bullish or bearish: futures can be used for hedging, and positioning can remain crowded longer than expected."
       },
-      "korean": "이 지표는 대만 선물거래소의 관련 보고서를 결합해 개인 투자자의 대만 미니 지수선물 순포지션을 추정한 SIO 파생 지표입니다. 값의 부호는 순포지션 방향을, 절댓값은 순노출 규모를 나타냅니다. 순매수 또는 순매도 포지션이 곧바로 강세 또는 약세 전망을 뜻하지는 않습니다. 선물은 헤지에도 사용되며 한쪽 포지션이 일정 기간 지속될 수도 있습니다.",
+      "korean": "이 지표는 대만 선물거래소의 관련 보고서를 결합해 개인 투자자의 대만 미니 지수선물 순포지션을 추정한 Sentiment Inside Out(SIO) 파생 지표입니다. 값의 부호는 순포지션 방향을, 절댓값은 순노출 규모를 나타냅니다. 순매수 또는 순매도 포지션이 곧바로 강세 또는 약세 전망을 뜻하지는 않습니다. 선물은 헤지에도 사용되며 한쪽 포지션이 일정 기간 지속될 수도 있습니다.",
       "candidateSource": "docs/korean-review/drafts/15-indicator-explainers.ko-KR.json",
       "alternatives": [],
       "englishFallback": {

@@ -17,7 +17,11 @@ jest.mock('react-router-dom', () => ({
   useNavigate: () => mockNavigate
 }));
 jest.mock('../../../api/apiClient', () => ({ get: jest.fn() }));
-jest.mock('../../PageContainer/PageContainer', () => ({ children }) => <div>{children}</div>);
+let mockLastPageContainerProps = null;
+jest.mock('../../PageContainer/PageContainer', () => ({ children, ...props }) => {
+  mockLastPageContainerProps = props;
+  return <div>{children}</div>;
+});
 jest.mock('../../Auth/useAuth', () => ({
   useAuth: () => ({ user: mockAuthUser })
 }));
@@ -77,6 +81,7 @@ const renderPage = (slug = 'bofa-bull-bear', suffix = '') => render(
 beforeEach(() => {
   mockLanguage = 'en';
   mockAuthUser = null;
+  mockLastPageContainerProps = null;
   apiClient.get.mockReset();
   mockNavigate.mockReset();
   mockOpenDialog.mockReset();
@@ -395,6 +400,60 @@ it('renders BofA section TOC with valid targets, full brand name, and history-se
 
     const historyBridgeLink = screen.getByRole('link', { name: /Open SIO US sentiment historical chart/ });
     expect(historyBridgeLink).toHaveAttribute('href', '/en/market-sentiment?view=history');
+  } finally {
+    base.remove();
+  }
+});
+
+it.each([
+  [20, 'Extreme Fear'],
+  [30, 'Fear'],
+  [50, 'Neutral'],
+  [65, 'Greed'],
+  [80, 'Extreme Greed'],
+])('renders CNN zone badge for value %s (%s)', async (value, expectedLabel) => {
+  apiClient.get.mockResolvedValue(response({ id: 'cnn-fear-greed', value, date: '2026-12-18', publisher: 'CNN' }));
+  renderPage('cnn-fear-greed');
+
+  expect(await screen.findByText(expectedLabel)).toBeInTheDocument();
+});
+
+it('renders CNN TOC, 5 component topic-cluster links, historical milestones, FAQ, related cards, and structured JSON-LD', async () => {
+  apiClient.get.mockResolvedValue(response({ id: 'cnn-fear-greed', value: 42, date: '2026-12-18', publisher: 'CNN' }));
+  const base = document.createElement('base');
+  base.href = '/';
+  document.head.appendChild(base);
+
+  try {
+    renderPage('cnn-fear-greed');
+    await screen.findByText('42');
+
+    const toc = screen.getByRole('navigation', { name: 'Page sections' });
+    const tocLinks = [...toc.querySelectorAll('a')];
+    expect(tocLinks).toHaveLength(6);
+    tocLinks.forEach((link) => {
+      const url = new URL(link.href);
+      expect(document.getElementById(url.hash.slice(1))).toBeInTheDocument();
+    });
+
+    expect(screen.getByRole('link', { name: /Market Momentum/ })).toHaveAttribute('href', '/en/sentiment-indicators/market-momentum/');
+    expect(screen.getByRole('link', { name: /Put\/Call Options/ })).toHaveAttribute('href', '/en/sentiment-indicators/cboe-put-call-ratio/');
+    expect(screen.getByRole('link', { name: /Market Volatility/ })).toHaveAttribute('href', '/en/sentiment-indicators/vix-ma50/');
+    expect(screen.getByRole('link', { name: /Junk Bond Demand/ })).toHaveAttribute('href', '/en/sentiment-indicators/junk-bond-spread/');
+    expect(screen.getByRole('link', { name: /Safe Haven Demand/ })).toHaveAttribute('href', '/en/sentiment-indicators/safe-haven-demand/');
+
+    expect(screen.getByText('2025-04-08 · 2.9')).toBeInTheDocument();
+    expect(screen.getByText('2023-12-19 · 83.0')).toBeInTheDocument();
+    expect(screen.getByRole('heading', { name: 'CNN Fear & Greed Index FAQ' })).toBeInTheDocument();
+
+    expect(screen.getByRole('link', { name: /Open Sentiment Indicator Board & divergences/ })).toHaveAttribute('href', '/en/sentiment-indicators/');
+    expect(screen.getByRole('link', { name: /BofA Bull & Bear/ })).toHaveAttribute('href', '/en/sentiment-indicators/bofa-bull-bear/');
+    expect(screen.getByRole('link', { name: /VIX 50-Day Moving Average/ })).toHaveAttribute('href', '/en/sentiment-indicators/vix-ma50/');
+    expect(screen.getByRole('link', { name: /Taiwan Fear & Greed/ })).toHaveAttribute('href', '/en/sentiment-indicators/taiwan-fear-greed/');
+
+    const graphTypes = (mockLastPageContainerProps?.jsonLd?.['@graph'] || []).map((node) => node['@type']);
+    expect(graphTypes).toEqual(['BreadcrumbList', 'Article', 'FAQPage']);
+    expect(mockFetchFreeTrialEligibility).not.toHaveBeenCalled();
   } finally {
     base.remove();
   }

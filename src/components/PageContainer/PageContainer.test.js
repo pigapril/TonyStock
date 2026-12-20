@@ -43,6 +43,18 @@ describe('PageContainer search metadata', () => {
     unmount();
   });
 
+  it('publishes the Japanese locale and dedicated CNN social image', async () => {
+    const { unmount } = renderPage('/ja-JP/sentiment-indicators/cnn-fear-greed/');
+
+    await waitFor(() => {
+      expect(document.head.querySelector('meta[property="og:locale"]')?.content).toBe('ja_JP');
+      expect(document.head.querySelector('meta[property="og:image"]')?.content)
+        .toBe(`${SITE_ORIGIN}/images/social/ja-JP/cnn-fear-greed.png`);
+    });
+
+    unmount();
+  });
+
   it('does not append the brand when the localized title already contains it', async () => {
     const { unmount } = renderPage('/zh-CN/', {
       title: 'Sentiment Inside Out｜市场情绪分析平台'

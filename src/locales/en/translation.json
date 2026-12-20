@@ -2774,7 +2774,7 @@
     "pageDescription": "Every major market sentiment indicator on one page: CNN Fear & Greed, BofA Bull & Bear, AAII, NAAIM, TAIFEX volatility and more, each with its as-of date and original source.",
     "keywords": "market sentiment indicators,stock sentiment tracker,fear greed index,bofa bull bear indicator,AAII sentiment survey,NAAIM exposure index,US stock sentiment,Taiwan stock sentiment",
     "heading": "Market Sentiment Indicators",
-    "subheading": "Is the market greedy or fearful right now? Every major sentiment indicator for US and Taiwan stocks.",
+    "subheading": "Track live benchmark indicators alongside Sentiment Inside Out (SIO) US and Taiwan sentiment readings on one page, with full guides for every indicator.",
     "compositeLabel": "SIO composite",
     "compositeUs": "Sentiment Inside Out US Fear & Greed Index",
     "compositeTw": "Sentiment Inside Out Taiwan Fear & Greed Index",
@@ -2806,15 +2806,15 @@
     },
     "groups": {
       "external": {
-        "title": "Widely watched sentiment indicators",
-        "note": "Sentiment gauges published by other institutions. CNN Fear & Greed reacts quickly but runs short-term, often reaching extreme fear well before prices bottom. The BofA Bull & Bear Indicator updates weekly, and the underlying report is not public."
+        "title": "Live Market Pulse",
+        "note": "Public benchmark indices (CNN, BofA) alongside SIO’s live Market Fear Breadth — free and updated live to gauge today’s market temperature."
       },
       "us": {
-        "title": "US sentiment indicators",
+        "title": "US Underlying Indicators",
         "note": "AAII retail surveys, NAAIM manager exposure, options Put/Call and credit spreads are among the signals behind the SIO US Fear & Greed Index."
       },
       "tw": {
-        "title": "Taiwan sentiment indicators",
+        "title": "Taiwan Underlying Indicators",
         "note": "Taiwan index options volatility, foreign institutional futures positioning and margin maintenance ratios are among the signals behind the SIO Taiwan Fear & Greed Index. Taiwan's positioning structure differs from the US, so the two indices use separate indicator sets."
       }
     },
@@ -2841,8 +2841,8 @@
       "tw-market-momentum": "Taiwan Market Momentum",
       "eta-deviation-189d": "Active Accounts Deviation (189d)",
       "retail-sentiment-small-futures": "Retail Mini-Futures Net Position",
-      "market-fear-breadth-us": "Market Fear Breadth",
-      "market-fear-breadth-tw": "Market Fear Breadth"
+      "market-fear-breadth-us": "US Market Fear Breadth",
+      "market-fear-breadth-tw": "Taiwan Market Fear Breadth"
     },
     "publishers": {
       "taifex": "TAIFEX",
@@ -2855,7 +2855,20 @@
     "delayBannerBodyWithWeekly": "Free accounts see live public market indicators. SIO composite indices and derived indicators marked with 🔒 are delayed by about 60 days (currently through {{date}}; weekly indicators through {{weeklyDate}}).",
     "viewHistoricalDetail": "View historical analysis",
     "snapshotBadge": "Delayed · as of {{date}}",
-    "todayScoreLabel": "Today’s latest score:",
+    "todayScoreLabel": "Today’s latest score",
+    "jumpNavAria": "Sentiment indicator sections",
+    "livePulseEyebrow": "Live public data · Free",
+    "compositeEyebrow": "SIO Composite Model · 0–100 Long-Term Score",
+    "compositeHeading": "SIO Composite Sentiment Indices",
+    "compositeNoteFree": "Individual signals often disagree. SIO synthesizes the US and Taiwan indicators below into a 0–100 long-term score. Free accounts include full history through {{date}}; upgrade to Pro for today’s score.",
+    "compositeNoteFreeWithWeekly": "Individual signals often disagree. SIO synthesizes the US and Taiwan indicators below into a 0–100 long-term score. Free accounts include history through {{date}} (weekly through {{weeklyDate}}); upgrade to Pro for today’s score.",
+    "compositeNotePro": "Live long-term sentiment scores synthesized from the US and Taiwan indicators below. Open full analysis for historical charts and component weights.",
+    "proLiveBadge": "Pro live",
+    "unlockTodayTrialCta": "Unlock today’s score free",
+    "unlockTodayUpgradeCta": "Upgrade to unlock today’s score",
+    "historicalScoreLabel": "Historical score · {{date}}",
+    "usMarketEyebrow": "US MARKET · {{count}} INDICATORS",
+    "twMarketEyebrow": "TW MARKET · {{count}} INDICATORS",
     "todayScoreLocked": "Pro members only",
     "bofaRatings": {
       "extremeBullish": "Extreme bullish · Sell",
@@ -2866,8 +2879,8 @@
     "delayedBadgeTooltip": "Delayed by about 60 days on the free plan (through {{date}}). Click to try Pro for today’s latest reading.",
     "delayedSectionHeading": "Derived indicators · 60-day free delay (through {{date}})",
     "delayedSectionCta": "Upgrade to Pro for live data",
-    "breadthAboveThreshold": "Above alert level ({{threshold}}%)",
-    "breadthNormal": "Normal range (<{{threshold}}%)",
+    "breadthAboveThreshold": "In top 10% historical fear",
+    "breadthNormal": "Normal range",
     "delayedTag": "Upgrade to Pro for the latest data",
     "asOf": "As of"
   },
@@ -2976,10 +2989,10 @@
     },
     "cnnFearGreed": {
       "shortName": "CNN Fear & Greed",
-      "pageTitle": "What is the CNN Fear & Greed Index and how do you read it?",
-      "pageDescription": "A full guide to the CNN Fear & Greed Index: a 0-to-100 sentiment gauge where below 25 is extreme fear and above 75 is extreme greed, built from seven market inputs. Includes the latest reading, how to interpret it and its known limits.",
-      "keywords": "cnn fear and greed index,fear greed index,CNN Fear Greed,market sentiment index,extreme fear,extreme greed,stock sentiment tracker",
-      "heading": "What is the CNN Fear & Greed Index and how do you read it?",
+      "pageTitle": "CNN Fear & Greed Index Today: Live Reading, 7 Indicators & Guide",
+      "pageDescription": "Track the latest CNN Fear & Greed Index reading and all 7 market inputs: 0 to 100 from Extreme Fear (below 25) to Extreme Greed (above 75), with historical extremes, FAQs and how it compares to SIO.",
+      "keywords": "cnn fear and greed index,cnn fear and greed index today,fear greed index,CNN Fear Greed,7 indicators,market sentiment index,extreme fear,extreme greed,stock sentiment tracker",
+      "heading": "CNN Fear & Greed Index Today: Live Reading & How to Read It",
       "lede": "The CNN Fear & Greed Index is the most widely followed sentiment gauge for US stocks, describing on a 0-to-100 scale whether investors currently lean fearful or greedy. Lower means more panic, higher means more optimism.",
       "whatItIsTitle": "What is the CNN Fear & Greed Index?",
       "whatItIs": "CNN builds the index from seven market inputs: where prices sit relative to their moving average, the balance of new highs against new lows, volume in advancing versus declining stocks, the ratio of put to call options, the spread between junk and investment grade bonds, market volatility, and recent stock returns against bonds. Each is rescaled and averaged into a 0-to-100 score, updated every trading day.",
@@ -3009,7 +3022,7 @@
       ],
       "historyTitle": "Historical range of the CNN Fear & Greed Index",
       "history": "The index runs from 0 to 100. Our complete daily record starts in 2021, over which it has reached a low of 2.9 (8 April 2025) and a high of 83.0 (19 December 2023). Extreme fear typically appears during fast declines, extreme greed after sustained rallies.",
-      "relationToSioTitle": "How it differs from the SIO Fear & Greed Index",
+      "relationToSioTitle": "How it differs from the Sentiment Inside Out (SIO) Fear & Greed Index",
       "relationToSio": "The CNN index leans short term. Most of its seven inputs look at changes over the past days to weeks, so during a decline it drops into extreme fear early, then pins to the floor while the market keeps falling, losing the ability to discriminate. The SIO Fear & Greed Index standardises each input against more than a decade of history, so even at extremes it still separates ordinary fear from genuinely rare fear. Reading both together keeps short-term signals in perspective.",
       "relationToSioCta": "View the SIO US Fear & Greed Index",
       "source": "CNN Business. Updated every trading day.",
@@ -3051,7 +3064,45 @@
           "name": "Safe Haven Demand",
           "note": "Recent stock returns against bond returns."
         }
-      ]
+      ],
+      "tocAria": "Page sections",
+      "tocReading": "Latest reading",
+      "tocHowToRead": "5 sentiment bands",
+      "tocComponents": "7 components",
+      "tocHistory": "Historical extremes",
+      "tocDiff": "CNN vs SIO",
+      "tocFaq": "FAQ",
+      "historyMilestones": [
+        {
+          "range": "2025-04-08 · 2.9",
+          "meaning": "Extreme Fear (lowest reading since 2021). Sharp sell-offs rapidly compressed short-term momentum and volatility inputs."
+        },
+        {
+          "range": "2023-12-19 · 83.0",
+          "meaning": "Extreme Greed (highest reading since 2021). Sustained rallies pushed momentum, breadth and risk appetite inputs near highs."
+        }
+      ],
+      "faqTitle": "CNN Fear & Greed Index FAQ",
+      "faq": [
+        {
+          "question": "Is Extreme Fear (below 25) on the CNN Fear & Greed Index an automatic buy signal?",
+          "answer": "No. Because most of CNN’s seven inputs measure short-term changes, the index often drops into Extreme Fear early in a sell-off and stays pinned near the floor even as stocks keep falling. Pair it with the long-horizon SIO US Fear & Greed Index and price trend context before scaling into positions."
+        },
+        {
+          "question": "How does the CNN Fear & Greed Index differ from the VIX?",
+          "answer": "The VIX measures only 30-day implied volatility priced into S&P 500 options. The CNN Fear & Greed Index combines VIX relative to its 50-day moving average with six other inputs—market momentum, stock price strength, stock price breadth, put/call options, junk bond demand and safe haven demand—into an equal-weighted 0-to-100 gauge."
+        },
+        {
+          "question": "How often does the CNN Fear & Greed Index update?",
+          "answer": "CNN updates the index every US trading day as market inputs refresh. Investors tracking global or Taiwan equities can use it to gauge US risk appetite alongside local gauges such as the SIO Taiwan Fear & Greed Index."
+        }
+      ],
+      "relatedTitle": "Compare other market sentiment indicators",
+      "relatedIntro": "CNN reflects short-term swings. Cross-checking institutional positioning, volatility and regional sentiment helps filter false extremes.",
+      "relatedBoardCta": "Open Sentiment Indicator Board & divergences",
+      "relatedBofaNote": "Weekly Wall Street fund-flow and positioning gauge to contrast with CNN’s short-term swings.",
+      "relatedVixNote": "S&P 500 option volatility relative to its 50-day moving average for a pure hedging-fear check.",
+      "relatedTwNote": "Combines Taiwan market breadth, volatility and margin data to track local fear and greed directly."
     },
     "aaiiSurvey": {
       "shortName": "AAII Sentiment Survey",
@@ -3080,7 +3131,7 @@
       ],
       "historyTitle": "Historical range of the AAII Bull-Bear Spread",
       "history": "The survey has run since July 1987, making it the longest series we track with more than two thousand weekly readings. The spread spends most of its time between minus 20 and plus 20 points, with an all-time low of -54.0 (19 October 1990) and a high of +62.8 (26 June 2003). Readings beyond plus or minus 30 are comparatively rare and usually coincide with violent moves in the market.",
-      "relationToSioTitle": "How it differs from the SIO Fear & Greed Index",
+      "relationToSioTitle": "How it differs from the Sentiment Inside Out (SIO) Fear & Greed Index",
       "relationToSio": "AAII carries two built-in limits. It is a survey answered by self-selecting members, so the sample shifts each week and the raw number is noisy. It also asks what people think, and what people think often differs from what they trade. The SIO Fear & Greed Index treats AAII as one component, smoothed and standardised before being combined with seven other inputs, so no single survey dominates the reading.",
       "relationToSioCta": "View the SIO US Fear & Greed Index",
       "source": "American Association of Individual Investors (AAII). Updated weekly."
@@ -3112,7 +3163,7 @@
       ],
       "historyTitle": "Historical range of the NAAIM Exposure Index",
       "history": "Our record starts in July 2006. The index spends most of its time between 40 and 90, with a low of -3.6 (5 October 2011, meaning net short overall) and a high of 120.6 (13 December 2017, meaning leveraged long). Keep in mind it produces one number per week, so it lags when the market moves sharply mid-week.",
-      "relationToSioTitle": "How it differs from the SIO Fear & Greed Index",
+      "relationToSioTitle": "How it differs from the Sentiment Inside Out (SIO) Fear & Greed Index",
       "relationToSio": "The NAAIM sample covers a few dozen active managers, small enough that one firm changing its book can move the number visibly. It also updates only weekly, which leaves a lag when you are trying to read the market today. The SIO Fear & Greed Index updates every trading day and standardises NAAIM alongside seven other inputs, so swings in any single survey do not get amplified.",
       "relationToSioCta": "View the SIO US Fear & Greed Index",
       "source": "National Association of Active Investment Managers (NAAIM). Updated weekly."
@@ -3144,7 +3195,7 @@
       ],
       "historyTitle": "Historical range of the CBOE Put/Call Ratio",
       "history": "Our five-day average record starts in November 2006, ranging from a low of 0.37 (19 January 2021) to a high of 1.47 (28 December 2022). Note that the options market has changed substantially: the rise of very short-dated contracts has altered the composition of volume, so comparing today directly against readings from long ago deserves caution.",
-      "relationToSioTitle": "How it differs from the SIO Fear & Greed Index",
+      "relationToSioTitle": "How it differs from the Sentiment Inside Out (SIO) Fear & Greed Index",
       "relationToSio": "The daily ratio is noisy enough to swing from 0.6 to 1.2 within one week, which misleads if read raw. It also reflects only the options market, saying nothing about cash equities, bonds or fund flows. The SIO Fear & Greed Index smooths it and standardises it alongside seven other inputs, covering what options alone cannot see.",
       "relationToSioCta": "View the SIO US Fear & Greed Index",
       "source": "Chicago Board Options Exchange (CBOE). Updated every trading day."
@@ -3176,7 +3227,7 @@
       ],
       "historyTitle": "Historical range of COT positioning data",
       "history": "Our record starts in June 2006. Three things are worth noting: the report carries a three-day lag, with Friday publication covering Tuesday positions; the CFTC revised contract classifications around 2021, so comparisons spanning that point need care; and asset managers are counted on the speculative side even though many such accounts run structurally long allocations, which is worth bearing in mind when reading extremes.",
-      "relationToSioTitle": "How it differs from the SIO Fear & Greed Index",
+      "relationToSioTitle": "How it differs from the Sentiment Inside Out (SIO) Fear & Greed Index",
       "relationToSio": "COT carries two limits. It publishes weekly, and its as-of date sits three days before publication, so what you see is always days old. It also covers only futures, saying nothing about cash equities or options. Because it is a spread between speculative and hedger positioning, extremes reflect both sides at once and are easy to misread in isolation. The SIO Fear & Greed Index updates every trading day and standardises COT alongside seven other inputs, so neither the lag nor the definitional quirks dominate the overall read.",
       "relationToSioCta": "View the SIO US Fear & Greed Index",
       "source": "U.S. Commodity Futures Trading Commission (CFTC). Published every Friday."
@@ -3266,7 +3317,7 @@
       "howToReadTitle": "How should you read it?",
       "howToRead": "A rising or high average indicates that expected volatility has stayed elevated; a falling average suggests that volatility expectations are easing. VIX measures the expected size of moves, not whether the market will rise or fall, and a moving average can react slowly to a sudden shock.",
       "historyTitle": "Historical data and update frequency",
-      "history": "The value shown above comes from the existing sentiment-board endpoint and includes its observation date. This explainer does not add a separate historical-data feed. Source frequency and historical availability vary; any Free-plan delay on SIO-derived data continues to be enforced by the server-side plan rules.",
+      "history": "The value shown above comes from the existing sentiment-board endpoint and includes its observation date. This explainer does not add a separate historical-data feed. Source frequency and historical availability vary; any Free-plan delay on Sentiment Inside Out (SIO)-derived data continues to be enforced by the server-side plan rules.",
       "relationToSioTitle": "How does it relate to SIO?",
       "relationToSio": "This is one of the eight inputs used by the SIO US Fear & Greed Index. SIO standardises signals with different units and behaviours before combining them, so one indicator should not be read as the composite score or as a standalone trading instruction.",
       "relationToSioCta": "View the SIO US Fear & Greed Index",
@@ -3278,7 +3329,7 @@
       "pageDescription": "SIO compares the S&P 500 with its 125-trading-day moving average and expresses the distance as a relative deviation. This turns the broad index's position against its medium-term trend into a directional momentum reading. A positive value means the index is above its 125-day average; a negative value means it is below. A larger absolute deviation means a wider gap from the trend, not a guaranteed continuation or reversal. It is a trend measure, not a valuation measure.",
       "keywords": "Market Momentum, market sentiment, indicator, how to read",
       "heading": "What is Market Momentum? Explained: meaning, interpretation and limitations",
-      "lede": "SIO compares the S&P 500 with its 125-trading-day moving average and expresses the distance as a relative deviation. This turns the broad index's position against its medium-term trend into a directional momentum reading. A positive value means the index is above its 125-day average; a negative value means it is below. A larger absolute deviation means a wider gap from the trend, not a guaranteed continuation or reversal. It is a trend measure, not a valuation measure.",
+      "lede": "Sentiment Inside Out (SIO) compares the S&P 500 with its 125-trading-day moving average and expresses the distance as a relative deviation. This turns the broad index's position against its medium-term trend into a directional momentum reading. A positive value means the index is above its 125-day average; a negative value means it is below. A larger absolute deviation means a wider gap from the trend, not a guaranteed continuation or reversal. It is a trend measure, not a valuation measure.",
       "whatItIsTitle": "What does this indicator measure?",
       "whatItIs": "SIO compares the S&P 500 with its 125-trading-day moving average and expresses the distance as a relative deviation. This turns the broad index's position against its medium-term trend into a directional momentum reading.",
       "howToReadTitle": "How should you read it?",
@@ -3302,7 +3353,7 @@
       "howToReadTitle": "How should you read it?",
       "howToRead": "A positive value means SPY outperformed IEF over the period; a negative value means IEF outperformed SPY. Bond outperformance can be consistent with defensive demand, but rates, inflation expectations and duration effects also move bond prices.",
       "historyTitle": "Historical data and update frequency",
-      "history": "The value shown above comes from the existing sentiment-board endpoint and includes its observation date. This explainer does not add a separate historical-data feed. Source frequency and historical availability vary; any Free-plan delay on SIO-derived data continues to be enforced by the server-side plan rules.",
+      "history": "The value shown above comes from the existing sentiment-board endpoint and includes its observation date. This explainer does not add a separate historical-data feed. Source frequency and historical availability vary; any Free-plan delay on Sentiment Inside Out (SIO)-derived data continues to be enforced by the server-side plan rules.",
       "relationToSioTitle": "How does it relate to SIO?",
       "relationToSio": "This is one of the eight inputs used by the SIO US Fear & Greed Index. SIO standardises signals with different units and behaviours before combining them, so one indicator should not be read as the composite score or as a standalone trading instruction.",
       "relationToSioCta": "View the SIO US Fear & Greed Index",
@@ -3320,7 +3371,7 @@
       "howToReadTitle": "How should you read it?",
       "howToRead": "A widening gap means high-yield bonds require a larger risk premium than investment-grade bonds, which often signals rising concern about lower-rated corporate credit. A narrowing gap suggests that this relative credit-risk premium is easing. It is a credit-market signal, not a direct forecast of stock returns.",
       "historyTitle": "Historical data and update frequency",
-      "history": "The value shown above comes from the existing sentiment-board endpoint and includes its observation date. This explainer does not add a separate historical-data feed. Source frequency and historical availability vary; any Free-plan delay on SIO-derived data continues to be enforced by the server-side plan rules.",
+      "history": "The value shown above comes from the existing sentiment-board endpoint and includes its observation date. This explainer does not add a separate historical-data feed. Source frequency and historical availability vary; any Free-plan delay on Sentiment Inside Out (SIO)-derived data continues to be enforced by the server-side plan rules.",
       "relationToSioTitle": "How does it relate to SIO?",
       "relationToSio": "This is one of the eight inputs used by the SIO US Fear & Greed Index. SIO standardises signals with different units and behaviours before combining them, so one indicator should not be read as the composite score or as a standalone trading instruction.",
       "relationToSioCta": "View the SIO US Fear & Greed Index",
@@ -3338,7 +3389,7 @@
       "howToReadTitle": "How should you read it?",
       "howToRead": "A higher reading indicates that option prices imply larger expected market swings and often a higher demand for protection. It does not identify the direction of the next move; a sharp increase can accompany either a sell-off or heightened uncertainty.",
       "historyTitle": "Historical data and update frequency",
-      "history": "The value shown above comes from the existing sentiment-board endpoint and includes its observation date. This explainer does not add a separate historical-data feed. Source frequency and historical availability vary; any Free-plan delay on SIO-derived data continues to be enforced by the server-side plan rules.",
+      "history": "The value shown above comes from the existing sentiment-board endpoint and includes its observation date. This explainer does not add a separate historical-data feed. Source frequency and historical availability vary; any Free-plan delay on Sentiment Inside Out (SIO)-derived data continues to be enforced by the server-side plan rules.",
       "relationToSioTitle": "How does it relate to SIO?",
       "relationToSio": "This indicator is one input to the SIO Taiwan Fear & Greed Index. Its contribution is considered alongside other signals; a single reading does not determine the composite score.",
       "relationToSioCta": "View the SIO Taiwan Fear & Greed Index",
@@ -3356,7 +3407,7 @@
       "howToReadTitle": "How should you read it?",
       "howToRead": "A higher ratio means put activity is larger relative to call activity; a lower ratio means call activity is relatively larger. The ratio can reflect hedging as well as directional views, so it should be read with price action, volatility and the exact reporting period.",
       "historyTitle": "Historical data and update frequency",
-      "history": "The value shown above comes from the existing sentiment-board endpoint and includes its observation date. This explainer does not add a separate historical-data feed. Source frequency and historical availability vary; any Free-plan delay on SIO-derived data continues to be enforced by the server-side plan rules.",
+      "history": "The value shown above comes from the existing sentiment-board endpoint and includes its observation date. This explainer does not add a separate historical-data feed. Source frequency and historical availability vary; any Free-plan delay on Sentiment Inside Out (SIO)-derived data continues to be enforced by the server-side plan rules.",
       "relationToSioTitle": "How does it relate to SIO?",
       "relationToSio": "This indicator is one input to the SIO Taiwan Fear & Greed Index. Its contribution is considered alongside other signals; a single reading does not determine the composite score.",
       "relationToSioCta": "View the SIO Taiwan Fear & Greed Index",
@@ -3374,7 +3425,7 @@
       "howToReadTitle": "How should you read it?",
       "howToRead": "A rising USD/TWD rate means more Taiwan dollars are required to buy one US dollar, so the Taiwan dollar is weakening against the US dollar. A falling rate indicates relative Taiwan-dollar strength. The exchange rate alone does not reveal the cause of a move.",
       "historyTitle": "Historical data and update frequency",
-      "history": "The value shown above comes from the existing sentiment-board endpoint and includes its observation date. This explainer does not add a separate historical-data feed. Source frequency and historical availability vary; any Free-plan delay on SIO-derived data continues to be enforced by the server-side plan rules.",
+      "history": "The value shown above comes from the existing sentiment-board endpoint and includes its observation date. This explainer does not add a separate historical-data feed. Source frequency and historical availability vary; any Free-plan delay on Sentiment Inside Out (SIO)-derived data continues to be enforced by the server-side plan rules.",
       "relationToSioTitle": "How does it relate to SIO?",
       "relationToSio": "This indicator is one input to the SIO Taiwan Fear & Greed Index. Its contribution is considered alongside other signals; a single reading does not determine the composite score.",
       "relationToSioCta": "View the SIO Taiwan Fear & Greed Index",
@@ -3392,7 +3443,7 @@
       "howToReadTitle": "How should you read it?",
       "howToRead": "Read the net figure together with its sign, recent change and the reporting date: positive and negative values represent opposite net-position directions. Futures exposure can be used for hedging as well as directional speculation, so it is not a direct proxy for spot-market buying or selling.",
       "historyTitle": "Historical data and update frequency",
-      "history": "The value shown above comes from the existing sentiment-board endpoint and includes its observation date. This explainer does not add a separate historical-data feed. Source frequency and historical availability vary; any Free-plan delay on SIO-derived data continues to be enforced by the server-side plan rules.",
+      "history": "The value shown above comes from the existing sentiment-board endpoint and includes its observation date. This explainer does not add a separate historical-data feed. Source frequency and historical availability vary; any Free-plan delay on Sentiment Inside Out (SIO)-derived data continues to be enforced by the server-side plan rules.",
       "relationToSioTitle": "How does it relate to SIO?",
       "relationToSio": "This indicator is one input to the SIO Taiwan Fear & Greed Index. Its contribution is considered alongside other signals; a single reading does not determine the composite score.",
       "relationToSioCta": "View the SIO Taiwan Fear & Greed Index",
@@ -3410,7 +3461,7 @@
       "howToReadTitle": "How should you read it?",
       "howToRead": "A rising yield can reflect stronger growth or inflation expectations, tighter monetary-policy expectations, or higher term premiums; a falling yield can reflect the opposite or stronger demand for government bonds. It is not a pure risk-on/risk-off signal.",
       "historyTitle": "Historical data and update frequency",
-      "history": "The value shown above comes from the existing sentiment-board endpoint and includes its observation date. This explainer does not add a separate historical-data feed. Source frequency and historical availability vary; any Free-plan delay on SIO-derived data continues to be enforced by the server-side plan rules.",
+      "history": "The value shown above comes from the existing sentiment-board endpoint and includes its observation date. This explainer does not add a separate historical-data feed. Source frequency and historical availability vary; any Free-plan delay on Sentiment Inside Out (SIO)-derived data continues to be enforced by the server-side plan rules.",
       "relationToSioTitle": "How does it relate to SIO?",
       "relationToSio": "This series is available as a reference on the sentiment board, but it is not currently weighted into the SIO Taiwan Fear & Greed Index. Use it as context rather than treating it as part of the composite calculation.",
       "relationToSioCta": "View the SIO Taiwan Fear & Greed Index",
@@ -3428,7 +3479,7 @@
       "howToReadTitle": "How should you read it?",
       "howToRead": "A rising count indicates broader account participation, while a decline suggests fewer active accounts. The series is generally reported periodically rather than continuously; compare observations using their publication dates and avoid interpreting a single month as a market-direction signal.",
       "historyTitle": "Historical data and update frequency",
-      "history": "The value shown above comes from the existing sentiment-board endpoint and includes its observation date. This explainer does not add a separate historical-data feed. Source frequency and historical availability vary; any Free-plan delay on SIO-derived data continues to be enforced by the server-side plan rules.",
+      "history": "The value shown above comes from the existing sentiment-board endpoint and includes its observation date. This explainer does not add a separate historical-data feed. Source frequency and historical availability vary; any Free-plan delay on Sentiment Inside Out (SIO)-derived data continues to be enforced by the server-side plan rules.",
       "relationToSioTitle": "How does it relate to SIO?",
       "relationToSio": "This series is available as a reference on the sentiment board, but it is not currently weighted into the SIO Taiwan Fear & Greed Index. Use it as context rather than treating it as part of the composite calculation.",
       "relationToSioCta": "View the SIO Taiwan Fear & Greed Index",
@@ -3440,7 +3491,7 @@
       "pageDescription": "The margin maintenance ratio describes the collateral coverage of margin-financed positions in Taiwan equities. The SIO series is calculated from market-value and margin-balance data; it is not simply a raw market-price index. A higher ratio generally means a larger collateral buffer relative to outstanding margin financing. A falling ratio means that buffer is shrinking and leveraged positions may be more vulnerable to maintenance calls or forced liquidation. It does not identify which individual accounts are at risk.",
       "keywords": "Margin Maintenance Ratio, market sentiment, indicator, how to read",
       "heading": "What is Margin Maintenance Ratio? Explained: meaning, interpretation and limitations",
-      "lede": "The margin maintenance ratio describes the collateral coverage of margin-financed positions in Taiwan equities. The SIO series is calculated from market-value and margin-balance data; it is not simply a raw market-price index. A higher ratio generally means a larger collateral buffer relative to outstanding margin financing. A falling ratio means that buffer is shrinking and leveraged positions may be more vulnerable to maintenance calls or forced liquidation. It does not identify which individual accounts are at risk.",
+      "lede": "The margin maintenance ratio describes the collateral coverage of margin-financed positions in Taiwan equities. The Sentiment Inside Out (SIO) series is calculated from market-value and margin-balance data; it is not simply a raw market-price index. A higher ratio generally means a larger collateral buffer relative to outstanding margin financing. A falling ratio means that buffer is shrinking and leveraged positions may be more vulnerable to maintenance calls or forced liquidation. It does not identify which individual accounts are at risk.",
       "whatItIsTitle": "What does this indicator measure?",
       "whatItIs": "The margin maintenance ratio describes the collateral coverage of margin-financed positions in Taiwan equities. The SIO series is calculated from market-value and margin-balance data; it is not simply a raw market-price index.",
       "howToReadTitle": "How should you read it?",
@@ -3458,7 +3509,7 @@
       "pageDescription": "The margin short ratio compares short-selling balances with margin-financing balances in Taiwan equities. It is an SIO-derived measure of the relative size of short exposure and margin-financed long exposure. A higher ratio means short balances are larger relative to margin-financing balances; a lower ratio means they are smaller. The ratio describes positioning, not the net position of every investor, and may change because either side of the ratio changes.",
       "keywords": "Short-to-Margin Ratio, market sentiment, indicator, how to read",
       "heading": "What is Short-to-Margin Ratio? Explained: meaning, interpretation and limitations",
-      "lede": "The margin short ratio compares short-selling balances with margin-financing balances in Taiwan equities. It is an SIO-derived measure of the relative size of short exposure and margin-financed long exposure. A higher ratio means short balances are larger relative to margin-financing balances; a lower ratio means they are smaller. The ratio describes positioning, not the net position of every investor, and may change because either side of the ratio changes.",
+      "lede": "The margin short ratio compares short-selling balances with margin-financing balances in Taiwan equities. It is an Sentiment Inside Out (SIO)-derived measure of the relative size of short exposure and margin-financed long exposure. A higher ratio means short balances are larger relative to margin-financing balances; a lower ratio means they are smaller. The ratio describes positioning, not the net position of every investor, and may change because either side of the ratio changes.",
       "whatItIsTitle": "What does this indicator measure?",
       "whatItIs": "The margin short ratio compares short-selling balances with margin-financing balances in Taiwan equities. It is an SIO-derived measure of the relative size of short exposure and margin-financed long exposure.",
       "howToReadTitle": "How should you read it?",
@@ -3482,7 +3533,7 @@
       "howToReadTitle": "How should you read it?",
       "howToRead": "A rising percentage means more stocks are trading above their own 20-day averages, suggesting broader participation in the market trend. A falling percentage indicates that fewer stocks are holding above their short-term trend. A handful of large constituents can still cause the weighted index to move differently from market breadth.",
       "historyTitle": "Historical data and update frequency",
-      "history": "The value shown above comes from the existing sentiment-board endpoint and includes its observation date. This explainer does not add a separate historical-data feed. Source frequency and historical availability vary; any Free-plan delay on SIO-derived data continues to be enforced by the server-side plan rules.",
+      "history": "The value shown above comes from the existing sentiment-board endpoint and includes its observation date. This explainer does not add a separate historical-data feed. Source frequency and historical availability vary; any Free-plan delay on Sentiment Inside Out (SIO)-derived data continues to be enforced by the server-side plan rules.",
       "relationToSioTitle": "How does it relate to SIO?",
       "relationToSio": "This indicator is one input to the SIO Taiwan Fear & Greed Index. Its contribution is considered alongside other signals; a single reading does not determine the composite score.",
       "relationToSioCta": "View the SIO Taiwan Fear & Greed Index",
@@ -3500,7 +3551,7 @@
       "howToReadTitle": "How should you read it?",
       "howToRead": "A positive value means the TAIEX is above its 125-day average; a negative value means it is below. The size of the deviation describes the gap from trend, not a price target or a guarantee that the trend will continue.",
       "historyTitle": "Historical data and update frequency",
-      "history": "The value shown above comes from the existing sentiment-board endpoint and includes its observation date. This explainer does not add a separate historical-data feed. Source frequency and historical availability vary; any Free-plan delay on SIO-derived data continues to be enforced by the server-side plan rules.",
+      "history": "The value shown above comes from the existing sentiment-board endpoint and includes its observation date. This explainer does not add a separate historical-data feed. Source frequency and historical availability vary; any Free-plan delay on Sentiment Inside Out (SIO)-derived data continues to be enforced by the server-side plan rules.",
       "relationToSioTitle": "How does it relate to SIO?",
       "relationToSio": "This indicator is one input to the SIO Taiwan Fear & Greed Index. Its contribution is considered alongside other signals; a single reading does not determine the composite score.",
       "relationToSioCta": "View the SIO Taiwan Fear & Greed Index",
@@ -3518,7 +3569,7 @@
       "howToReadTitle": "How should you read it?",
       "howToRead": "A positive deviation means active-account participation is above the estimated trend; a negative deviation means it is below. Changes can reflect retail engagement and market conditions, but account activity does not reveal the direction or profitability of trades.",
       "historyTitle": "Historical data and update frequency",
-      "history": "The value shown above comes from the existing sentiment-board endpoint and includes its observation date. This explainer does not add a separate historical-data feed. Source frequency and historical availability vary; any Free-plan delay on SIO-derived data continues to be enforced by the server-side plan rules.",
+      "history": "The value shown above comes from the existing sentiment-board endpoint and includes its observation date. This explainer does not add a separate historical-data feed. Source frequency and historical availability vary; any Free-plan delay on Sentiment Inside Out (SIO)-derived data continues to be enforced by the server-side plan rules.",
       "relationToSioTitle": "How does it relate to SIO?",
       "relationToSio": "This indicator is one input to the SIO Taiwan Fear & Greed Index. Its contribution is considered alongside other signals; a single reading does not determine the composite score.",
       "relationToSioCta": "View the SIO Taiwan Fear & Greed Index",
@@ -3530,7 +3581,7 @@
       "pageDescription": "This indicator estimates the net futures position of individual investors in Taiwan mini-TAIEX futures by combining the relevant exchange reports. It is an SIO-derived view of retail positioning in a smaller index-futures contract. The sign indicates the net-position direction and the size indicates the reported net exposure. A net long or net short position is not automatically bullish or bearish: futures can be used for hedging, and positioning can remain crowded longer than expected.",
       "keywords": "Retail Mini-Futures Net Position, market sentiment, indicator, how to read",
       "heading": "What is Retail Mini-Futures Net Position? Explained: meaning, interpretation and limitations",
-      "lede": "This indicator estimates the net futures position of individual investors in Taiwan mini-TAIEX futures by combining the relevant exchange reports. It is an SIO-derived view of retail positioning in a smaller index-futures contract. The sign indicates the net-position direction and the size indicates the reported net exposure. A net long or net short position is not automatically bullish or bearish: futures can be used for hedging, and positioning can remain crowded longer than expected.",
+      "lede": "This indicator estimates the net futures position of individual investors in Taiwan mini-TAIEX futures by combining the relevant exchange reports. It is an Sentiment Inside Out (SIO)-derived view of retail positioning in a smaller index-futures contract. The sign indicates the net-position direction and the size indicates the reported net exposure. A net long or net short position is not automatically bullish or bearish: futures can be used for hedging, and positioning can remain crowded longer than expected.",
       "whatItIsTitle": "What does this indicator measure?",
       "whatItIs": "This indicator estimates the net futures position of individual investors in Taiwan mini-TAIEX futures by combining the relevant exchange reports. It is an SIO-derived view of retail positioning in a smaller index-futures contract.",
       "howToReadTitle": "How should you read it?",

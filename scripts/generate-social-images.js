@@ -20,6 +20,7 @@ const pages = {
   home: ['home.hero.title', 'home.hero.subtitle', 'images/social/sources/home-2022-bear-low-{lang}.jpg'],
   priceanalysis: ['priceAnalysis.heading', 'priceAnalysis.subtitle', 'articles/1.用樂活五線譜分析價格趨勢與情緒/image-cover.png'],
   'sentiment-indicators': ['sentimentBoard.heading', 'sentimentBoard.pageDescription'],
+  'cnn-fear-greed': ['sentimentIndicatorPages.cnnFearGreed.pageTitle', 'sentimentIndicatorPages.cnnFearGreed.pageDescription'],
   'market-sentiment': ['marketSentiment.pageTitle', 'marketSentiment.pageSubtitle', 'images/market-sentiment/sentiment-gauge-feature.png'],
   'tw-market-sentiment': ['marketSentiment.tw.pageTitle', 'marketSentiment.tw.pageSubtitle'],
   momentum: ['momentumDashboard.title', 'momentumDashboard.subtitle', 'articles/5.市場動能儀表板使用指南/image-cover.svg'],

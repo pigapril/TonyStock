@@ -728,6 +728,54 @@
       "titleKey": null,
       "descriptionKey": null,
       "date": "2026-09-30"
+    },
+    {
+      "name": "cnn-fear-greed",
+      "lang": "en",
+      "title": "CNN Fear & Greed Index Today: Live Reading, 7 Indicators & Guide",
+      "description": "Track the latest CNN Fear & Greed Index reading and all 7 market inputs: 0 to 100 from Extreme Fear (below 25) to Extreme Greed (above 75), with historical extremes, FAQs and how it compares to SIO.",
+      "titleKey": "sentimentIndicatorPages.cnnFearGreed.pageTitle",
+      "descriptionKey": "sentimentIndicatorPages.cnnFearGreed.pageDescription"
+    },
+    {
+      "name": "cnn-fear-greed",
+      "lang": "zh-TW",
+      "title": "CNN 恐懼貪婪指數即時查詢｜7 大指標組成與解讀指南",
+      "description": "CNN 恐懼貪婪指數（Fear & Greed Index）最新讀數與 7 大分項即時追蹤：0 到 100 分成極度恐懼（25 以下）到極度貪婪（75 以上）五個區間，附歷史極端回顧、常見問題與 SIO 差異比較。",
+      "titleKey": "sentimentIndicatorPages.cnnFearGreed.pageTitle",
+      "descriptionKey": "sentimentIndicatorPages.cnnFearGreed.pageDescription"
+    },
+    {
+      "name": "cnn-fear-greed",
+      "lang": "zh-HK",
+      "title": "CNN 恐懼貪婪指數即時查詢｜7 大指標組成與解讀指南",
+      "description": "CNN 恐懼貪婪指數（Fear & Greed Index）最新讀數與 7 大分項即時追蹤：0 到 100 分成極度恐懼（25 以下）到極度貪婪（75 以上）五個區間，附歷史極端回顧、常見問題與 SIO 差異比較。",
+      "titleKey": "sentimentIndicatorPages.cnnFearGreed.pageTitle",
+      "descriptionKey": "sentimentIndicatorPages.cnnFearGreed.pageDescription"
+    },
+    {
+      "name": "cnn-fear-greed",
+      "lang": "zh-CN",
+      "title": "CNN 恐惧贪婪指数实时查询｜7 大指标组成与解读指南",
+      "description": "CNN 恐惧贪婪指数（Fear & Greed Index）最新读数与 7 大分项实时追踪：0 到 100 分成极度恐惧（25 以下）到极度贪婪（75 以上）五个区间，附历史极端回顾、常见问题与 SIO 差异比较。",
+      "titleKey": "sentimentIndicatorPages.cnnFearGreed.pageTitle",
+      "descriptionKey": "sentimentIndicatorPages.cnnFearGreed.pageDescription"
+    },
+    {
+      "name": "cnn-fear-greed",
+      "lang": "ko-KR",
+      "title": "CNN 공포·탐욕 지수 실시간 조회 | 7대 지표 구성과 해석 가이드",
+      "description": "CNN 공포·탐욕 지수 최신 수치와 7대 지표, 25 이하·75 이상 구간 해석과 SIO 비교를 확인하세요.",
+      "titleKey": "sentimentIndicatorPages.cnnFearGreed.pageTitle",
+      "descriptionKey": "sentimentIndicatorPages.cnnFearGreed.pageDescription"
+    },
+    {
+      "name": "cnn-fear-greed",
+      "lang": "ja-JP",
+      "title": "CNN 恐怖・強欲指数（Fear & Greed Index）最新値｜7つの指標と読み方",
+      "description": "CNN Fear & Greed Indexの最新値と7項目を解説。0〜100で25以下は極度の恐怖、75以上は極度の強欲を示し、過去の極端値、FAQ、SIOとの違いも確認できます。",
+      "titleKey": "sentimentIndicatorPages.cnnFearGreed.pageTitle",
+      "descriptionKey": "sentimentIndicatorPages.cnnFearGreed.pageDescription"
     }
   ]
 }
