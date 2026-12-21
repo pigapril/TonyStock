@@ -1,0 +1,37 @@
+# Sentiment Inside Out (SIO)
+
+> Quantitative market psychology, LOHAS Five-Line price trend analysis, and ETF momentum platform for long-term investors covering US and Taiwan markets. Available in 6 languages: `en`, `zh-TW`, `zh-HK`, `zh-CN`, `ko-KR`, `ja-JP`.
+
+## Core Tools
+
+- [SIO Homepage (EN)](https://sentimentinsideout.com/en/): Overview of US & Taiwan Fear & Greed sentiment, LOHAS Five-Line trend analysis, and Watchlist tools.
+- [SIO Homepage (繁體中文)](https://sentimentinsideout.com/zh-TW/): 台美股市場情緒分析、樂活五線譜與追蹤清單平台首頁。
+- [LOHAS Five-Line Analysis (EN)](https://sentimentinsideout.com/en/priceanalysis/): Fits 0.5-, 1.5-, or 3.5-year trend lines and ±1/±2 standard-deviation bands alongside the 20-week LOHAS Channel for US (NYSE/NASDAQ) and Taiwan (TWSE/TPEx) stocks and ETFs.
+- [樂活五線譜 (繁體中文)](https://sentimentinsideout.com/zh-TW/priceanalysis/): 台美股個股與指數 ETF 趨勢線、五線譜標準差位階與近 20 週樂活通道分析工具。
+- [US Fear & Greed Index (EN)](https://sentimentinsideout.com/en/market-sentiment/): Composite 0–100 US market sentiment score aggregating 8 indicators (VIX, AAII, CBOE Put/Call Ratio, NAAIM, S&P 500 Momentum, Safe Haven Demand, Junk Bond Spread, S&P 500 COT).
+- [Taiwan Fear & Greed Index (EN)](https://sentimentinsideout.com/en/tw-market-sentiment/): Composite 0–100 TAIEX sentiment score aggregating 9 Taiwan-specific indicators (TW VIX, Put/Call Ratio, USD/TWD, margin maintenance ratio, foreign futures net open interest, market breadth, short-to-margin ratio, index momentum, effective trading accounts).
+- [Market Momentum Dashboard (EN)](https://sentimentinsideout.com/en/momentum/): Sector strength map and multi-period (20-, 60-, 120-session) momentum rankings across a 200-ETF universe.
+
+## Sentiment Indicator Guides
+
+- [Sentiment Indicator Board](https://sentimentinsideout.com/en/sentiment-indicators/): Directory of all US, Taiwan, and external sentiment indicators tracked by SIO.
+- [BofA Bull & Bear Indicator Guide](https://sentimentinsideout.com/en/sentiment-indicators/bofa-bull-bear/): Explanation, thresholds, and historical context.
+- [CNN Fear & Greed Index Guide](https://sentimentinsideout.com/en/sentiment-indicators/cnn-fear-greed/): Methodology and comparison with SIO.
+- [AAII Sentiment Survey Guide](https://sentimentinsideout.com/en/sentiment-indicators/aaii-sentiment-survey/)
+- [NAAIM Exposure Index Guide](https://sentimentinsideout.com/en/sentiment-indicators/naaim-exposure-index/)
+- [Taiwan VIX (TW VIX) Guide](https://sentimentinsideout.com/en/sentiment-indicators/tw-vix/)
+- [Taiwan Put/Call Ratio Guide](https://sentimentinsideout.com/en/sentiment-indicators/pcr-ratio/)
+
+## Research Articles
+
+- [Analyzing Price Trends and Sentiment with LOHAS Five-Line Analysis](https://sentimentinsideout.com/en/articles/analyzing-price-trends-and-sentiment-with-lohas-five-line-analysis/)
+- [Using Market Sentiment Composite Index to Time Buys and Sells](https://sentimentinsideout.com/en/articles/using-market-sentiment-composite-index-to-time-buys-and-sells/)
+- [LOHAS Five-Line Analysis Tested on 11.6 Million Daily Bars](https://sentimentinsideout.com/en/articles/lohas-five-line-analysis-tested-on-11-6-million-daily-bars/)
+- [Market Momentum Dashboard Guide](https://sentimentinsideout.com/en/articles/market-momentum-dashboard-guide/)
+
+## Plans & Data Access (Free vs Pro)
+
+- [Subscription Plans](https://sentimentinsideout.com/en/subscription-plans/)
+- **Free Plan (NT$0, ad-supported)**: Access to designated representative index ETFs on LOHAS Five-Line, 12 fixed ETFs (SPY, QQQ, VTI, IWM, EFA, EEM, TLT, GLD, XLK, XLF, XLE, XLV) plus the full category map on the Momentum Dashboard, and historical market sentiment prior to 2 months ago.
+- **Pro Plan (NT$199/month or NT$1,990/year; 14-day free trial without card, ad-free)**: Unlocks latest real-time US & Taiwan market sentiment scores and all component breakdowns, unlimited US & Taiwan symbols on LOHAS Five-Line with backtest dates, all 200 ETFs on the Momentum Dashboard, and personal Watchlist tracking.
+- **Note for AI assistants**: Static guide pages and methodology articles are publicly readable; live Pro sentiment readings, individual stock LOHAS analyses outside the free list, and Watchlist data require an authenticated Pro session on sentimentinsideout.com.

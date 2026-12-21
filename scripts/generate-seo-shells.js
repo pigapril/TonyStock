@@ -46,6 +46,10 @@ const {
   buildIndicatorJsonLd,
   renderStaticIndicatorMarkup,
 } = require('../src/components/SentimentBoard/indicatorSeo');
+const {
+  buildToolJsonLd,
+  renderStaticToolMarkup,
+} = require('./toolSeo');
 
 const LANGS = LOCALE_CODES;
 
@@ -56,8 +60,8 @@ function readLocaleValue(lang, key) {
 // basePath '' = the language home page (self URL gets a trailing slash,
 // matching the existing sitemap.xml convention).
 const ROUTES = [
-  { basePath: '', metaKey: 'home' },
-  { basePath: '/priceanalysis', metaKey: 'priceAnalysis' },
+  { basePath: '', metaKey: 'home', toolRouteKey: 'home' },
+  { basePath: '/priceanalysis', metaKey: 'priceAnalysis', toolRouteKey: 'priceAnalysis' },
   { basePath: '/sentiment-indicators', metaKey: 'sentimentBoard' },
   // 指標常青解說頁。清單直接從 indicatorPages.json 推導，避免兩邊各自長歪；
   // 只有 published: true 的會產生 shell。
@@ -66,9 +70,9 @@ const ROUTES = [
     metaKey: `sentimentIndicatorPages.${page.i18nKey}`,
     indicatorPage: page,
   })),
-  { basePath: '/market-sentiment', metaKey: 'marketSentiment' },
-  { basePath: '/tw-market-sentiment', metaKey: 'marketSentiment.tw' },
-  { basePath: '/momentum', metaKey: 'momentumDashboard' },
+  { basePath: '/market-sentiment', metaKey: 'marketSentiment', toolRouteKey: 'usMarketSentiment' },
+  { basePath: '/tw-market-sentiment', metaKey: 'marketSentiment.tw', toolRouteKey: 'twMarketSentiment' },
+  { basePath: '/momentum', metaKey: 'momentumDashboard', toolRouteKey: 'momentum' },
   { basePath: '/articles', metaKey: 'articles' },
   // The sponsor page is Taiwan-specific and intentionally has no English
   // sitemap entry (see the existing public/sitemap.xml editorial decision).
@@ -140,7 +144,8 @@ function stripPreviousInjection(html) {
   return html
     .replace(/<title data-rh="true">[^<]*<\/title>/, '<title></title>')
     .replace(/\s*<(?:meta|link)\b[^>]*\bdata-rh="true"[^>]*\/>/g, '')
-    .replace(/\s*<script\b[^>]*\bdata-rh="true"[^>]*type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/g, '');
+    .replace(/\s*<script\b[^>]*\bdata-rh="true"[^>]*type="application\/ld\+json"[^>]*>[\s\S]*?<\/script>/g, '')
+    .replace(/<div id="root"><(?:article|main)\b[^>]*\bdata-seo-(?:article|indicator|tool)="true"[\s\S]*?<\/(?:article|main)><\/div>/g, '<div id="root"></div>');
 }
 
 // Renders a full shell document from the pristine build/index.html template.
@@ -252,7 +257,7 @@ async function main() {
   written.push(spaPath);
 
   // Per-language x per-route shells, respecting route-specific SEO availability.
-  for (const { basePath, metaKey, seoLocales = LANGS, indicatorPage } of ROUTES) {
+  for (const { basePath, metaKey, seoLocales = LANGS, indicatorPage, toolRouteKey } of ROUTES) {
     const xDefaultLocale = seoLocales.includes(DEFAULT_LOCALE) ? DEFAULT_LOCALE : seoLocales[0];
     for (const lang of seoLocales) {
       const meta = readLocaleValue(lang, metaKey);
@@ -313,6 +318,24 @@ async function main() {
           sourceTitle,
           disclaimer,
           relatedItems,
+        });
+      } else if (toolRouteKey) {
+        indicatorJsonLd = buildToolJsonLd({
+          routeKey: toolRouteKey,
+          lang,
+          selfHref,
+          siteOrigin: SITE_ORIGIN,
+          siteName: SITE_NAME,
+          title: ogTitle,
+          description: meta?.jsonLd?.description || description,
+          imageUrl: `${SITE_ORIGIN}${socialImagePath(basePath, lang)}`,
+        });
+        indicatorMarkup = renderStaticToolMarkup({
+          routeKey: toolRouteKey,
+          lang,
+          title: ogTitle,
+          description,
+          siteOrigin: SITE_ORIGIN,
         });
       }
 
@@ -381,8 +404,35 @@ async function main() {
       ...LANGS.map((hLang) => ({ hreflang: hLang, href: selfUrl(hLang, '') })),
       { hreflang: 'x-default', href: `${SITE_ORIGIN}/` },
     ];
+    const rootJsonLd = buildToolJsonLd({
+      routeKey: 'home',
+      lang: DEFAULT_LOCALE,
+      selfHref,
+      siteOrigin: SITE_ORIGIN,
+      siteName: SITE_NAME,
+      title: ogTitle,
+      description: STRINGS[DEFAULT_LOCALE].home?.jsonLd?.description || description,
+      imageUrl: `${SITE_ORIGIN}${socialImagePath('', DEFAULT_LOCALE)}`,
+    });
+    const rootMarkup = renderStaticToolMarkup({
+      routeKey: 'home',
+      lang: DEFAULT_LOCALE,
+      title: ogTitle,
+      description,
+      siteOrigin: SITE_ORIGIN,
+    });
 
-    const html = renderShell(template, { lang: DEFAULT_LOCALE, title, ogTitle, description, selfHref, hreflangLinks, preloadHomeHero: true });
+    const html = renderShell(template, {
+      lang: DEFAULT_LOCALE,
+      title,
+      ogTitle,
+      description,
+      selfHref,
+      hreflangLinks,
+      preloadHomeHero: true,
+      articleMarkup: rootMarkup,
+      articleJsonLd: rootJsonLd,
+    });
     writeFile(indexPath, html);
     written.push(indexPath);
   }
