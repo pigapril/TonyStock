@@ -82,6 +82,239 @@
   margin-bottom: -15px;
 }
 
+.msiArcGauge__stage,
+.msiArcGauge__arcRegion {
+  display: contents;
+}
+
+.msiArcGauge--hasExtremes .msiArcGauge__stage {
+  display: flex;
+  flex-direction: column;
+}
+
+.msiArcGauge--hasExtremes .msiArcGauge__arcRegion,
+.msiArcGauge--hasCurrentTag .msiArcGauge__arcRegion {
+  display: block;
+  position: relative;
+}
+
+.msiArcGauge--hasExtremes .msiArcGauge__coreBadge {
+  top: 73%;
+}
+
+.msiArcGauge__currentTag {
+  position: absolute;
+  z-index: 3;
+  transform: translate(-50%, -50%);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 20px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.66rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+  line-height: 1.2;
+  white-space: nowrap;
+  pointer-events: none;
+  backdrop-filter: blur(10px);
+  box-shadow:
+    0 6px 14px rgba(15, 23, 42, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.85);
+}
+
+.msiArcGauge__currentTag--accent {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid color-mix(in srgb, var(--msi-accent) 42%, white);
+  color: var(--msi-accent);
+}
+
+.msiArcGauge__currentTag--muted {
+  background: rgba(248, 250, 252, 0.92);
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  color: #475569;
+}
+
+.msiArcGauge__extremePin {
+  pointer-events: none;
+  transition: opacity 0.2s ease;
+}
+
+.msiArcGauge__extremePin--low {
+  --msi-pin-color: #2563eb;
+  --msi-pin-aura: rgba(37, 99, 235, 0.2);
+}
+
+.msiArcGauge__extremePin--high {
+  --msi-pin-color: #c83784;
+  --msi-pin-aura: rgba(200, 55, 132, 0.2);
+}
+
+.msiArcGauge__extremeTick {
+  stroke: var(--msi-pin-color);
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  opacity: 0.72;
+}
+
+.msiArcGauge__extremePinAura {
+  fill: var(--msi-pin-aura);
+  opacity: 0.65;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.msiArcGauge__extremePinDot {
+  fill: var(--msi-pin-color);
+  stroke: #ffffff;
+  stroke-width: 1.6;
+  filter: drop-shadow(0 2px 4px rgba(15, 23, 42, 0.16));
+}
+
+.msiArcGauge__extremePin.is-active .msiArcGauge__extremeTick {
+  opacity: 1;
+  stroke-width: 2.2;
+}
+
+.msiArcGauge__extremePin.is-active .msiArcGauge__extremePinAura {
+  opacity: 1;
+}
+
+.msiArcGauge__extremeLeader {
+  fill: none;
+  stroke: var(--msi-pin-color);
+  stroke-width: 1.1;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.34;
+  transition: opacity 0.2s ease, stroke-width 0.2s ease;
+}
+
+.msiArcGauge__extremeLeaderNode {
+  fill: var(--msi-pin-color);
+  stroke: #ffffff;
+  stroke-width: 1.1;
+  opacity: 0.55;
+  transition: opacity 0.2s ease;
+}
+
+.msiArcGauge__extremePin.is-active .msiArcGauge__extremeLeader {
+  opacity: 0.85;
+  stroke-width: 1.6;
+}
+
+.msiArcGauge__extremePin.is-active .msiArcGauge__extremeLeaderNode {
+  opacity: 1;
+}
+
+.msiArcGauge__extremes {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.msiArcGauge__extremeCard {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 5px 9px;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(148, 163, 184, 0.2);
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.04);
+  backdrop-filter: blur(8px);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+  outline: none;
+}
+
+.msiArcGauge__extremeCard--low {
+  border-color: rgba(37, 99, 235, 0.16);
+}
+
+.msiArcGauge__extremeCard--high {
+  border-color: rgba(200, 55, 132, 0.16);
+}
+
+.msiArcGauge__extremeCard:hover,
+.msiArcGauge__extremeCard:focus-visible {
+  transform: translateY(-1px);
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 6px 14px rgba(15, 23, 42, 0.07);
+}
+
+.msiArcGauge__extremeCard--low:hover,
+.msiArcGauge__extremeCard--low:focus-visible {
+  border-color: rgba(37, 99, 235, 0.36);
+}
+
+.msiArcGauge__extremeCard--high:hover,
+.msiArcGauge__extremeCard--high:focus-visible {
+  border-color: rgba(200, 55, 132, 0.36);
+}
+
+.msiArcGauge__extremeTop {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+.msiArcGauge__extremeLabel {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.65rem;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  color: #64748b;
+  white-space: nowrap;
+}
+
+.msiArcGauge__extremeDot {
+  width: 5px;
+  height: 5px;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.msiArcGauge__extremeCard--low .msiArcGauge__extremeDot {
+  background: #2563eb;
+}
+
+.msiArcGauge__extremeCard--high .msiArcGauge__extremeDot {
+  background: #c83784;
+}
+
+.msiArcGauge__extremeScore {
+  font-size: 0.86rem;
+  line-height: 1;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums lining-nums;
+  letter-spacing: -0.015em;
+}
+
+.msiArcGauge__extremeCard--low .msiArcGauge__extremeScore {
+  color: rgba(29, 78, 216, 0.9);
+}
+
+.msiArcGauge__extremeCard--high .msiArcGauge__extremeScore {
+  color: rgba(190, 24, 93, 0.9);
+}
+
+.msiArcGauge__extremeDate {
+  font-size: 0.64rem;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: #94a3b8;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+}
+
 .msiArcGauge__canvasWrap {
   position: relative;
   width: min(100%, var(--msi-arc-size));
@@ -121,6 +354,38 @@
 .msiArcGauge__hitArea:focus {
   outline: none;
   stroke: rgba(74, 144, 226, 0.18);
+}
+
+.msiArcGauge__scaleTick {
+  fill: #94a3b8;
+  font-size: 9.5px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  text-anchor: middle;
+  dominant-baseline: central;
+  paint-order: stroke;
+  stroke: rgba(255, 255, 255, 0.9);
+  stroke-width: 2.5px;
+  stroke-linejoin: round;
+  pointer-events: none;
+  user-select: none;
+}
+
+.msiArcGauge:not(.msiArcGauge--wideStage) .msiArcGauge__scaleTick {
+  font-size: 9px;
+}
+
+.msiArcGauge__locatorPointer {
+  fill: var(--msi-accent);
+  opacity: 0.92;
+  filter: drop-shadow(0 2px 3px rgba(15, 23, 42, 0.14));
+}
+
+.msiArcGauge__locatorStem {
+  stroke: var(--msi-accent);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  opacity: 0.45;
 }
 
 .msiArcGauge__locatorAura {
@@ -426,6 +691,58 @@
   }
 }
 
+.msiArcGauge--wideStage .msiArcGauge__stage {
+  position: relative;
+  width: min(100%, 560px);
+  margin: 0 auto;
+}
+
+.msiArcGauge--wideStage .msiArcGauge__arcRegion {
+  width: 100%;
+}
+
+.msiArcGauge--wideStage .msiArcGauge__canvasWrap {
+  width: 100%;
+  padding-bottom: 0;
+}
+
+.msiArcGauge--wideStage .msiArcGauge__coreBadge {
+  top: 75%;
+}
+
+.msiArcGauge--wideStage .msiArcGauge__extremes {
+  position: absolute;
+  inset: 0;
+  display: block;
+  margin-top: 0;
+  pointer-events: none;
+}
+
+.msiArcGauge--wideStage .msiArcGauge__extremeCard {
+  position: absolute;
+  width: max-content;
+  max-width: 20%;
+  min-width: 0;
+  padding: 5px 8px;
+  transform: translateY(-50%);
+  pointer-events: auto;
+}
+
+.msiArcGauge--wideStage .msiArcGauge__extremeCard:hover,
+.msiArcGauge--wideStage .msiArcGauge__extremeCard:focus-visible {
+  transform: translateY(calc(-50% - 1px));
+}
+
+.msiArcGauge--wideStage .msiArcGauge__extremeCard--low {
+  right: 80%;
+  left: auto;
+}
+
+.msiArcGauge--wideStage .msiArcGauge__extremeCard--high {
+  left: 80%;
+  right: auto;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .msiArcGauge__tooltip {
     animation: none;
@@ -433,5 +750,25 @@
 
   .msiArcGauge__coreStatus {
     animation: none !important;
+  }
+
+  .msiArcGauge__extremeCard,
+  .msiArcGauge__extremePin,
+  .msiArcGauge__extremePinAura,
+  .msiArcGauge__extremeLeader,
+  .msiArcGauge__extremeLeaderNode {
+    transition: none;
+  }
+
+  .msiArcGauge__extremeCard:hover,
+  .msiArcGauge__extremeCard:focus-visible,
+  .msiArcGauge--wideStage .msiArcGauge__extremeCard:hover,
+  .msiArcGauge--wideStage .msiArcGauge__extremeCard:focus-visible {
+    transform: none;
+  }
+
+  .msiArcGauge--wideStage .msiArcGauge__extremeCard:hover,
+  .msiArcGauge--wideStage .msiArcGauge__extremeCard:focus-visible {
+    transform: translateY(-50%);
   }
 }

@@ -26,6 +26,30 @@ const MARKET_SENTIMENT_UI_COPY = {
     'ja-JP': '直近の参考値',
     'ko-KR': '최근 비교 기준'
   },
+  recentLow: {
+    en: '2Y low',
+    'zh-TW': '近 2 年低點',
+    'zh-HK': '近 2 年低點',
+    'zh-CN': '近 2 年低点',
+    'ja-JP': '直近2年安値',
+    'ko-KR': '최근 2년 저점'
+  },
+  recentHigh: {
+    en: '2Y high',
+    'zh-TW': '近 2 年高點',
+    'zh-HK': '近 2 年高點',
+    'zh-CN': '近 2 年高点',
+    'ja-JP': '直近2年高値',
+    'ko-KR': '최근 2년 고점'
+  },
+  recentExtremesAria: {
+    en: '2-year high and low sentiment scores',
+    'zh-TW': '近 2 年情緒高點與低點',
+    'zh-HK': '近 2 年情緒高點與低點',
+    'zh-CN': '近 2 年情绪高点与低点',
+    'ja-JP': '直近2年の市場心理の高値と安値',
+    'ko-KR': '최근 2년 시장 심리 고점과 저점'
+  },
   historicalFearLows: {
     en: 'Past extreme fear lows',
     'zh-TW': '過往極端恐懼低點',

@@ -31,7 +31,7 @@ import {
 } from './historyChartPlugins';
 import { US_MARKET_SENTIMENT_CONFIG } from './marketConfigs';
 import { adaptDetailPayload, adaptHistoryPayload, adaptSummaryPayload } from './sentimentAdapters';
-import { selectHistoricalLowPoints } from './historicalLowPointUtils';
+import { extractRecentExtremes, selectHistoricalLowPoints } from './historicalLowPointUtils';
 import { getIntlLocale } from '../../locales/localeConfig';
 import { getMarketSentimentUiCopy, resolveMarketLocaleText } from './marketLocaleCopy';
 import { getIndicatorSectionCopy } from './indicatorSectionCopy';
@@ -1625,6 +1625,15 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
       t={t}
     />
   ), [comparisonSnapshots, currentLang, formattedRestrictionCutoffDate, isRestrictedPreview, t]);
+  const recentExtremes = useMemo(() => {
+    if (sentimentData?.recentExtremes && (sentimentData.recentExtremes.recentLow || sentimentData.recentExtremes.recentHigh)) {
+      return sentimentData.recentExtremes;
+    }
+    if (historicalData.length > 0) {
+      return extractRecentExtremes(historicalData, (item) => item.compositeScore);
+    }
+    return null;
+  }, [historicalData, sentimentData?.recentExtremes]);
   const handleToggleMobileSummary = useCallback(() => {
     setIsMobileSummaryExpanded((prev) => !prev);
   }, []);
@@ -2194,13 +2203,16 @@ const MarketSentimentIndex = ({ marketConfig = US_MARKET_SENTIMENT_CONFIG }) => 
                         sentimentData={sentimentData}
                         isDataLoaded={isDataLoaded}
                         showAnalysisResult={false}
-                        showLastUpdate={true}
+                        showLastUpdate={false}
+                        showScaleTicks={true}
                         headlineText={isRestrictedPreview
                           ? (marketConfig.snapshotGaugeHeadlineFormatter
                             ? marketConfig.snapshotGaugeHeadlineFormatter({ currentLang, formattedRestrictionCutoffDate })
                             : t(marketConfig.snapshotGaugeHeadlineKey || 'marketSentiment.dataLimitation.snapshotGaugeHeadline', { date: formattedRestrictionCutoffDate }))
                           : resolveMarketLocaleText(marketConfig.currentGaugeHeadline, currentLang)}
                         supplementaryContent={gaugeSupplementaryContent}
+                        recentExtremes={recentExtremes}
+                        currentPointDate={sentimentData?.compositeScoreLastUpdate || restrictionCutoffDate}
                       />
                     </div>
                     <HeroExplainerCard
