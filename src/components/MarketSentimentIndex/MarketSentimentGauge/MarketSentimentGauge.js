@@ -162,7 +162,10 @@ const buildCurrentTagGeometry = (currentAngle, viewBox, hasCurrentLabel) => {
     return null;
   }
 
-  const tagOffset = viewBox.width >= VIEWBOX_WIDE.width ? 24 : 24;
+  const angleRad = (currentAngle * Math.PI) / 180;
+  const baseOffset = viewBox.width >= VIEWBOX_WIDE.width ? 34 : 32;
+  const sideExtra = viewBox.width >= VIEWBOX_WIDE.width ? 14 : 8;
+  const tagOffset = baseOffset + (sideExtra * Math.abs(Math.sin(angleRad)));
   const rawPoint = polarToCartesian(viewBox.cx, viewBox.cy, viewBox.radius + tagOffset, currentAngle);
   const halfWidth = 42;
   const halfHeight = 12;
@@ -665,7 +668,7 @@ const MarketSentimentGauge = ({
                             x1="0"
                             y1="-9.5"
                             x2="0"
-                            y2="-16.5"
+                            y2="-23"
                           />
                         )}
                         <path

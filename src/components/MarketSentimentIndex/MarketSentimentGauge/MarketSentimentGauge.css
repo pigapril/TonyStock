@@ -102,6 +102,10 @@
   top: 73%;
 }
 
+.msiArcGauge--hasCurrentTag .msiArcGauge__headline {
+  margin-bottom: -4px;
+}
+
 .msiArcGauge__currentTag {
   position: absolute;
   z-index: 3;
