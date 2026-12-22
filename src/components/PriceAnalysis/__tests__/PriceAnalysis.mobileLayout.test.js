@@ -28,12 +28,25 @@ describe('PriceAnalysis 手機版排序', () => {
     );
   });
 
-  it('加入追蹤清單與其他週期資訊共用同一列', () => {
-    expect(phoneLayoutCss).toMatch(
-      /\.price-analysis-view \.analysis-item--horizons\s*\{[^}]*grid-row:\s*3\s*;/
+  it('手機版摘要重排為標的列（代碼＋股價＋加入追蹤）、主結論列與其他週期列', () => {
+    const mobileSummaryCss = css.slice(css.indexOf('@media (max-width: 768px)'));
+    expect(mobileSummaryCss).toMatch(
+      /\.price-analysis-view \.analysis-item--stock\s*\{[^}]*order:\s*0\s*;/
     );
-    expect(phoneLayoutCss).toMatch(
-      /\.price-analysis-view \.analysis-item--watchlist-action\s*\{[^}]*grid-row:\s*3\s*;/
+    expect(mobileSummaryCss).toMatch(
+      /\.price-analysis-view \.analysis-item--price\s*\{[^}]*order:\s*1\s*;/
+    );
+    expect(mobileSummaryCss).toMatch(
+      /\.price-analysis-view \.analysis-item--watchlist-action\s*\{[^}]*order:\s*2\s*;/
+    );
+    expect(mobileSummaryCss).toMatch(
+      /\.price-analysis-view \.analysis-item--sentiment\s*\{[^}]*order:\s*4\s*;/
+    );
+    expect(mobileSummaryCss).toMatch(
+      /\.price-analysis-view \.analysis-item--channel\s*\{[^}]*order:\s*5\s*;/
+    );
+    expect(mobileSummaryCss).toMatch(
+      /\.price-analysis-view \.analysis-item--horizons\s*\{[^}]*order:\s*6\s*;/
     );
     expect(phoneLayoutCss).toMatch(
       /\.price-analysis-view \.analysis-item--watchlist-action \.pa-add-to-watchlist-placeholder\s*\{[^}]*width:\s*116px\s*;/
