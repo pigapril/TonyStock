@@ -71,25 +71,27 @@
 
 .price-analysis-view .pa-add-to-watchlist-button {
   display: inline-flex;
-  min-height: 26px;
+  align-self: center;
+  min-height: 28px;
   align-items: center;
   justify-content: center;
-  gap: 6px;
-  padding: 2px 10px;
-  border: 1px solid rgba(100, 116, 139, 0.2);
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.78);
-  color: var(--color-text-secondary, #68717d);
+  gap: 5px;
+  padding: 4px 9px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background: rgba(100, 116, 139, 0.06);
+  color: var(--color-text-secondary, #5b6673);
   cursor: pointer;
   font-size: 12px;
   font-weight: 600;
+  line-height: 1.2;
   white-space: nowrap;
   transition: border-color 140ms ease, background-color 140ms ease, color 140ms ease;
 }
 
 .price-analysis-view .pa-add-to-watchlist-button:hover:not(:disabled) {
-  border-color: rgba(0, 122, 255, 0.34);
-  background: rgba(0, 122, 255, 0.055);
+  border-color: rgba(0, 122, 255, 0.24);
+  background: rgba(0, 122, 255, 0.07);
   color: var(--accent-color-blue, #007aff);
 }
 
@@ -106,17 +108,7 @@
 .price-analysis-view .pa-add-to-watchlist-button:focus-visible {
   outline: 2px solid var(--accent-color-blue, #007aff);
   outline-offset: 2px;
-  border-radius: 3px;
-}
-
-.price-analysis-view .analysis-item--watchlist-action {
-  min-width: auto;
-  max-width: none;
-  min-height: 26px;
-  grid-template-rows: auto;
-  gap: 0;
-  align-content: center;
-  justify-items: center;
+  border-radius: 8px;
 }
 
 .price-analysis-view .pa-add-to-watchlist-placeholder {
@@ -499,6 +491,18 @@
   min-width: 100px;
   max-width: 150px;
   flex-shrink: 1;
+  justify-items: center;
+}
+
+/* 必須放在 .analysis-item 之後，否則相同權重會被 grid-template-rows: 1fr auto 與 min-height: 54px 蓋掉，把按鈕拉高。 */
+.price-analysis-view .analysis-item--watchlist-action {
+  min-width: auto;
+  max-width: none;
+  min-height: 28px;
+  grid-template-rows: auto;
+  gap: 0;
+  align-content: center;
+  align-items: center;
   justify-items: center;
 }
 
@@ -1305,7 +1309,8 @@
     height: max(700px, 88vh);
     display: flex;
     flex-direction: column;
-    overflow: hidden;
+    /* 必須是 visible，否則縮放按鈕往下跟隨到 .pa-indicator 時會被裁掉。 */
+    overflow: visible;
     min-height: 0;
   }
 

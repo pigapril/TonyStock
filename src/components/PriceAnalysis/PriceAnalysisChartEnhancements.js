@@ -27,10 +27,16 @@ function PriceAnalysisChartEnhancements({
     const moveWithPlot = () => {
       frame = null;
       const plotRect = plot.getBoundingClientRect();
+      // 技術指標圖（.pa-indicator）在 .chart-card 外面但共用同一條 X 軸，
+      // 縮放按鈕的下界需要延伸到 .pa-indicator 底部，避免停在樂活通道。
+      const indicator = chartCardRef.current?.parentElement?.querySelector('.pa-indicator');
+      const plotBottom = indicator
+        ? Math.max(plotRect.bottom, indicator.getBoundingClientRect().bottom)
+        : plotRect.bottom;
       const inset = isMobile ? 31 : 35;
       const restingTop = plotRect.top + inset;
       const visibleTop = isMobile ? 72 : 84;
-      const lastTopInPlot = plotRect.bottom - buttons.offsetHeight - (isMobile ? 8 : 12);
+      const lastTopInPlot = plotBottom - buttons.offsetHeight - (isMobile ? 8 : 12);
       const top = Math.min(Math.max(restingTop, visibleTop), lastTopInPlot);
       buttons.style.transform = `translateY(${Math.max(0, Math.round(top - restingTop))}px)`;
     };
