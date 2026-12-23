@@ -1006,16 +1006,88 @@
   margin: 20px 0 0;
 }
 
+@media (min-width: 641px) and (max-width: 768px) {
+  .sentiment-board__grid {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+}
+
 @media (max-width: 640px) {
   .sentiment-board { padding: 24px 16px 48px; }
   .sentiment-board__title { font-size: 1.6rem; }
-  .sentiment-board__jumpNav { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; }
-  .sentiment-board__compositeSection { padding: 16px; border-radius: 16px; }
+  .sentiment-board__jumpNav {
+    flex-wrap: nowrap;
+    overflow-x: auto;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+  }
+  .sentiment-board__jumpNav::-webkit-scrollbar { display: none; }
+  .sentiment-board__compositeSection { padding: 14px; border-radius: 16px; }
+  .composite-card { padding: 14px 16px; }
   .composite-card__head { flex-wrap: wrap; }
+  .composite-card__todayMain { justify-content: space-between; }
   .composite-card__value { font-size: 2.2rem; }
-  .sentiment-board__grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+  .composite-card__link { width: 100%; justify-content: center; box-sizing: border-box; }
+  /* 手機改用單欄全寬橫列卡，消除雙欄／auto-fill 在單筆或奇數筆時右側整片空白的問題。 */
+  .sentiment-board__grid { grid-template-columns: 1fr; gap: 10px; }
   .sentiment-board__grid--pulse { grid-template-columns: 1fr; }
 
+  .indicator-card:not(.sentiment-board__loadingCard) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    grid-template-areas:
+      "head value"
+      "head rating"
+      "delay delay"
+      "meter meter"
+      "foot foot";
+    align-items: start;
+    column-gap: 12px;
+    row-gap: 0;
+    padding: 13px 14px;
+  }
+  .sentiment-board__loadingCard { min-height: 124px; padding: 13px 14px; gap: 8px; }
+  .indicator-card__top { display: contents; }
+  .indicator-card__head { grid-area: head; align-self: center; }
+  .indicator-card__label { font-size: 0.92rem; line-height: 1.35; }
+  .indicator-card__value {
+    grid-area: value;
+    align-self: end;
+    justify-self: end;
+    font-size: 1.5rem;
+    line-height: 1.15;
+    text-align: right;
+    white-space: nowrap;
+  }
+  .indicator-card:not(:has(.indicator-card__rating)) .indicator-card__value {
+    grid-row: 1 / 3;
+    align-self: center;
+  }
+  .indicator-card__rating {
+    grid-area: rating;
+    justify-self: end;
+    margin: 2px 0 0;
+    min-height: 0;
+    font-size: 0.76rem;
+    line-height: 1.25;
+    text-align: right;
+  }
+  .indicator-card__delayWrap { grid-area: delay; justify-self: start; margin-top: 6px; }
+  .indicator-card__delayTooltip { left: 0; right: auto; max-width: min(260px, calc(100vw - 56px)); }
+  .indicator-card .meter,
+  .indicator-card .breadth-meter { grid-area: meter; margin-top: 10px; }
+  .indicator-card__foot {
+    grid-area: foot;
+    margin-top: 10px;
+    padding-top: 8px;
+    border-top: 1px solid #f1f5f9;
+    flex-wrap: wrap;
+    gap: 4px 10px;
+  }
+
+  .sentiment-board__upsell { flex-direction: column; align-items: stretch; padding: 16px; }
+  .sentiment-board__upsellLink { width: 100%; box-sizing: border-box; }
   .sentiment-board__loadingUpsell { align-items: flex-start; flex-direction: column; }
 }
 

@@ -158,13 +158,19 @@
 }
 
 /* 響應式設計 */
-@media (max-width: 640px) {
+@media (max-width: 768px) {
     .watchlist-search-area {
         max-width: none;
         min-width: 0;
         justify-self: auto;
     }
 
+    .search-input {
+        font-size: 16px;
+    }
+}
+
+@media (max-width: 640px) {
     .search-loading,
     .search-empty-state {
         padding: 20px 16px;

@@ -97,6 +97,7 @@
 
   .time-range-selector__pill {
     min-width: 40px;
+    min-height: 40px;
     padding: 6px 10px;
     font-size: 12px;
   }

@@ -131,6 +131,10 @@ describe('MarketSentimentGauge', () => {
     expect(lowCard).toHaveTextContent(/2026\/04\/23|Apr 23, 2026/);
     expect(highCard).toHaveTextContent('84');
     expect(highCard).toHaveTextContent(/2026\/10\/15|Oct 15, 2026/);
+    expect(screen.getByTestId('msi-arc-gauge-leader-low')).toBeInTheDocument();
+    expect(screen.getByTestId('msi-arc-gauge-leader-high')).toBeInTheDocument();
+    expect(Number.isFinite(parseFloat(lowCard.style.top))).toBe(true);
+    expect(Number.isFinite(parseFloat(highCard.style.top))).toBe(true);
 
     expect(lowPin).not.toHaveClass('is-active');
     fireEvent.mouseEnter(lowCard);

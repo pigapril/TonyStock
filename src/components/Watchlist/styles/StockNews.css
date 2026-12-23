@@ -99,3 +99,10 @@
         transform: translateY(-50%); /* Return to center */
     }
 }
+
+@media (max-width: 768px) {
+    .stock-news-item {
+        padding: 4px 0;
+        font-size: 0.8rem;
+    }
+}

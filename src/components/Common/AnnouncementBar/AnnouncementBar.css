@@ -163,7 +163,8 @@
 @media (max-width: 768px) {
   .announcement-bar {
     font-size: 0.85rem;
-    top: 50px;
+    top: var(--top-nav-height-mobile, 56px);
+    padding: 0;
     /* 保持固定在 top-nav 下方，覆蓋在內容上 */
     left: 8px;
     right: 8px;
@@ -176,15 +177,23 @@
   }
 
   .announcement-content {
-    padding: 10px 40px 10px 12px;
+    padding: 10px 44px 10px 12px;
     /* 調整內邊距適應小螢幕 */
   }
 
   .announcement-close {
-    width: 24px;
-    height: 24px;
+    width: 28px;
+    height: 28px;
     right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
     font-size: 14px;
+  }
+
+  .announcement-close::after {
+    content: '';
+    position: absolute;
+    inset: -8px;
   }
 
   .announcement-message {
@@ -254,9 +263,10 @@
 .announcement-message.announcement-has-links {
   /* 確保連結和文字的間距合適 */
   word-spacing: 0.1em;
+}
 
-  /* 在移動端允許連結換行 */
-  @media (max-width: 768px) {
+@media (max-width: 768px) {
+  .announcement-message.announcement-has-links {
     white-space: normal;
     word-break: break-word;
   }
@@ -343,7 +353,8 @@
 @media (max-width: 480px) {
   .announcement-bar {
     font-size: 0.8rem;
-    top: 50px;
+    top: var(--top-nav-height-mobile, 56px);
+    padding: 0;
     /* 保持固定在 top-nav 下方，覆蓋在內容上 */
     left: 6px;
     right: 6px;
@@ -351,16 +362,16 @@
   }
 
   .announcement-content {
-    padding: 12px 40px 12px 12px;
+    padding: 10px 44px 10px 12px;
     /* 為關閉按鈕預留空間 */
   }
 
   .announcement-close {
-    width: 22px;
-    height: 22px;
-    right: 6px;
-    top: 30px;
-    transform: none; /* 重置桌面版的 transform */
+    width: 26px;
+    height: 26px;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
     font-size: 13px;
   }
 

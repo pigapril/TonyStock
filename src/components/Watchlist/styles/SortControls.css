@@ -59,7 +59,7 @@
     opacity: 1;
 }
 
-/* 手機入口。表頭在 640px 以下是隱藏的，所以這顆按鈕只在窄螢幕出現，
+/* 手機／平板入口。表頭在 768px 以下是隱藏的，所以這顆按鈕在 768px 以下出現，
    桌機不需要第二套排序入口。 */
 .watchlist-sort-menu {
     position: relative;
@@ -68,9 +68,14 @@
     margin-right: 6px;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
     .watchlist-sort-menu {
         display: block;
+    }
+
+    .watchlist-sort-menu__panel {
+        left: 0;
+        right: auto;
     }
 }
 

@@ -45,6 +45,6 @@
   .sentiment-examples__actions { width: 100%; }
   .sentiment-examples__cta { justify-content: center; }
   .sentiment-examples__chart { min-height: 190px; }
-  .sentiment-examples__axis-heading { font-size: 18px; }
-  .sentiment-examples__axis-label { font-size: 16px; }
+  .sentiment-examples__axis-heading { font-size: 22px; }
+  .sentiment-examples__axis-label { font-size: 20px; }
 }

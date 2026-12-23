@@ -656,7 +656,7 @@
   }
 
   .msiArcGauge__frame {
-    padding: 18px 16px 16px;
+    padding: 16px 14px 14px;
     border-radius: 24px;
   }
 
@@ -667,7 +667,7 @@
 
   .msiArcGauge__coreBadge {
     top: 73%;
-    gap: 19px;
+    gap: 14px;
     min-width: 112px;
   }
 
@@ -693,6 +693,90 @@
     --msi-score-size: 26px;
     --msi-update-size: 11px;
   }
+}
+
+/* 非 wideStage（手機與窄視窗）：改採圓環外緣精簡引線標籤，直接由低／高點圓點延伸至兩側上方錨點，
+   與桌面 wideStage 共用同一套引線視覺語言。 */
+.msiArcGauge--compactStage .msiArcGauge__headline {
+  margin-bottom: 4px;
+}
+
+.msiArcGauge--compactStage .msiArcGauge__stage {
+  position: relative;
+  width: min(100%, var(--msi-arc-size));
+  margin: 0 auto;
+}
+
+.msiArcGauge--compactStage .msiArcGauge__arcRegion {
+  width: 100%;
+}
+
+.msiArcGauge--compactStage .msiArcGauge__canvasWrap {
+  width: 100%;
+  padding-bottom: 0;
+}
+
+.msiArcGauge--compactStage .msiArcGauge__coreBadge {
+  top: 76%;
+}
+
+.msiArcGauge--compactStage .msiArcGauge__extremes {
+  position: absolute;
+  inset: 0;
+  display: block;
+  margin-top: 0;
+  pointer-events: none;
+}
+
+.msiArcGauge--compactStage .msiArcGauge__extremeCard {
+  position: absolute;
+  width: max-content;
+  max-width: 44%;
+  min-width: 0;
+  box-sizing: border-box;
+  align-items: center;
+  gap: 2px;
+  padding: 4px 7px;
+  border-radius: 9px;
+  background: rgba(255, 255, 255, 0.92);
+  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+  transform: translateY(-100%);
+  pointer-events: auto;
+}
+
+.msiArcGauge--compactStage .msiArcGauge__extremeCard--low {
+  left: 0;
+  right: auto;
+  border-color: rgba(37, 99, 235, 0.28);
+}
+
+.msiArcGauge--compactStage .msiArcGauge__extremeCard--high {
+  right: 0;
+  left: auto;
+  border-color: rgba(200, 55, 132, 0.28);
+}
+
+.msiArcGauge--compactStage .msiArcGauge__extremeCard:hover,
+.msiArcGauge--compactStage .msiArcGauge__extremeCard:focus-visible {
+  transform: translateY(calc(-100% - 1px));
+}
+
+.msiArcGauge--compactStage .msiArcGauge__extremeTop {
+  gap: 4px;
+}
+
+.msiArcGauge--compactStage .msiArcGauge__extremeLabel {
+  font-size: 0.6rem;
+  gap: 3px;
+}
+
+.msiArcGauge--compactStage .msiArcGauge__extremeScore {
+  font-size: 0.84rem;
+}
+
+.msiArcGauge--compactStage .msiArcGauge__extremeDate {
+  font-size: 0.58rem;
+  line-height: 1.1;
 }
 
 .msiArcGauge--wideStage .msiArcGauge__stage {
@@ -774,5 +858,10 @@
   .msiArcGauge--wideStage .msiArcGauge__extremeCard:hover,
   .msiArcGauge--wideStage .msiArcGauge__extremeCard:focus-visible {
     transform: translateY(-50%);
+  }
+
+  .msiArcGauge--compactStage .msiArcGauge__extremeCard:hover,
+  .msiArcGauge--compactStage .msiArcGauge__extremeCard:focus-visible {
+    transform: translateY(-100%);
   }
 }

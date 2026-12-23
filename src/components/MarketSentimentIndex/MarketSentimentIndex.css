@@ -420,36 +420,68 @@
     display: none;
   }
 
-  .market-sentiment-view .left-panel .gauge-sentiment-container .panel-comparison-card {
-    gap: 20px;
-  }
-
-  .market-sentiment-view .left-panel .gauge-sentiment-container .panel-last-update-time {
-    font-size: 0.64rem;
+  .market-sentiment-view .left-panel .gauge-sentiment-container .panel-reference-block {
+    gap: 10px;
+    padding: 12px;
+    border-radius: 18px;
   }
 
   .market-sentiment-view .left-panel .gauge-sentiment-container .panel-comparison-strip {
-    gap: 8px;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    width: 100%;
+  }
+
+  .market-sentiment-view .left-panel .gauge-sentiment-container .panel-comparison-card {
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 0;
+    padding: 10px 6px;
+    border-radius: 14px;
+    text-align: center;
+  }
+
+  .market-sentiment-view .left-panel .gauge-sentiment-container .panel-last-update-time {
+    font-size: 0.68rem;
   }
 
   .market-sentiment-view .left-panel .gauge-sentiment-container .panel-comparison-label {
-    font-size: 0.6rem;
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    font-size: 0.72rem;
+    line-height: 1.2;
+    text-align: center;
+  }
+
+  .market-sentiment-view .left-panel .gauge-sentiment-container .panel-comparison-valueGroup {
+    flex: 0 1 auto;
+    min-width: 0;
+    max-width: 100%;
+    align-items: center;
+    gap: 2px;
+    text-align: center;
   }
 
   .market-sentiment-view .left-panel .gauge-sentiment-container .panel-comparison-score {
-    font-size: 1.45rem;
+    font-size: 1.24rem;
+    font-variant-numeric: tabular-nums;
   }
 
   .market-sentiment-view .left-panel .gauge-sentiment-container .panel-comparison-sentiment {
-    font-size: 0.74rem;
+    font-size: 0.72rem;
+    line-height: 1.25;
   }
 
   .market-sentiment-view .left-panel .gauge-sentiment-container .panel-reference-label {
-    font-size: 0.62rem;
+    font-size: 0.74rem;
   }
 
   .market-sentiment-view .left-panel {
-    min-height: 360px !important;
+    height: auto;
+    min-height: 0 !important;
   }
 
   .market-sentiment-view .left-panel .gauge-sentiment-container .panel-explainer-card {
@@ -460,38 +492,26 @@
 
 @media (max-width: 480px) {
   .market-sentiment-view .left-panel .gauge-sentiment-container .panel-last-update-time {
-    font-size: 0.6rem;
-  }
-
-  .market-sentiment-view .left-panel .gauge-sentiment-container .panel-reference-block {
-    padding: 12px;
-    border-radius: 18px;
-  }
-
-  .market-sentiment-view .left-panel .gauge-sentiment-container .panel-comparison-strip {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    width: 100%;
-  }
-
-  .market-sentiment-view .left-panel .gauge-sentiment-container .panel-comparison-card {
-    flex-direction: column;
-    align-items: flex-start;
-  }
-
-  .market-sentiment-view .left-panel .gauge-sentiment-container .panel-comparison-valueGroup {
-    align-items: flex-start;
-    text-align: left;
+    font-size: 0.64rem;
   }
 }
 
 /* 額外的小螢幕調整 */
 @media (max-width: 390px) {
   .market-sentiment-view .left-panel .gauge-sentiment-container .panel-last-update-time {
-    font-size: 0.56rem;
+    font-size: 0.6rem;
   }
 
   .market-sentiment-view .left-panel .gauge-sentiment-container .panel-comparison-card {
-    padding: 11px 12px;
+    padding: 9px 4px;
+  }
+
+  .market-sentiment-view .left-panel .gauge-sentiment-container .panel-comparison-score {
+    font-size: 1.12rem;
+  }
+
+  .market-sentiment-view .left-panel .gauge-sentiment-container .panel-comparison-sentiment {
+    font-size: 0.68rem;
   }
 }
 
@@ -653,8 +673,8 @@
   }
 
   .market-sentiment-view .indicator-chart {
-    height: 200px;
-    /* 調整圖表高度 */
+    height: auto;
+    min-height: 260px;
   }
 }
 
@@ -3161,12 +3181,11 @@
   }
 }
 
-@media (max-width: 640px) {
-
+@media (max-width: 768px) {
   .market-sentiment-view .overview-hero .left-panel,
   .market-sentiment-view .market-workspace {
-    padding: 20px;
-    border-radius: 24px;
+    padding: 16px;
+    border-radius: 22px;
   }
 
   .market-sentiment-view .hero-workspace__tabs {
@@ -3180,22 +3199,16 @@
   }
 
   .market-sentiment-view .market-sentiment-delay-banner {
-    padding: 16px;
-    border-radius: 20px;
+    padding: 14px 16px;
+    border-radius: 18px;
   }
 
-  .market-sentiment-view .history-restriction-overlay__card {
-    max-width: 220px;
-    padding: 12px 13px;
+  .market-sentiment-view .market-sentiment-delay-banner__button {
+    width: 100%;
+    white-space: normal;
+    text-align: center;
   }
 
-  .market-sentiment-view .indicator-summary-card {
-    padding: 16px;
-    border-radius: 20px;
-  }
-}
-
-@media (max-width: 768px) {
   .market-sentiment-view .market-workspace,
   .market-sentiment-view .market-workspace__body,
   .market-sentiment-view .indicators-workspace,
@@ -3246,21 +3259,45 @@
   }
 
   .market-sentiment-view .indicator-summary-card__name {
-    font-size: 0.96rem;
+    font-size: 0.9rem;
     line-height: 1.3;
   }
 
   .market-sentiment-view .indicator-summary-card__score {
-    font-size: 1.08rem;
+    font-size: 1.2rem;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .market-sentiment-view .indicator-summary-card__meter {
+    margin-top: 10px;
+  }
+
+  .market-sentiment-view .indicator-summary-card__footer {
+    flex-wrap: wrap;
+    gap: 6px 8px;
+    margin-top: 8px;
   }
 
   .market-sentiment-view .indicator-summary-card__sentiment {
-    font-size: 0.76rem;
+    font-size: 0.78rem;
+    white-space: normal;
   }
 
   .market-sentiment-view .indicator-summary-card__trend {
-    font-size: 0.68rem;
-    padding: 4px 7px;
+    font-size: 0.7rem;
+    padding: 4px 8px;
+    white-space: normal;
+  }
+
+  .indicator-mobile-sheet__close {
+    width: 44px;
+    height: 44px;
+    flex: 0 0 44px;
+  }
+
+  .market-sentiment-view .history-restriction-overlay__card {
+    max-width: 220px;
+    padding: 12px 13px;
   }
 
   .market-sentiment-view .left-panel .gauge-sentiment-container .panel-market-summary {

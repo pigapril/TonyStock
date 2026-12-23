@@ -119,6 +119,17 @@
     z-index: 1000;
     opacity: 1;
 }
+
+@media (max-width: 768px) {
+    .donation-card.expanded {
+        box-sizing: border-box;
+        width: min(380px, calc(100vw - 32px));
+        max-height: calc(100vh - 32px);
+        max-height: calc(100dvh - 32px);
+        padding: 20px;
+        overflow-y: auto;
+    }
+}
   
 .donation-card.collapsing {
     width: 90px;

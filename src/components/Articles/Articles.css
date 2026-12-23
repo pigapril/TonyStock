@@ -46,6 +46,13 @@
     overflow: hidden;
 }
 
+@media (max-width: 768px) {
+    .article-cover {
+        height: auto;
+        max-height: 300px;
+    }
+}
+
 .article-cover img {
     width: 100%;
     height: 100%;
@@ -105,7 +112,18 @@
 }
 
 @media (max-width: 734px) {
-    .articles-page {
+    .articles-page > h1,
+    .articles-page > .articles-intro {
+        margin-left: 16px;
+        margin-right: 16px;
+    }
+
+    .articles-page > .articles-boardLink {
+        display: inline-flex;
+        align-items: center;
+        min-height: 44px;
+        margin-left: 16px;
+        margin-right: 16px;
     }
 
     .articles-list {

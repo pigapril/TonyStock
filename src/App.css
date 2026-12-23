@@ -621,8 +621,8 @@ body {
 /* 響應式調整 */
 @media (max-width: 1024px) {
     .user-actions {
-        padding-right: 15px;  /* 移除右側內邊距 */
-        margin-right: 20px;  /* 添加右側外邊距 */
+        padding-right: 0;
+        margin-right: 0;
     }
 
     .top-nav .user-profile__name {
@@ -839,7 +839,9 @@ body {
   }
   
   .menu-toggle-wrapper {
-    display: block !important;
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
   }
 }
 
@@ -993,7 +995,7 @@ body {
   }
 
   .auth-status-slot {
-    min-width: 80px;
+    min-width: 0;
   }
 
   .auth-skeleton .skeleton-text {

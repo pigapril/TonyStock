@@ -67,7 +67,7 @@ export default function MomentumConstituents({ symbol, onSelectStock, onUpgrade,
               <div className={`momentum-holdings-list${pro ? ' is-pro' : ''}`} aria-label={text('stockTable')}>
                 <div className="momentum-holdings-head"><span>{text('asset')}</span><span>{text('holdingWeight')}</span>{pro && <><span>{text('rankMode')}</span><span>RSI</span><span>{text('liquidityLabel')}</span><span /></>}</div>
                 {rows.slice(0, limit).map(row => {
-                  const content = <><span className="momentum-row__identity"><strong>{row.symbol}</strong><small>{row.name}</small></span><span>{percent(row.weight)}</span>{pro && <><strong>{isAvailableNumber(row.Rank) ? Number(row.Rank).toFixed(0) : '—'}</strong><span>{isAvailableNumber(row.rsi14) ? Number(row.rsi14).toFixed(1) : '—'}</span><span data-label={text('liquidityLabel')}>{money(row.averageDollarVolume20)}</span><span aria-hidden="true">›</span></>}</>;
+                  const content = <><span className="momentum-row__identity"><strong>{row.symbol}</strong><small>{row.name}</small></span><span data-label={text('holdingWeight')}>{percent(row.weight)}</span>{pro && <><strong>{isAvailableNumber(row.Rank) ? Number(row.Rank).toFixed(0) : '—'}</strong><span data-label="RSI">{isAvailableNumber(row.rsi14) ? Number(row.rsi14).toFixed(1) : '—'}</span><span data-label={text('liquidityLabel')}>{money(row.averageDollarVolume20)}</span><span aria-hidden="true">›</span></>}</>;
                   return pro ? <button key={row.symbol} type="button" className="momentum-holding-row" onClick={event => onSelectStock?.(row, event.currentTarget)}>{content}</button> : <div key={row.symbol} className="momentum-holding-row">{content}</div>;
                 })}
               </div>

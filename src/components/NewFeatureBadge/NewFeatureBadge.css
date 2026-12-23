@@ -71,6 +71,20 @@
   }
 }
 
+@media (max-width: 1024px) {
+  .top-nav .menu-toggle-wrapper {
+    justify-content: center;
+    min-width: 40px;
+    min-height: 40px;
+    margin-right: 0;
+  }
+
+  .top-nav .notification-dot {
+    right: 6px;
+    top: 6px;
+  }
+}
+
 /* 閃爍動畫 */
 @keyframes pulse {
   0% {

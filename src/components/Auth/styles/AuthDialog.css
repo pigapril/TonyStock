@@ -134,7 +134,7 @@
 @media (max-width: 680px) {
     .auth-entry-dialog.dialog {
         grid-template-columns: minmax(0, 1fr);
-        grid-template-rows: 310px auto auto;
+        grid-template-rows: clamp(160px, 30dvh, 260px) auto auto;
         width: calc(100% - 32px);
         min-height: 0;
         max-height: calc(100dvh - 32px);
@@ -154,7 +154,7 @@
         bottom: auto;
         left: 12px;
         width: calc(100% - 24px);
-        height: 286px;
+        height: calc(clamp(160px, 30dvh, 260px) - 24px);
         border-radius: 12px;
         background-color: #f9fbfa;
         background-size: contain;

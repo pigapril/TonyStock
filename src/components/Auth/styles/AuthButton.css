@@ -274,7 +274,7 @@
     opacity: 0.3;
 }
 
-/* 響應式設計 - 手機版 top-nav 按鈕 */
+/* 響應式設計 - 緊湊桌機與手機版 top-nav 按鈕 */
 @media (max-width: 1300px) {
     .top-nav .user-actions .btn-primary {
         font-size: 13px !important;
@@ -287,6 +287,15 @@
 
     .top-nav .user-actions .btn-primary::before {
         border-radius: 9px 9px 0 0;
+    }
+}
+
+@media (max-width: 1024px) {
+    .top-nav .user-actions .btn-primary {
+        max-width: none !important;
+        height: 38px !important;
+        min-height: 38px !important;
+        white-space: nowrap;
     }
 }
 

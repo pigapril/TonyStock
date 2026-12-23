@@ -138,21 +138,25 @@
 } */
 
 /* Responsive adjustments */
-@media (max-width: 640px) {
+@media (max-width: 768px) {
     .stock-analysis-content {
-        gap: 4px;
+        width: 100%;
+        gap: 6px;
     }
 
     .analysis-value {
-        font-size: 0.8em;
-        padding: 2px 4px;
+        font-size: 0.78rem;
+        padding: 2px 5px;
+        font-variant-numeric: tabular-nums;
     }
 
     .current-price {
-        font-size: 0.9em;
+        font-size: 0.94rem;
     }
 
     .stock-gauge-container {
-        width: 120px; /* Adjusted for smaller screens */
+        flex: 1 1 auto;
+        width: auto;
+        min-width: 48px;
     }
 }

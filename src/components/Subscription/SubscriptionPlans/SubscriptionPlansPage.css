@@ -332,39 +332,29 @@
   margin: 0 auto;
 }
 
-/* Mobile swipe container for small screens */
+/* Mobile vertical stack for clear plan comparison without horizontal overflow */
 @media (max-width: 768px) {
   .subscription-plans-cards {
     display: flex;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
+    flex-direction: column;
     gap: 20px;
-    padding: 0 20px;
-    margin: 0 -20px;
-    scrollbar-width: none; /* Firefox */
-    -ms-overflow-style: none; /* IE and Edge */
-  }
-  
-  .subscription-plans-cards::-webkit-scrollbar {
-    display: none; /* Chrome, Safari, Opera */
-  }
-  
-  .subscription-plans-cards .plan-card {
-    flex: 0 0 280px;
-    scroll-snap-align: center;
+    padding: 0;
     margin: 0 auto;
+    overflow-x: visible;
+  }
+
+  .subscription-plans-cards .plan-card {
+    flex: none;
+    width: 100%;
+    max-width: 480px;
+    margin: 0 auto;
+    box-sizing: border-box;
   }
 }
 
 @media (max-width: 480px) {
   .subscription-plans-cards {
-    padding: 0 16px;
-    margin: 0 -16px;
     gap: 16px;
-  }
-  
-  .subscription-plans-cards .plan-card {
-    flex: 0 0 260px;
   }
 }
 
@@ -448,7 +438,7 @@
   /* Redemption section mobile styles */
   .subscription-plans-redemption {
     padding: 24px 20px;
-    margin: 0 -4px;
+    margin: 0;
   }
   
   .subscription-plans-redemption__title {
@@ -606,7 +596,7 @@
   
   .apple-redemption-content .redemption-input {
     padding: 12px 14px;
-    font-size: 15px;
+    font-size: 16px;
   }
   
   .apple-redemption-content .redemption-submit-btn {

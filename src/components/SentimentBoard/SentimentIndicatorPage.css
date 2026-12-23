@@ -506,6 +506,10 @@
   min-height: 1px;
 }
 
+@media (max-width: 768px) {
+  .indicator-page__relatedGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
 @media (max-width: 640px) {
   .indicator-page { padding: 22px 16px 56px; }
   .indicator-page__title { font-size: 1.5rem; }
@@ -517,12 +521,16 @@
   }
   .indicator-page__toc::-webkit-scrollbar { display: none; }
   .indicator-page__currentBody { flex-direction: column; align-items: stretch; }
+  .indicator-page__currentMeta { white-space: normal; }
   .indicator-page__unlockCta { width: 100%; }
   .indicator-page__currentValue { font-size: 2.2rem; }
   .indicator-page__band { flex-direction: column; gap: 4px; }
   .indicator-page__bandRange { flex: none; }
   .indicator-page__bridge { padding: 16px; }
   .indicator-page__bridgeActions { flex-direction: column; align-items: stretch; }
+  .indicator-page__componentMeta { flex-direction: column; align-items: stretch; gap: 6px; }
+  .indicator-page__componentLive { align-self: flex-start; }
+  .indicator-page__milestoneRange { min-width: 0; }
   .indicator-page__relatedGrid { grid-template-columns: 1fr; }
 }
 
@@ -690,10 +698,4 @@
   font-size: 0.92rem;
   line-height: 1.75;
   color: #475569;
-}
-
-@media (max-width: 640px) {
-  .indicator-page__milestoneRange {
-    min-width: 0;
-  }
 }

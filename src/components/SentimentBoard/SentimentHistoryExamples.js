@@ -6,8 +6,8 @@ import { trackProductEvent } from '../../utils/productAnalytics';
 import snapshot from './data/usSentimentHistoryExamples.json';
 import './SentimentHistoryExamples.css';
 
-const X_START = 52;
-const X_END = 650;
+const X_START = 56;
+const X_END = 682;
 const SCORE_TOP = 32;
 const SCORE_BOTTOM = 148;
 const PRICE_TOP = 206;
@@ -40,11 +40,11 @@ function HistoryFigure({ example, t, language }) {
         <text x={X_START} y="193" className="sentiment-examples__axis-heading">{t('sentimentHistoryExamples.priceLabel')}</text>
         {[0, 50, 100].map(value => <g key={value}>
           <line x1={X_START} x2={X_END} y1={scoreY(value)} y2={scoreY(value)} className="sentiment-examples__grid" />
-          <text x="41" y={scoreY(value) + 4} textAnchor="end" className="sentiment-examples__axis-label">{value}</text>
+          <text x="48" y={scoreY(value) + 4} textAnchor="end" className="sentiment-examples__axis-label">{value}</text>
         </g>)}
         {[low, (low + high) / 2, high].map(value => <g key={value}>
           <line x1={X_START} x2={X_END} y1={priceY(value)} y2={priceY(value)} className="sentiment-examples__grid" />
-          <text x="41" y={priceY(value) + 4} textAnchor="end" className="sentiment-examples__axis-label">{Math.round(value)}</text>
+          <text x="48" y={priceY(value) + 4} textAnchor="end" className="sentiment-examples__axis-label">{Math.round(value)}</text>
         </g>)}
         <path d={pathFor(example.points, x, scoreY, point => point.compositeScore)} className="sentiment-examples__score-line" />
         <path d={pathFor(example.points, x, priceY, point => point.spyClose)} className="sentiment-examples__price-line" />

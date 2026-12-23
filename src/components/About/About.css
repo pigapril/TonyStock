@@ -114,7 +114,23 @@
 /* 響應式設計 */
 @media (max-width: 768px) {
   .about-page {
-    padding: 20px;
+    padding: 12px;
+  }
+
+  .about-container {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 16px;
+    margin-top: 12px;
+    margin-bottom: 12px;
+  }
+
+  .contact-info {
+    flex-wrap: wrap;
+  }
+
+  .contact-info a {
+    overflow-wrap: anywhere;
   }
 
   .about-title {

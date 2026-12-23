@@ -209,70 +209,93 @@
 /* Responsive Design */
 @media (max-width: 768px) {
   .user-account-page {
-    padding: 16px;
+    padding: 14px 12px 24px;
   }
 
   .user-account-container {
-    gap: 24px;
-  }
-
-  .user-account-header {
-    padding: 24px;
-  }
-
-  .user-account-header__content {
-    flex-direction: column;
-    text-align: center;
     gap: 16px;
   }
 
-  .user-account-header__avatar-image {
-    width: 64px;
-    height: 64px;
+  .user-account-header {
+    padding: 16px;
+  }
+
+  .user-account-header__content {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 12px;
+    text-align: left;
+  }
+
+  .user-account-header__avatar-image,
+  .user-account-header__avatar-default {
+    width: 48px;
+    height: 48px;
+    border-width: 2px;
+  }
+
+  .user-account-header__avatar-default {
+    font-size: 20px;
   }
 
   .user-account-header__title {
-    font-size: 28px;
+    font-size: 20px;
+    margin-bottom: 4px;
+  }
+
+  .user-account-header__details {
+    gap: 2px;
   }
 
   .user-account-header__details .username {
-    font-size: 16px;
+    font-size: 15px;
   }
 
   .user-account-header__details .email {
-    font-size: 14px;
+    font-size: 13px;
+    overflow-wrap: anywhere;
   }
 
   .user-account-header__actions {
     margin-left: 0;
-    margin-top: 8px;
+    margin-top: 0;
+    align-self: start;
   }
 
   .logout-button {
-    padding: 8px 16px;
+    min-width: auto;
+    min-height: 36px;
+    padding: 6px 12px;
     font-size: 13px;
+    white-space: nowrap;
   }
 
   .user-account-section {
-    padding: 24px;
+    padding: 18px 16px;
   }
 
+  /* 手機版移除付款紀錄外層卡片外框與左右內距，避免「白卡包白卡」壓縮窄螢幕內容寬度 */
   .user-account-section--payment-history {
-    padding: 20px 24px;
+    padding: 4px 0 0;
+    background: transparent;
+    border: 0;
+    box-shadow: none;
   }
 
   .user-account-section__title {
-    font-size: 20px;
-    margin-bottom: 20px;
+    font-size: 18px;
+    margin-bottom: 14px;
+    padding-bottom: 10px;
   }
 
   .user-account-content {
-    gap: 24px;
+    gap: 16px;
   }
 
   /* Redemption section mobile styles */
   .user-account-redemption {
-    gap: 16px;
+    gap: 14px;
   }
 
   .user-account-redemption__description {
@@ -282,28 +305,28 @@
 
 @media (max-width: 480px) {
   .user-account-page {
-    padding: 12px;
+    padding: 12px 12px 24px;
   }
 
   .user-account-header {
-    padding: 20px;
+    padding: 14px;
   }
 
   .user-account-header__title {
-    font-size: 24px;
+    font-size: 19px;
   }
 
   .user-account-section {
-    padding: 20px;
+    padding: 16px 14px;
   }
 
   .user-account-section--payment-history {
-    padding: 16px 20px;
+    padding: 4px 0 0;
   }
 
   .user-account-section__title {
-    font-size: 18px;
-    margin-bottom: 16px;
+    font-size: 17px;
+    margin-bottom: 12px;
   }
 }
 
@@ -319,6 +342,14 @@
   .user-account-loading {
     background: #1c1c1e;
     border-color: #38383a;
+  }
+
+  @media (max-width: 768px) {
+    .user-account-section--payment-history {
+      background: transparent;
+      border: 0;
+      box-shadow: none;
+    }
   }
 
   .user-account-header__title,

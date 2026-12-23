@@ -325,108 +325,149 @@
     }
 }
 
+/* Responsive adjustments for tablet and mobile (<= 768px):
+   第一列：Logo + 代碼/名稱 | 現價 | 刪除鈕（瀏覽模式自動收起空白欄）
+   第二列：支撐 / 量表 / 壓力（彈性填滿） | 情緒標籤
+   第三列：單行新聞（無新聞時自動隱藏，不撐出空白高度） */
 @media (max-width: 768px) {
-    .stock-analysis-title {
-        margin-left: 10%;
-    }
-
-    .stock-sentiment-title {
-        margin-right: 0%;
-    }
-
-    .stock-news-section {
-        min-width: 50px;
-        max-width: 150px;
-        margin-right: 5%;
-    }
-
-    .remove-button-section {
-        margin-left: -40px;
-    }
-}
-
-
-/* Responsive adjustments for small screens (mobile) */
-@media (max-width: 640px) {
     .stock-item {
-        flex-direction: column;
-        align-items: flex-start;
-        min-height: 150px;
-        padding: 8px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto auto;
+        grid-template-areas:
+            "header price remove"
+            "analysis analysis analysis"
+            "news news news";
+        align-items: center;
+        column-gap: 10px;
+        row-gap: 8px;
+        min-height: 0;
+        padding: 12px 12px 10px;
+    }
+
+    .stock-item:has(.remove-button-placeholder) {
+        grid-template-areas:
+            "header price price"
+            "analysis analysis analysis"
+            "news news news";
+    }
+
+    .stock-item:has(.remove-button-placeholder) .remove-button-section {
+        display: none;
     }
 
     .stock-header-section {
+        grid-area: header;
         display: flex;
         flex-direction: row;
         align-items: center;
         justify-content: flex-start;
-        margin-right: 8px;
-        width: auto;
-        max-width: 100%;
         flex: none;
-        margin-bottom: 0;
+        width: auto;
+        min-width: 0;
+        max-width: none;
+        margin: 0;
+    }
+
+    .stock-info {
+        width: 100%;
+        min-width: 0;
+        padding-bottom: 0;
+        gap: 8px;
+    }
+
+    .stock-text-info {
+        margin-left: 0;
+        min-width: 0;
     }
 
     .current-price-section {
-        display: none;
-        justify-content: flex-start;
+        grid-area: price;
+        display: flex;
+        justify-content: flex-end;
+        align-items: center;
+        flex: none;
+        min-width: 0;
+        max-width: none;
+        margin: 0;
+    }
+
+    .current-price {
+        font-size: 0.98rem;
+        font-weight: 700;
+        font-variant-numeric: tabular-nums;
+        color: #0f172a;
     }
 
     .stock-analysis-container-mobile {
+        grid-area: analysis;
         display: flex;
         flex-direction: row;
         align-items: center;
+        justify-content: space-between;
+        gap: 10px;
         width: 100%;
-        margin-bottom: 8px;
-        justify-content: center;
-        margin-top: 8%;
+        min-width: 0;
+        margin: 0;
+        padding-top: 8px;
+        border-top: 1px solid #f1f5f9;
+        box-sizing: border-box;
     }
 
     .stock-analysis-section {
-        flex: 2;
+        flex: 1 1 auto;
         min-width: 0;
-        max-width: 70%;
-        height: 100%;
+        max-width: none;
+        height: auto;
+        margin: 0;
         overflow: visible;
         display: flex;
         align-items: center;
-        justify-content: center;
-        margin-bottom: 0;
+        justify-content: flex-start;
     }
 
     .stock-analysis-result-section {
-        flex: 1;
+        flex: 0 0 auto;
         min-width: 0;
-        max-width: 30%;
-        height: 100%;
+        max-width: none;
+        height: auto;
+        margin: 0;
         overflow: visible;
         display: flex;
         align-items: center;
-        justify-content: center;
+        justify-content: flex-end;
     }
 
     .stock-news-section {
+        grid-area: news;
         width: 100%;
-        max-width: 100%;
-        flex: 1;
-        margin-left: 0;
-        margin-bottom: 8px;
-        max-height: 150px;
+        min-width: 0;
+        max-width: none;
+        height: 34px;
+        max-height: 34px;
+        flex: none;
+        margin: 0;
+        padding-top: 6px;
+        border-top: 1px solid #f1f5f9;
+        box-sizing: border-box;
         overflow: hidden;
-        margin-top: 0;
+    }
+
+    .stock-news-section:has(.stock-news-list:empty) {
+        display: none;
     }
 
     .remove-button-section {
-        position: absolute;
-        top: 8px;
-        right: 8px;
-        margin-left: 0;
+        grid-area: remove;
+        position: static;
+        width: 30px;
+        margin: 0;
     }
 
     .status-label {
-        min-width: 50px;
-        padding: 4px 8px;
-        font-size: 0.7rem;
+        min-width: 52px;
+        padding: 4px 10px;
+        font-size: 0.72rem;
+        white-space: nowrap;
     }
 
     .stock-item--editing {
@@ -440,15 +481,12 @@
 /* Responsive adjustments for very small screens */
 @media (max-width: 480px) {
     .stock-item {
-        padding: 6px;
+        padding: 10px 10px 9px;
+        column-gap: 8px;
     }
 
     .current-price {
-        font-size: 0.875rem;
-    }
-
-    .stock-news-section {
-        max-height: 120px;
+        font-size: 0.94rem;
     }
 }
 
@@ -545,7 +583,7 @@
     text-align: left;
 }
 
-@media (max-width: 640px) {
+@media (max-width: 768px) {
     .stock-card-header-row-wrapper {
         display: none;
     }

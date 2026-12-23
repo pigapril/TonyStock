@@ -24,10 +24,10 @@ const VIEWBOX_DEFAULT = {
 
 const VIEWBOX_COMPACT = {
   width: 320,
-  height: 232,
+  height: 244,
   cx: 160,
-  cy: 180,
-  radius: 106
+  cy: 196,
+  radius: 96
 };
 
 const VIEWBOX_WIDE = {
@@ -221,6 +221,29 @@ const buildWideCalloutItem = (pin, side, currentTagBox, viewBox) => {
     leaderPath,
     anchorPoint: { x: cardEdgeX, y: cardCenterY },
     cardTopPercent: (cardCenterY / viewBox.height) * 100
+  };
+};
+
+const buildCompactCalloutItem = (pin, side, viewBox) => {
+  if (!pin) {
+    return null;
+  }
+
+  // 左／右卡片固定錨點貼齊舞台兩側，避開中央圓環與目前分數標籤，同時保留由圓環延伸的引線關係。
+  const anchorX = side === 'low' ? 46 : viewBox.width - 46;
+  const cardBottomY = 62;
+  const elbowPoint = polarToCartesian(viewBox.cx, viewBox.cy, viewBox.radius + 17, pin.angle);
+  const elbowX = side === 'low'
+    ? Math.min(elbowPoint.x, anchorX + 18)
+    : Math.max(elbowPoint.x, anchorX - 18);
+  const elbowY = Math.max(cardBottomY + 12, elbowPoint.y);
+
+  const leaderPath = `M ${pin.arcPoint.x.toFixed(1)} ${pin.arcPoint.y.toFixed(1)} L ${elbowX.toFixed(1)} ${elbowY.toFixed(1)} L ${anchorX.toFixed(1)} ${cardBottomY.toFixed(1)}`;
+
+  return {
+    leaderPath,
+    anchorPoint: { x: anchorX, y: cardBottomY },
+    cardTopPercent: (cardBottomY / viewBox.height) * 100
   };
 };
 
@@ -441,14 +464,21 @@ const MarketSentimentGauge = ({
     });
   }, [showScaleTicks, activeViewBox]);
 
-  const wideCalloutLayout = useMemo(() => {
-    if (!normalizedExtremes.hasExtremes || !isWideStage) {
+  const calloutLayout = useMemo(() => {
+    if (!normalizedExtremes.hasExtremes) {
       return { low: null, high: null };
     }
 
+    if (isWideStage) {
+      return {
+        low: buildWideCalloutItem(extremePins.lowPin, 'low', currentTagGeometry?.box || null, activeViewBox),
+        high: buildWideCalloutItem(extremePins.highPin, 'high', currentTagGeometry?.box || null, activeViewBox)
+      };
+    }
+
     return {
-      low: buildWideCalloutItem(extremePins.lowPin, 'low', currentTagGeometry?.box || null, activeViewBox),
-      high: buildWideCalloutItem(extremePins.highPin, 'high', currentTagGeometry?.box || null, activeViewBox)
+      low: buildCompactCalloutItem(extremePins.lowPin, 'low', activeViewBox),
+      high: buildCompactCalloutItem(extremePins.highPin, 'high', activeViewBox)
     };
   }, [normalizedExtremes.hasExtremes, isWideStage, extremePins, currentTagGeometry, activeViewBox]);
 
@@ -509,12 +539,14 @@ const MarketSentimentGauge = ({
     );
   }
 
+  const isCompactCalloutStage = normalizedExtremes.hasExtremes && !isWideStage;
   const gaugeClasses = [
     'msiArcGauge',
     `msiArcGauge--${sentimentInfo.rawSentiment}`,
     normalizedExtremes.hasExtremes ? 'msiArcGauge--hasExtremes' : '',
     hasCurrentLabel ? 'msiArcGauge--hasCurrentTag' : '',
-    normalizedExtremes.hasExtremes && isWideStage ? 'msiArcGauge--wideStage' : ''
+    normalizedExtremes.hasExtremes && isWideStage ? 'msiArcGauge--wideStage' : '',
+    isCompactCalloutStage ? 'msiArcGauge--compactStage' : ''
   ].filter(Boolean).join(' ');
 
   return (
@@ -574,17 +606,17 @@ const MarketSentimentGauge = ({
                       data-testid="msi-arc-gauge-pin-low"
                       aria-hidden="true"
                     >
-                      {wideCalloutLayout.low && (
+                      {calloutLayout.low && (
                         <>
                           <path
                             className="msiArcGauge__extremeLeader"
-                            d={wideCalloutLayout.low.leaderPath}
+                            d={calloutLayout.low.leaderPath}
                             data-testid="msi-arc-gauge-leader-low"
                           />
                           <circle
                             className="msiArcGauge__extremeLeaderNode"
-                            cx={wideCalloutLayout.low.anchorPoint.x}
-                            cy={wideCalloutLayout.low.anchorPoint.y}
+                            cx={calloutLayout.low.anchorPoint.x}
+                            cy={calloutLayout.low.anchorPoint.y}
                             r="2.4"
                           />
                         </>
@@ -617,17 +649,17 @@ const MarketSentimentGauge = ({
                       data-testid="msi-arc-gauge-pin-high"
                       aria-hidden="true"
                     >
-                      {wideCalloutLayout.high && (
+                      {calloutLayout.high && (
                         <>
                           <path
                             className="msiArcGauge__extremeLeader"
-                            d={wideCalloutLayout.high.leaderPath}
+                            d={calloutLayout.high.leaderPath}
                             data-testid="msi-arc-gauge-leader-high"
                           />
                           <circle
                             className="msiArcGauge__extremeLeaderNode"
-                            cx={wideCalloutLayout.high.anchorPoint.x}
-                            cy={wideCalloutLayout.high.anchorPoint.y}
+                            cx={calloutLayout.high.anchorPoint.x}
+                            cy={calloutLayout.high.anchorPoint.y}
                             r="2.4"
                           />
                         </>
@@ -745,7 +777,7 @@ const MarketSentimentGauge = ({
                   <div
                     className="msiArcGauge__extremeCard msiArcGauge__extremeCard--low"
                     data-testid="msi-arc-gauge-extreme-low"
-                    style={wideCalloutLayout.low ? { top: `${wideCalloutLayout.low.cardTopPercent.toFixed(2)}%` } : undefined}
+                    style={calloutLayout.low ? { top: `${calloutLayout.low.cardTopPercent.toFixed(2)}%` } : undefined}
                     tabIndex={0}
                     onMouseEnter={() => setHoveredExtreme('low')}
                     onMouseLeave={() => setHoveredExtreme(null)}
@@ -771,7 +803,7 @@ const MarketSentimentGauge = ({
                   <div
                     className="msiArcGauge__extremeCard msiArcGauge__extremeCard--high"
                     data-testid="msi-arc-gauge-extreme-high"
-                    style={wideCalloutLayout.high ? { top: `${wideCalloutLayout.high.cardTopPercent.toFixed(2)}%` } : undefined}
+                    style={calloutLayout.high ? { top: `${calloutLayout.high.cardTopPercent.toFixed(2)}%` } : undefined}
                     tabIndex={0}
                     onMouseEnter={() => setHoveredExtreme('high')}
                     onMouseLeave={() => setHoveredExtreme(null)}

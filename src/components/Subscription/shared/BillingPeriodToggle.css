@@ -120,11 +120,11 @@
 
   .billing-period-toggle__container {
     min-width: 260px;
-    height: 40px;
+    height: 44px;
   }
 
   .billing-period-toggle__slider {
-    height: 36px;
+    height: 40px;
   }
 
   .billing-period-toggle__option {
@@ -137,19 +137,19 @@
   }
 
   .billing-period-toggle__discount-badge {
-    font-size: 8px;
-    padding: 2px 5px;
+    font-size: 10px;
+    padding: 2px 6px;
   }
 }
 
 @media (max-width: 480px) {
   .billing-period-toggle__container {
-    min-width: 220px;
-    height: 36px;
+    min-width: 240px;
+    height: 44px;
   }
 
   .billing-period-toggle__slider {
-    height: 32px;
+    height: 40px;
   }
 
   .billing-period-toggle__option {
@@ -162,8 +162,8 @@
   }
 
   .billing-period-toggle__discount-badge {
-    font-size: 7px;
-    padding: 1px 4px;
+    font-size: 10px;
+    padding: 2px 5px;
   }
 }
 
