@@ -76,7 +76,8 @@ jest.mock('../components/Auth/AuthStatusIndicator', () => ({
   AuthStatusIndicator: () => <div data-testid="auth-status" />
 }));
 jest.mock('../components/Common/PageViewTracker', () => ({
-  PageViewTracker: () => null
+  PageViewTracker: () => null,
+  normalizeAnalyticsPathname: (pathname) => (pathname || '').replace(/\/+$/, '') || '/'
 }));
 jest.mock('../components/Common/Footer/Footer', () => ({
   Footer: () => <footer data-testid="footer" />

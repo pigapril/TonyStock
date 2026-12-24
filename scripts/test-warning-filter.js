@@ -27,6 +27,46 @@ function isKnownTestWarning(args) {
         || (message.includes('Warning: An update to') && message.includes('not wrapped in act(...)'));
 }
 
+function isKnownTestEnvironmentError(args) {
+    const message = flattenMessage(args);
+
+    // jsdom does not support <canvas>; useMobileTouchHandler logs this in every
+    // test that renders the chart component.
+    if (message.includes('Mobile touch handler: Canvas not found')) {
+        return true;
+    }
+
+    // React Suspense fires this when lazy-loaded i18n resources resolve outside
+    // act() in tests that do not await the full render cycle.
+    if (message.includes('A suspended resource finished loading inside a test')) {
+        return true;
+    }
+
+    // Same root cause: concurrent-mode state update outside act().
+    if (message.includes('The current testing environment is not configured to support act(...)')) {
+        return true;
+    }
+
+    // jsdom does not implement full navigation; harmless in tests that click <a>.
+    if (message.includes('Not implemented: navigation (except hash changes)')) {
+        return true;
+    }
+
+    // React does not recognise fetchPriority (lowercase) as a valid DOM prop in
+    // the version used here; it works correctly in browsers.
+    if (message.includes('React does not recognize the `fetchPriority` prop')) {
+        return true;
+    }
+
+    // fetchHotSearches calls a live endpoint which returns 403 in the test
+    // environment; the error is caught and handled gracefully by the component.
+    if (message.includes('Error fetching hot searches:')) {
+        return true;
+    }
+
+    return false;
+}
+
 function isKnownTestNoise(args) {
     const message = flattenMessage(args);
 
@@ -83,7 +123,7 @@ console.warn = (...args) => {
 };
 
 console.error = (...args) => {
-    if (isKnownTestNoise(args)) {
+    if (isKnownTestNoise(args) || isKnownTestEnvironmentError(args)) {
         return;
     }
 
