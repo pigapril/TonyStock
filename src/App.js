@@ -11,6 +11,7 @@ import { getInitialLanguage } from './locales/resourceGroups';
 import { DEFAULT_LOCALE, getBrowserLocale, getCanonicalLocale } from './locales/localeConfig';
 import { loadCommonLocales } from './locales/loadCommonLocales';
 import { isNonIndexableRoute } from './utils/seoRoutePolicy';
+import { buildSeoTitle } from './utils/socialMetadata';
 
 
 // 第三方庫
@@ -26,7 +27,7 @@ import './components/Common/ui-recipes.css';
 
 // 自定義組件
 import { AuthStatusIndicator } from './components/Auth/AuthStatusIndicator';
-import { PageViewTracker } from './components/Common/PageViewTracker';
+import { PageViewTracker, normalizeAnalyticsPathname } from './components/Common/PageViewTracker';
 import { Footer } from './components/Common/Footer/Footer';
 import LanguageSwitcher from './components/LanguageSwitcher/LanguageSwitcher';
 import { ProtectedRoute } from './components/Common/ProtectedRoute/ProtectedRoute'; // 新增：引入 ProtectedRoute
@@ -158,6 +159,12 @@ export function AppContent() {
   
   const isMobile = useMediaQuery({ query: '(max-width: 1024px)' });
   const location = useLocation();
+  const normalizedPathname = normalizeAnalyticsPathname(location.pathname);
+  const resolvedRouteTitle = normalizedPathname === `/${lang}/watchlist`
+    ? buildSeoTitle(t('watchlist.pageTitle'), t('pageContainer.defaultTitle'))
+    : normalizedPathname === `/${lang}/subscription-plans`
+      ? buildSeoTitle(t('subscription.pageTitle'), t('pageContainer.defaultTitle'))
+      : null;
   const shouldNoindex = isNonIndexableRoute(location.pathname, lang);
   const isHomePage = location.pathname === `/${lang}` || location.pathname === `/${lang}/`;
   const showMarketPulse = [
@@ -308,8 +315,9 @@ export function AppContent() {
       <Helmet>
         <link rel="manifest" href={`/manifest.${getCanonicalLocale(lang)}.json`} />
         {shouldNoindex && <meta name="robots" content="noindex, follow" />}
+        {resolvedRouteTitle && <title>{resolvedRouteTitle}</title>}
       </Helmet>
-      <PageViewTracker />
+      <PageViewTracker resolvedTitle={resolvedRouteTitle} />
       <DeferredTagManager />
       <div className="App-inner">
         {/* 側邊欄區塊 - 只在使用側邊導航模式時渲染 */}

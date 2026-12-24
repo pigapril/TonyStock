@@ -87,17 +87,30 @@ export function useAnalyticsPageTitle(title) {
   }, [pathname, title]);
 }
 
-export function PageViewTracker({ titleWaitMs = DEFAULT_SPA_TITLE_WAIT_MS } = {}) {
+export function PageViewTracker({
+  titleWaitMs = DEFAULT_SPA_TITLE_WAIT_MS,
+  resolvedTitle = ''
+} = {}) {
   const { pathname, search } = useLocation();
   const normalizedPath = normalizeAnalyticsPathname(pathname);
   const latestSearchRef = useRef(search);
   latestSearchRef.current = search;
+  const latestResolvedTitleRef = useRef(resolvedTitle);
+  latestResolvedTitleRef.current = resolvedTitle;
+  const lastEffectPathRef = useRef(null);
   const hasTrackedInitialRef = useRef(false);
 
   useEffect(() => {
     if (typeof window === 'undefined') {
       return undefined;
     }
+
+    // React StrictMode replays mount effects in development. Guard repeated
+    // setup for the same navigation, without suppressing a later route revisit.
+    if (lastEffectPathRef.current === normalizedPath) {
+      return undefined;
+    }
+    lastEffectPathRef.current = normalizedPath;
 
     const pageLocation = buildAnalyticsPageLocation(
       window.location.origin,
@@ -113,10 +126,18 @@ export function PageViewTracker({ titleWaitMs = DEFAULT_SPA_TITLE_WAIT_MS } = {}
         page_title: title
       });
     };
+    const currentResolvedTitle = String(latestResolvedTitleRef.current || '')
+      .replace(/\s+/g, ' ')
+      .trim();
 
     if (!hasTrackedInitialRef.current) {
       hasTrackedInitialRef.current = true;
-      pushPageView(announcedTitlesByPath.get(normalizedPath) || document.title);
+      pushPageView(currentResolvedTitle || announcedTitlesByPath.get(normalizedPath) || document.title);
+      return undefined;
+    }
+
+    if (currentResolvedTitle) {
+      pushPageView(currentResolvedTitle);
       return undefined;
     }
 

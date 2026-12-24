@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { MemoryRouter, Routes, Route, useNavigate } from 'react-router-dom';
+import { MemoryRouter, Routes, Route, useLocation, useNavigate } from 'react-router-dom';
 import { act, fireEvent, render, screen, waitFor } from '@testing-library/react';
 
 import {
@@ -50,6 +50,94 @@ describe('PageViewTracker', () => {
         page_title: 'Sentiment Inside Out'
       }
     ]);
+  });
+
+  it('uses a resolved route title for the first page_view before a protected or lazy page mounts', () => {
+    document.title = 'Sentiment Inside Out - Market Sentiment Analysis';
+
+    render(
+      <React.StrictMode>
+        <MemoryRouter initialEntries={['/zh-TW/watchlist']}>
+          <PageViewTracker resolvedTitle="我的追蹤清單 | Sentiment Inside Out" />
+        </MemoryRouter>
+      </React.StrictMode>
+    );
+
+    expect(window.dataLayer).toEqual([
+      {
+        event: 'page_view',
+        page_path: '/zh-TW/watchlist',
+        page_location: `${window.location.origin}/zh-TW/watchlist`,
+        page_title: '我的追蹤清單 | Sentiment Inside Out'
+      }
+    ]);
+  });
+
+  it('uses a resolved route title immediately on SPA navigation without waiting for the lazy page', () => {
+    function ResolvedTitleTracker() {
+      const { pathname } = useLocation();
+      const resolvedTitle = pathname === '/zh-TW/subscription-plans'
+        ? '訂閱方案 | Sentiment Inside Out'
+        : '';
+
+      return <PageViewTracker resolvedTitle={resolvedTitle} />;
+    }
+
+    render(
+      <MemoryRouter initialEntries={['/zh-TW/market-sentiment']}>
+        <ResolvedTitleTracker />
+        <NavigationControls targets={[{ label: 'Plans', to: '/zh-TW/subscription-plans' }]} />
+      </MemoryRouter>
+    );
+
+    expect(window.dataLayer).toHaveLength(1);
+    fireEvent.click(screen.getByRole('button', { name: 'Plans' }));
+
+    expect(window.dataLayer).toHaveLength(2);
+    expect(window.dataLayer[1]).toEqual({
+      event: 'page_view',
+      page_path: '/zh-TW/subscription-plans',
+      page_location: `${window.location.origin}/zh-TW/subscription-plans`,
+      page_title: '訂閱方案 | Sentiment Inside Out'
+    });
+  });
+
+  it('tracks a route revisit when an intermediate route is canceled before its title is ready', () => {
+    jest.useFakeTimers();
+    try {
+      document.title = 'Title A';
+
+      render(
+        <MemoryRouter initialEntries={['/zh-TW/a']}>
+          <PageViewTracker titleWaitMs={500} />
+          <NavigationControls
+            targets={[
+              { label: 'Go B', to: '/zh-TW/b' },
+              { label: 'Return A', to: '/zh-TW/a' }
+            ]}
+          />
+        </MemoryRouter>
+      );
+
+      expect(window.dataLayer).toHaveLength(1);
+      fireEvent.click(screen.getByRole('button', { name: 'Go B' }));
+      expect(window.dataLayer).toHaveLength(1);
+      fireEvent.click(screen.getByRole('button', { name: 'Return A' }));
+
+      act(() => {
+        jest.advanceTimersByTime(500);
+      });
+
+      expect(window.dataLayer).toHaveLength(2);
+      expect(window.dataLayer[1]).toEqual({
+        event: 'page_view',
+        page_path: '/zh-TW/a',
+        page_location: `${window.location.origin}/zh-TW/a`,
+        page_title: 'Title A'
+      });
+    } finally {
+      jest.useRealTimers();
+    }
   });
 
   it('does not emit duplicate page_view events on hash-only or query-only changes on the same normalized pathname', () => {

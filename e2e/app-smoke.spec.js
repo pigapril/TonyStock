@@ -189,8 +189,21 @@ test.describe('Frontend browser smoke tests', () => {
     const lede = page.locator('.indicator-page__lede');
     await expect(lede).toBeVisible();
     await expect(lede).toContainText('BofA Bull & Bear Indicator');
-    await expect(page.locator('.indicator-page__example-shortcut'))
-      .toContainText('See SIO’s historical fear cases');
+    const bridge = page.locator('.indicator-page__bridge');
+    await expect(bridge).toBeVisible();
+    await expect(bridge.locator('.indicator-page__bridgeTitle'))
+      .toHaveText('BofA updates once a week. Track US sentiment every trading day.');
+    await expect(bridge.locator('a.indicator-page__bridgePrimary'))
+      .toHaveAttribute('href', '/en/market-sentiment?view=history');
+
+    const historySlot = page.locator('#sio-history-examples');
+    await expect(historySlot).toBeAttached();
+    await historySlot.scrollIntoViewIfNeeded();
+    const historyExamples = page.getByRole('region', {
+      name: '2020 and 2022: SIO showed extreme fear near market bottoms'
+    });
+    await expect(historyExamples).toBeVisible();
+    await expect(historyExamples).toContainText('During the 2020 pandemic crash and the 2022 bear market');
     await sentimentBoardResponse;
     await expect.poll(() => network.requests.some((request) => request.includes('/api/sentiment-board')))
       .toBe(true);
@@ -231,9 +244,26 @@ test.describe('Frontend browser smoke tests', () => {
     await page.goto('/zh-TW/watchlist');
 
     await expect(page).toHaveURL(/\/zh-TW\/watchlist$/);
+    await expect.poll(() => page.evaluate(() => window.dataLayer
+      ?.filter((event) => event?.event === 'page_view')
+      .map((event) => event.page_title))).toEqual(['我的追蹤清單 | Sentiment Inside Out']);
+    await expect.poll(() => page.title()).toContain('我的追蹤清單 | Sentiment Inside Out');
     const dialog = page.getByRole('dialog');
     await expect(dialog).toBeVisible();
     await expect(dialog.locator('.auth-entry-dialog__benefits li')).toHaveCount(3);
+    expectNetworkIsolation(network);
+  });
+
+  test('Subscription Plans sends its localized title on the first page_view', async ({ page }) => {
+    const network = await installIsolatedApiMocks(page);
+
+    await page.goto('/zh-TW/subscription-plans');
+
+    await expect.poll(() => page.evaluate(() => window.dataLayer
+      ?.filter((event) => event?.event === 'page_view')
+      .map((event) => event.page_title))).toEqual(['訂閱方案 | Sentiment Inside Out']);
+    await expect.poll(() => page.title()).toBe('訂閱方案 | Sentiment Inside Out');
+    await expect(page.locator('.subscription-plans-header__title')).toBeVisible();
     expectNetworkIsolation(network);
   });
 
