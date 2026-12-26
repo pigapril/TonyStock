@@ -139,6 +139,40 @@ class AuthService {
         }
     }
 
+    async requestEmailOtp(email, locale) {
+        try {
+            const response = await apiClient.post(
+                '/api/auth/email/request-otp',
+                { email, locale },
+                { skipAuthHandling: true }
+            );
+            return response.data.data;
+        } catch (error) {
+            const handledError = handleApiError(error);
+            const err = new Error(handledError?.message || error.message || 'Failed to send verification code');
+            err.errorCode = handledError?.errorCode || error.response?.data?.data?.errorCode || 'UNKNOWN_ERROR';
+            err.status = error.response?.status;
+            throw err;
+        }
+    }
+
+    async verifyEmailOtp(email, code) {
+        try {
+            const response = await apiClient.post(
+                '/api/auth/email/verify-otp',
+                { email, code },
+                { skipAuthHandling: true }
+            );
+            return response.data.data;
+        } catch (error) {
+            const handledError = handleApiError(error);
+            const err = new Error(handledError?.message || error.message || 'Failed to verify code');
+            err.errorCode = handledError?.errorCode || error.response?.data?.data?.errorCode || 'UNKNOWN_ERROR';
+            err.status = error.response?.status;
+            throw err;
+        }
+    }
+
     // 檢查管理員狀態
     async checkAdminStatus() {
         try {

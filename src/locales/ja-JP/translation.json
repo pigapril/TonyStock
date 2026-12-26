@@ -1498,7 +1498,34 @@
     "benefit3": "基本ツールの一部を利用可能",
     "proTrialBenefit1": "本日の最新SIO米国株・台湾株総合市場心理スコアを即時解放",
     "proTrialBenefit2": "直近60日間の推移とすべての派生指標の最新値を確認",
-    "proTrialBenefit3": "カード登録不要でPro機能をフル体験"
+    "proTrialBenefit3": "カード登録不要でPro機能をフル体験",
+    "emailOtp": {
+      "divider": "または",
+      "emailLabel": "メールアドレス",
+      "emailPlaceholder": "name@example.com",
+      "sendCode": "認証コードを送信",
+      "sendingCode": "送信中……",
+      "sentNotice": "{{email}} に 6 桁の認証コードを送信しました。",
+      "codeLabel": "6 桁の認証コード",
+      "codePlaceholder": "000000",
+      "verifyAndSignIn": "認証してログイン",
+      "verifying": "認証中……",
+      "resendCode": "認証コードを再送",
+      "resendCountdown": "{{seconds}} 秒後に再送可能",
+      "changeEmail": "別のメールアドレスを使う",
+      "errors": {
+        "invalidEmail": "有効なメールアドレスを入力してください。",
+        "invalidCode": "6 桁の認証コードを入力してください。",
+        "codeInvalid": "認証コードが正しくありません。確認のうえ再入力してください。",
+        "codeExpired": "認証コードが無効か期限切れです。新しいコードを取得してください。",
+        "maxAttempts": "誤入力の上限に達しました。新しい認証コードを取得してください。",
+        "cooldown": "しばらく待ってから再度送信してください。",
+        "rateLimited": "試行回数が多すぎます。しばらくしてからお試しください。",
+        "serviceUnavailable": "認証サービスを一時的に利用できません。時間をおいてお試しください。",
+        "generic": "ログインに失敗しました。もう一度お試しください。",
+        "disposableEmail": "使い捨てメールアドレスは利用できません。通常のメールアドレスをご使用ください。"
+      }
+    }
   },
   "userProfile": {
     "goToAccountAria": "アカウントページへ移動",

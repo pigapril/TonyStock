@@ -30,11 +30,12 @@ jest.mock('../../utils/logger', () => ({
 }));
 
 const Consumer = () => {
-  const { user, logout, clearAuthState } = useContext(AuthContext);
+  const { user, logout, clearAuthState, verifyEmailOtp } = useContext(AuthContext);
   return <>
     <span>{user ? 'Signed in' : 'Signed out'}</span>
     <button onClick={logout}>Sign out</button>
     <button onClick={clearAuthState}>Clear expired session</button>
+    <button onClick={() => verifyEmailOtp('user@example.com', '123456').catch(() => {})}>Verify OTP</button>
   </>;
 };
 
@@ -132,4 +133,45 @@ it('records a rejected login once and never counts it as a successful login', as
   expect(screen.getByText('Signed out')).toBeInTheDocument();
   expect(authEvents('auth_login')).toHaveLength(1);
   expect(authEvents('auth_login')[0]).toMatchObject({ status: 'error', method: 'google' });
+});
+
+it('records email_otp login success and applies session state', async () => {
+  apiClient.post.mockResolvedValueOnce({
+    data: { data: { user: { id: 'otp-user', email: 'user@example.com' }, csrfToken: 'otp-csrf' } }
+  });
+
+  render(<AuthProvider><Consumer /></AuthProvider>);
+  await act(async () => {});
+
+  await act(async () => {
+    fireEvent.click(screen.getByRole('button', { name: 'Verify OTP' }));
+  });
+
+  expect(screen.getByText('Signed in')).toBeInTheDocument();
+  expect(apiClient.post).toHaveBeenCalledWith(
+    '/api/auth/email/verify-otp',
+    { email: 'user@example.com', code: '123456' },
+    { skipAuthHandling: true }
+  );
+  expect(csrfClient.setCSRFToken).toHaveBeenCalledWith('otp-csrf');
+  expect(authEvents('auth_login')).toHaveLength(1);
+  expect(authEvents('auth_login')[0]).toMatchObject({ status: 'success', method: 'email_otp' });
+});
+
+it('records email_otp login failure without signing in', async () => {
+  apiClient.post.mockRejectedValueOnce({
+    response: { status: 401, data: { data: { errorCode: 'OTP_INVALID' } } },
+    message: 'Invalid code'
+  });
+
+  render(<AuthProvider><Consumer /></AuthProvider>);
+  await act(async () => {});
+
+  await act(async () => {
+    fireEvent.click(screen.getByRole('button', { name: 'Verify OTP' }));
+  });
+
+  expect(screen.getByText('Signed out')).toBeInTheDocument();
+  expect(authEvents('auth_login')).toHaveLength(1);
+  expect(authEvents('auth_login')[0]).toMatchObject({ status: 'error', method: 'email_otp' });
 });

@@ -403,7 +403,34 @@
     "benefit3": "Use selected basic tools",
     "proTrialBenefit1": "Unlock today’s latest SIO US & Taiwan composite sentiment scores",
     "proTrialBenefit2": "View the latest 60-day trends and live readings for all derived indicators",
-    "proTrialBenefit3": "Explore full Pro features with no credit card required"
+    "proTrialBenefit3": "Explore full Pro features with no credit card required",
+    "emailOtp": {
+      "divider": "or",
+      "emailLabel": "Email address",
+      "emailPlaceholder": "name@example.com",
+      "sendCode": "Send verification code",
+      "sendingCode": "Sending……",
+      "sentNotice": "We sent a 6-digit code to {{email}}.",
+      "codeLabel": "6-digit verification code",
+      "codePlaceholder": "000000",
+      "verifyAndSignIn": "Verify and sign in",
+      "verifying": "Verifying……",
+      "resendCode": "Resend code",
+      "resendCountdown": "Resend in {{seconds}}s",
+      "changeEmail": "Use a different email",
+      "errors": {
+        "invalidEmail": "Please enter a valid email address.",
+        "invalidCode": "Please enter the 6-digit verification code.",
+        "codeInvalid": "The verification code is incorrect. Please check and try again.",
+        "codeExpired": "The verification code is invalid or expired. Please request a new one.",
+        "maxAttempts": "Too many incorrect attempts. Please request a new verification code.",
+        "cooldown": "Please wait a moment before requesting another code.",
+        "rateLimited": "Too many attempts. Please try again later.",
+        "serviceUnavailable": "Verification service is temporarily unavailable. Please try again later.",
+        "generic": "Sign-in failed. Please try again.",
+        "disposableEmail": "Temporary or disposable email addresses are not supported. Please use a regular email address."
+      }
+    }
   },
   "redemption": {
     "inputPlaceholder": "Enter redemption code",

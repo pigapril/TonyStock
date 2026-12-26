@@ -82723,6 +82723,658 @@
         "englishFallbackMatch": true
       },
       "approvalStatus": "ai_korean_editor_reviewed_human_native_proof_pending_not_released"
+    },
+    {
+      "key": "authDialog.emailOtp.divider",
+      "source": {
+        "zhTW": "或",
+        "zhCN": "或",
+        "en": "or"
+      },
+      "korean": "또는",
+      "candidateSource": "auth-email-otp",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "authDialog.emailOtp.divider",
+        "values": [
+          {
+            "key": "authDialog.emailOtp.divider",
+            "value": "or"
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "aiKoreanEditorReviewedHumanNativeProofPendingNotReleased"
+    },
+    {
+      "key": "authDialog.emailOtp.emailLabel",
+      "source": {
+        "zhTW": "電子郵件",
+        "zhCN": "电子邮箱",
+        "en": "Email address"
+      },
+      "korean": "이메일 주소",
+      "candidateSource": "auth-email-otp",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "authDialog.emailOtp.emailLabel",
+        "values": [
+          {
+            "key": "authDialog.emailOtp.emailLabel",
+            "value": "Email address"
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "aiKoreanEditorReviewedHumanNativeProofPendingNotReleased"
+    },
+    {
+      "key": "authDialog.emailOtp.emailPlaceholder",
+      "source": {
+        "zhTW": "name@example.com",
+        "zhCN": "name@example.com",
+        "en": "name@example.com"
+      },
+      "korean": "name@example.com",
+      "candidateSource": "auth-email-otp",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "authDialog.emailOtp.emailPlaceholder",
+        "values": [
+          {
+            "key": "authDialog.emailOtp.emailPlaceholder",
+            "value": "name@example.com"
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "aiKoreanEditorReviewedHumanNativeProofPendingNotReleased"
+    },
+    {
+      "key": "authDialog.emailOtp.sendCode",
+      "source": {
+        "zhTW": "寄送驗證碼",
+        "zhCN": "发送验证码",
+        "en": "Send verification code"
+      },
+      "korean": "인증 코드 보내기",
+      "candidateSource": "auth-email-otp",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "authDialog.emailOtp.sendCode",
+        "values": [
+          {
+            "key": "authDialog.emailOtp.sendCode",
+            "value": "Send verification code"
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "aiKoreanEditorReviewedHumanNativeProofPendingNotReleased"
+    },
+    {
+      "key": "authDialog.emailOtp.sendingCode",
+      "source": {
+        "zhTW": "寄送中……",
+        "zhCN": "发送中……",
+        "en": "Sending……"
+      },
+      "korean": "전송 중……",
+      "candidateSource": "auth-email-otp",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "authDialog.emailOtp.sendingCode",
+        "values": [
+          {
+            "key": "authDialog.emailOtp.sendingCode",
+            "value": "Sending……"
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "aiKoreanEditorReviewedHumanNativeProofPendingNotReleased"
+    },
+    {
+      "key": "authDialog.emailOtp.sentNotice",
+      "source": {
+        "zhTW": "已將 6 位數驗證碼寄至 {{email}}",
+        "zhCN": "已将 6 位数字验证码发送至 {{email}}",
+        "en": "We sent a 6-digit code to {{email}}."
+      },
+      "korean": "{{email}} 주소로 6자리 인증 코드를 보냈습니다.",
+      "candidateSource": "auth-email-otp",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "authDialog.emailOtp.sentNotice",
+        "values": [
+          {
+            "key": "authDialog.emailOtp.sentNotice",
+            "value": "We sent a 6-digit code to {{email}}."
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [
+          "email"
+        ],
+        "proposed": [
+          "email"
+        ],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "aiKoreanEditorReviewedHumanNativeProofPendingNotReleased"
+    },
+    {
+      "key": "authDialog.emailOtp.codeLabel",
+      "source": {
+        "zhTW": "6 位數驗證碼",
+        "zhCN": "6 位数字验证码",
+        "en": "6-digit verification code"
+      },
+      "korean": "6자리 인증 코드",
+      "candidateSource": "auth-email-otp",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "authDialog.emailOtp.codeLabel",
+        "values": [
+          {
+            "key": "authDialog.emailOtp.codeLabel",
+            "value": "6-digit verification code"
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "aiKoreanEditorReviewedHumanNativeProofPendingNotReleased"
+    },
+    {
+      "key": "authDialog.emailOtp.codePlaceholder",
+      "source": {
+        "zhTW": "000000",
+        "zhCN": "000000",
+        "en": "000000"
+      },
+      "korean": "000000",
+      "candidateSource": "auth-email-otp",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "authDialog.emailOtp.codePlaceholder",
+        "values": [
+          {
+            "key": "authDialog.emailOtp.codePlaceholder",
+            "value": "000000"
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "aiKoreanEditorReviewedHumanNativeProofPendingNotReleased"
+    },
+    {
+      "key": "authDialog.emailOtp.verifyAndSignIn",
+      "source": {
+        "zhTW": "驗證並登入",
+        "zhCN": "验证并登录",
+        "en": "Verify and sign in"
+      },
+      "korean": "인증 및 로그인",
+      "candidateSource": "auth-email-otp",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "authDialog.emailOtp.verifyAndSignIn",
+        "values": [
+          {
+            "key": "authDialog.emailOtp.verifyAndSignIn",
+            "value": "Verify and sign in"
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "aiKoreanEditorReviewedHumanNativeProofPendingNotReleased"
+    },
+    {
+      "key": "authDialog.emailOtp.verifying",
+      "source": {
+        "zhTW": "驗證中……",
+        "zhCN": "验证中……",
+        "en": "Verifying……"
+      },
+      "korean": "확인 중……",
+      "candidateSource": "auth-email-otp",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "authDialog.emailOtp.verifying",
+        "values": [
+          {
+            "key": "authDialog.emailOtp.verifying",
+            "value": "Verifying……"
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "aiKoreanEditorReviewedHumanNativeProofPendingNotReleased"
+    },
+    {
+      "key": "authDialog.emailOtp.resendCode",
+      "source": {
+        "zhTW": "重新寄送驗證碼",
+        "zhCN": "重新发送验证码",
+        "en": "Resend code"
+      },
+      "korean": "인증 코드 재전송",
+      "candidateSource": "auth-email-otp",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "authDialog.emailOtp.resendCode",
+        "values": [
+          {
+            "key": "authDialog.emailOtp.resendCode",
+            "value": "Resend code"
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "aiKoreanEditorReviewedHumanNativeProofPendingNotReleased"
+    },
+    {
+      "key": "authDialog.emailOtp.resendCountdown",
+      "source": {
+        "zhTW": "{{seconds}} 秒後可重寄",
+        "zhCN": "{{seconds}} 秒后可重发",
+        "en": "Resend in {{seconds}}s"
+      },
+      "korean": "{{seconds}}초 후 재전송",
+      "candidateSource": "auth-email-otp",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "authDialog.emailOtp.resendCountdown",
+        "values": [
+          {
+            "key": "authDialog.emailOtp.resendCountdown",
+            "value": "Resend in {{seconds}}s"
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [
+          "seconds"
+        ],
+        "proposed": [
+          "seconds"
+        ],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "aiKoreanEditorReviewedHumanNativeProofPendingNotReleased"
+    },
+    {
+      "key": "authDialog.emailOtp.changeEmail",
+      "source": {
+        "zhTW": "更換信箱",
+        "zhCN": "更换邮箱",
+        "en": "Use a different email"
+      },
+      "korean": "다른 이메일 사용",
+      "candidateSource": "auth-email-otp",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "authDialog.emailOtp.changeEmail",
+        "values": [
+          {
+            "key": "authDialog.emailOtp.changeEmail",
+            "value": "Use a different email"
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "aiKoreanEditorReviewedHumanNativeProofPendingNotReleased"
+    },
+    {
+      "key": "authDialog.emailOtp.errors.invalidEmail",
+      "source": {
+        "zhTW": "請輸入有效的電子郵件地址",
+        "zhCN": "请输入有效的电子邮箱地址",
+        "en": "Please enter a valid email address."
+      },
+      "korean": "유효한 이메일 주소를 입력해 주세요.",
+      "candidateSource": "auth-email-otp",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "authDialog.emailOtp.errors.invalidEmail",
+        "values": [
+          {
+            "key": "authDialog.emailOtp.errors.invalidEmail",
+            "value": "Please enter a valid email address."
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "aiKoreanEditorReviewedHumanNativeProofPendingNotReleased"
+    },
+    {
+      "key": "authDialog.emailOtp.errors.invalidCode",
+      "source": {
+        "zhTW": "請輸入 6 位數字驗證碼",
+        "zhCN": "请输入 6 位数字验证码",
+        "en": "Please enter the 6-digit verification code."
+      },
+      "korean": "6자리 인증 코드를 입력해 주세요.",
+      "candidateSource": "auth-email-otp",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "authDialog.emailOtp.errors.invalidCode",
+        "values": [
+          {
+            "key": "authDialog.emailOtp.errors.invalidCode",
+            "value": "Please enter the 6-digit verification code."
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "aiKoreanEditorReviewedHumanNativeProofPendingNotReleased"
+    },
+    {
+      "key": "authDialog.emailOtp.errors.codeInvalid",
+      "source": {
+        "zhTW": "驗證碼錯誤，請重新確認",
+        "zhCN": "验证码错误，请重新确认",
+        "en": "The verification code is incorrect. Please check and try again."
+      },
+      "korean": "인증 코드가 올바르지 않습니다. 다시 확인해 주세요.",
+      "candidateSource": "auth-email-otp",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "authDialog.emailOtp.errors.codeInvalid",
+        "values": [
+          {
+            "key": "authDialog.emailOtp.errors.codeInvalid",
+            "value": "The verification code is incorrect. Please check and try again."
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "aiKoreanEditorReviewedHumanNativeProofPendingNotReleased"
+    },
+    {
+      "key": "authDialog.emailOtp.errors.codeExpired",
+      "source": {
+        "zhTW": "驗證碼無效或已過期，請重新取得",
+        "zhCN": "验证码无效或已过期，请重新获取",
+        "en": "The verification code is invalid or expired. Please request a new one."
+      },
+      "korean": "인증 코드가 유효하지 않거나 만료되었습니다. 새 코드를 요청해 주세요.",
+      "candidateSource": "auth-email-otp",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "authDialog.emailOtp.errors.codeExpired",
+        "values": [
+          {
+            "key": "authDialog.emailOtp.errors.codeExpired",
+            "value": "The verification code is invalid or expired. Please request a new one."
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "aiKoreanEditorReviewedHumanNativeProofPendingNotReleased"
+    },
+    {
+      "key": "authDialog.emailOtp.errors.maxAttempts",
+      "source": {
+        "zhTW": "驗證碼錯誤次數過多，請重新取得驗證碼",
+        "zhCN": "验证码错误次数过多，请重新获取验证码",
+        "en": "Too many incorrect attempts. Please request a new verification code."
+      },
+      "korean": "잘못된 입력 횟수가 너무 많습니다. 새 인증 코드를 요청해 주세요.",
+      "candidateSource": "auth-email-otp",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "authDialog.emailOtp.errors.maxAttempts",
+        "values": [
+          {
+            "key": "authDialog.emailOtp.errors.maxAttempts",
+            "value": "Too many incorrect attempts. Please request a new verification code."
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "aiKoreanEditorReviewedHumanNativeProofPendingNotReleased"
+    },
+    {
+      "key": "authDialog.emailOtp.errors.cooldown",
+      "source": {
+        "zhTW": "請稍候再重新發送驗證碼",
+        "zhCN": "请稍候再重新发送验证码",
+        "en": "Please wait a moment before requesting another code."
+      },
+      "korean": "잠시 후 인증 코드를 다시 요청해 주세요.",
+      "candidateSource": "auth-email-otp",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "authDialog.emailOtp.errors.cooldown",
+        "values": [
+          {
+            "key": "authDialog.emailOtp.errors.cooldown",
+            "value": "Please wait a moment before requesting another code."
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "aiKoreanEditorReviewedHumanNativeProofPendingNotReleased"
+    },
+    {
+      "key": "authDialog.emailOtp.errors.rateLimited",
+      "source": {
+        "zhTW": "嘗試次數過多，請稍後再試",
+        "zhCN": "尝试次数过多，请稍后再试",
+        "en": "Too many attempts. Please try again later."
+      },
+      "korean": "요청 횟수가 너무 많습니다. 잠시 후 다시 시도해 주세요.",
+      "candidateSource": "auth-email-otp",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "authDialog.emailOtp.errors.rateLimited",
+        "values": [
+          {
+            "key": "authDialog.emailOtp.errors.rateLimited",
+            "value": "Too many attempts. Please try again later."
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "aiKoreanEditorReviewedHumanNativeProofPendingNotReleased"
+    },
+    {
+      "key": "authDialog.emailOtp.errors.serviceUnavailable",
+      "source": {
+        "zhTW": "驗證服務暫時無法使用，請稍後再試",
+        "zhCN": "验证服务暂时无法使用，请稍后再试",
+        "en": "Verification service is temporarily unavailable. Please try again later."
+      },
+      "korean": "인증 서비스를 일시적으로 이용할 수 없습니다. 잠시 후 다시 시도해 주세요.",
+      "candidateSource": "auth-email-otp",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "authDialog.emailOtp.errors.serviceUnavailable",
+        "values": [
+          {
+            "key": "authDialog.emailOtp.errors.serviceUnavailable",
+            "value": "Verification service is temporarily unavailable. Please try again later."
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "aiKoreanEditorReviewedHumanNativeProofPendingNotReleased"
+    },
+    {
+      "key": "authDialog.emailOtp.errors.generic",
+      "source": {
+        "zhTW": "登入失敗，請稍後再試",
+        "zhCN": "登录失败，请稍后再试",
+        "en": "Sign-in failed. Please try again."
+      },
+      "korean": "로그인에 실패했습니다. 다시 시도해 주세요.",
+      "candidateSource": "auth-email-otp",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "authDialog.emailOtp.errors.generic",
+        "values": [
+          {
+            "key": "authDialog.emailOtp.errors.generic",
+            "value": "Sign-in failed. Please try again."
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "aiKoreanEditorReviewedHumanNativeProofPendingNotReleased"
+    },
+    {
+      "key": "authDialog.emailOtp.errors.disposableEmail",
+      "source": {
+        "zhTW": "暫不支援臨時或免洗信箱，請改用常用電子郵件地址",
+        "zhCN": "暂不支持临时或一次性邮箱，请改用常用电子邮箱地址",
+        "en": "Temporary or disposable email addresses are not supported. Please use a regular email address."
+      },
+      "korean": "일회용 이메일 주소는 사용할 수 없습니다. 일반 이메일 주소를 입력해 주세요.",
+      "candidateSource": "auth-email-otp",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "authDialog.emailOtp.errors.disposableEmail",
+        "values": [
+          {
+            "key": "authDialog.emailOtp.errors.disposableEmail",
+            "value": "Temporary or disposable email addresses are not supported. Please use a regular email address."
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "aiKoreanEditorReviewedHumanNativeProofPendingNotReleased"
     }
   ],
   "checks": {

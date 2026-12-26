@@ -17,7 +17,10 @@ export function useAuth() {
         clearAuthState,
         checkAuthStatus,
         renderGoogleButton,
+        googleScriptStatus,
         ensureGoogleIdentityLoaded,
+        requestEmailOtp,
+        verifyEmailOtp,
         isAdmin,
         adminLoading,
         checkAdminStatus
@@ -48,7 +51,10 @@ export function useAuth() {
         clearAuthState,
         checkAuthStatus,
         renderGoogleButton,
+        googleScriptStatus,
         ensureGoogleIdentityLoaded,
+        requestEmailOtp,
+        verifyEmailOtp,
         isAdmin,
         adminLoading,
         checkAdminStatus

@@ -400,7 +400,34 @@
     "benefit3": "部分基本工具使用",
     "proTrialBenefit1": "立即解鎖今日最新 SIO 美股／台股綜合情緒分數",
     "proTrialBenefit2": "查看近 60 天即時走勢與所有進階指標最新讀數",
-    "proTrialBenefit3": "免綁卡完整體驗 Pro 功能"
+    "proTrialBenefit3": "免綁卡完整體驗 Pro 功能",
+    "emailOtp": {
+      "divider": "或",
+      "emailLabel": "電子郵件",
+      "emailPlaceholder": "name@example.com",
+      "sendCode": "寄送驗證碼",
+      "sendingCode": "寄送中……",
+      "sentNotice": "已將 6 位數驗證碼寄至 {{email}}",
+      "codeLabel": "6 位數驗證碼",
+      "codePlaceholder": "000000",
+      "verifyAndSignIn": "驗證並登入",
+      "verifying": "驗證中……",
+      "resendCode": "重新寄送驗證碼",
+      "resendCountdown": "{{seconds}} 秒後可重寄",
+      "changeEmail": "更換信箱",
+      "errors": {
+        "invalidEmail": "請輸入有效的電子郵件地址",
+        "invalidCode": "請輸入 6 位數字驗證碼",
+        "codeInvalid": "驗證碼錯誤，請重新確認",
+        "codeExpired": "驗證碼無效或已過期，請重新取得",
+        "maxAttempts": "驗證碼錯誤次數過多，請重新取得驗證碼",
+        "cooldown": "請稍候再重新發送驗證碼",
+        "rateLimited": "嘗試次數過多，請稍後再試",
+        "serviceUnavailable": "驗證服務暫時無法使用，請稍後再試",
+        "generic": "登入失敗，請稍後再試",
+        "disposableEmail": "暫不支援臨時或免洗信箱，請改用常用電子郵件地址"
+      }
+    }
   },
   "redemption": {
     "inputPlaceholder": "輸入兌換代碼",

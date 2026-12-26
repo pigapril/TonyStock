@@ -400,7 +400,34 @@
     "benefit3": "使用部分基础工具",
     "proTrialBenefit1": "立即解锁今日最新 SIO 美股／台股综合情绪分数",
     "proTrialBenefit2": "查看近 60 天实时走势与所有进阶指标最新读数",
-    "proTrialBenefit3": "免绑卡完整体验 Pro 功能"
+    "proTrialBenefit3": "免绑卡完整体验 Pro 功能",
+    "emailOtp": {
+      "divider": "或",
+      "emailLabel": "电子邮箱",
+      "emailPlaceholder": "name@example.com",
+      "sendCode": "发送验证码",
+      "sendingCode": "发送中……",
+      "sentNotice": "已将 6 位数字验证码发送至 {{email}}",
+      "codeLabel": "6 位数字验证码",
+      "codePlaceholder": "000000",
+      "verifyAndSignIn": "验证并登录",
+      "verifying": "验证中……",
+      "resendCode": "重新发送验证码",
+      "resendCountdown": "{{seconds}} 秒后可重发",
+      "changeEmail": "更换邮箱",
+      "errors": {
+        "invalidEmail": "请输入有效的电子邮箱地址",
+        "invalidCode": "请输入 6 位数字验证码",
+        "codeInvalid": "验证码错误，请重新确认",
+        "codeExpired": "验证码无效或已过期，请重新获取",
+        "maxAttempts": "验证码错误次数过多，请重新获取验证码",
+        "cooldown": "请稍候再重新发送验证码",
+        "rateLimited": "尝试次数过多，请稍后再试",
+        "serviceUnavailable": "验证服务暂时无法使用，请稍后再试",
+        "generic": "登录失败，请稍后再试",
+        "disposableEmail": "暂不支持临时或一次性邮箱，请改用常用电子邮箱地址"
+      }
+    }
   },
   "redemption": {
     "inputPlaceholder": "输入兑换代码",

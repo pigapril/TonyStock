@@ -18,10 +18,15 @@ export const AuthContext = createContext({
     error: null,
     clearAuthState: () => {},
     isGoogleInitialized: false,
+    googleScriptStatus: 'idle',
     ensureGoogleIdentityLoaded: async () => false,
+    requestEmailOtp: async () => ({}),
+    verifyEmailOtp: async () => ({}),
     isAdmin: false,
     adminLoading: false
 });
+
+const GOOGLE_SCRIPT_TIMEOUT_MS = 5000;
 
 export function AuthProvider({ children }) {
     const navigate = useNavigate();
@@ -30,6 +35,9 @@ export function AuthProvider({ children }) {
     const [error, setError] = useState(null);
     const [isGoogleInitialized, setIsGoogleInitialized] = useState(false);
     const [isGoogleScriptReady, setIsGoogleScriptReady] = useState(() => Boolean(window.google?.accounts?.id));
+    const [googleScriptStatus, setGoogleScriptStatus] = useState(() => (
+        window.google?.accounts?.id ? 'ready' : 'idle'
+    ));
     const [isAdmin, setIsAdmin] = useState(false);
     const [adminLoading, setAdminLoading] = useState(false);
 
@@ -81,6 +89,28 @@ export function AuthProvider({ children }) {
         }
     }, [user]);
 
+    const applyAuthenticatedSession = useCallback(({ user: userData, csrfToken }) => {
+        systemLogger.info('Setting user data:', userData);
+        setUser(userData);
+        setError(null);
+
+        if (csrfToken) {
+            csrfClient.setCSRFToken(csrfToken);
+        }
+
+        const authState = {
+            isAuthenticated: true,
+            user: userData,
+            timestamp: Date.now()
+        };
+        authStateCache.saveAuthState(authState);
+        authStateManager.setAuthState(authState);
+
+        setTimeout(() => {
+            window.dispatchEvent(new CustomEvent('loginSuccess'));
+        }, 0);
+    }, []);
+
     // 將 handleGoogleCredential 移到這裡，在 useEffect 之前
     const handleGoogleCredential = useCallback(async (response) => {
         systemLogger.debug('Google credential response:', {
@@ -98,28 +128,7 @@ export function AuthProvider({ children }) {
 
             const { user: userData, csrfToken } = await authService.verifyGoogleToken(response.credential);
 
-            systemLogger.info('Setting user data:', userData);
-            setUser(userData);
-
-            // 新增：若有 csrfToken，直接設置
-            if (csrfToken) {
-                csrfClient.setCSRFToken(csrfToken);
-            }
-
-            // 保存認證狀態到快取
-            const authState = {
-                isAuthenticated: true,
-                user: userData,
-                timestamp: Date.now()
-            };
-            authStateCache.saveAuthState(authState);
-
-            // 立即更新認證狀態管理器的快取
-            authStateManager.setAuthState(authState);
-
-            setTimeout(() => {
-                window.dispatchEvent(new CustomEvent('loginSuccess'));
-            }, 0);
+            applyAuthenticatedSession({ user: userData, csrfToken });
 
             Analytics.auth.login({
                 method: 'google',
@@ -144,7 +153,7 @@ export function AuthProvider({ children }) {
         } finally {
             setLoading(false);
         }
-    }, []);  // 使用 useCallback 並添加必要的依賴
+    }, [applyAuthenticatedSession]);  // 使用 useCallback 並添加必要的依賴
 
     // 檢查瀏覽器相容性
     const checkBrowserCompatibility = useCallback(() => {
@@ -173,15 +182,61 @@ export function AuthProvider({ children }) {
     }, []);
 
     const ensureGoogleIdentityLoaded = useCallback(async () => {
-        try {
-            await ensureGoogleIdentityScript();
+        if (window.google?.accounts?.id) {
             setIsGoogleScriptReady(true);
+            setGoogleScriptStatus('ready');
+            return true;
+        }
+
+        setGoogleScriptStatus((prev) => (prev === 'ready' ? 'ready' : 'loading'));
+        let timeoutId;
+        try {
+            await Promise.race([
+                ensureGoogleIdentityScript(),
+                new Promise((_, reject) => {
+                    timeoutId = setTimeout(() => {
+                        reject(new Error('Google Identity script load timed out'));
+                    }, GOOGLE_SCRIPT_TIMEOUT_MS);
+                })
+            ]);
+            setIsGoogleScriptReady(true);
+            setGoogleScriptStatus('ready');
             return true;
         } catch (scriptError) {
-            systemLogger.error('Failed to load Google Identity script:', scriptError);
+            systemLogger.warn('Failed to load Google Identity script:', scriptError);
+            setGoogleScriptStatus('unavailable');
             return false;
+        } finally {
+            if (timeoutId) {
+                clearTimeout(timeoutId);
+            }
         }
     }, []);
+
+    const requestEmailOtp = useCallback(async (email, locale) => {
+        return await authService.requestEmailOtp(email, locale);
+    }, []);
+
+    const verifyEmailOtp = useCallback(async (email, code) => {
+        try {
+            const { user: userData, csrfToken } = await authService.verifyEmailOtp(email, code);
+            applyAuthenticatedSession({ user: userData, csrfToken });
+
+            Analytics.auth.login({
+                method: 'email_otp',
+                status: 'success'
+            });
+
+            return userData;
+        } catch (error) {
+            Analytics.auth.login({
+                method: 'email_otp',
+                status: 'error',
+                error: error.errorCode || error.message
+            });
+            throw error;
+        }
+    }, [applyAuthenticatedSession]);
 
     // 初始化 Google Identity Service
     useEffect(() => {
@@ -455,7 +510,10 @@ export function AuthProvider({ children }) {
         checkAuthStatus,
         renderGoogleButton,
         isGoogleInitialized,
+        googleScriptStatus,
         ensureGoogleIdentityLoaded,
+        requestEmailOtp,
+        verifyEmailOtp,
         clearAuthState,
         isAdmin,
         adminLoading,
