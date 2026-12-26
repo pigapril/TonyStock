@@ -115,6 +115,8 @@ test('supports requesting and verifying an Email OTP code', async () => {
 
   render(<I18nextProvider i18n={i18n}><AuthDialog /></I18nextProvider>);
 
+  expect(screen.getByText(zhTW.authDialog.emailOtp.helper)).toBeInTheDocument();
+
   fireEvent.change(screen.getByLabelText(zhTW.authDialog.emailOtp.emailLabel), {
     target: { value: 'User@Example.com' }
   });
@@ -165,6 +167,8 @@ test('displays translated alert when OTP verification fails with OTP_INVALID', a
 
   render(<I18nextProvider i18n={i18n}><AuthDialog /></I18nextProvider>);
 
+  expect(screen.getByText(zhTW.authDialog.emailOtp.helper)).toBeInTheDocument();
+
   fireEvent.change(screen.getByLabelText(zhTW.authDialog.emailOtp.emailLabel), {
     target: { value: 'user@example.com' }
   });
@@ -195,6 +199,8 @@ test('displays translated alert when OTP request is rejected for disposable emai
   });
 
   render(<I18nextProvider i18n={i18n}><AuthDialog /></I18nextProvider>);
+
+  expect(screen.getByText(zhTW.authDialog.emailOtp.helper)).toBeInTheDocument();
 
   fireEvent.change(screen.getByLabelText(zhTW.authDialog.emailOtp.emailLabel), {
     target: { value: 'temp@mailinator.com' }

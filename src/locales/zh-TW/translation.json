@@ -403,11 +403,11 @@
     "proTrialBenefit3": "免綁卡完整體驗 Pro 功能",
     "emailOtp": {
       "divider": "或",
-      "emailLabel": "電子郵件",
+      "emailLabel": "使用 Email 登入或註冊",
       "emailPlaceholder": "name@example.com",
-      "sendCode": "寄送驗證碼",
+      "sendCode": "寄送登入驗證碼",
       "sendingCode": "寄送中……",
-      "sentNotice": "已將 6 位數驗證碼寄至 {{email}}",
+      "sentNotice": "已將 6 位數驗證碼寄至 {{email}}（若未收到請留意垃圾郵件匣）",
       "codeLabel": "6 位數驗證碼",
       "codePlaceholder": "000000",
       "verifyAndSignIn": "驗證並登入",
@@ -426,7 +426,8 @@
         "serviceUnavailable": "驗證服務暫時無法使用，請稍後再試",
         "generic": "登入失敗，請稍後再試",
         "disposableEmail": "暫不支援臨時或免洗信箱，請改用常用電子郵件地址"
-      }
+      },
+      "helper": "免設密碼，首次驗證將自動建立帳號。"
     }
   },
   "redemption": {

@@ -285,6 +285,9 @@ export function AuthDialog() {
                                 ? t('authDialog.emailOtp.sendingCode')
                                 : t('authDialog.emailOtp.sendCode')}
                         </button>
+                        <p className="auth-entry-dialog__helper">
+                            {t('authDialog.emailOtp.helper')}
+                        </p>
                     </form>
                 ) : (
                     <form className="auth-entry-dialog__email-form" onSubmit={handleVerifyOtp} noValidate>

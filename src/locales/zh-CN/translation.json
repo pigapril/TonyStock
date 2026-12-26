@@ -403,11 +403,11 @@
     "proTrialBenefit3": "免绑卡完整体验 Pro 功能",
     "emailOtp": {
       "divider": "或",
-      "emailLabel": "电子邮箱",
+      "emailLabel": "使用邮箱登录或注册",
       "emailPlaceholder": "name@example.com",
-      "sendCode": "发送验证码",
+      "sendCode": "发送登录验证码",
       "sendingCode": "发送中……",
-      "sentNotice": "已将 6 位数字验证码发送至 {{email}}",
+      "sentNotice": "已将 6 位数字验证码发送至 {{email}}（如未收到请查看垃圾邮件箱）",
       "codeLabel": "6 位数字验证码",
       "codePlaceholder": "000000",
       "verifyAndSignIn": "验证并登录",
@@ -426,7 +426,8 @@
         "serviceUnavailable": "验证服务暂时无法使用，请稍后再试",
         "generic": "登录失败，请稍后再试",
         "disposableEmail": "暂不支持临时或一次性邮箱，请改用常用电子邮箱地址"
-      }
+      },
+      "helper": "无需密码，首次验证将自动创建账号。"
     }
   },
   "redemption": {

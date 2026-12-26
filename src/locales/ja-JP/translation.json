@@ -1501,11 +1501,11 @@
     "proTrialBenefit3": "カード登録不要でPro機能をフル体験",
     "emailOtp": {
       "divider": "または",
-      "emailLabel": "メールアドレス",
+      "emailLabel": "メールアドレスでログイン・新規登録",
       "emailPlaceholder": "name@example.com",
-      "sendCode": "認証コードを送信",
+      "sendCode": "ログイン認証コードを送信",
       "sendingCode": "送信中……",
-      "sentNotice": "{{email}} に 6 桁の認証コードを送信しました。",
+      "sentNotice": "{{email}} に 6 桁の認証コードを送信しました（届かない場合は迷惑メールフォルダをご確認ください）。",
       "codeLabel": "6 桁の認証コード",
       "codePlaceholder": "000000",
       "verifyAndSignIn": "認証してログイン",
@@ -1524,7 +1524,8 @@
         "serviceUnavailable": "認証サービスを一時的に利用できません。時間をおいてお試しください。",
         "generic": "ログインに失敗しました。もう一度お試しください。",
         "disposableEmail": "使い捨てメールアドレスは利用できません。通常のメールアドレスをご使用ください。"
-      }
+      },
+      "helper": "パスワード不要。初回認証時にアカウントが自動作成されます。"
     }
   },
   "userProfile": {

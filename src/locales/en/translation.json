@@ -406,11 +406,11 @@
     "proTrialBenefit3": "Explore full Pro features with no credit card required",
     "emailOtp": {
       "divider": "or",
-      "emailLabel": "Email address",
+      "emailLabel": "Sign in or sign up with email",
       "emailPlaceholder": "name@example.com",
-      "sendCode": "Send verification code",
+      "sendCode": "Send sign-in code",
       "sendingCode": "Sending……",
-      "sentNotice": "We sent a 6-digit code to {{email}}.",
+      "sentNotice": "We sent a 6-digit code to {{email}} (check spam if you don’t see it).",
       "codeLabel": "6-digit verification code",
       "codePlaceholder": "000000",
       "verifyAndSignIn": "Verify and sign in",
@@ -429,7 +429,8 @@
         "serviceUnavailable": "Verification service is temporarily unavailable. Please try again later.",
         "generic": "Sign-in failed. Please try again.",
         "disposableEmail": "Temporary or disposable email addresses are not supported. Please use a regular email address."
-      }
+      },
+      "helper": "No password needed. New emails create an account automatically."
     }
   },
   "redemption": {

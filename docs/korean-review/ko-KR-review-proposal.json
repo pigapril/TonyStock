@@ -82753,34 +82753,6 @@
       "approvalStatus": "aiKoreanEditorReviewedHumanNativeProofPendingNotReleased"
     },
     {
-      "key": "authDialog.emailOtp.emailLabel",
-      "source": {
-        "zhTW": "電子郵件",
-        "zhCN": "电子邮箱",
-        "en": "Email address"
-      },
-      "korean": "이메일 주소",
-      "candidateSource": "auth-email-otp",
-      "alternatives": [],
-      "englishFallback": {
-        "status": "direct",
-        "key": "authDialog.emailOtp.emailLabel",
-        "values": [
-          {
-            "key": "authDialog.emailOtp.emailLabel",
-            "value": "Email address"
-          }
-        ]
-      },
-      "placeholders": {
-        "source": [],
-        "proposed": [],
-        "match": true,
-        "englishFallbackMatch": true
-      },
-      "approvalStatus": "aiKoreanEditorReviewedHumanNativeProofPendingNotReleased"
-    },
-    {
       "key": "authDialog.emailOtp.emailPlaceholder",
       "source": {
         "zhTW": "name@example.com",
@@ -82797,34 +82769,6 @@
           {
             "key": "authDialog.emailOtp.emailPlaceholder",
             "value": "name@example.com"
-          }
-        ]
-      },
-      "placeholders": {
-        "source": [],
-        "proposed": [],
-        "match": true,
-        "englishFallbackMatch": true
-      },
-      "approvalStatus": "aiKoreanEditorReviewedHumanNativeProofPendingNotReleased"
-    },
-    {
-      "key": "authDialog.emailOtp.sendCode",
-      "source": {
-        "zhTW": "寄送驗證碼",
-        "zhCN": "发送验证码",
-        "en": "Send verification code"
-      },
-      "korean": "인증 코드 보내기",
-      "candidateSource": "auth-email-otp",
-      "alternatives": [],
-      "englishFallback": {
-        "status": "direct",
-        "key": "authDialog.emailOtp.sendCode",
-        "values": [
-          {
-            "key": "authDialog.emailOtp.sendCode",
-            "value": "Send verification code"
           }
         ]
       },
@@ -82859,38 +82803,6 @@
       "placeholders": {
         "source": [],
         "proposed": [],
-        "match": true,
-        "englishFallbackMatch": true
-      },
-      "approvalStatus": "aiKoreanEditorReviewedHumanNativeProofPendingNotReleased"
-    },
-    {
-      "key": "authDialog.emailOtp.sentNotice",
-      "source": {
-        "zhTW": "已將 6 位數驗證碼寄至 {{email}}",
-        "zhCN": "已将 6 位数字验证码发送至 {{email}}",
-        "en": "We sent a 6-digit code to {{email}}."
-      },
-      "korean": "{{email}} 주소로 6자리 인증 코드를 보냈습니다.",
-      "candidateSource": "auth-email-otp",
-      "alternatives": [],
-      "englishFallback": {
-        "status": "direct",
-        "key": "authDialog.emailOtp.sentNotice",
-        "values": [
-          {
-            "key": "authDialog.emailOtp.sentNotice",
-            "value": "We sent a 6-digit code to {{email}}."
-          }
-        ]
-      },
-      "placeholders": {
-        "source": [
-          "email"
-        ],
-        "proposed": [
-          "email"
-        ],
         "match": true,
         "englishFallbackMatch": true
       },
@@ -83371,6 +83283,122 @@
       "placeholders": {
         "source": [],
         "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "aiKoreanEditorReviewedHumanNativeProofPendingNotReleased"
+    },
+    {
+      "key": "authDialog.emailOtp.emailLabel",
+      "source": {
+        "zhTW": "使用 Email 登入或註冊",
+        "zhCN": "使用邮箱登录或注册",
+        "en": "Sign in or sign up with email"
+      },
+      "korean": "이메일로 로그인 또는 가입",
+      "candidateSource": "auth-email-otp",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "authDialog.emailOtp.emailLabel",
+        "values": [
+          {
+            "key": "authDialog.emailOtp.emailLabel",
+            "value": "Sign in or sign up with email"
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "aiKoreanEditorReviewedHumanNativeProofPendingNotReleased"
+    },
+    {
+      "key": "authDialog.emailOtp.sendCode",
+      "source": {
+        "zhTW": "寄送登入驗證碼",
+        "zhCN": "发送登录验证码",
+        "en": "Send sign-in code"
+      },
+      "korean": "로그인 인증 코드 보내기",
+      "candidateSource": "auth-email-otp",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "authDialog.emailOtp.sendCode",
+        "values": [
+          {
+            "key": "authDialog.emailOtp.sendCode",
+            "value": "Send sign-in code"
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "aiKoreanEditorReviewedHumanNativeProofPendingNotReleased"
+    },
+    {
+      "key": "authDialog.emailOtp.helper",
+      "source": {
+        "zhTW": "免設密碼，首次驗證將自動建立帳號。",
+        "zhCN": "无需密码，首次验证将自动创建账号。",
+        "en": "No password needed. New emails create an account automatically."
+      },
+      "korean": "비밀번호 없이 처음 인증 시 계정이 자동으로 생성됩니다.",
+      "candidateSource": "auth-email-otp",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "authDialog.emailOtp.helper",
+        "values": [
+          {
+            "key": "authDialog.emailOtp.helper",
+            "value": "No password needed. New emails create an account automatically."
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "aiKoreanEditorReviewedHumanNativeProofPendingNotReleased"
+    },
+    {
+      "key": "authDialog.emailOtp.sentNotice",
+      "source": {
+        "zhTW": "已將 6 位數驗證碼寄至 {{email}}（若未收到請留意垃圾郵件匣）",
+        "zhCN": "已将 6 位数字验证码发送至 {{email}}（如未收到请查看垃圾邮件箱）",
+        "en": "We sent a 6-digit code to {{email}} (check spam if you don’t see it)."
+      },
+      "korean": "{{email}} 주소로 6자리 인증 코드를 보냈습니다(메일이 보이지 않으면 스팸함을 확인해 주세요).",
+      "candidateSource": "auth-email-otp",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "authDialog.emailOtp.sentNotice",
+        "values": [
+          {
+            "key": "authDialog.emailOtp.sentNotice",
+            "value": "We sent a 6-digit code to {{email}} (check spam if you don’t see it)."
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [
+          "email"
+        ],
+        "proposed": [
+          "email"
+        ],
         "match": true,
         "englishFallbackMatch": true
       },
