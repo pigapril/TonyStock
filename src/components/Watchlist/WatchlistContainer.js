@@ -592,13 +592,20 @@ export function WatchlistContainer() {
         }
     }, [isEditing, isEditModeReady]);
 
-    const handleNewsClick = (news, stockSymbol) => {
+    const handleNewsClick = (news, stockSymbol, newsList) => {
         Analytics.watchlist.newsClick({
             stockSymbol,
             newsSource: news?.source,
             newsUrl: news?.url
         });
-        setSelectedNews(news);
+        const items = Array.isArray(newsList) && newsList.length > 0
+            ? newsList
+            : (news ? [news] : []);
+        setSelectedNews({
+            symbol: stockSymbol,
+            news,
+            items
+        });
     };
 
     // 處理創建分類
@@ -909,7 +916,9 @@ export function WatchlistContainer() {
                 {selectedNews ? (
                     <Suspense fallback={null}>
                         <NewsDialog
-                            news={selectedNews}
+                            news={selectedNews.news}
+                            newsList={selectedNews.items}
+                            symbol={selectedNews.symbol}
                             open={Boolean(selectedNews)}
                             onClose={() => {
                                 setSelectedNews(null);

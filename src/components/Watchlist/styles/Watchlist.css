@@ -540,8 +540,10 @@
 
 /* 新聞對話框樣式 */
 .news-dialog-content {
-    padding: 20px;
-    max-width: 600px;
+    padding: 16px 20px;
+    max-width: 65ch;
+    max-height: 75vh;
+    overflow-y: auto;
     scrollbar-width: thin;
     scrollbar-color: rgba(0, 0, 0, 0.2) transparent;
 }
@@ -563,22 +565,45 @@
     background-color: rgba(0, 0, 0, 0.3);
 }
 
+.news-dialog-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.news-dialog-item {
+    padding-bottom: 18px;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.news-dialog-item:last-child {
+    padding-bottom: 0;
+    border-bottom: 0;
+}
+
 .news-dialog-header {
-    margin-bottom: 16px;
+    margin-bottom: 10px;
 }
 
 .news-dialog-title {
-    font-size: 1.2em;
+    font-size: 1.05rem;
     font-weight: 600;
-    color: #1f2937;
-    margin-bottom: 8px;
+    line-height: 1.45;
+    color: #0f172a;
+    margin: 0 0 6px;
+    overflow-wrap: break-word;
+    text-wrap: pretty;
 }
 
 .news-dialog-meta {
     display: flex;
-    gap: 12px;
-    font-size: 0.9em;
-    color: #6b7280;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 0.8125rem;
+    color: #64748b;
 }
 
 .news-dialog-source {
@@ -586,26 +611,45 @@
 }
 
 .news-dialog-date {
-    font-style: italic;
+    font-style: normal;
+}
+
+.news-dialog-image {
+    width: 100%;
+    max-height: 240px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-bottom: 12px;
 }
 
 .news-dialog-description {
     line-height: 1.6;
-    color: #374151;
-    margin-bottom: 16px;
+    font-size: 0.9375rem;
+    color: #334155;
+    margin: 0 0 12px;
+    white-space: pre-line;
+    overflow-wrap: break-word;
+    text-wrap: pretty;
 }
 
 .news-dialog-link {
     display: inline-block;
-    color: #1a73e8;
+    color: #1d4ed8;
     text-decoration: none;
+    font-size: 0.875rem;
     font-weight: 500;
     transition: color 0.2s;
 }
 
 .news-dialog-link:hover {
-    color: #1557b0;
+    color: #1e40af;
     text-decoration: underline;
+}
+
+.news-dialog-link:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+    border-radius: 4px;
 }
 
 .stock-text-info {

@@ -81,20 +81,18 @@
 
 /* Section styles - Using flexible widths */
 .stock-header-section {
-    flex: 1 1 20%;
-    /* Flexible growth and shrink */
+    flex: 1 1 18%;
     min-width: 60px;
-    /* Reduced from 100px */
-    max-width: 25%;
+    max-width: 22%;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
 .current-price-section {
-    flex: 0 1 15%;
+    flex: 0 1 12%;
     min-width: 60px;
-    max-width: 100px;
+    max-width: 96px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -104,9 +102,9 @@
 }
 
 .stock-analysis-section {
-    flex: 1 1 30%;
+    flex: 1 1 26%;
     min-width: 150px;
-    max-width: 35%;
+    max-width: 30%;
     height: 100%;
     overflow: visible;
     display: flex;
@@ -120,10 +118,10 @@
 
 .stock-analysis-result-section {
     /* Added to align with sentiment header */
-    flex: 0 1 15%;
+    flex: 0 1 12%;
     /* Matches current-price-section for consistency */
     min-width: 60px;
-    max-width: 100px;
+    max-width: 96px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -133,16 +131,15 @@
 }
 
 .stock-news-section {
-    flex: 1 1 20%;
-    /* Adjusted to account for remove-button-section */
-    min-width: 80px;
-    /* Reduced from 180px */
-    max-width: 25%;
-    /* Reduced to fit remove-button-section */
-    margin-left: clamp(8px, 2vw, 40px);
+    flex: 1 1 32%;
+    min-width: 180px;
+    max-width: 36%;
+    margin-left: clamp(8px, 1.2vw, 18px);
     overflow: hidden;
     position: relative;
-    height: 100%;
+    height: auto;
+    display: flex;
+    align-items: center;
 }
 
 .remove-button-section {
@@ -315,9 +312,9 @@
     }
 
     .stock-news-section {
-        min-width: 50px;
-        max-width: 150px;
-        margin-right: 5%;
+        min-width: 140px;
+        max-width: none;
+        margin-right: 0;
     }
 
     .remove-button-section {
@@ -442,14 +439,15 @@
         width: 100%;
         min-width: 0;
         max-width: none;
-        height: 34px;
-        max-height: 34px;
+        height: auto;
+        max-height: none;
+        min-block-size: 36px;
         flex: none;
         margin: 0;
         padding-top: 6px;
         border-top: 1px solid #f1f5f9;
         box-sizing: border-box;
-        overflow: hidden;
+        overflow: visible;
     }
 
     .stock-news-section:has(.stock-news-list:empty) {
@@ -542,9 +540,9 @@
 }
 
 .stock-header-title {
-    flex: 1 1 20%;
+    flex: 1 1 18%;
     min-width: 60px;
-    max-width: 25%;
+    max-width: 22%;
     text-align: left;
 }
 
@@ -556,30 +554,30 @@
 }
 
 .current-price-title {
-    flex: 0 1 15%;
+    flex: 0 1 12%;
     min-width: 60px;
-    max-width: 100px;
+    max-width: 96px;
 }
 
 .stock-analysis-title {
-    flex: 1 1 30%;
+    flex: 1 1 26%;
     min-width: 150px;
-    max-width: 35%;
+    max-width: 30%;
 }
 
 .stock-sentiment-title {
-    flex: 0 1 15%;
+    flex: 0 1 12%;
     /* Matches stock-analysis-result-section */
     min-width: 60px;
-    max-width: 100px;
+    max-width: 96px;
 }
 
 .stock-news-title {
-    flex: 1 1 20%;
+    flex: 1 1 32%;
     /* Matches stock-news-section */
-    min-width: 80px;
-    max-width: 25%;
-    margin-left: clamp(8px, 2vw, 40px);
+    min-width: 180px;
+    max-width: 36%;
+    margin-left: clamp(8px, 1.2vw, 18px);
     text-align: left;
 }
 
