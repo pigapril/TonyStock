@@ -1,6 +1,5 @@
 import React from 'react';
-
-const ARTICLE_URL = 'https://sentimentinsideout.com/articles/1.%E7%94%A8%E6%A8%82%E6%B4%BB%E4%BA%94%E7%B7%9A%E8%AD%9C%E5%88%86%E6%9E%90%E5%83%B9%E6%A0%BC%E8%B6%A8%E5%8B%A2%E8%88%87%E6%83%85%E7%B7%92';
+import { getLohasGuideArticleUrl } from './articleUrl';
 
 /**
  * 頁尾說明。
@@ -9,7 +8,7 @@ const ARTICLE_URL = 'https://sentimentinsideout.com/articles/1.%E7%94%A8%E6%A8%8
  * 已經移到欄位旁的問號說明裡，這裡只留「這是什麼」與使用前提，深入內容連到文章，
  * 避免同一份概念同時住在頁面和文章兩個地方而各自走樣。
  */
-function PriceAnalysisDescription({ t }) {
+function PriceAnalysisDescription({ t, articleUrl = getLohasGuideArticleUrl() }) {
   return (
     <div className="bottom-description-section">
       <div className="description-card">
@@ -25,7 +24,7 @@ function PriceAnalysisDescription({ t }) {
         </ul>
         <a
           className="description-card__link"
-          href={ARTICLE_URL}
+          href={articleUrl}
           target="_blank"
           rel="noopener noreferrer"
         >

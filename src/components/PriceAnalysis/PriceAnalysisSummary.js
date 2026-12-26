@@ -1,6 +1,7 @@
 import React from 'react';
 import { FaRegBookmark } from 'react-icons/fa';
 import InfoPopover from './InfoPopover';
+import { getLohasGuideArticleUrl } from './articleUrl';
 
 // 延遲載入圖表與資料請求共用同一份摘要，避免完成後新增欄位推動圖表。
 export default function PriceAnalysisSummary({
@@ -13,8 +14,10 @@ export default function PriceAnalysisSummary({
   formatPrice = (value) => value,
   onAddToWatchlist,
   isOpeningAddToWatchlist = false,
+  articleUrl = getLohasGuideArticleUrl(),
   t
 }) {
+  const articleLinkText = t('priceAnalysis.description.overview.readMore');
   return (
     <div
       className={`chart-header ${hasAnalysisContent ? '' : 'chart-header--skeleton'}`}
@@ -49,6 +52,8 @@ export default function PriceAnalysisSummary({
                 t('priceAnalysis.description.sd.point3'),
                 t('priceAnalysis.description.sd.point4')
               ]}
+              articleUrl={articleUrl}
+              articleLinkText={articleLinkText}
             />
           </span>
           {hasAnalysisContent ? (
@@ -74,6 +79,8 @@ export default function PriceAnalysisSummary({
                 t('priceAnalysis.description.horizons.point2'),
                 t('priceAnalysis.description.horizons.point3')
               ]}
+              articleUrl={articleUrl}
+              articleLinkText={articleLinkText}
             />
           </span>
           <span className="horizon-grid">
@@ -107,6 +114,8 @@ export default function PriceAnalysisSummary({
                 t('priceAnalysis.description.ulband.point2'),
                 t('priceAnalysis.description.ulband.point3')
               ]}
+              articleUrl={articleUrl}
+              articleLinkText={articleLinkText}
             />
           </span>
           {hasAnalysisContent && analysisResult.channelState ? (

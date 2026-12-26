@@ -6,7 +6,7 @@ import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
  * 說明放在提問的位置，而不是頁面最下方——使用者看到「市場情緒」或「樂活通道」
  * 想知道那是什麼的當下，答案就在旁邊，不必捲到頁尾也不必記得說明在哪。
  */
-function InfoPopover({ label, title, points }) {
+function InfoPopover({ label, title, points, articleUrl, articleLinkText }) {
   const [open, setOpen] = useState(false);
   const wrapperRef = useRef(null);
   const panelRef = useRef(null);
@@ -77,6 +77,17 @@ function InfoPopover({ label, title, points }) {
               <li key={point}>{point}</li>
             ))}
           </ul>
+          {articleUrl && articleLinkText ? (
+            <a
+              className="info-popover__link"
+              href={articleUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span>{articleLinkText}</span>
+              <span aria-hidden="true">↗</span>
+            </a>
+          ) : null}
         </span>
       ) : null}
     </span>

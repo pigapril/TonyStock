@@ -22,6 +22,8 @@ import { useDeferredFeature } from '../../hooks/useDeferredFeature';
 import enhancedApiClient from '../../utils/enhancedApiClient';
 import { useAuth } from '../Auth/useAuth'; // 新增：引入 useAuth
 import { useDialog } from '../Common/Dialog/useDialog'; // 新增：引入 useDialog
+import { Dialog } from '../Common/Dialog/Dialog';
+import { getLohasGuideArticleUrl } from './articleUrl';
 import { isStockAllowed, getFreeStockList } from '../../utils/freeStockListUtils'; // 導入免費股票清單檢查函數
 import FreeStockList from './FreeStockList'; // 新增：引入免費股票清單組件
 import { normalizeHotSearches, readHotSearchesCache, saveHotSearchesCache } from './hotSearchCache';
@@ -154,10 +156,10 @@ const renderDeferredDatePickerFallback = () => (
   <div className="price-analysis-date-picker-skeleton" aria-hidden="true" />
 );
 
-const renderChartWorkspaceFallback = (t, displayedHorizonKey, chartCardRef) => (
+const renderChartWorkspaceFallback = (t, displayedHorizonKey, chartCardRef, articleUrl) => (
   <div className="chart-card" ref={chartCardRef}>
     <div className="chart-container">
-      <PriceAnalysisSummary t={t} displayedHorizonKey={displayedHorizonKey} />
+      <PriceAnalysisSummary t={t} displayedHorizonKey={displayedHorizonKey} articleUrl={articleUrl} />
       <div className="chart-content">
         <div className="chart-loading-indicator chart-loading-indicator--deferred">
           <div className="loading-spinner">
@@ -225,6 +227,8 @@ export function PriceAnalysis() {
   // 通道圖要跟隨的 x 範圍。一律「讀主圖當下的 scale」再存起來，
   // 不自己另外算，這樣兩張圖不會各自漂移。
   const [showTour, setShowTour] = useState(false);
+  const [showOverviewDialog, setShowOverviewDialog] = useState(false);
+  const guideArticleUrl = useMemo(() => getLohasGuideArticleUrl(currentLang), [currentLang]);
   const autoTourTriggeredRef = useRef(false);
   const [shouldLoadBacktestDatePicker, setShouldLoadBacktestDatePicker] = useState(false);
   const [bandXRange, setBandXRange] = useState(null);
@@ -620,6 +624,7 @@ export function PriceAnalysis() {
       || !(chartData || ulbandData)
       || addToWatchlistOpen
       || dialog?.isOpen
+      || showOverviewDialog
       || showTour
       || autoTourTriggeredRef.current
       || hasSeenPriceAnalysisTour()
@@ -633,7 +638,7 @@ export function PriceAnalysis() {
     }, 600);
 
     return () => window.clearTimeout(timer);
-  }, [addToWatchlistOpen, chartData, dialog?.isOpen, loading, showTour, ulbandData]);
+  }, [addToWatchlistOpen, chartData, dialog?.isOpen, loading, showOverviewDialog, showTour, ulbandData]);
 
   useEffect(() => clearPostAnalysisTimers, [clearPostAnalysisTimers]);
 
@@ -1930,6 +1935,15 @@ export function PriceAnalysis() {
                   <p>{t('priceAnalysis.subtitle')}</p>
                   <button
                     type="button"
+                    className="pa-overview-trigger"
+                    onClick={() => setShowOverviewDialog(true)}
+                    aria-haspopup="dialog"
+                  >
+                    <span>{t('priceAnalysis.description.overview.title')}</span>
+                    <span className="pa-overview-trigger__chevron" aria-hidden="true">›</span>
+                  </button>
+                  <button
+                    type="button"
                     className="pa-tour-launch"
                     onClick={() => setShowTour(true)}
                     disabled={!chartData || loading}
@@ -2129,7 +2143,7 @@ export function PriceAnalysis() {
 
               {/* 主圖表區塊 */}
               {hasChartData && !showGuestLoginPrompt ? (
-                <Suspense fallback={renderChartWorkspaceFallback(t, isAdvancedQuery ? null : analysisPeriod, chartCardRef)}>
+                <Suspense fallback={renderChartWorkspaceFallback(t, isAdvancedQuery ? null : analysisPeriod, chartCardRef, guideArticleUrl)}>
                   <PriceAnalysisChartWorkspace
                     isMobile={isMobile}
                     loading={loading}
@@ -2160,15 +2174,16 @@ export function PriceAnalysis() {
                     formatPrice={formatPrice}
                     onAddToWatchlist={handleOpenAddToWatchlist}
                     isOpeningAddToWatchlist={isLoadingAddToWatchlist}
+                    articleUrl={guideArticleUrl}
                     t={t}
                   />
                 </Suspense>
               ) : loading ? (
-                renderChartWorkspaceFallback(t, isAdvancedQuery ? null : analysisPeriod, chartCardRef)
+                renderChartWorkspaceFallback(t, isAdvancedQuery ? null : analysisPeriod, chartCardRef, guideArticleUrl)
               ) : (
                 <div className="chart-card" ref={chartCardRef}>
                   <div className="chart-container">
-                    <PriceAnalysisSummary t={t} displayedHorizonKey={isAdvancedQuery ? null : analysisPeriod} />
+                    <PriceAnalysisSummary t={t} displayedHorizonKey={isAdvancedQuery ? null : analysisPeriod} articleUrl={guideArticleUrl} />
                     <div className="chart-content">
                       <div className={`chart-placeholder${showGuestLoginPrompt ? ' chart-placeholder--guest-login' : ''}`}>
                         {showGuestLoginPrompt ? (
@@ -2193,11 +2208,38 @@ export function PriceAnalysis() {
               {/* 說明區塊：跟圖表同一欄，左欄整條讓給清單往下發展 */}
               {shouldLoadDescriptionTabs ? (
                 <Suspense fallback={renderDescriptionFallback()}>
-                  <PriceAnalysisDescription t={t} />
+                  <PriceAnalysisDescription t={t} articleUrl={guideArticleUrl} />
                 </Suspense>
               ) : null}
             </div>
           </div>
+
+          <Dialog
+            open={showOverviewDialog}
+            onClose={() => setShowOverviewDialog(false)}
+            title={t('priceAnalysis.description.overview.title')}
+            className="pa-overview-dialog"
+            maxWidth="md"
+          >
+            <p className="pa-overview-dialog__body">
+              {t('priceAnalysis.description.overview.content')}
+            </p>
+            <ul className="pa-overview-dialog__notes">
+              <li>{t('priceAnalysis.description.tips.usage')}</li>
+              <li>{t('priceAnalysis.description.tips.limitation')}</li>
+            </ul>
+            <div className="pa-overview-dialog__footer">
+              <a
+                className="pa-overview-dialog__link"
+                href={guideArticleUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>{t('priceAnalysis.description.overview.readMore')}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+            </div>
+          </Dialog>
 
           <AddToWatchlistDialog
             open={addToWatchlistOpen}

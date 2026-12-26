@@ -63,6 +63,7 @@ function PriceAnalysisChartWorkspace({
   formatPrice,
   onAddToWatchlist,
   isOpeningAddToWatchlist,
+  articleUrl,
   t
 }) {
   const hasAnalysisContent = Boolean(loading || chartData || ulbandData);
@@ -289,6 +290,7 @@ function PriceAnalysisChartWorkspace({
           formatPrice={formatPrice}
           onAddToWatchlist={onAddToWatchlist}
           isOpeningAddToWatchlist={isOpeningAddToWatchlist}
+          articleUrl={articleUrl}
           t={t}
         />
 

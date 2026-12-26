@@ -6,9 +6,11 @@ description: Master stock price trends and market fear/greed sentiment using the
 keywords: LOHAS Five-Line Analysis, Lohas Channel, Price Trend, Market Sentiment, Technical Analysis, Investment Psychology, Stock Analysis
 ---
 
-When SPY pulls back, is it a small dip or a substantial move away from its trend? **LOHAS Five-Line Analysis puts price in context. The LOHAS Channel then shows whether it has moved outside its recent range.**
+Often the hardest part of investing isn’t picking a good asset—it’s telling whether a sharp move is normal noise or a market swept up in emotion. After a rally, everyone feels the urge to chase; during a sell-off, panic headlines make it tempting to dump everything. Relying on daily moves or gut feeling makes it all too easy to buy at the height of greed and sell at the depth of fear.
 
-Open [LOHAS Five-Line Analysis](/en/priceanalysis), enter SPY and select 3.5 years. Look at which two lines contain the price, then check the channel below. This guide walks through both charts.
+**Price itself is one of the clearest gauges of market sentiment.** [LOHAS Five-Line Analysis](/en/priceanalysis) turns that emotion into an objective scale on the chart: using a long-term trend line and standard deviation bands, it shows at a glance where price sits from **Extreme Fear** to **Extreme Greed**. Paired with the **LOHAS Channel** below to confirm whether price has truly left its recent trading range, it replaces guesswork with a calmer, repeatable way to read extremes.
+
+In this guide, you’ll learn how to read both charts step by step—and how to compare sentiment levels across your watchlist—so price and sentiment work for your decisions instead of against them.
 
 ## Table of Contents
 
