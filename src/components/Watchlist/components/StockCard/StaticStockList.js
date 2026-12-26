@@ -8,6 +8,7 @@ export function StaticStockList({
     categoryId,
     onRemoveStock,
     onNewsClick,
+    onLockedAction,
     sortState,
     onSortChange,
     isEditing = false
@@ -29,6 +30,7 @@ export function StaticStockList({
                             stock={stock}
                             onRemove={() => onRemoveStock(categoryId, stock.id)}
                             onNewsClick={onNewsClick}
+                            onLockedAction={onLockedAction}
                             isFirstInCategory={index === 0}
                             showRemoveButton={isEditing}
                             isEditing={isEditing}
@@ -50,6 +52,7 @@ StaticStockList.propTypes = {
     categoryId: PropTypes.string.isRequired,
     onRemoveStock: PropTypes.func.isRequired,
     onNewsClick: PropTypes.func.isRequired,
+    onLockedAction: PropTypes.func,
     sortState: PropTypes.shape({
         key: PropTypes.string,
         direction: PropTypes.string

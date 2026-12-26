@@ -364,3 +364,82 @@
     width: 14px;
     height: 14px;
 }
+
+/* Downgrade Section */
+.downgrade-section {
+    margin-top: 24px;
+    padding-top: 24px;
+    border-top: 1px solid #e1e5e9;
+}
+
+.downgrade-section h4 {
+    font-size: 18px;
+    font-weight: 600;
+    color: #1a1a1a;
+    margin: 0 0 12px 0;
+}
+
+.downgrade-warning {
+    margin: 0 0 14px;
+    padding: 10px 14px;
+    border-radius: 8px;
+    background: #fff8e1;
+    border: 1px solid #ffe082;
+    color: #8d6e00;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.downgrade-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.downgrade-button,
+.downgrade-confirm-button,
+.downgrade-cancel-button {
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.downgrade-button {
+    background: #fff5f5;
+    border-color: #feb2b2;
+    color: #c53030;
+}
+
+.downgrade-button:hover:not(:disabled) {
+    background: #fed7d7;
+}
+
+.downgrade-button:disabled {
+    background: #f5f5f7;
+    border-color: #e1e5e9;
+    color: #8e8e93;
+    cursor: not-allowed;
+}
+
+.downgrade-confirm-button {
+    background: #c53030;
+    color: #ffffff;
+}
+
+.downgrade-confirm-button:hover:not(:disabled) {
+    background: #9b2c2c;
+}
+
+.downgrade-cancel-button {
+    background: #f1f5f9;
+    border-color: #cbd5e1;
+    color: #334155;
+}
+
+.downgrade-cancel-button:hover:not(:disabled) {
+    background: #e2e8f0;
+}

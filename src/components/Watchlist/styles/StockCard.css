@@ -26,6 +26,76 @@
     box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
 }
 
+.stock-item--locked {
+    background: #fbfcfe;
+}
+
+.stock-locked-pill,
+.stock-locked-sentiment,
+.stock-locked-field {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border-radius: 8px;
+    border: 1px solid #e2e8f0;
+    background: #f8fafc;
+    color: #64748b;
+    font-size: 0.75rem;
+    font-weight: 500;
+}
+
+.stock-locked-pill {
+    padding: 4px 10px;
+}
+
+.stock-locked-sentiment,
+.stock-locked-field {
+    font-family: inherit;
+    cursor: pointer;
+    transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+.stock-locked-sentiment {
+    padding: 5px 10px;
+    font-weight: 600;
+}
+
+.stock-locked-field--analysis {
+    width: 100%;
+    max-width: 180px;
+    min-block-size: 32px;
+    padding: 6px 10px;
+}
+
+.stock-locked-bar {
+    flex: 1 1 auto;
+    height: 6px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #e2e8f0 0%, #cbd5e1 50%, #e2e8f0 100%);
+}
+
+.stock-locked-field--news {
+    width: 100%;
+    min-block-size: 38px;
+    padding: 6px 10px;
+    justify-content: flex-start;
+    text-align: left;
+}
+
+.stock-locked-sentiment:hover,
+.stock-locked-field:hover {
+    border-color: #cbd5e1;
+    background: #f1f5f9;
+    color: #334155;
+}
+
+.stock-locked-sentiment:focus-visible,
+.stock-locked-field:focus-visible {
+    outline: 2px solid #2563eb;
+    outline-offset: 2px;
+}
+
 .stock-item--editing {
     border: 1px solid rgba(15, 23, 42, 0.08);
     box-shadow:

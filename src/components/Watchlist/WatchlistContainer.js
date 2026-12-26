@@ -39,6 +39,17 @@ const CreateCategoryDialog = lazy(() => import('./components/CreateCategoryDialo
 const EditCategoryDialog = lazy(() => import('./components/EditCategoryDialog').then((module) => ({ default: module.EditCategoryDialog })));
 const NewsDialog = lazy(() => import('./NewsDialog'));
 
+const normalizeFreePreviewPayload = (payload) => {
+    if (Array.isArray(payload)) {
+        return { categories: payload, mode: 'curated', summary: null };
+    }
+    return {
+        categories: Array.isArray(payload?.categories) ? payload.categories : [],
+        mode: payload?.mode === 'frozen_personal' ? 'frozen_personal' : 'curated',
+        summary: payload?.summary || null
+    };
+};
+
 // 欄位排序只是檢視，不寫進 DB 的 sortOrder，所以記在瀏覽器端、依分類各記一份。
 const SORT_STORAGE_PREFIX = 'watchlist:sort:';
 const NO_SORT = { key: null, direction: null };
@@ -117,6 +128,8 @@ export function WatchlistContainer() {
 
     const [error, setError] = useState(null);
     const [freePreviewCategories, setFreePreviewCategories] = useState([]);
+    const [freePreviewMode, setFreePreviewMode] = useState('curated');
+    const [freePreviewSummary, setFreePreviewSummary] = useState(null);
     const [freePreviewLoading, setFreePreviewLoading] = useState(false);
 
     // 使用 useCategories hook
@@ -325,7 +338,9 @@ export function WatchlistContainer() {
 
         return (freePreviewCategories || []).map((category) => ({
             ...category,
-            name: t('watchlist.freePreviewCategory', { defaultValue: category.name }),
+            name: freePreviewMode === 'frozen_personal'
+                ? category.name
+                : t('watchlist.freePreviewCategory', { defaultValue: category.name }),
             stocks: (category.stocks || []).map((stock, index) => {
                 const symbol = String(stock.symbol || stock.stockSymbol || stock.stockCode || '').trim().toUpperCase();
                 const hasPrice = stock.price !== undefined && stock.price !== null && stock.price !== ''
@@ -342,7 +357,7 @@ export function WatchlistContainer() {
                 };
             }).filter((stock) => stock.symbol)
         }));
-    }, [categories, freePreviewCategories, isProUser, t]);
+    }, [categories, freePreviewCategories, freePreviewMode, isProUser, t]);
 
     const handleTabChange = (categoryId) => {
         setActiveTab(categoryId);
@@ -403,15 +418,26 @@ export function WatchlistContainer() {
         if (!isProUser) {
             setFreePreviewLoading(true);
             watchlistService.getFreePreviewInitial()
-                .then((categories) => {
+                .then((payload) => {
                     if (cancelled) return;
-                    setFreePreviewCategories(categories || []);
+                    const normalized = normalizeFreePreviewPayload(payload);
+                    setFreePreviewCategories(normalized.categories);
+                    setFreePreviewMode(normalized.mode);
+                    setFreePreviewSummary(normalized.summary);
+
+                    if (normalized.mode === 'frozen_personal') {
+                        return;
+                    }
 
                     // Free preview uses the same progressive rendering contract as the
                     // personal Watchlist: show the curated symbols first, then enrich them.
                     watchlistService.getFreePreview()
-                        .then((hydratedCategories) => {
-                            if (!cancelled) setFreePreviewCategories(hydratedCategories || []);
+                        .then((hydratedPayload) => {
+                            if (cancelled) return;
+                            const hydrated = normalizeFreePreviewPayload(hydratedPayload);
+                            setFreePreviewCategories(hydrated.categories);
+                            setFreePreviewMode(hydrated.mode);
+                            setFreePreviewSummary(hydrated.summary);
                         })
                         .catch((hydrateError) => {
                             if (cancelled) return;
@@ -770,12 +796,43 @@ export function WatchlistContainer() {
                                 />
 
                                 {!isProUser ? (
-                                    <div className="watchlist-free-plan-note">
-                                        <span>{t('watchlist.freePreviewDescription')}</span>
-                                        <button type="button" onClick={handleUpgrade}>
-                                            {t('watchlist.freeUpgradeCta', { defaultValue: '解鎖個人追蹤清單' })}
-                                        </button>
-                                    </div>
+                                    freePreviewMode === 'frozen_personal' && freePreviewSummary ? (
+                                        <div
+                                            className="watchlist-free-plan-note watchlist-free-plan-note--frozen"
+                                            data-testid="watchlist-frozen-banner"
+                                        >
+                                            <div className="watchlist-frozen-copy">
+                                                <div className="watchlist-frozen-title">
+                                                    {t('watchlist.frozenPreview.preservedSummary', {
+                                                        categoryCount: freePreviewSummary.categoryCount,
+                                                        stockCount: freePreviewSummary.stockCount
+                                                    })}
+                                                </div>
+                                                <div className="watchlist-frozen-hint">
+                                                    {freePreviewSummary.extremeSignalCount > 0
+                                                        ? t('watchlist.frozenPreview.extremeSignalHint', {
+                                                            count: freePreviewSummary.extremeSignalCount
+                                                        })
+                                                        : t('watchlist.frozenPreview.defaultHint')}
+                                                </div>
+                                                {freePreviewSummary.notificationsPaused ? (
+                                                    <div className="watchlist-frozen-meta">
+                                                        {t('watchlist.frozenPreview.notificationsPaused')}
+                                                    </div>
+                                                ) : null}
+                                            </div>
+                                            <button type="button" onClick={handleUpgrade}>
+                                                {t('watchlist.frozenPreview.cta')}
+                                            </button>
+                                        </div>
+                                    ) : (
+                                        <div className="watchlist-free-plan-note">
+                                            <span>{t('watchlist.freePreviewDescription')}</span>
+                                            <button type="button" onClick={handleUpgrade}>
+                                                {t('watchlist.freeUpgradeCta', { defaultValue: '解鎖個人追蹤清單' })}
+                                            </button>
+                                        </div>
+                                    )
                                 ) : null}
 
                                 {activeCategory ? (
@@ -853,6 +910,7 @@ export function WatchlistContainer() {
                                                 categoryId={activeCategory.id}
                                                 onRemoveStock={isProUser ? onRemoveStock : () => handleUpgrade()}
                                                 onNewsClick={handleNewsClick}
+                                                onLockedAction={!isProUser ? handleUpgrade : undefined}
                                                 sortState={sortState}
                                                 onSortChange={handleSortChange}
                                                 isEditing={isProUser && isEditing}

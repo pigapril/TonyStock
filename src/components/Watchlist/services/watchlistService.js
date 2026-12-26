@@ -222,8 +222,14 @@ class WatchlistService {
                 { method: 'GET' }
             );
             const responseData = await this._handleApiResponse(response);
-            if (Array.isArray(responseData)) return responseData;
-            return Array.isArray(responseData?.categories) ? responseData.categories : [];
+            if (Array.isArray(responseData)) {
+                return { categories: responseData, mode: 'curated', summary: null };
+            }
+            return {
+                categories: Array.isArray(responseData?.categories) ? responseData.categories : [],
+                mode: responseData?.mode || 'curated',
+                summary: responseData?.summary || null
+            };
         } catch (error) {
             this._handleApiError(error, 'getFreePreview');
         }
@@ -235,8 +241,14 @@ class WatchlistService {
                 method: 'GET'
             });
             const responseData = await this._handleApiResponse(response);
-            if (Array.isArray(responseData)) return responseData;
-            return Array.isArray(responseData?.categories) ? responseData.categories : [];
+            if (Array.isArray(responseData)) {
+                return { categories: responseData, mode: 'curated', summary: null };
+            }
+            return {
+                categories: Array.isArray(responseData?.categories) ? responseData.categories : [],
+                mode: responseData?.mode || 'curated',
+                summary: responseData?.summary || null
+            };
         } catch (error) {
             this._handleApiError(error, 'getFreePreviewInitial');
         }

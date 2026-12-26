@@ -27,20 +27,25 @@ const UserUpgradePanel = () => {
         unit: 'days',
         reason: ''
     });
+    const [downgradeReason, setDowngradeReason] = useState('');
+    const [confirmDowngrade, setConfirmDowngrade] = useState(false);
     
     // Loading states
     const [isSearching, setIsSearching] = useState(false);
     const [isUpgrading, setIsUpgrading] = useState(false);
+    const [isDowngrading, setIsDowngrading] = useState(false);
     
     // UI states
     const [searchError, setSearchError] = useState('');
     const [upgradeSuccess, setUpgradeSuccess] = useState('');
     const [upgradeError, setUpgradeError] = useState('');
+    const [downgradeSuccess, setDowngradeSuccess] = useState('');
+    const [downgradeError, setDowngradeError] = useState('');
 
     /**
      * Search for user by email
      */
-    const handleSearchUser = useCallback(async () => {
+    const handleSearchUser = useCallback(async ({ preserveMessages = false } = {}) => {
         if (!searchEmail.trim()) {
             setSearchError(t('admin.userManagement.search.errors.emailRequired'));
             return;
@@ -57,6 +62,13 @@ const UserUpgradePanel = () => {
         setSearchError('');
         setSearchResults(null);
         setSelectedUser(null);
+        setConfirmDowngrade(false);
+        if (!preserveMessages) {
+            setUpgradeError('');
+            setUpgradeSuccess('');
+            setDowngradeError('');
+            setDowngradeSuccess('');
+        }
 
         try {
             const response = await apiClient.get(`/api/admin/users/search?email=${encodeURIComponent(searchEmail.trim())}`);
@@ -121,7 +133,7 @@ const UserUpgradePanel = () => {
                 }));
                 
                 // Refresh user data
-                await handleSearchUser();
+                await handleSearchUser({ preserveMessages: true });
                 
                 // Reset upgrade config
                 setUpgradeConfig({
@@ -142,6 +154,53 @@ const UserUpgradePanel = () => {
             setIsUpgrading(false);
         }
     }, [selectedUser, upgradeConfig, handleSearchUser]);
+
+    /**
+     * Handle downgrade user from Pro to Free
+     */
+    const handleDowngradeUser = useCallback(async () => {
+        if (!selectedUser) {
+            setDowngradeError(t('admin.userManagement.downgrade.errors.noUserSelected'));
+            return;
+        }
+
+        setIsDowngrading(true);
+        setDowngradeError('');
+        setDowngradeSuccess('');
+
+        try {
+            const response = await apiClient.post('/api/admin/users/downgrade', {
+                userId: selectedUser.id,
+                email: selectedUser.email,
+                reason: downgradeReason.trim() || 'Admin manual downgrade'
+            });
+
+            const data = response.data;
+            if (data.status === 'success') {
+                const hadAutoRenew = Boolean(data.data?.downgrade?.hadActiveAutoRenew);
+                setDowngradeSuccess(
+                    hadAutoRenew
+                        ? t('admin.userManagement.downgrade.successWithAutoRenewWarning', {
+                            email: selectedUser.email
+                        })
+                        : t('admin.userManagement.downgrade.success', {
+                            email: selectedUser.email
+                        })
+                );
+                setConfirmDowngrade(false);
+                setDowngradeReason('');
+                await handleSearchUser({ preserveMessages: true });
+            } else {
+                throw new Error(data.message || t('admin.userManagement.downgrade.errors.downgradeFailed'));
+            }
+        } catch (error) {
+            console.error('Downgrade user error:', error);
+            const errorMessage = error.response?.data?.message || error.message || t('admin.userManagement.downgrade.errors.networkError');
+            setDowngradeError(errorMessage);
+        } finally {
+            setIsDowngrading(false);
+        }
+    }, [selectedUser, downgradeReason, handleSearchUser, t]);
 
     /**
      * Handle Enter key press in search input
@@ -344,6 +403,91 @@ const UserUpgradePanel = () => {
                                     )}
                                 </div>
                             )}
+
+                            {/* Downgrade Section */}
+                            {selectedUser && (() => {
+                                const isCurrentlyPro = selectedUser.plan === 'pro'
+                                    || selectedUser.effectivePlan === 'pro'
+                                    || searchResults?.subscription?.status === 'active';
+                                const hasAutoRenew = Boolean(searchResults?.subscription?.autoRenew);
+
+                                return (
+                                    <div className="downgrade-section">
+                                        <h4>{t('admin.userManagement.downgrade.title')}</h4>
+                                        {hasAutoRenew && isCurrentlyPro ? (
+                                            <p className="downgrade-warning">
+                                                {t('admin.userManagement.downgrade.autoRenewWarning')}
+                                            </p>
+                                        ) : null}
+
+                                        <div className="upgrade-form">
+                                            <div className="form-row">
+                                                <div className="form-group">
+                                                    <label>{t('admin.userManagement.downgrade.reason')}:</label>
+                                                    <input
+                                                        type="text"
+                                                        value={downgradeReason}
+                                                        onChange={(e) => setDowngradeReason(e.target.value)}
+                                                        placeholder={t('admin.userManagement.downgrade.reasonPlaceholder')}
+                                                        className="reason-input"
+                                                        disabled={!isCurrentlyPro || isDowngrading}
+                                                    />
+                                                </div>
+                                            </div>
+
+                                            <div className="form-actions downgrade-actions">
+                                                {!confirmDowngrade ? (
+                                                    <button
+                                                        type="button"
+                                                        onClick={() => setConfirmDowngrade(true)}
+                                                        disabled={isDowngrading || !isCurrentlyPro}
+                                                        className="downgrade-button"
+                                                    >
+                                                        {!isCurrentlyPro
+                                                            ? t('admin.userManagement.downgrade.buttonAlreadyFree')
+                                                            : t('admin.userManagement.downgrade.button')}
+                                                    </button>
+                                                ) : (
+                                                    <>
+                                                        <button
+                                                            type="button"
+                                                            onClick={handleDowngradeUser}
+                                                            disabled={isDowngrading}
+                                                            className="downgrade-confirm-button"
+                                                        >
+                                                            {isDowngrading
+                                                                ? t('admin.userManagement.downgrade.buttonDowngrading')
+                                                                : t('admin.userManagement.downgrade.confirmButton')}
+                                                        </button>
+                                                        <button
+                                                            type="button"
+                                                            onClick={() => setConfirmDowngrade(false)}
+                                                            disabled={isDowngrading}
+                                                            className="downgrade-cancel-button"
+                                                        >
+                                                            {t('admin.userManagement.downgrade.cancelButton')}
+                                                        </button>
+                                                    </>
+                                                )}
+                                            </div>
+                                        </div>
+
+                                        {downgradeSuccess && (
+                                            <div className="success-message">
+                                                <span className="success-icon">✅</span>
+                                                {downgradeSuccess}
+                                            </div>
+                                        )}
+
+                                        {downgradeError && (
+                                            <div className="error-message">
+                                                <span className="error-icon">⚠️</span>
+                                                {downgradeError}
+                                            </div>
+                                        )}
+                                    </div>
+                                );
+                            })()}
                         </div>
                     ) : (
                         <div className="no-results">

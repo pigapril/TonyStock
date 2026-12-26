@@ -83403,6 +83403,640 @@
         "englishFallbackMatch": true
       },
       "approvalStatus": "aiKoreanEditorReviewedHumanNativeProofPendingNotReleased"
+    },
+    {
+      "key": "watchlist.frozenPreview.preservedSummary",
+      "source": {
+        "zhTW": "你的 {{categoryCount}} 個分類、{{stockCount}} 檔追蹤個股已完整保留",
+        "zhCN": "你的 {{categoryCount}} 个分类、{{stockCount}} 只自选股已完整保留",
+        "en": "Your {{categoryCount}} categories and {{stockCount}} tracked stocks are safely preserved"
+      },
+      "korean": "저장된 {{categoryCount}}개 카테고리, {{stockCount}}개 관심 종목이 그대로 보관되어 있습니다",
+      "candidateSource": "watchlist-frozen-preview",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "watchlist.frozenPreview.preservedSummary",
+        "values": [
+          {
+            "key": "watchlist.frozenPreview.preservedSummary",
+            "value": "Your {{categoryCount}} categories and {{stockCount}} tracked stocks are safely preserved"
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [
+          "categoryCount",
+          "stockCount"
+        ],
+        "proposed": [
+          "categoryCount",
+          "stockCount"
+        ],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "aiKoreanEditorReviewedHumanNativeProofPendingNotReleased"
+    },
+    {
+      "key": "watchlist.frozenPreview.extremeSignalHint",
+      "source": {
+        "zhTW": "目前有 {{count}} 檔追蹤個股處於極端情緒區間，恢復 Pro 即可查看完整位階與最新新聞。",
+        "zhCN": "目前有 {{count}} 只自选股处于极端情绪区间，恢复 Pro 即可查看完整位阶与最新新闻。",
+        "en": "{{count}} of your tracked stocks are currently in an extreme sentiment zone. Resume Pro to view full levels and news."
+      },
+      "korean": "현재 {{count}}개 관심 종목이 극단적 심리 구간에 있습니다. Pro를 다시 시작하면 전체 밴드와 뉴스를 확인할 수 있습니다.",
+      "candidateSource": "watchlist-frozen-preview",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "watchlist.frozenPreview.extremeSignalHint",
+        "values": [
+          {
+            "key": "watchlist.frozenPreview.extremeSignalHint",
+            "value": "{{count}} of your tracked stocks are currently in an extreme sentiment zone. Resume Pro to view full levels and news."
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [
+          "count"
+        ],
+        "proposed": [
+          "count"
+        ],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "aiKoreanEditorReviewedHumanNativeProofPendingNotReleased"
+    },
+    {
+      "key": "watchlist.frozenPreview.defaultHint",
+      "source": {
+        "zhTW": "恢復 Pro 即可立即查看所有追蹤個股的樂活五線譜位階、情緒與最新新聞。",
+        "zhCN": "恢复 Pro 即可立即查看所有自选股的乐活五线谱位阶、情绪与最新新闻。",
+        "en": "Resume Pro to unlock LOHAS 5-band levels, sentiment readings, and news for your saved stocks."
+      },
+      "korean": "Pro를 다시 시작하면 저장한 종목의 5선 밴드 위치, 심리 상태, 최신 뉴스를 바로 확인할 수 있습니다.",
+      "candidateSource": "watchlist-frozen-preview",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "watchlist.frozenPreview.defaultHint",
+        "values": [
+          {
+            "key": "watchlist.frozenPreview.defaultHint",
+            "value": "Resume Pro to unlock LOHAS 5-band levels, sentiment readings, and news for your saved stocks."
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "aiKoreanEditorReviewedHumanNativeProofPendingNotReleased"
+    },
+    {
+      "key": "watchlist.frozenPreview.notificationsPaused",
+      "source": {
+        "zhTW": "極端情緒 Email 提醒已暫停，恢復 Pro 後自動續接。",
+        "zhCN": "极端情绪邮件提醒已暂停，恢复 Pro 后自动续接。",
+        "en": "Extreme sentiment email alerts are paused and will resume automatically once Pro is active."
+      },
+      "korean": "극단적 심리 이메일 알림이 일시 중지되었습니다. Pro 재개 시 자동으로 다시 켜집니다.",
+      "candidateSource": "watchlist-frozen-preview",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "watchlist.frozenPreview.notificationsPaused",
+        "values": [
+          {
+            "key": "watchlist.frozenPreview.notificationsPaused",
+            "value": "Extreme sentiment email alerts are paused and will resume automatically once Pro is active."
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "aiKoreanEditorReviewedHumanNativeProofPendingNotReleased"
+    },
+    {
+      "key": "watchlist.frozenPreview.cta",
+      "source": {
+        "zhTW": "恢復 Pro 立即解鎖",
+        "zhCN": "恢复 Pro 立即解锁",
+        "en": "Resume Pro to Unlock"
+      },
+      "korean": "Pro 재개하여 잠금 해제",
+      "candidateSource": "watchlist-frozen-preview",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "watchlist.frozenPreview.cta",
+        "values": [
+          {
+            "key": "watchlist.frozenPreview.cta",
+            "value": "Resume Pro to Unlock"
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "aiKoreanEditorReviewedHumanNativeProofPendingNotReleased"
+    },
+    {
+      "key": "watchlist.frozenPreview.lockedLabel",
+      "source": {
+        "zhTW": "需要 Pro 權限查看",
+        "zhCN": "需要 Pro 权限查看",
+        "en": "Pro required to view"
+      },
+      "korean": "Pro 구독이 필요합니다",
+      "candidateSource": "watchlist-frozen-preview",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "watchlist.frozenPreview.lockedLabel",
+        "values": [
+          {
+            "key": "watchlist.frozenPreview.lockedLabel",
+            "value": "Pro required to view"
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "aiKoreanEditorReviewedHumanNativeProofPendingNotReleased"
+    },
+    {
+      "key": "watchlist.frozenPreview.unlockAnalysisAria",
+      "source": {
+        "zhTW": "恢復 Pro 查看五線譜分析",
+        "zhCN": "恢复 Pro 查看五线谱分析",
+        "en": "Resume Pro to view price band analysis"
+      },
+      "korean": "Pro를 재개하여 가격 밴드 분석 보기",
+      "candidateSource": "watchlist-frozen-preview",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "watchlist.frozenPreview.unlockAnalysisAria",
+        "values": [
+          {
+            "key": "watchlist.frozenPreview.unlockAnalysisAria",
+            "value": "Resume Pro to view price band analysis"
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "aiKoreanEditorReviewedHumanNativeProofPendingNotReleased"
+    },
+    {
+      "key": "watchlist.frozenPreview.lockedNews",
+      "source": {
+        "zhTW": "恢復 Pro 查看個股新聞",
+        "zhCN": "恢复 Pro 查看个股新闻",
+        "en": "Resume Pro to view stock news"
+      },
+      "korean": "Pro를 재개하여 종목 뉴스 보기",
+      "candidateSource": "watchlist-frozen-preview",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "watchlist.frozenPreview.lockedNews",
+        "values": [
+          {
+            "key": "watchlist.frozenPreview.lockedNews",
+            "value": "Resume Pro to view stock news"
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "aiKoreanEditorReviewedHumanNativeProofPendingNotReleased"
+    },
+    {
+      "key": "admin.userManagement.downgrade.title",
+      "source": {
+        "zhTW": "降級設定（Pro → Free）",
+        "zhCN": "降级设置（Pro → Free）",
+        "en": "Downgrade Settings (Pro → Free)"
+      },
+      "korean": "다운그레이드 설정 (Pro → Free)",
+      "candidateSource": "admin-user-downgrade",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "admin.userManagement.downgrade.title",
+        "values": [
+          {
+            "key": "admin.userManagement.downgrade.title",
+            "value": "Downgrade Settings (Pro → Free)"
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "aiKoreanEditorReviewedHumanNativeProofPendingNotReleased"
+    },
+    {
+      "key": "admin.userManagement.downgrade.reason",
+      "source": {
+        "zhTW": "降級原因",
+        "zhCN": "降级原因",
+        "en": "Downgrade Reason"
+      },
+      "korean": "다운그레이드 사유",
+      "candidateSource": "admin-user-downgrade",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "admin.userManagement.downgrade.reason",
+        "values": [
+          {
+            "key": "admin.userManagement.downgrade.reason",
+            "value": "Downgrade Reason"
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "aiKoreanEditorReviewedHumanNativeProofPendingNotReleased"
+    },
+    {
+      "key": "admin.userManagement.downgrade.reasonPlaceholder",
+      "source": {
+        "zhTW": "選填：降級原因說明",
+        "zhCN": "选填：降级原因说明",
+        "en": "Optional: Reason for downgrade"
+      },
+      "korean": "선택: 다운그레이드 사유 입력",
+      "candidateSource": "admin-user-downgrade",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "admin.userManagement.downgrade.reasonPlaceholder",
+        "values": [
+          {
+            "key": "admin.userManagement.downgrade.reasonPlaceholder",
+            "value": "Optional: Reason for downgrade"
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "aiKoreanEditorReviewedHumanNativeProofPendingNotReleased"
+    },
+    {
+      "key": "admin.userManagement.downgrade.autoRenewWarning",
+      "source": {
+        "zhTW": "注意：此帳號目前設有自動續費，手動降級僅會中止站內 Pro 權益，不會自動取消外部金流定期定額扣款。",
+        "zhCN": "注意：此账号目前设有自动续费，手动降级仅会中止站内 Pro 权益，不会自动取消外部支付定期扣款。",
+        "en": "Note: This account has auto-renew enabled. Manual downgrade stops Pro access here without cancelling external payment recurring billing."
+      },
+      "korean": "주의: 이 계정은 자동 갱신이 설정되어 있습니다. 수동 다운그레이드는 서비스 내 Pro 권한만 중단하며 외부 정기 결제를 자동으로 해지하지 않습니다.",
+      "candidateSource": "admin-user-downgrade",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "admin.userManagement.downgrade.autoRenewWarning",
+        "values": [
+          {
+            "key": "admin.userManagement.downgrade.autoRenewWarning",
+            "value": "Note: This account has auto-renew enabled. Manual downgrade stops Pro access here without cancelling external payment recurring billing."
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "aiKoreanEditorReviewedHumanNativeProofPendingNotReleased"
+    },
+    {
+      "key": "admin.userManagement.downgrade.button",
+      "source": {
+        "zhTW": "降級為免費會員",
+        "zhCN": "降级为免费会员",
+        "en": "Downgrade to Free"
+      },
+      "korean": "무료 회원으로 다운그레이드",
+      "candidateSource": "admin-user-downgrade",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "admin.userManagement.downgrade.button",
+        "values": [
+          {
+            "key": "admin.userManagement.downgrade.button",
+            "value": "Downgrade to Free"
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "aiKoreanEditorReviewedHumanNativeProofPendingNotReleased"
+    },
+    {
+      "key": "admin.userManagement.downgrade.confirmButton",
+      "source": {
+        "zhTW": "確認降級為 Free",
+        "zhCN": "确认降级为 Free",
+        "en": "Confirm Downgrade to Free"
+      },
+      "korean": "Free로 다운그레이드 확정",
+      "candidateSource": "admin-user-downgrade",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "admin.userManagement.downgrade.confirmButton",
+        "values": [
+          {
+            "key": "admin.userManagement.downgrade.confirmButton",
+            "value": "Confirm Downgrade to Free"
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "aiKoreanEditorReviewedHumanNativeProofPendingNotReleased"
+    },
+    {
+      "key": "admin.userManagement.downgrade.cancelButton",
+      "source": {
+        "zhTW": "取消",
+        "zhCN": "取消",
+        "en": "Cancel"
+      },
+      "korean": "취소",
+      "candidateSource": "admin-user-downgrade",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "admin.userManagement.downgrade.cancelButton",
+        "values": [
+          {
+            "key": "admin.userManagement.downgrade.cancelButton",
+            "value": "Cancel"
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "aiKoreanEditorReviewedHumanNativeProofPendingNotReleased"
+    },
+    {
+      "key": "admin.userManagement.downgrade.buttonDowngrading",
+      "source": {
+        "zhTW": "降級中...",
+        "zhCN": "降级中...",
+        "en": "Downgrading..."
+      },
+      "korean": "다운그레이드 중...",
+      "candidateSource": "admin-user-downgrade",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "admin.userManagement.downgrade.buttonDowngrading",
+        "values": [
+          {
+            "key": "admin.userManagement.downgrade.buttonDowngrading",
+            "value": "Downgrading..."
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "aiKoreanEditorReviewedHumanNativeProofPendingNotReleased"
+    },
+    {
+      "key": "admin.userManagement.downgrade.buttonAlreadyFree",
+      "source": {
+        "zhTW": "已是免費會員",
+        "zhCN": "已是免费会员",
+        "en": "Already Free Member"
+      },
+      "korean": "이미 무료 회원입니다",
+      "candidateSource": "admin-user-downgrade",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "admin.userManagement.downgrade.buttonAlreadyFree",
+        "values": [
+          {
+            "key": "admin.userManagement.downgrade.buttonAlreadyFree",
+            "value": "Already Free Member"
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "aiKoreanEditorReviewedHumanNativeProofPendingNotReleased"
+    },
+    {
+      "key": "admin.userManagement.downgrade.success",
+      "source": {
+        "zhTW": "已成功將用戶 {{email}} 降級為免費會員",
+        "zhCN": "已成功将用户 {{email}} 降级为免费会员",
+        "en": "Successfully downgraded {{email}} to Free membership"
+      },
+      "korean": "{{email}} 사용자를 무료 회원으로 다운그레이드했습니다",
+      "candidateSource": "admin-user-downgrade",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "admin.userManagement.downgrade.success",
+        "values": [
+          {
+            "key": "admin.userManagement.downgrade.success",
+            "value": "Successfully downgraded {{email}} to Free membership"
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [
+          "email"
+        ],
+        "proposed": [
+          "email"
+        ],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "aiKoreanEditorReviewedHumanNativeProofPendingNotReleased"
+    },
+    {
+      "key": "admin.userManagement.downgrade.successWithAutoRenewWarning",
+      "source": {
+        "zhTW": "已將 {{email}} 降級為免費會員（提醒：原訂閱含有自動續費，請另行確認外部金流狀態）",
+        "zhCN": "已将 {{email}} 降级为免费会员（提醒：原订阅含有自动续费，请另行确认外部支付状态）",
+        "en": "Downgraded {{email}} to Free (Note: previous subscription had auto-renew enabled; verify external billing if needed)"
+      },
+      "korean": "{{email}} 사용자를 무료 회원으로 다운그레이드했습니다(참고: 기존 구독에 자동 갱신이 설정되어 있었으므로 외부 결제 상태를 확인해 주세요)",
+      "candidateSource": "admin-user-downgrade",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "admin.userManagement.downgrade.successWithAutoRenewWarning",
+        "values": [
+          {
+            "key": "admin.userManagement.downgrade.successWithAutoRenewWarning",
+            "value": "Downgraded {{email}} to Free (Note: previous subscription had auto-renew enabled; verify external billing if needed)"
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [
+          "email"
+        ],
+        "proposed": [
+          "email"
+        ],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "aiKoreanEditorReviewedHumanNativeProofPendingNotReleased"
+    },
+    {
+      "key": "admin.userManagement.downgrade.errors.noUserSelected",
+      "source": {
+        "zhTW": "請先選擇要降級的用戶",
+        "zhCN": "请先选择要降级的用户",
+        "en": "Please select a user to downgrade first"
+      },
+      "korean": "먼저 다운그레이드할 사용자를 선택해 주세요",
+      "candidateSource": "admin-user-downgrade",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "admin.userManagement.downgrade.errors.noUserSelected",
+        "values": [
+          {
+            "key": "admin.userManagement.downgrade.errors.noUserSelected",
+            "value": "Please select a user to downgrade first"
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "aiKoreanEditorReviewedHumanNativeProofPendingNotReleased"
+    },
+    {
+      "key": "admin.userManagement.downgrade.errors.downgradeFailed",
+      "source": {
+        "zhTW": "降級用戶失敗",
+        "zhCN": "降级用户失败",
+        "en": "Failed to downgrade user"
+      },
+      "korean": "사용자 다운그레이드에 실패했습니다",
+      "candidateSource": "admin-user-downgrade",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "admin.userManagement.downgrade.errors.downgradeFailed",
+        "values": [
+          {
+            "key": "admin.userManagement.downgrade.errors.downgradeFailed",
+            "value": "Failed to downgrade user"
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "aiKoreanEditorReviewedHumanNativeProofPendingNotReleased"
+    },
+    {
+      "key": "admin.userManagement.downgrade.errors.networkError",
+      "source": {
+        "zhTW": "降級用戶時發生錯誤",
+        "zhCN": "降级用户时发生错误",
+        "en": "Error occurred while downgrading user"
+      },
+      "korean": "사용자 다운그레이드 중 오류가 발생했습니다",
+      "candidateSource": "admin-user-downgrade",
+      "alternatives": [],
+      "englishFallback": {
+        "status": "direct",
+        "key": "admin.userManagement.downgrade.errors.networkError",
+        "values": [
+          {
+            "key": "admin.userManagement.downgrade.errors.networkError",
+            "value": "Error occurred while downgrading user"
+          }
+        ]
+      },
+      "placeholders": {
+        "source": [],
+        "proposed": [],
+        "match": true,
+        "englishFallbackMatch": true
+      },
+      "approvalStatus": "aiKoreanEditorReviewedHumanNativeProofPendingNotReleased"
     }
   ],
   "checks": {

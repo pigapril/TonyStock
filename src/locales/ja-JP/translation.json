@@ -562,7 +562,17 @@
     },
     "freeUpgradeCta": "個人用ウォッチリストを解放",
     "freePreviewCategory": "おすすめ銘柄",
-    "freePreviewDescription": "以下はプラットフォームが選んだ銘柄です。株価と市場心理を確認できます。Proにアップグレードすると、自分専用のウォッチリストを作成・管理できます。"
+    "freePreviewDescription": "以下はプラットフォームが選んだ銘柄です。株価と市場心理を確認できます。Proにアップグレードすると、自分専用のウォッチリストを作成・管理できます。",
+    "frozenPreview": {
+      "preservedSummary": "登録済みの {{categoryCount}} カテゴリー・{{stockCount}} 銘柄はそのまま保持されています",
+      "extremeSignalHint": "現在 {{count}} 銘柄が極端な市場心理ゾーンに入っています。Proを再開すると詳細な位置とニュースを確認できます。",
+      "defaultHint": "Proを再開すると、保存済み銘柄の5本バンド分析・市場心理・最新ニュースがすぐに見られます。",
+      "notificationsPaused": "極端な市場心理のメール通知は一時停止中です。Pro再開後に自動で有効になります。",
+      "cta": "Proを再開してロック解除",
+      "lockedLabel": "閲覧にはProが必要です",
+      "unlockAnalysisAria": "Proを再開して価格バンド分析を見る",
+      "lockedNews": "Proを再開して銘柄ニュースを見る"
+    }
   },
   "sentimentIndicatorPages": {
     "marketFearBreadth": {
@@ -3305,5 +3315,27 @@
     "messageLine4": "皆さまのご信頼と応援に深く感謝するとともに、",
     "messageLine5": "投資のご成功と充実した毎日を心よりお祈り申し上げます。",
     "signature": "Sentiment Inside Out"
+  },
+  "admin": {
+    "userManagement": {
+      "downgrade": {
+        "title": "ダウングレード設定（Pro → Free）",
+        "reason": "ダウングレード理由",
+        "reasonPlaceholder": "任意：ダウングレード理由の説明",
+        "autoRenewWarning": "注意：このアカウントは自動更新が有効です。手動ダウングレードはサイト内のPro権限を停止しますが、外部決済の定期課金は自動解除されません。",
+        "button": "無料会員にダウングレード",
+        "confirmButton": "Freeへダウングレードを確定",
+        "cancelButton": "キャンセル",
+        "buttonDowngrading": "ダウングレード中...",
+        "buttonAlreadyFree": "すでに無料会員です",
+        "success": "{{email}} を無料会員にダウングレードしました",
+        "successWithAutoRenewWarning": "{{email}} を無料会員にダウングレードしました（注意：元の契約に自動更新が含まれていたため、外部決済状況もご確認ください）",
+        "errors": {
+          "noUserSelected": "先にダウングレード対象のユーザーを選択してください",
+          "downgradeFailed": "ユーザーのダウングレードに失敗しました",
+          "networkError": "ユーザーのダウングレード中にエラーが発生しました"
+        }
+      }
+    }
   }
 }

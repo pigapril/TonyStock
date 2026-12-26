@@ -1761,7 +1761,17 @@
     },
     "freeUpgradeCta": "解鎖個人追蹤清單",
     "freePreviewCategory": "平台精選",
-    "freePreviewDescription": "以下為平台精選標的，可直接查看行情與價格情緒。升級 Pro 即可建立及管理個人追蹤清單。"
+    "freePreviewDescription": "以下為平台精選標的，可直接查看行情與價格情緒。升級 Pro 即可建立及管理個人追蹤清單。",
+    "frozenPreview": {
+      "preservedSummary": "你的 {{categoryCount}} 個分類、{{stockCount}} 檔追蹤個股已完整保留",
+      "extremeSignalHint": "目前有 {{count}} 檔追蹤個股處於極端情緒區間，恢復 Pro 即可查看完整位階與最新新聞。",
+      "defaultHint": "恢復 Pro 即可立即查看所有追蹤個股的樂活五線譜位階、情緒與最新新聞。",
+      "notificationsPaused": "極端情緒 Email 提醒已暫停，恢復 Pro 後自動續接。",
+      "cta": "恢復 Pro 立即解鎖",
+      "lockedLabel": "需要 Pro 權限查看",
+      "unlockAnalysisAria": "恢復 Pro 查看五線譜分析",
+      "lockedNews": "恢復 Pro 查看個股新聞"
+    }
   },
   "errors": {
     "STOCK_NOT_FOUND": "找不到指定的股票代碼",
@@ -2402,6 +2412,24 @@
       "noResults": {
         "title": "找不到該 Email 的用戶",
         "icon": "👤"
+      },
+      "downgrade": {
+        "title": "降級設定（Pro → Free）",
+        "reason": "降級原因",
+        "reasonPlaceholder": "選填：降級原因說明",
+        "autoRenewWarning": "注意：此帳號目前設有自動續費，手動降級僅會中止站內 Pro 權益，不會自動取消外部金流定期定額扣款。",
+        "button": "降級為免費會員",
+        "confirmButton": "確認降級為 Free",
+        "cancelButton": "取消",
+        "buttonDowngrading": "降級中...",
+        "buttonAlreadyFree": "已是免費會員",
+        "success": "已成功將用戶 {{email}} 降級為免費會員",
+        "successWithAutoRenewWarning": "已將 {{email}} 降級為免費會員（提醒：原訂閱含有自動續費，請另行確認外部金流狀態）",
+        "errors": {
+          "noUserSelected": "請先選擇要降級的用戶",
+          "downgradeFailed": "降級用戶失敗",
+          "networkError": "降級用戶時發生錯誤"
+        }
       }
     },
     "actions": {

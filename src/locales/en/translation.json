@@ -1768,7 +1768,17 @@
     },
     "freeUpgradeCta": "Unlock your personal watchlist",
     "freePreviewCategory": "Featured stocks",
-    "freePreviewDescription": "Explore selected stocks with their latest prices and sentiment. Upgrade to Pro to create and manage your personal watchlist."
+    "freePreviewDescription": "Explore selected stocks with their latest prices and sentiment. Upgrade to Pro to create and manage your personal watchlist.",
+    "frozenPreview": {
+      "preservedSummary": "Your {{categoryCount}} categories and {{stockCount}} tracked stocks are safely preserved",
+      "extremeSignalHint": "{{count}} of your tracked stocks are currently in an extreme sentiment zone. Resume Pro to view full levels and news.",
+      "defaultHint": "Resume Pro to unlock LOHAS 5-band levels, sentiment readings, and news for your saved stocks.",
+      "notificationsPaused": "Extreme sentiment email alerts are paused and will resume automatically once Pro is active.",
+      "cta": "Resume Pro to Unlock",
+      "lockedLabel": "Pro required to view",
+      "unlockAnalysisAria": "Resume Pro to view price band analysis",
+      "lockedNews": "Resume Pro to view stock news"
+    }
   },
   "errors": {
     "STOCK_NOT_FOUND": "The specified stock symbol was not found.",
@@ -2410,6 +2420,24 @@
       "noResults": {
         "title": "No user found with this email",
         "icon": "👤"
+      },
+      "downgrade": {
+        "title": "Downgrade Settings (Pro → Free)",
+        "reason": "Downgrade Reason",
+        "reasonPlaceholder": "Optional: Reason for downgrade",
+        "autoRenewWarning": "Note: This account has auto-renew enabled. Manual downgrade stops Pro access here without cancelling external payment recurring billing.",
+        "button": "Downgrade to Free",
+        "confirmButton": "Confirm Downgrade to Free",
+        "cancelButton": "Cancel",
+        "buttonDowngrading": "Downgrading...",
+        "buttonAlreadyFree": "Already Free Member",
+        "success": "Successfully downgraded {{email}} to Free membership",
+        "successWithAutoRenewWarning": "Downgraded {{email}} to Free (Note: previous subscription had auto-renew enabled; verify external billing if needed)",
+        "errors": {
+          "noUserSelected": "Please select a user to downgrade first",
+          "downgradeFailed": "Failed to downgrade user",
+          "networkError": "Error occurred while downgrading user"
+        }
       }
     },
     "actions": {

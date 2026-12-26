@@ -1,6 +1,7 @@
 import React, { memo } from 'react';
 import { useNavigate } from 'react-router-dom'; // 引入 useNavigate
 import { useTranslation } from 'react-i18next'; // 引入 useTranslation
+import { FaLock } from 'react-icons/fa';
 import { StockHeader } from './StockHeader';
 import { StockAnalysis } from './StockAnalysis';
 import { StockNews } from './StockNews';
@@ -54,6 +55,7 @@ const StockAnalysisResult = memo(function StockAnalysisResult({ price, analysis,
 export const StockCard = memo(function StockCard({
     stock,
     onNewsClick,
+    onLockedAction,
     onRemove,
     isFirstInCategory,
     showRemoveButton = true,
@@ -61,11 +63,26 @@ export const StockCard = memo(function StockCard({
 }) {
     const navigate = useNavigate(); // 獲取 navigate 函數
     const { requestAdDisplay } = useAdContext(); // <--- 2. 獲取 requestAdDisplay
-    const { i18n } = useTranslation(); // 在 StockCard 中也使用 hook
+    const { t, i18n } = useTranslation(); // 在 StockCard 中也使用 hook
+    const isLocked = Boolean(stock?.locked);
+
+    const handleLockedClick = (event) => {
+        event.stopPropagation();
+        if (onLockedAction) {
+            onLockedAction();
+        }
+    };
 
     // 點擊卡片時的處理函數
     const handleCardClick = (e) => {
         if (isEditing) {
+            return;
+        }
+
+        if (isLocked) {
+            if (onLockedAction) {
+                onLockedAction();
+            }
             return;
         }
 
@@ -90,7 +107,7 @@ export const StockCard = memo(function StockCard({
 
     return (
         <div
-            className={`stock-item${isEditing ? ' stock-item--editing' : ''}`}
+            className={`stock-item${isEditing ? ' stock-item--editing' : ''}${isLocked ? ' stock-item--locked' : ''}`}
             onClick={handleCardClick}
             style={{ cursor: isEditing ? 'grab' : 'pointer' }}
         >
@@ -98,34 +115,74 @@ export const StockCard = memo(function StockCard({
                 <StockHeader stock={stock} />
             </div>
             <div className="current-price-section">
-                <span className="current-price">
-                    ${formatPrice(stock.price)}
-                </span>
+                {isLocked ? (
+                    <span className="stock-locked-pill" aria-label={t('watchlist.frozenPreview.lockedLabel')}>
+                        <FaLock aria-hidden="true" />
+                    </span>
+                ) : (
+                    <span className="current-price">
+                        ${formatPrice(stock.price)}
+                    </span>
+                )}
             </div>
             <div className="stock-analysis-container-mobile">
                 <div className="stock-analysis-section">
-                    <StockAnalysis
-                        price={stock.price}
-                        analysis={stock.analysis}
-                        analysisStatus={stock.analysisStatus}
-                        quoteStatus={stock.quoteStatus}
-                    />
+                    {isLocked ? (
+                        <button
+                            type="button"
+                            className="stock-locked-field stock-locked-field--analysis"
+                            onClick={handleLockedClick}
+                            aria-label={t('watchlist.frozenPreview.unlockAnalysisAria')}
+                        >
+                            <span className="stock-locked-bar" aria-hidden="true" />
+                            <FaLock aria-hidden="true" />
+                        </button>
+                    ) : (
+                        <StockAnalysis
+                            price={stock.price}
+                            analysis={stock.analysis}
+                            analysisStatus={stock.analysisStatus}
+                            quoteStatus={stock.quoteStatus}
+                        />
+                    )}
                 </div>
                 <div className="stock-analysis-result-section">
-                    <StockAnalysisResult
-                        price={stock.price}
-                        analysis={stock.analysis}
-                        analysisStatus={stock.analysisStatus}
-                        quoteStatus={stock.quoteStatus}
-                    />
+                    {isLocked ? (
+                        <button
+                            type="button"
+                            className="stock-locked-sentiment"
+                            onClick={handleLockedClick}
+                        >
+                            <FaLock aria-hidden="true" />
+                            <span>PRO</span>
+                        </button>
+                    ) : (
+                        <StockAnalysisResult
+                            price={stock.price}
+                            analysis={stock.analysis}
+                            analysisStatus={stock.analysisStatus}
+                            quoteStatus={stock.quoteStatus}
+                        />
+                    )}
                 </div>
             </div>
             <div className="stock-news-section">
-                <StockNews
-                    news={stock.news}
-                    symbol={stock.symbol}
-                    onNewsClick={onNewsClick}
-                />
+                {isLocked ? (
+                    <button
+                        type="button"
+                        className="stock-locked-field stock-locked-field--news"
+                        onClick={handleLockedClick}
+                    >
+                        <FaLock aria-hidden="true" />
+                        <span>{t('watchlist.frozenPreview.lockedNews')}</span>
+                    </button>
+                ) : (
+                    <StockNews
+                        news={stock.news}
+                        symbol={stock.symbol}
+                        onNewsClick={onNewsClick}
+                    />
+                )}
             </div>
             <div className="remove-button-section">
                 {showRemoveButton ? (
