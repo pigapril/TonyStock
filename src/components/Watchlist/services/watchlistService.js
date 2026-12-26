@@ -1,6 +1,7 @@
 import enhancedApiClient from '../../../utils/enhancedApiClient';
 import { handleApiError } from '../../../utils/errorHandler';
 import csrfClient from '../../../utils/csrfClient'; // 導入 CSRF 客戶端
+import i18n from '../../../i18n';
 
 class WatchlistService {
     constructor() {
@@ -16,6 +17,20 @@ class WatchlistService {
         this._categoriesCache = null;
         this._categoriesLiteRequest = null;
         this._categoriesLiteCache = null;
+    }
+
+    _resolveLocale(locale) {
+        const raw = typeof locale === 'string' && locale.trim()
+            ? locale
+            : i18n?.language;
+        return typeof raw === 'string' ? raw.trim() : '';
+    }
+
+    _appendLocaleQuery(url, locale) {
+        const effectiveLocale = this._resolveLocale(locale);
+        if (!effectiveLocale) return url;
+        const separator = url.includes('?') ? '&' : '?';
+        return `${url}${separator}locale=${encodeURIComponent(effectiveLocale)}`;
     }
 
     /**
@@ -73,20 +88,26 @@ class WatchlistService {
         throw handleApiError(error);
     }
 
-    async getCategories() {
+    async getCategories(locale) {
+        const effectiveLocale = this._resolveLocale(locale);
         try {
-            if (this._categoriesCache && this._categoriesCache.expiresAt > Date.now()) {
+            if (
+                this._categoriesCache &&
+                this._categoriesCache.expiresAt > Date.now() &&
+                this._categoriesCache.locale === effectiveLocale
+            ) {
                 return this._categoriesCache.data;
             }
 
-            if (this._categoriesRequest) {
-                return this._categoriesRequest;
+            if (this._categoriesRequest && this._categoriesRequest.locale === effectiveLocale) {
+                return this._categoriesRequest.promise;
             }
 
-            this._categoriesRequest = (async () => {
-                const response = await csrfClient.fetchWithCSRF('/api/watchlist/categories', {
-                    method: 'GET'
-                });
+            const requestPromise = (async () => {
+                const response = await csrfClient.fetchWithCSRF(
+                    this._appendLocaleQuery('/api/watchlist/categories', effectiveLocale),
+                    { method: 'GET' }
+                );
                 const responseData = await this._handleApiResponse(response);
 
                 let categories = [];
@@ -100,17 +121,21 @@ class WatchlistService {
 
                 this._categoriesCache = {
                     data: categories,
+                    locale: effectiveLocale,
                     expiresAt: Date.now() + this._categoriesCacheTtlMs
                 };
 
                 return categories;
             })();
 
-            return await this._categoriesRequest;
+            this._categoriesRequest = { locale: effectiveLocale, promise: requestPromise };
+            return await requestPromise;
         } catch (error) {
             this._handleApiError(error, 'getCategories');
         } finally {
-            this._categoriesRequest = null;
+            if (this._categoriesRequest?.locale === effectiveLocale) {
+                this._categoriesRequest = null;
+            }
         }
     }
 
@@ -128,10 +153,13 @@ class WatchlistService {
         }
     }
 
-    async getCategoryData(categoryId) {
+    async getCategoryData(categoryId, locale) {
         try {
             const response = await csrfClient.fetchWithCSRF(
-                `/api/watchlist/categories/${encodeURIComponent(categoryId)}/data`,
+                this._appendLocaleQuery(
+                    `/api/watchlist/categories/${encodeURIComponent(categoryId)}/data`,
+                    locale
+                ),
                 { method: 'GET' }
             );
             const responseData = await this._handleApiResponse(response);
@@ -187,11 +215,12 @@ class WatchlistService {
         return this.getCategoriesLite();
     }
 
-    async getFreePreview() {
+    async getFreePreview(locale) {
         try {
-            const response = await csrfClient.fetchWithCSRF('/api/watchlist/free-preview', {
-                method: 'GET'
-            });
+            const response = await csrfClient.fetchWithCSRF(
+                this._appendLocaleQuery('/api/watchlist/free-preview', locale),
+                { method: 'GET' }
+            );
             const responseData = await this._handleApiResponse(response);
             if (Array.isArray(responseData)) return responseData;
             return Array.isArray(responseData?.categories) ? responseData.categories : [];
@@ -223,10 +252,14 @@ class WatchlistService {
         }
     }
 
-    async addStock(categoryId, stock) {
+    async addStock(categoryId, stock, locale) {
         try {
             const stockSymbol = typeof stock === 'string' ? stock : stock.symbol;
-            const response = await csrfClient.post(`/api/watchlist/categories/${categoryId}/stocks`, { stockSymbol });
+            const effectiveLocale = this._resolveLocale(locale);
+            const payload = effectiveLocale
+                ? { stockSymbol, locale: effectiveLocale }
+                : { stockSymbol };
+            const response = await csrfClient.post(`/api/watchlist/categories/${categoryId}/stocks`, payload);
             this._invalidateCategoriesCache();
             return await this._handleApiResponse(response);
         } catch (error) {

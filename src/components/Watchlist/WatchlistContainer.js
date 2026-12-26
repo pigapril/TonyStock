@@ -142,11 +142,12 @@ export function WatchlistContainer() {
         if (!categoryId) return Promise.resolve(false);
 
         const key = String(categoryId);
-        if (!force && categoryDataLoadedRef.current.has(key)) {
+        const loadedKey = `${currentLang}:${key}`;
+        if (!force && categoryDataLoadedRef.current.has(loadedKey)) {
             return Promise.resolve(true);
         }
 
-        const activeRequest = categoryDataRequestsRef.current.get(key);
+        const activeRequest = categoryDataRequestsRef.current.get(loadedKey);
         if (activeRequest) {
             return force
                 ? activeRequest.then(() => hydrateCategoryData(categoryId, true))
@@ -186,7 +187,7 @@ export function WatchlistContainer() {
                     }));
                 }
 
-                categoryDataLoadedRef.current.add(key);
+                categoryDataLoadedRef.current.add(loadedKey);
                 return true;
             })
             .catch((hydrateError) => {
@@ -207,14 +208,14 @@ export function WatchlistContainer() {
                 return false;
             })
             .finally(() => {
-                if (categoryDataRequestsRef.current.get(key) === request) {
-                    categoryDataRequestsRef.current.delete(key);
+                if (categoryDataRequestsRef.current.get(loadedKey) === request) {
+                    categoryDataRequestsRef.current.delete(loadedKey);
                 }
             });
 
-        categoryDataRequestsRef.current.set(key, request);
+        categoryDataRequestsRef.current.set(loadedKey, request);
         return request;
-    }, [setCategories]);
+    }, [currentLang, setCategories]);
 
     const refreshCategoryAfterMutation = useCallback(async (categoryId, operation) => {
         if (!categoryId) return;
@@ -222,7 +223,7 @@ export function WatchlistContainer() {
         // Refresh only category structure. The selected category's dynamic data is
         // fetched separately, so a stock add/remove never hydrates unrelated lists.
         await loadCategories(true);
-        const key = String(categoryId);
+        const key = `${currentLang}:${String(categoryId)}`;
         if (operation !== 'order') {
             categoryDataLoadedRef.current.delete(key);
             await hydrateCategoryData(categoryId, true);
