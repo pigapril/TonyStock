@@ -32,6 +32,7 @@ export const getAllArticles = async (lang) => {
                     slug: displaySlug, // **使用 displaySlug**
                     originalSlug: originalSlug, // 保留原始 slug 供內部使用
                     title: getArticleInfoFromSlug(originalSlug).title, // 初始標題
+                    description: '',
                     content: '',
                     date: '',
                     category: '',
@@ -43,6 +44,7 @@ export const getAllArticles = async (lang) => {
             const frontmatterRegex = /^---([\s\S]+?)---/;
             const frontmatterMatch = content.match(frontmatterRegex);
             let title = getArticleInfoFromSlug(originalSlug).title; // 預設標題
+            let description = '';
             let category = '';
             let date = '';
 
@@ -55,6 +57,7 @@ export const getAllArticles = async (lang) => {
                             const key = parts[0].toLowerCase();
                             const value = parts.slice(1).join(':').trim();
                             if (key === 'title') title = value;
+                            if (key === 'description') description = value;
                             if (key === 'category') category = value;
                             if (key === 'date') date = value;
                         }
@@ -69,6 +72,7 @@ export const getAllArticles = async (lang) => {
                 slug: displaySlug, // **使用 displaySlug** (用於連結)
                 originalSlug: originalSlug, // 保留原始 slug (用於圖片等)
                 title: title,
+                description: description,
                 content: content,
                 date: date,
                 category: category,
@@ -81,6 +85,7 @@ export const getAllArticles = async (lang) => {
                 slug: displaySlug, // **使用 displaySlug**
                 originalSlug: originalSlug,
                 title: getArticleInfoFromSlug(originalSlug).title,
+                description: '',
                 content: '',
                 date: '',
                 category: '',

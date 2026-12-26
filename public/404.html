@@ -7,18 +7,129 @@
   <title>Page not found | Sentiment Inside Out</title>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
   <style>
-    body { margin: 0; background: #f5f4ed; color: #203b32; font-family: sans-serif; }
-    main { max-width: 620px; margin: 12vh auto; padding: 32px; }
-    .brand { font-size: 18px; letter-spacing: .08em; }
-    h1 { margin-top: 64px; font-size: 36px; }
-    p { line-height: 1.8; }
-    a { color: #276548; text-underline-offset: 4px; }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-block-size: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background:
+        radial-gradient(circle at 85% 12%, rgba(0, 122, 255, 0.10), transparent 42%),
+        radial-gradient(circle at 12% 88%, rgba(88, 86, 214, 0.08), transparent 45%),
+        #f5f5f7;
+      color: #0f172a;
+      font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .card {
+      inline-size: min(100%, 520px);
+      background: #ffffff;
+      border: 1px solid #e5e5e5;
+      border-radius: 24px;
+      padding: clamp(32px, 5vw, 48px);
+      box-shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+    }
+
+    .brand-link {
+      display: inline-block;
+      margin-block-end: 24px;
+      border-radius: 8px;
+      text-decoration: none;
+    }
+
+    .brand-link:focus-visible {
+      outline: 3px solid rgba(0, 122, 255, 0.35);
+      outline-offset: 4px;
+    }
+
+    .brand-logo {
+      display: block;
+      block-size: 28px;
+      inline-size: auto;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(0, 122, 255, 0.10);
+      color: #007aff;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+    }
+
+    h1 {
+      margin: 18px 0 12px;
+      font-size: clamp(1.75rem, 1.35rem + 1.6vw, 2.25rem);
+      line-height: 1.15;
+      letter-spacing: -0.025em;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .desc {
+      margin: 0 0 28px;
+      color: #475569;
+      font-size: 1rem;
+      line-height: 1.65;
+    }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-block-size: 44px;
+      padding: 0 24px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #007aff 0%, #5856d6 100%);
+      color: #ffffff;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-decoration: none;
+      box-shadow: 0 4px 14px rgba(0, 122, 255, 0.24);
+      transition: opacity 0.18s ease, transform 0.18s ease;
+    }
+
+    .cta:hover {
+      opacity: 0.92;
+      transform: translateY(-1px);
+    }
+
+    .cta:focus-visible {
+      outline: 3px solid rgba(0, 122, 255, 0.35);
+      outline-offset: 3px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .cta {
+        transition: none;
+      }
+
+      .cta:hover {
+        transform: none;
+      }
+    }
   </style>
 </head>
-<body><main>
-  <p class="brand">SENTIMENT INSIDE OUT</p>
-  <h1>Page not found</h1>
-  <p>This address may have changed. Return home or browse the guides.</p>
-  <p><a href="/en/">Return home</a> · <a href="/en/articles/">Browse guides</a></p>
-</main></body>
+<body>
+  <main class="card">
+    <a class="brand-link" href="/en/" aria-label="Sentiment Inside Out">
+      <picture>
+        <source srcset="/logo.avif" type="image/avif">
+        <source srcset="/logo.webp" type="image/webp">
+        <img class="brand-logo" src="/logo.png" alt="Sentiment Inside Out" width="188" height="32">
+      </picture>
+    </a>
+    <div><span class="eyebrow">404 · NOT FOUND</span></div>
+    <h1>Page not found</h1>
+    <p class="desc">The page you are looking for may have moved or no longer exists.</p>
+    <a class="cta" href="/en/">Return home</a>
+  </main>
+</body>
 </html>

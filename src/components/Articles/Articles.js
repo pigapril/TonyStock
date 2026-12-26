@@ -48,17 +48,21 @@ export function Articles() {
 
     if (loading) {
         return (
-            <PageContainer title={t('articles.pageTitle')} description={t('articles.pageDescription')}>
-                <div>{t('common.loading')}</div>
-            </PageContainer>
+            <div className="articles-page">
+                <PageContainer title={t('articles.pageTitle')} description={t('articles.pageDescription')}>
+                    <div className="articles-shell">{t('common.loading')}</div>
+                </PageContainer>
+            </div>
         );
     }
 
     if (error) {
         return (
-            <PageContainer title={t('articles.pageTitle')} description={t('articles.pageDescription')}>
-                <div>{t('common.errorLoading')}</div>
-            </PageContainer>
+            <div className="articles-page">
+                <PageContainer title={t('articles.pageTitle')} description={t('articles.pageDescription')}>
+                    <div className="articles-shell">{t('common.errorLoading')}</div>
+                </PageContainer>
+            </div>
         );
     }
 
@@ -68,39 +72,55 @@ export function Articles() {
                 title={t('articles.pageTitle')}
                 description={t('articles.pageDescription')}
                 keywords={t('articles.keywords')}
-
                 ogUrl={`${window.location.origin}/${currentLang}/articles`}
                 jsonLd={articlesJsonLd}
             >
-                <h1>{t('articles.heading')}</h1>
-                <p className="articles-intro">{t('articles.intro')}</p>
+                <div className="articles-shell">
+                    <header className="articles-header">
+                        <h1 className="articles-title">{t('articles.heading')}</h1>
+                        <p className="articles-intro">{t('articles.intro')}</p>
 
-                {/* 導向指標總覽：文章是工具教學與觀念說明，想直接看數字的人從這裡走。 */}
-                <Link className="articles-boardLink" to={`/${currentLang}/sentiment-indicators`}>
-                    {t('articles.boardLink')}
-                </Link>
+                        {/* 導向指標總覽：文章是工具教學與觀念說明，想直接看數字的人從這裡走。 */}
+                        <Link className="articles-boardLink" to={`/${currentLang}/sentiment-indicators`}>
+                            {t('articles.boardLink')}
+                        </Link>
+                    </header>
 
-                <ul className="articles-list">
-                    {articles.filter(article => article.content).reverse().map(article => (
-                        <li key={article.id} className="article-item">
-                            <Link to={`/${article.lang || currentLang}/articles/${article.slug}/`}>
-                                <div className="article-cover">
-                                    <img 
-                                        src={`/articles/${article.originalSlug}/image-cover.${article.originalSlug.startsWith('5.') ? 'svg' : 'png'}`}
-                                        {...imageDimensions[`/articles/${article.originalSlug}/image-cover.${article.originalSlug.startsWith('5.') ? 'svg' : 'png'}`]}
-                                        alt={article.title}
-                                        loading="lazy"
-                                    />
-                                </div>
-                                <div className="article-content">
-                                    <div className="article-tag">{article.category || t('articles.noCategory')}</div>
-                                    <h3>{article.title}</h3>
-                                    <div className="article-date">{article.date || t('articles.noDate')}</div>
-                                </div>
-                            </Link>
-                        </li>
-                    ))}
-                </ul>
+                    <ul className="articles-list">
+                        {articles.filter(article => article.content).reverse().map(article => {
+                            const coverPath = `/articles/${article.originalSlug}/image-cover.${article.originalSlug.startsWith('5.') ? 'svg' : 'png'}`;
+                            return (
+                                <li key={article.id} className="article-item">
+                                    <Link
+                                        className="article-card-link"
+                                        to={`/${article.lang || currentLang}/articles/${article.slug}/`}
+                                    >
+                                        <article className="article-card">
+                                            <div className="article-cover">
+                                                <img
+                                                    src={coverPath}
+                                                    {...imageDimensions[coverPath]}
+                                                    alt={article.title}
+                                                    loading="lazy"
+                                                />
+                                            </div>
+                                            <div className="article-content">
+                                                <div className="article-meta">
+                                                    <span className="article-tag">{article.category || t('articles.noCategory')}</span>
+                                                    <span className="article-date">{article.date || t('articles.noDate')}</span>
+                                                </div>
+                                                <h2 className="article-title">{article.title}</h2>
+                                                {article.description ? (
+                                                    <p className="article-description">{article.description}</p>
+                                                ) : null}
+                                            </div>
+                                        </article>
+                                    </Link>
+                                </li>
+                            );
+                        })}
+                    </ul>
+                </div>
             </PageContainer>
         </div>
     );

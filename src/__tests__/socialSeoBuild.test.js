@@ -194,6 +194,8 @@ test('unknown URLs use a noindex 404 while interactive entry points retain their
   expect(notFound).toContain('<html lang="en">');
   expect(notFound).toContain('<h1>Page not found</h1>');
   expect(notFound).not.toMatch(/[\u3400-\u9fff\uac00-\ud7af]/);
+  expect(notFound).not.toContain('Browse guides');
+  expect(notFound).not.toContain('/en/articles/');
   expect(redirects).toContain('/:locale/user-account/ /__spa__.html 200');
   expect(redirects).toContain('/:locale/watchlist /__spa__.html 200');
   expect(redirects).toContain('/:locale/watchlist/ /__spa__.html 200');
